@@ -107,13 +107,27 @@ export class Stage {
       this.shaderTier = undefined
       this.renderer.shadowMap.needsUpdate = true
     })
-    const resize = () => {
-      this.renderer.setSize(innerWidth, innerHeight, false)
-      this.camera.aspect = innerWidth / innerHeight
-      this.camera.updateProjectionMatrix()
-    }
-    resize()
-    window.addEventListener('resize', resize)
+    this.fitView()
+    window.addEventListener('resize', () => this.fitView())
+  }
+  /** Size of the canvas as the page shows it, which the drawing buffer and camera follow. */
+  viewWidth = 0
+  viewHeight = 0
+  /**
+   * Match the drawing buffer and the camera aspect to the canvas's displayed box. Checked every frame:
+   * phones change the box during fullscreen, orientation lock and toolbar changes, and their resize events
+   * can arrive before innerWidth/innerHeight update, which left the scene stretched. The vertical field of
+   * view stays fixed, so a wider screen simply shows more at the sides.
+   */
+  fitView() {
+    const canvas = this.renderer.domElement
+    const width = canvas.clientWidth || innerWidth, height = canvas.clientHeight || innerHeight
+    if (width === this.viewWidth && height === this.viewHeight) return
+    this.viewWidth = width
+    this.viewHeight = height
+    this.renderer.setSize(width, height, false)
+    this.camera.aspect = width / height
+    this.camera.updateProjectionMatrix()
   }
   private loadHero(outfit: Outfit) {
     let pending = this.heroSkins.get(outfit)
@@ -132,7 +146,7 @@ export class Stage {
     if (previous instanceof LancerSkin) skin.copyPoseFrom(previous)
     else {
       skin.root.position.copy(old.position)
-      skin.root.quaternion.copy(old.quaternion)
+      skin.root.rotation.copy(old.rotation)
       skin.root.visible = old.visible
       old.traverse(o => { if (o instanceof T.Mesh) { o.geometry.dispose(); o.material.dispose() } })
     }
@@ -466,6 +480,7 @@ export class Stage {
     subject: T.Vector3 | undefined, bosses: readonly Boss[],
     blur: number, blurMode: BlurMode, blurYaw: number, fx?: CombatFx,
   ) {
+    this.fitView()
     const p = this.hero.root.position
     if (title) {
       // Close enough for the outfit choice on the title screen to read at phone size.

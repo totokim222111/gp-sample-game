@@ -7,6 +7,13 @@ const start = (page: Page) => page.getByRole('button', { name: '시작', exact: 
 const deploy = (page: Page) => page.getByRole('button', { name: '출전', exact: true }).tap()
 const action = (page: Page, name: string) => page.locator(`[data-touch-action="${name}"]`)
 const state = (page: Page) => page.evaluate(() => window.__game.getState())
+const turnGap = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))
+/** The model must face where the simulation says the hero faces, with no flip about X/Z. */
+async function facesForward(page: Page, yaw?: number) {
+  const s = await state(page)
+  expect(s.heroTilt).toBeLessThan(1e-6)
+  expect(turnGap(s.heroFacing, yaw ?? s.player.yaw)).toBeLessThan(.05)
+}
 
 function browserErrors(page: Page) {
   const errors: string[] = []
@@ -46,12 +53,15 @@ test('휴대폰 터치만으로 전투, 멀티터치, 설정, 회전 중 일시�
   await lightOutfit.tap()
   await expect.poll(async () => (await state(page)).outfit, { timeout: 30000 }).toBe('light')
   await expect(lightOutfit).toHaveAttribute('aria-pressed', 'true')
+  // The title pose turns the hero 150°: swapping the model there once left it facing backwards all game.
+  await facesForward(page, 2.62)
   await start(page)
   await expect(page.getByRole('heading', { name: '준비 화면' })).toBeVisible()
   await expect(page.getByRole('button', { name: '자켓 벗음' })).toHaveAttribute('aria-pressed', 'true')
   await deploy(page)
   await expect(page.locator('#touch-controls')).toBeVisible()
   expect(await page.evaluate(() => document.pointerLockElement)).toBeNull()
+  await facesForward(page)
   // Phones start with the close camera; the view button cycles near → middle → far.
   expect((await state(page)).cameraView).toBe('near')
   await page.locator('#touch-view').tap()
@@ -74,6 +84,7 @@ test('휴대폰 터치만으로 전투, 멀티터치, 설정, 회전 중 일시�
   await finger.move(forward)
   await expect.poll(async () => (await state(page)).player.pos.z).toBeGreaterThan(before.z + .1)
   expect((await state(page)).player.state).toBe('walk')
+  await facesForward(page)
   const light = (await action(page, 'light').boundingBox())!
   await finger.start(forward, { x: light.x + light.width / 2, y: light.y + light.height / 2, id: 2 })
   await expect.poll(async () => (await state(page)).player.state).toBe('light1')
@@ -244,6 +255,29 @@ test('iOS 두 번 탭 확대, 핀치, 텍스트 선택, 길게 누르기 메뉴 
     .toEqual({ scale: 1, selected: '' })
   await page.locator('#touch-pause').tap()
   expect(await guard(), '일시정지').toEqual(safe)
+  expect(errors).toEqual([])
+})
+
+test('화면 비율: 렌더 비율이 늘 캔버스가 보이는 비율을 따른다', async ({ page }) => {
+  const errors = browserErrors(page)
+  await smallBattle(page)
+  await start(page)
+  await deploy(page)
+  const matches = async () => {
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+    const s = await state(page)
+    return Math.abs(s.cameraAspect - s.canvasAspect)
+  }
+  expect(await matches()).toBeLessThan(.005)
+  // Phones change the canvas box without a usable resize event (fullscreen, orientation lock, toolbars).
+  await page.evaluate(() => { document.getElementById('arena')!.style.width = '61%' })
+  expect(await matches()).toBeLessThan(.005)
+  await page.evaluate(() => { document.getElementById('arena')!.style.width = '' })
+  for (const size of [{ width: 1000, height: 450 }, { width: 960, height: 442 }, { width: 1180, height: 820 }]) {
+    await page.setViewportSize(size)
+    expect(await matches(), `${size.width}×${size.height}`).toBeLessThan(.005)
+    expect((await state(page)).cameraAspect).toBeCloseTo(size.width / size.height, 2)
+  }
   expect(errors).toEqual([])
 })
 

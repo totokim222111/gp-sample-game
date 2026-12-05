@@ -447,7 +447,7 @@ export class Effects {
       model.root.visible = !!(drawn && prior)
       if (!model.root.visible || !prior) return
       model.root.position.set(prior.pos.x, 0, prior.pos.z)
-      model.root.rotation.y = prior.yaw
+      model.root.rotation.set(0, prior.yaw, 0)
       material.opacity = this.gain * (0.24 - i * 0.045) * (this.rushFade / 20)
       // Cool steel-white, not a warm tan: a flat skin-tone silhouette of the heroine read as a bare figure.
       if (textured) material.color.setHex(p.awakened ? 0x582734 : 0xb9c9e6)

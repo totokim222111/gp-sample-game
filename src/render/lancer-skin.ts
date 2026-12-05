@@ -174,7 +174,9 @@ export class LancerSkin implements SpearSkin {
   ghost(material:T.MeshStandardMaterial) { return new LancerSkin(this.gltf,material) }
   copyPoseFrom(previous:LancerSkin) {
     this.root.position.copy(previous.root.position)
-    this.root.quaternion.copy(previous.root.quaternion)
+    // Copy the Euler angles, not the quaternion: a turn past 90° read back from a quaternion comes out as
+    // (180°, 180°-y, 180°), and callers that only write rotation.y would then leave the model facing backwards.
+    this.root.rotation.copy(previous.root.rotation)
     this.root.scale.copy(previous.root.scale)
     this.root.visible=previous.root.visible
     this.activeClip=previous.activeClip

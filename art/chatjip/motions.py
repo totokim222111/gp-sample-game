@@ -30,6 +30,7 @@ PROP = {"lift", "carry", "carryIdle", "slam", "toss"}
 ONE_HAND = {"drink", "blood", "awaken"}
 LOCOMOTION = {"walk": 6, "dash": 10, "exhaust": 3, "carry": 4.2}
 AXIS = np.array([0., 1., 0.])
+FORWARD = np.array([0., 0., 1.])
 
 
 def unit(v):
@@ -116,12 +117,12 @@ def fk_frame(skel, t, r):
     return p[0], w[0]
 
 
-def limb(target, t, r, p, w, a, b, c, goal, pole, final=None):
+def limb(target, t, r, p, w, a, b, c, goal, pole, final=None, *, reach_margin=.001):
     """Aim two actual-length links at a world-space position and preserve roll."""
     start = p[a]
     line = unit(goal-start)
     upper, lower = np.linalg.norm(t[b]), np.linalg.norm(t[c])
-    distance = np.clip(np.linalg.norm(goal-start), abs(upper-lower)+.002, upper+lower-.001)
+    distance = np.clip(np.linalg.norm(goal-start), abs(upper-lower)+2*reach_margin, upper+lower-reach_margin)
     along = (upper**2-lower**2+distance**2)/(2*distance)
     elbow_dir = unit(pole-line*(pole@line))
     elbow = start+line*along+elbow_dir*np.sqrt(max(0, upper**2-along**2))
@@ -251,13 +252,51 @@ def align_grips(target, t, r, origin, rot, slides, sides, hip):
         frames = next_frames
     return origin, max(errors, default=0), max(bends, default=0), np.linalg.norm(origin-requested)*1000
 
+def pelvis_forward(target, world):
+    hip = target.names["J_Bip_C_Hips"]
+    # The toe bones point toward world +Z in the bind pose. Root's half-turn
+    # puts that direction near hip-local -Z, so carry it by the hip's bind delta.
+    return world[:, hip] @ (target.rest_rotation[hip].T @ FORWARD)
+
+
+def leg_poles(forwards, lines, upright):
+    # Intersect the vertical sagittal plane with the hip-to-ankle normal
+    # plane. Its horizontal component points along pelvis heading.
+    horizontal = fable.unit(forwards - forwards[:, 1, None]*AXIS)
+    height = lines[:, 1, None]
+    sagittal = fable.unit(abs(height)*horizontal -
+                          np.sign(height)*np.sum(horizontal*lines, axis=1, keepdims=True)*AXIS)
+    anatomical = fable.unit(forwards - np.sum(forwards*lines, axis=1, keepdims=True)*lines)
+    if upright:
+        return np.where(abs(height) > .1, sagittal, anatomical)
+
+    # When tumbling or lying down, the vertical plane can flip as the ankle
+    # crosses hip height. Use the tilted pelvis as the reference and ease in
+    # a limited correction about the hip-to-ankle axis.
+    turn = np.arctan2(np.sum(np.cross(anatomical, sagittal)*lines, axis=1),
+                      np.sum(anatomical*sagittal, axis=1))
+    limit = np.radians(20)
+    turn = np.clip(turn, -limit, limit)*np.clip(abs(height[:, 0])/.2, 0, 1)
+    turn = gaussian_filter1d(turn, .8, mode="nearest")
+    return Rotation.from_rotvec(lines*turn[:, None]).apply(anatomical)
+
+
+def solve_leg_path(target, t, r, p, world, side, goals, upright, *, reach_margin):
+    a,b,c = ids(target, side, "UpperLeg", "LowerLeg", "Foot")
+    frames = len(goals)
+    lines = fable.unit(goals - p[:frames,a])
+    poles = leg_poles(pelvis_forward(target, world[:frames]), lines, upright)
+    for frame, (goal, pole) in enumerate(zip(goals, poles)):
+        limb(target, t[frame], r[frame], p[frame], world[frame], a,b,c, goal, pole, reach_margin=reach_margin)
+
+
 def plant_gait(target, t, r, speed):
     p, world = target.forward(t, r)
-    boots = [fable.skin_points((p, world), patch) for patch in fable.target_soles(target)]
+    soles = fable.target_soles(target)
+    boots = [fable.skin_points((p, world), patch) for patch in soles]
     frames = len(t)-1
-    hip = target.names["J_Bip_C_Hips"]
     for side, points in zip(("L","R"), boots):
-        a,b,c = ids(target, side, "UpperLeg","LowerLeg","Foot")
+        c, = ids(target, side, "Foot")
         bottom = points[:-1,:,1].min(axis=1)
         stance = bottom < bottom.min()+.027
         runs = fable.contact_runs(stance, True)
@@ -278,17 +317,46 @@ def plant_gait(target, t, r, speed):
             offsets[run,1] = .004-bottom[run]
             offsets[run,0] = np.median(centers[:,0])-centers[:,0]
             weights[run] = 1
-        if not weights.any():
-            continue
         # Extend the correction into the adjacent swing for a smooth release.
         smoothed = gaussian_filter1d(offsets, .9, axis=0, mode="wrap")
         strength = gaussian_filter1d(weights, .9, mode="wrap")
         offsets = smoothed/np.maximum(.1,strength[:,None])
         offsets *= np.minimum(1, strength[:,None]*1.6)
-        for frame, delta in enumerate(offsets):
-            pole = unit(p[frame,b]-p[frame,a]) + .35*(world[frame,hip]@np.array([0,0,1]))
-            limb(target,t[frame],r[frame],p[frame],world[frame],a,b,c,p[frame,c]+delta,pole)
+        solve_leg_path(target, t, r, p, world, side, p[:-1,c] + offsets, upright=True, reach_margin=.001)
     r[-1] = r[0]
+
+    # The reach limit and the stance easing leave some travel at the sole.
+    # Trim that residual along the stride, keeping both sides of the loop
+    # seam anchored to the same position before smoothing.
+    p, world = target.forward(t, r)
+    for side, patch in zip(("L","R"), soles):
+        a,b,c = ids(target, side, "UpperLeg", "LowerLeg", "Foot")
+        points = fable.skin_points((p, world), patch)
+        bottom = points[:,:,1].min(axis=1)
+        centers = points.mean(axis=1)
+        offsets = np.zeros(frames+1)
+        for run in fable.contact_runs(bottom < bottom.min()+.025, False):
+            if len(run) < 3:
+                continue
+            travel = centers[run,2] + run*speed/60
+            anchor = travel[0] if run[0] == 0 else travel[-1] if run[-1] == frames else np.median(travel)
+            offsets[run] = np.clip(.04*(anchor-travel), -.008, .008)
+        goals = p[:-1,c].copy()
+        goals[:,2] += gaussian_filter1d(offsets[:-1], .9, mode="wrap")
+        # Restrict the Z adjustment to the actual reach at the existing X/Y.
+        reach = np.linalg.norm(t[:-1,b], axis=1) + np.linalg.norm(t[:-1,c], axis=1)
+        lateral_and_height = p[:-1,c,:2] - p[:-1,a,:2]
+        max_z = np.sqrt(np.maximum(0, reach**2 - np.sum(lateral_and_height**2, axis=1)))
+        goals[:,2] = np.clip(goals[:,2], p[:-1,a,2]-max_z, p[:-1,a,2]+max_z)
+        solve_leg_path(target, t, r, p, world, side, goals, upright=True, reach_margin=0)
+    r[-1] = r[0]
+
+
+def straighten_knee_planes(target, t, r, upright):
+    p, w = target.forward(t, r)
+    for side in ("L", "R"):
+        foot, = ids(target, side, "Foot")
+        solve_leg_path(target, t, r, p, w, side, p[:,foot], upright, reach_margin=0)
 
 
 def measure_slip(target, t, r, speed):
@@ -325,6 +393,8 @@ def motions(source, target, timing):
         if name in LOCOMOTION:
             before_slip = measure_slip(target, t, r, LOCOMOTION[name])
             plant_gait(target, t, r, LOCOMOTION[name])
+        elif spec or name in {"dashSmash", "light3", "light4"}:
+            straighten_knee_planes(target, t, r, upright=name not in {"roll", "down", "getUp", "death"})
         pos, world = target.forward(t, r)
         rot = src_r[:, old_weapon].copy()
         origin = src_p[:, old_weapon].copy()

@@ -319,6 +319,11 @@ const api = {
       phase: game.phase,
       cameraYaw: game.cameraYaw,
       cameraView: stage.view,
+      cameraAspect: stage.camera.aspect,
+      canvasAspect: stage.renderer.domElement.clientWidth / stage.renderer.domElement.clientHeight,
+      // Which way the hero model actually faces (atan2 of its world +Z), and any stray tilt about X/Z.
+      heroFacing: (() => { const d = stage.hero.root.getWorldDirection(new T.Vector3()); return Math.atan2(d.x, d.z) })(),
+      heroTilt: Math.abs(stage.hero.root.rotation.x) + Math.abs(stage.hero.root.rotation.z),
       player: {
         hp: p.hp,
         maxHp: p.maxHp,
@@ -662,7 +667,8 @@ function pose(alpha: number, title = false, trailSample = false) {
     p.launchHeight,
     T.MathUtils.lerp(p.prev.z, p.pos.z, alpha),
   )
-  r.rotation.y = title ? 2.62 : p.prevYaw + angleDelta(p.prevYaw, p.yaw) * alpha
+  // Set all three angles: the hero only ever turns about Y, and a stale X/Z would flip it.
+  r.rotation.set(0, title ? 2.62 : p.prevYaw + angleDelta(p.prevYaw, p.yaw) * alpha, 0)
   const release = p.state === 'recover' ? p.releasePose : null
   const action = release?.action ?? p.state
   const struck = p.swingTick === p.tick && isAttack(action)
