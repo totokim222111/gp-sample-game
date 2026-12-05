@@ -1,0 +1,18 @@
+{
+ "id": "stinger-boss-t1",
+ "prompt_id": "06d49feb-16fb-452d-9f00-54e34bda5edf",
+ "client_id": "06d49feb-16fb-452d-9f00-54e34bda5edf",
+ "prefix": "ccta/audio/stinger-boss-t1-06d49feb",
+ "job": {
+  "id": "stinger-boss-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short dark orchestral boss-entrance sting: one huge war drum hit, a deep low brass blast and a rising string swell, then a ringing tail. About three seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 2695689573,
+  "ref": null,
+  "cue": "stinger-boss"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "b6e5e96b918b6a351137a33b5e242c22659314b098185eb9867fc407435cca26",
+ "done": "2026-12-02T21:59:34"
+}

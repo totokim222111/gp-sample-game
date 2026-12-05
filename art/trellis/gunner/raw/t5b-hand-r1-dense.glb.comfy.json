@@ -1,0 +1,9 @@
+{
+  "prompt_id": "2693dd52-8382-40e4-8013-52ded4da27a8",
+  "output": "art\\trellis\\gunner\\raw\\t5b-hand-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "1e762b5c91e05737b52ed1b63c03cc3df14d3a35dd3c48906535bf686df2c10e"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "b6849a30-3acd-4571-992c-da54e1a4aa69",
+  "output": "art\\trellis\\props\\raw\\rock.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "908803841aaad0381c7e2f743a2e6d815a5d98f0596bd3e87ecd2677b01caa01"
+}

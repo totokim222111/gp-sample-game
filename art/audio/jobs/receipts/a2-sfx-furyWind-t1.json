@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-furyWind-t1",
+ "prompt_id": "a46f5b60-fc6a-4b65-8c4b-61be520f9be3",
+ "client_id": "a46f5b60-fc6a-4b65-8c4b-61be520f9be3",
+ "prefix": "ccta/audio/a2-sfx-furyWind-t1-a46f5b60",
+ "job": {
+  "id": "a2-sfx-furyWind-t1",
+  "name": "furyWind",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 2103816822,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a power charge-up, rising swirling wind with an energy shimmer. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "2b67ee28275dcb0074a3f9e39260ae3c445f18345059dc4279a7ce394d745ceb",
+ "done": "2026-12-05T20:28:02",
+ "execution_seconds": 16.101
+}

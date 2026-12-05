@@ -1,0 +1,466 @@
+[
+ {
+  "id": "a1-sfx-swing-t1",
+  "name": "swing",
+  "segments": 4,
+  "frames": 124,
+  "seed": 1009398208,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fast spear swing whoosh cutting through the air, short airy swish, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.35 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hit-t1",
+  "name": "hit",
+  "segments": 4,
+  "frames": 141,
+  "seed": 306402199,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a spear blade striking a leather-armored body, meaty thud with a short slap, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-crit-t1",
+  "name": "crit",
+  "segments": 4,
+  "frames": 158,
+  "seed": 152186813,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a critical spear hit, sharp metallic shing over a heavy impact, bright ring, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-furyWind-t1",
+  "name": "furyWind",
+  "segments": 4,
+  "frames": 175,
+  "seed": 172422471,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon gathering wind, swirling air rising in pitch, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-fury-t1",
+  "name": "fury",
+  "segments": 4,
+  "frames": 192,
+  "seed": 3728956407,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a massive spear impact shockwave, deep boom with crunching stone debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-roll-t1",
+  "name": "roll",
+  "segments": 4,
+  "frames": 141,
+  "seed": 1437987300,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fighter rolling on stone ground, cloth rustle and a soft body thump, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hurt-t1",
+  "name": "hurt",
+  "segments": 4,
+  "frames": 141,
+  "seed": 744547015,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy blow landing on a lightly armored fighter, dull punchy impact, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-break-t1",
+  "name": "break",
+  "segments": 4,
+  "frames": 175,
+  "seed": 1384870859,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a wooden crate smashing apart, splintering wood crash, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.35 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-pulse-t1",
+  "name": "pulse",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2900915754,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a short magical energy pulse, soft low whump with a shimmering tail, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-chargeStep-t1",
+  "name": "chargeStep",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2213323779,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy armored boot stomping on stone, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-fuse-t1",
+  "name": "fuse",
+  "segments": 4,
+  "frames": 226,
+  "seed": 578861574,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a burning fuse hissing and sputtering, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.90 to 1.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-explode-t1",
+  "name": "explode",
+  "segments": 4,
+  "frames": 243,
+  "seed": 935577800,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a powder keg explosion, deep blast with rumble and falling debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 2.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-drum-t1",
+  "name": "drum",
+  "segments": 4,
+  "frames": 158,
+  "seed": 1094005258,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a single deep war drum hit, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-shieldBlock-t1",
+  "name": "shieldBlock",
+  "segments": 4,
+  "frames": 141,
+  "seed": 1024156337,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon striking a large iron shield, heavy metallic clang, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-blades-t1",
+  "name": "blades",
+  "segments": 4,
+  "frames": 141,
+  "seed": 3860633524,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: twin swords slashing quickly, two fast metallic swishes, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-bladeReady-t1",
+  "name": "bladeReady",
+  "segments": 4,
+  "frames": 158,
+  "seed": 654830600,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword drawn from its scabbard, rising metallic scrape, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-parry-t1",
+  "name": "parry",
+  "segments": 4,
+  "frames": 158,
+  "seed": 3652939946,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword parrying a spear, bright ringing metal clash, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hoof-t1",
+  "name": "hoof",
+  "segments": 4,
+  "frames": 141,
+  "seed": 3371815346,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy beast hoof stomp on stone, deep thud, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-beastRoar-t1",
+  "name": "beastRoar",
+  "segments": 4,
+  "frames": 226,
+  "seed": 2064855122,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a huge horned beast roaring, deep guttural animal roar, no human voice, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-beastCrash-t1",
+  "name": "beastCrash",
+  "segments": 4,
+  "frames": 192,
+  "seed": 113723087,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a giant beast crashing into a stone wall, heavy rubble crash, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-shieldBreak-t1",
+  "name": "shieldBreak",
+  "segments": 4,
+  "frames": 175,
+  "seed": 2827055713,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: an iron shield shattering, metal cracking and pieces clattering, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-mortarBreak-t1",
+  "name": "mortarBreak",
+  "segments": 4,
+  "frames": 175,
+  "seed": 4000473393,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a stone mortar cracking apart, heavy stone crunch, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-mortarFire-t1",
+  "name": "mortarFire",
+  "segments": 4,
+  "frames": 158,
+  "seed": 3045410620,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a small siege mortar firing, deep cannon thump with a hollow pop, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-houndWhistle-t1",
+  "name": "houndWhistle",
+  "segments": 4,
+  "frames": 141,
+  "seed": 3047788609,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sharp two-tone finger whistle calling hounds, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-houndLeap-t1",
+  "name": "houndLeap",
+  "segments": 4,
+  "frames": 141,
+  "seed": 577540908,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a large hound leaping, claws scraping stone and a quick whoosh, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-blood-t1",
+  "name": "blood",
+  "segments": 4,
+  "frames": 158,
+  "seed": 1492060000,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a deep heartbeat thump with a rush of blood, visceral low pulse, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-insight-t1",
+  "name": "insight",
+  "segments": 4,
+  "frames": 158,
+  "seed": 2357008278,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a crisp bright chime of sudden focus, clean high bell ping, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-awaken-t1",
+  "name": "awaken",
+  "segments": 4,
+  "frames": 226,
+  "seed": 3754449004,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: dark flames igniting around a warrior, deep whooshing roar of black fire, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-loot-t1",
+  "name": "loot",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2880197998,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: picking up treasure, short bright coin and metal jingle, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-swing-t2",
+  "name": "swing",
+  "segments": 5,
+  "frames": 158,
+  "seed": 1369613182,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fast spear swing whoosh cutting through the air, short airy swish, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.35 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hit-t2",
+  "name": "hit",
+  "segments": 5,
+  "frames": 175,
+  "seed": 122365614,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a spear blade striking a leather-armored body, meaty thud with a short slap, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-crit-t2",
+  "name": "crit",
+  "segments": 5,
+  "frames": 192,
+  "seed": 3436752509,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a critical spear hit, sharp metallic shing over a heavy impact, bright ring, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-furyWind-t2",
+  "name": "furyWind",
+  "segments": 5,
+  "frames": 226,
+  "seed": 668617475,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon gathering wind, swirling air rising in pitch, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-fury-t2",
+  "name": "fury",
+  "segments": 5,
+  "frames": 243,
+  "seed": 456702205,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a massive spear impact shockwave, deep boom with crunching stone debris, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-roll-t2",
+  "name": "roll",
+  "segments": 5,
+  "frames": 192,
+  "seed": 1790378869,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fighter rolling on stone ground, cloth rustle and a soft body thump, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hurt-t2",
+  "name": "hurt",
+  "segments": 5,
+  "frames": 175,
+  "seed": 2705907987,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy blow landing on a lightly armored fighter, dull punchy impact, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-break-t2",
+  "name": "break",
+  "segments": 5,
+  "frames": 226,
+  "seed": 3549726765,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a wooden crate smashing apart, splintering wood crash, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.35 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-pulse-t2",
+  "name": "pulse",
+  "segments": 5,
+  "frames": 175,
+  "seed": 963367122,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a short magical energy pulse, soft low whump with a shimmering tail, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-chargeStep-t2",
+  "name": "chargeStep",
+  "segments": 5,
+  "frames": 175,
+  "seed": 3549469555,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy armored boot stomping on stone, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-fuse-t2",
+  "name": "fuse",
+  "segments": 5,
+  "frames": 294,
+  "seed": 3029297495,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a burning fuse hissing and sputtering, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.90 to 1.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-explode-t2",
+  "name": "explode",
+  "segments": 5,
+  "frames": 311,
+  "seed": 2612271192,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a powder keg explosion, deep blast with rumble and falling debris, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 2.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-drum-t2",
+  "name": "drum",
+  "segments": 5,
+  "frames": 209,
+  "seed": 3576073785,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a single deep war drum hit, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-shieldBlock-t2",
+  "name": "shieldBlock",
+  "segments": 5,
+  "frames": 192,
+  "seed": 1032163115,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon striking a large iron shield, heavy metallic clang, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-blades-t2",
+  "name": "blades",
+  "segments": 5,
+  "frames": 175,
+  "seed": 117442819,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: twin swords slashing quickly, two fast metallic swishes, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-bladeReady-t2",
+  "name": "bladeReady",
+  "segments": 5,
+  "frames": 192,
+  "seed": 988118658,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword drawn from its scabbard, rising metallic scrape, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-parry-t2",
+  "name": "parry",
+  "segments": 5,
+  "frames": 209,
+  "seed": 2843373873,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword parrying a spear, bright ringing metal clash, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-hoof-t2",
+  "name": "hoof",
+  "segments": 5,
+  "frames": 175,
+  "seed": 306130844,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy beast hoof stomp on stone, deep thud, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-beastRoar-t2",
+  "name": "beastRoar",
+  "segments": 5,
+  "frames": 294,
+  "seed": 478837465,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a huge horned beast roaring, deep guttural animal roar, no human voice, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-beastCrash-t2",
+  "name": "beastCrash",
+  "segments": 5,
+  "frames": 243,
+  "seed": 806797894,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a giant beast crashing into a stone wall, heavy rubble crash, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-shieldBreak-t2",
+  "name": "shieldBreak",
+  "segments": 5,
+  "frames": 226,
+  "seed": 4195938275,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: an iron shield shattering, metal cracking and pieces clattering, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-mortarBreak-t2",
+  "name": "mortarBreak",
+  "segments": 5,
+  "frames": 226,
+  "seed": 76759432,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a stone mortar cracking apart, heavy stone crunch, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-mortarFire-t2",
+  "name": "mortarFire",
+  "segments": 5,
+  "frames": 209,
+  "seed": 1414573211,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a small siege mortar firing, deep cannon thump with a hollow pop, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-houndWhistle-t2",
+  "name": "houndWhistle",
+  "segments": 5,
+  "frames": 192,
+  "seed": 2357204673,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sharp two-tone finger whistle calling hounds, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-houndLeap-t2",
+  "name": "houndLeap",
+  "segments": 5,
+  "frames": 175,
+  "seed": 2268641995,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a large hound leaping, claws scraping stone and a quick whoosh, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-blood-t2",
+  "name": "blood",
+  "segments": 5,
+  "frames": 209,
+  "seed": 2805631757,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a deep heartbeat thump with a rush of blood, visceral low pulse, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-insight-t2",
+  "name": "insight",
+  "segments": 5,
+  "frames": 192,
+  "seed": 883485480,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a crisp bright chime of sudden focus, clean high bell ping, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-awaken-t2",
+  "name": "awaken",
+  "segments": 5,
+  "frames": 277,
+  "seed": 3150081782,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: dark flames igniting around a warrior, deep whooshing roar of black fire, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-loot-t2",
+  "name": "loot",
+  "segments": 5,
+  "frames": 175,
+  "seed": 1206025168,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: picking up treasure, short bright coin and metal jingle, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ }
+]

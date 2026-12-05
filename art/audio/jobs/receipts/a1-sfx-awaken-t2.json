@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-awaken-t2",
+ "prompt_id": "9dd92887-fb83-4a92-b149-956fc0de51ec",
+ "client_id": "9dd92887-fb83-4a92-b149-956fc0de51ec",
+ "prefix": "ccta/audio/a1-sfx-awaken-t2-9dd92887",
+ "job": {
+  "id": "a1-sfx-awaken-t2",
+  "name": "awaken",
+  "segments": 5,
+  "frames": 277,
+  "seed": 3150081782,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: dark flames igniting around a warrior, deep whooshing roar of black fire, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:40",
+ "sha256": "8f1eab8b84b9d99b700839d8b3648ba13c471546a101060a1d0ba9446bb4ca42",
+ "done": "2026-12-05T19:50:40",
+ "execution_seconds": 12.728
+}

@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-hurt-t1",
+ "prompt_id": "fce902b3-cf70-4b96-a9fc-b01a16adcdd8",
+ "client_id": "fce902b3-cf70-4b96-a9fc-b01a16adcdd8",
+ "prefix": "ccta/audio/a1-sfx-hurt-t1-fce902b3",
+ "job": {
+  "id": "a1-sfx-hurt-t1",
+  "name": "hurt",
+  "segments": 4,
+  "frames": 141,
+  "seed": 744547015,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy blow landing on a lightly armored fighter, dull punchy impact, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "ebd58d7623869baf2a819981188742c68511825f194bc905ac234391981636b9",
+ "done": "2026-12-05T19:41:03",
+ "execution_seconds": 11.608
+}

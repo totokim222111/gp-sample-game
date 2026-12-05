@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-houndWhistle-t1",
+ "prompt_id": "cc9e49a6-5d0e-41c2-beb8-f77551928547",
+ "client_id": "cc9e49a6-5d0e-41c2-beb8-f77551928547",
+ "prefix": "ccta/audio/a1-sfx-houndWhistle-t1-cc9e49a6",
+ "job": {
+  "id": "a1-sfx-houndWhistle-t1",
+  "name": "houndWhistle",
+  "segments": 4,
+  "frames": 141,
+  "seed": 3047788609,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sharp two-tone finger whistle calling hounds, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "5920219fd1597ce150c70c7b05446a1dd91c4c7f01ae268b4e3fd862dc6a1092",
+ "done": "2026-12-05T19:44:13",
+ "execution_seconds": 9.755
+}

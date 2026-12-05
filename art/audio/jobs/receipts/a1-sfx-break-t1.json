@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-break-t1",
+ "prompt_id": "bde85409-002d-46f6-a88f-bc4feb0481f5",
+ "client_id": "bde85409-002d-46f6-a88f-bc4feb0481f5",
+ "prefix": "ccta/audio/a1-sfx-break-t1-bde85409",
+ "job": {
+  "id": "a1-sfx-break-t1",
+  "name": "break",
+  "segments": 4,
+  "frames": 175,
+  "seed": 1384870859,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a wooden crate smashing apart, splintering wood crash, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.35 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "d172b94ae185848f1638bdd624f3297f740e01428a419ea49660455af44e8b7d",
+ "done": "2026-12-05T19:41:16",
+ "execution_seconds": 11.325
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "f946b83a-bcd7-4740-8b9f-6d62bc397a4a",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-hindfoot-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "4d4a4592b394cffa9f5911cc4bd5babb1c53bab6fc9d0774dd67def2639c45b3"
+}

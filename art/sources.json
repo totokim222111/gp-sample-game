@@ -1,0 +1,115 @@
+[
+  {
+    "file": "cloth-color.jpg",
+    "url": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+    "member": "Fabric026_1K-JPG_Color.jpg",
+    "sha256": "5c9f3d473cb4752dab042e5161728b6bd71cb74c2f5ad2c21bba6f5b5e0712d4"
+  },
+  {
+    "file": "cloth-normal.jpg",
+    "url": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+    "member": "Fabric026_1K-JPG_NormalGL.jpg",
+    "sha256": "d445a33dbee003c3c6ae606bc9c4d1216f389735a861163ef06165946beae84f"
+  },
+  {
+    "file": "cloth-rough.jpg",
+    "url": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+    "member": "Fabric026_1K-JPG_Roughness.jpg",
+    "sha256": "80c188d9c811bb316cfb27ea068d8f6cd82946d377645383e40f13858db31ee2"
+  },
+  {
+    "file": "floor-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_04/cobblestone_floor_04_diff_2k.jpg",
+    "sha256": "82be42e9e666d8da3da306cd47505e0940260389394ff68f74073261577252ac"
+  },
+  {
+    "file": "floor-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_04/cobblestone_floor_04_nor_gl_2k.jpg",
+    "sha256": "6b0846bd7f9bb6f9092da7144ac12960118d1c7721ccceaca7a17c8f1e68f0ff"
+  },
+  {
+    "file": "floor-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_04/cobblestone_floor_04_rough_2k.jpg",
+    "sha256": "0a115827914a1cd8773ee8aed84f69417171d501c376882f04b74ec3c898b052"
+  },
+  {
+    "file": "iron-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+    "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9"
+  },
+  {
+    "file": "iron-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg",
+    "sha256": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b"
+  },
+  {
+    "file": "iron-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_rough_1k.jpg",
+    "sha256": "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a"
+  },
+  {
+    "file": "sky-sky.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_dusk_2_puresky_1k.hdr",
+    "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2"
+  },
+  {
+    "file": "soil-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_diff_1k.jpg",
+    "sha256": "a662000ff3f7f64e23c25d2b8cd5947b9c8fd893510c5ed49c0daa2847004758"
+  },
+  {
+    "file": "soil-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_nor_gl_1k.jpg",
+    "sha256": "2866303f71066f42bd218410bf6d38d9a21cda34c6e3543a8ac92900b7a09c75"
+  },
+  {
+    "file": "soil-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_rough_1k.jpg",
+    "sha256": "05b4f087b3b6571e60e9f21872e36118530f702a20db45092d4f6dc576d34086"
+  },
+  {
+    "file": "stone-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_surface/rock_surface_diff_1k.jpg",
+    "sha256": "07edda2bbe4715b01aae2e4bac9f21f204cf4aae37b4733ef01de33281e5e60e"
+  },
+  {
+    "file": "stone-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_surface/rock_surface_nor_gl_1k.jpg",
+    "sha256": "c645af7f6a20bf77421765e6f998873834821e1950a3a0a21c5ee9ced32cecc1"
+  },
+  {
+    "file": "stone-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_surface/rock_surface_rough_1k.jpg",
+    "sha256": "ca710d895b01cf323bf00f53194c43504a39d2c964fbfc343c4f45c7d41b10dc"
+  },
+  {
+    "file": "wall-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_stone_wall_02/old_stone_wall_02_diff_2k.jpg",
+    "sha256": "e0f2d3a63ab21a33a88dbc58cf53a165d5c908ab8c18caf3aef709f25a925c07"
+  },
+  {
+    "file": "wall-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_stone_wall_02/old_stone_wall_02_nor_gl_2k.jpg",
+    "sha256": "1d48b89ad413e1f3b1fb3a5941d0b8fcbd896930aa289a6373013305d2814d66"
+  },
+  {
+    "file": "wall-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_stone_wall_02/old_stone_wall_02_rough_2k.jpg",
+    "sha256": "59cc58af7591ec1f9aa598277b6a7a9d23ef48d92be7c4260a90acbc5d86e871"
+  },
+  {
+    "file": "wood-color.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg",
+    "sha256": "94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29"
+  },
+  {
+    "file": "wood-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg",
+    "sha256": "8d38f02f121c0e58eaedc19cd668faea21381ae3ff4d5332cd90de75e6683393"
+  },
+  {
+    "file": "wood-rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_rough_1k.jpg",
+    "sha256": "b80c45969d8299ca5f21de969f0269138a5e3e78e51fc911af809683d99c5bc9"
+  }
+]

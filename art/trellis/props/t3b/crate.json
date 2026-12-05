@@ -1,0 +1,157 @@
+{
+  "old_triangles": 1988,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 618,
+    "projected_texels": 163278,
+    "unresolved_texels": 0
+  },
+  "pieces": {
+    "shard-crate-0": {
+      "triangles": 418,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 246,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 3
+      }
+    },
+    "shard-crate-1": {
+      "triangles": 510,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 302,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-2": {
+      "triangles": 440,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 256,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 3
+      }
+    },
+    "shard-crate-3": {
+      "triangles": 486,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 281,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-4": {
+      "triangles": 308,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 159,
+        "t3b-crate-interior": 6,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-5": {
+      "triangles": 562,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 349,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 6
+      }
+    },
+    "shard-crate-6": {
+      "triangles": 338,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 190,
+        "t3b-crate-interior": 6,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-7": {
+      "triangles": 536,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 324,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 6
+      }
+    },
+    "shard-crate-8": {
+      "triangles": 332,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 175,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-9": {
+      "triangles": 82,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 22,
+        "t3b-crate-interior": 3,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-crate-10": {
+      "triangles": 330,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-crate-pbr": 170,
+        "t3b-crate-interior": 7,
+        "t3b-fresh-wood-fibers": 4
+      }
+    }
+  },
+  "new_triangles": 1988,
+  "baseline_bounds": [
+    [
+      -0.5,
+      -0.48500001430511475,
+      0.0
+    ],
+    [
+      0.5,
+      0.48500001430511475,
+      0.8899999856948853
+    ]
+  ],
+  "bounds": [
+    [
+      -0.5,
+      -0.48500001430511475,
+      0.0
+    ],
+    [
+      0.5,
+      0.48499998450279236,
+      0.8899999856948853
+    ]
+  ]
+}

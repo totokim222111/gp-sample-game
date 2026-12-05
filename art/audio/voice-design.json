@@ -1,0 +1,129 @@
+{
+ "speakers": {
+  "hero-a": {
+   "name": "창술사 후보 A (낮고 단단함)",
+   "male": false,
+   "desc": "a young Korean woman warrior in her early twenties, a lancer in a grounded dark medieval war drama. Controlled low-to-mid female register, steady chest-supported breath, firm and determined, clipped hard consonants. Noticeably young but serious and resolute; not cute, not squeaky, no anime brightness"
+  },
+  "hero-b": {
+   "name": "창술사 후보 B (허스키하고 거침)",
+   "male": false,
+   "desc": "a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched"
+  },
+  "hero-c": {
+   "name": "창술사 후보 C (차갑고 맑음)",
+   "male": false,
+   "desc": "a young Korean woman lancer around twenty in a serious historical action drama. Cool, clear alto with crisp edges, calm and cold resolve, sharp exhalations and tight focused shouts. Youthful timbre, restrained emotion, no cuteness, no squeals"
+  },
+  "raider-1": {
+   "name": "약탈병 1 (거친 바리톤)",
+   "male": true,
+   "desc": "a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield"
+  },
+  "raider-2": {
+   "name": "약탈병 2 (날카로운 테너)",
+   "male": true,
+   "desc": "a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls"
+  },
+  "raider-3": {
+   "name": "약탈병 3 (쉰 베이스)",
+   "male": true,
+   "desc": "a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat"
+  },
+  "armored": {
+   "name": "철갑병",
+   "male": true,
+   "desc": "a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable"
+  },
+  "mace": {
+   "name": "철퇴병",
+   "male": true,
+   "desc": "a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing"
+  },
+  "houndmaster": {
+   "name": "사냥개 조련사",
+   "male": true,
+   "desc": "a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering"
+  },
+  "tower": {
+   "name": "탑방패 대장",
+   "male": true,
+   "desc": "a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority"
+  },
+  "gunner": {
+   "name": "포격 기술자",
+   "male": true,
+   "desc": "a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy"
+  },
+  "breaker": {
+   "name": "성문 파쇄자",
+   "male": true,
+   "desc": "a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath"
+  },
+  "stalker": {
+   "name": "쌍검 추적자",
+   "male": true,
+   "desc": "a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking"
+  }
+ },
+ "refLines": {
+  "hero": [
+   "아직 안 쓰러져. 한 놈도 이 문은 못 지나간다. 길을 열어라!",
+   "low, firm and steady for the first two sentences, then a strong commanding shout on the last one"
+  ],
+  "raider-1": [
+   "저 창잡이 하나 때문에 성문을 못 넘는다고? 다 같이 밀어붙여!",
+   "scornful and angry, ending in a loud barked order"
+  ],
+  "raider-2": [
+   "히히, 저기 있다! 먼저 잡는 놈이 저 창을 갖는 거다!",
+   "excited, greedy and shrill, laughing at the start"
+  ],
+  "raider-3": [
+   "서두르지 마라. 지쳐 쓰러질 때까지 둘러싸고 기다린다.",
+   "slow, low and menacing, almost growled"
+  ],
+  "armored": [
+   "이 길은 막혔다. 한 걸음도, 더는, 지나갈 수 없다.",
+   "slow, flat and booming, heavy pauses between phrases"
+  ],
+  "mace": [
+   "흐하하! 머리통부터 으깨 주마! 도망쳐 봐라, 꼬마야!",
+   "savage laugh first, then a gleeful threatening roar"
+  ],
+  "houndmaster": [
+   "냄새를 맡았다, 얘들아. 오늘 사냥감은 저 창잡이다.",
+   "sneering, quick and cruel, hissing the last word"
+  ],
+  "tower": [
+   "방패 세워! 대열 유지! 한 발씩, 천천히 밀어라!",
+   "loud clipped military commands, steady rhythm"
+  ],
+  "gunner": [
+   "포 장전 완료! 거리 좋고, 바람 좋고, 크흐흐, 발사 준비!",
+   "fast, manic and gleeful, a short cackle in the middle"
+  ],
+  "breaker": [
+   "작은 것. 성문도, 너도, 똑같이 부서진다.",
+   "extremely slow and deep, every word dragged out and crushing"
+  ],
+  "stalker": [
+   "늦었군. 소리 내지 마라. 금방 끝난다.",
+   "quiet, cold and unhurried, almost a murmur, no emotion"
+  ]
+ },
+ "music": {
+  "prepare": "A slow, sparse, melancholic dark medieval instrumental at dusk: low cello drone, distant solo frame drum heartbeat, a lonely bowed fiddle motif, quiet and cold, around 70 BPM. Instrumental only, no vocals, no choir.",
+  "battle": "Driving dark medieval war music: pounding taiko-like war drums and frame drums in a steady 120 BPM march rhythm, aggressive low string ostinato, cello and double bass, brass stabs, relentless forward momentum. Instrumental only, no vocals, no choir.",
+  "mini": "Rising-tension dark medieval battle music, 125 BPM: urgent war drums, tremolo low strings climbing, snare rolls, dissonant brass swells, building pressure. Instrumental only, no vocals, no choir.",
+  "boss": "Heavy, slow, crushing dark medieval boss battle music, 90 BPM: massive deep war drums on every beat, distorted low brass, grinding cellos and double basses, ominous and weighty. Instrumental only, no vocals, no choir.",
+  "duel": "Tense stripped-down dark duel music, 100 BPM: a single frame drum pulse, sparse plucked low strings, a thin high violin tremolo, lots of space, cold and dangerous. Instrumental only, no vocals, no choir."
+ },
+ "stingers": {
+  "stinger-boss": "A short dark orchestral boss-entrance sting: one huge war drum hit, a deep low brass blast and a rising string swell, then a ringing tail. About three seconds, then silence. Instrumental only.",
+  "stinger-victory": "A short triumphant but weary dark medieval victory sting: war drum roll into a bold low brass chord with strings, then a ringing tail. About four seconds, then silence. Instrumental only.",
+  "stinger-defeat": "A short sorrowful defeat sting: a low descending cello phrase over a soft deep drum, fading out. About four seconds, then silence. Instrumental only."
+ },
+ "beast": "a single enormous horned war beast, a six-meter armored bull-like monster with a huge chest, so its voice is extremely deep, heavy and cavernous",
+ "status": "provisional - not in the voice registry; owner approval pending"
+}

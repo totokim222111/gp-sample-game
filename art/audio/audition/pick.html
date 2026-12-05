@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지피짱 소리 고르기</title>
+<style>
+  :root {
+    --bg: #161c1a;
+    --panel: #1e2523;
+    --raise: #262f2c;
+    --line: #3a4540;
+    --text: #ecece5;
+    --muted: #a9b2a5;
+    --pick: #e9c985;
+    --pick-ink: #231e14;
+    --play: #8fc4b0;
+    --weak: #7f8a82;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 'Malgun Gothic', '맑은 고딕', system-ui, sans-serif;
+    padding-bottom: 76px;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+  .top { padding: 20px 16px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  h1 { margin: 0 0 6px; font: 700 22px Batang, '바탕', serif; letter-spacing: .02em; }
+  .top p { margin: 0 0 10px; color: var(--muted); max-width: 70ch; }
+  .top nav { display: flex; gap: 6px; }
+  .top nav a { color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 4px 12px; }
+  .top nav a:hover { background: var(--raise); }
+  main { padding: 0 16px; max-width: 1280px; }
+  h2 { font: 700 18px Batang, '바탕', serif; margin: 26px 0 10px; }
+  h3 { font-size: 14px; color: var(--muted); font-weight: 700; margin: 22px 0 6px; letter-spacing: .04em; }
+  section { scroll-margin-top: 130px; }
+
+  /* Candidates: pick one as the overall voice; the eye toggles hide a candidate's clips below. */
+  .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+  .cand { display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--line); background: var(--panel); }
+  .cand > button:first-child { text-align: left; padding: 8px 10px; display: grid; gap: 2px; }
+  .cand b { font-size: 18px; letter-spacing: .02em; }
+  .cand span { font-size: 13px; }
+  .cand small { color: var(--muted); font-size: 12px; }
+  .cand .eye { width: 40px; border-left: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .cand .eye[aria-pressed='false'] { color: var(--weak); text-decoration: line-through; }
+  .cand.chosen { border-color: var(--pick); }
+  .cand.chosen > button:first-child { background: #3a3424; }
+  .cand.chosen b::after { content: ' 전체 후보'; font-size: 12px; color: var(--pick); font-weight: 700; margin-left: 6px; }
+  .cand.round-a2 small::before, .cand.round-a3 small::before { content: '새 테이크 · '; color: var(--play); }
+  .badge.game { border-color: var(--pick); color: var(--pick); }
+
+  .line { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; padding: 7px 0; border-top: 1px solid #2b3430; align-items: start; }
+  .line-text { font-weight: 700; padding-top: 6px; word-break: keep-all; }
+  .line-text small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .clips { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  /* A clip: play on the left, its code in the middle, pick on the right. */
+  .chip { display: inline-flex; align-items: stretch; border: 1px solid var(--line); background: var(--panel); min-height: 36px; }
+  .chip .play { width: 34px; color: var(--play); font-size: 12px; }
+  .chip .tag { padding: 0 8px 0 2px; display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip .tag i { font-style: normal; font-size: 11px; color: var(--muted); }
+  .chip .pick { width: 34px; border-left: 1px solid var(--line); color: var(--weak); font-size: 15px; }
+  .chip .pick[aria-pressed='true'] { background: var(--pick); color: var(--pick-ink); }
+  .chip.picked { border-color: var(--pick); }
+  .chip.playing { border-color: var(--play); background: #23332e; }
+  .chip.playing .play { color: var(--text); }
+  .chip.weak .tag { color: var(--weak); }
+  .chip.hidden { display: none; }
+  .badge { font-size: 11px; padding: 0 4px; border: 1px solid #5a6a60; color: var(--muted); }
+  .badge.new { border-color: #4f7a6a; color: var(--play); }
+
+  .sfx-row { display: grid; grid-template-columns: 10.5em 1fr auto; gap: 8px; padding: 7px 0; border-top: 1px solid #2b3430; align-items: start; }
+  .sfx-row .name b { display: block; }
+  .sfx-row .name small { color: var(--muted); font-size: 12px; }
+  .redo { border: 1px solid var(--line); padding: 0 10px; min-height: 36px; color: var(--muted); white-space: nowrap; }
+  .redo[aria-pressed='true'] { border-color: #c98f7f; color: #f0b3a3; background: #3a2622; }
+
+  textarea { width: 100%; min-height: 84px; background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 8px 10px; font: inherit; resize: vertical; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #111614f2; border-top: 1px solid var(--line); }
+  .bar #count { flex: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar button { border: 1px solid var(--line); padding: 8px 14px; min-height: 40px; }
+  .bar .primary { background: var(--text); color: #1b211f; border-color: var(--text); font-weight: 700; }
+  .bar .primary.done { background: var(--pick); border-color: var(--pick); }
+  #preview { position: fixed; left: 16px; right: 16px; bottom: 66px; max-height: 45vh; overflow: auto; margin: 0; padding: 12px; background: #0f1312; border: 1px solid var(--line); white-space: pre-wrap; font: 12px/1.5 Consolas, monospace; z-index: 4; }
+  @media (max-width: 640px) {
+    .line, .sfx-row { grid-template-columns: 1fr; }
+    .sfx-row .redo { justify-self: start; }
+    .line-text { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>지피짱 소리 고르기</h1>
+  <p>▶로 듣고 마음에 드는 칸의 ✓를 누르세요. 한 줄에 여러 개를 골라도 됩니다. 다 고르면 아래 <b>선택 복사</b>를 눌러 대화창에 붙여 넣으면 됩니다. 고른 것은 이 브라우저에 저장됩니다.</p>
+  <nav><a href="#voice">목소리</a><a href="#sfx">효과음</a><a href="#memo">메모</a></nav>
+</header>
+<main>
+  <section id="voice">
+    <h2>목소리</h2>
+    <p style="color:var(--muted);margin:0 0 8px">후보 칸을 누르면 그 후보를 <b>전체 목소리</b>로 고릅니다. 오른쪽 <b>보기</b>를 끄면 아래 목록에서 그 후보의 클립을 숨깁니다.</p>
+    <div class="cands" id="cands"></div>
+    <div id="lines"></div>
+  </section>
+  <section id="sfx">
+    <h2>효과음</h2>
+    <p style="color:var(--muted);margin:0 0 8px"><b>2차</b> <span class="badge new">3D 액션</span>은 3D 액션 게임 효과음으로 새로 뽑은 녹음, <b>1차</b>는 처음 뽑은 녹음, <span class="badge game">게임</span>은 지난번에 골라 지금 게임에 들어간 것, <b>합성</b>은 예전 합성음입니다. 쓸 만한 것이 없으면 <b>다시 뽑기</b>를 누르세요.</p>
+    <div id="sfx-rows"></div>
+  </section>
+  <section id="memo">
+    <h2>메모</h2>
+    <textarea id="note" placeholder="예: 비명은 조금 덜 날카롭게, 기합은 F 느낌으로 더 짧게"></textarea>
+  </section>
+</main>
+<pre id="preview" hidden></pre>
+<footer class="bar">
+  <span id="count">선택 0</span>
+  <button type="button" id="reset">초기화</button>
+  <button type="button" id="show">미리 보기</button>
+  <button type="button" id="copy" class="primary">선택 복사</button>
+</footer>
+<script src="pick-data.js"></script>
+<script>
+(() => {
+  const data = window.PICK
+  if (!data) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">pick-data.js를 찾을 수 없습니다.</p>'); return }
+  const key = 'ccta.pick.v1'
+  const state = (() => {
+    try { return Object.assign({ picks: [], cand: '', hide: [], redo: [], note: '' }, JSON.parse(localStorage.getItem(key) || '{}')) }
+    catch { return { picks: [], cand: '', hide: [], redo: [], note: '' } }
+  })()
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(state)) } catch {} ; refresh() }
+  const picks = new Set(state.picks)
+  const el = (tag, attrs = {}, html = '') => Object.assign(document.createElement(tag), attrs, html ? { innerHTML: html } : {})
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+  // Newer round first: the retakes are the ones most likely to be picked.
+  const newer = (a, b) => (b.round || '').localeCompare(a.round || '')
+  const roundName = { a1: '1차', a2: '2차', a3: '3차' }
+  const cands = data.voice.candidates.slice().sort(newer)
+  const order = new Map(cands.map((c, i) => [c.id, i]))
+  const codes = new Map() // clip id → short code shown and copied
+
+  // ---- playback: one element for recordings, WebAudio for the old synth blips
+  const player = new Audio()
+  let playing = null
+  const stopMark = () => { if (playing) playing.classList.remove('playing'); playing = null }
+  player.addEventListener('ended', stopMark)
+  player.addEventListener('pause', stopMark)
+  function play(chip, file) {
+    if (playing === chip && !player.paused) { player.pause(); return }
+    stopMark()
+    player.src = file
+    player.currentTime = 0
+    player.play().catch(() => {})
+    playing = chip
+    chip.classList.add('playing')
+  }
+  const palette = {
+    swing: [1700, 420, .13, .11], hit: [165, 45, .105, .36], crit: [1610, 740, .16, .19], furyWind: [210, 990, .09, .13],
+    fury: [150, 34, .24, .5], roll: [530, 100, .16, .13], hurt: [110, 42, .18, .25], break: [820, 70, .24, .26],
+    pulse: [1100, 330, .095, .11], chargeStep: [104, 43, .12, .3], fuse: [880, 2320, 1.2, .13], explode: [129, 25, .52, .82],
+    drum: [158, 58, .24, .37], shieldBlock: [271, 63, .13, .48], blades: [2460, 390, .12, .22], bladeReady: [900, 1700, .25, .17],
+    parry: [2870, 820, .29, .34], hoof: [125, 43, .12, .47], beastRoar: [152, 32, .72, .48], beastCrash: [420, 29, .38, .6],
+    shieldBreak: [2390, 112, .33, .43], mortarBreak: [1040, 48, .38, .49], mortarFire: [175, 56, .2, .5],
+    houndWhistle: [1880, 2620, .26, .22], houndLeap: [390, 116, .16, .25], blood: [87, 42, .32, .4],
+    insight: [920, 1760, .19, .28], awaken: [177, 36, .56, .45], loot: [640, 1260, .19, .16],
+  }
+  let ctx, noise
+  function synth(name) {
+    player.pause()
+    ctx = ctx || new AudioContext()
+    if (!noise) {
+      noise = ctx.createBuffer(1, ctx.sampleRate * .3, ctx.sampleRate)
+      const a = noise.getChannelData(0)
+      for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1
+    }
+    const [start, end, duration, volume] = palette[name] || palette.hit
+    const now = ctx.currentTime, env = ctx.createGain()
+    env.gain.setValueAtTime(.001, now)
+    env.gain.exponentialRampToValueAtTime(Math.max(.0011, volume * .42), now + .005)
+    env.gain.exponentialRampToValueAtTime(.001, now + duration)
+    env.connect(ctx.destination)
+    const osc = ctx.createOscillator()
+    osc.type = ['crit', 'loot', 'insight'].includes(name) ? 'sine' : 'triangle'
+    osc.frequency.setValueAtTime(start, now)
+    osc.frequency.exponentialRampToValueAtTime(end, now + duration)
+    osc.connect(env)
+    const grit = ctx.createBufferSource(), filter = ctx.createBiquadFilter()
+    grit.buffer = noise
+    grit.loop = name === 'fuse' || name === 'explode'
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(start * 2, now)
+    filter.frequency.exponentialRampToValueAtTime(end, now + duration)
+    grit.connect(filter); filter.connect(env)
+    osc.start(); grit.start(); osc.stop(now + duration); grit.stop(now + duration)
+  }
+
+  function chip({ id, code, title, file, weak, badge, synthName }) {
+    const c = el('div', { className: 'chip' + (weak ? ' weak' : ''), title })
+    c.dataset.id = id
+    const playBtn = el('button', { type: 'button', className: 'play', ariaLabel: code + ' 듣기' }, '▶')
+    const tag = el('button', { type: 'button', className: 'tag' }, esc(code) + (badge || ''))
+    const pick = el('button', { type: 'button', className: 'pick', ariaLabel: code + ' 고르기' }, '✓')
+    pick.setAttribute('aria-pressed', String(picks.has(id)))
+    const listen = () => synthName ? synth(synthName) : play(c, file)
+    playBtn.addEventListener('click', listen)
+    tag.addEventListener('click', listen)
+    pick.addEventListener('click', () => {
+      picks.has(id) ? picks.delete(id) : picks.add(id)
+      state.picks = [...picks]
+      pick.setAttribute('aria-pressed', String(picks.has(id)))
+      c.classList.toggle('picked', picks.has(id))
+      save()
+    })
+    c.classList.toggle('picked', picks.has(id))
+    c.append(playBtn, tag, pick)
+    return c
+  }
+
+  // ---- voice
+  const candBox = document.getElementById('cands')
+  for (const c of cands) {
+    const box = el('div', { className: 'cand round-' + c.round })
+    box.dataset.cand = c.id
+    const main = el('button', { type: 'button' }, `<b>${esc(c.id)}</b><span>${esc(c.summary)}</span><small>클립 음높이 중앙값 ${c.f0 || '?'} Hz</small>`)
+    main.addEventListener('click', () => { state.cand = state.cand === c.id ? '' : c.id; save() })
+    const eye = el('button', { type: 'button', className: 'eye', ariaLabel: c.id + ' 클립 보기' }, '보기')
+    eye.addEventListener('click', () => {
+      const hide = new Set(state.hide)
+      hide.has(c.id) ? hide.delete(c.id) : hide.add(c.id)
+      state.hide = [...hide]
+      save()
+    })
+    box.append(main, eye)
+    candBox.append(box)
+  }
+  const lines = document.getElementById('lines')
+  for (const group of data.voice.groups) {
+    const clips = data.voice.clips.filter((c) => c.group === group.key)
+    if (!clips.length) continue
+    lines.append(el('h3', {}, esc(group.label)))
+    const texts = [...new Set(clips.map((c) => c.text))]
+    for (const text of texts) {
+      const row = el('div', { className: 'line' })
+      const these = clips.filter((c) => c.text === text).sort((a, b) => (order.get(a.cand) ?? 99) - (order.get(b.cand) ?? 99))
+      row.append(el('div', { className: 'line-text' }, `${esc(text)}<small>${esc(group.label)}</small>`))
+      const box = el('div', { className: 'clips' })
+      const seen = new Map()
+      for (const c of these) {
+        const n = (seen.get(c.cand) || 0) + 1
+        seen.set(c.cand, n)
+        const code = `${c.cand}·${n}`
+        codes.set(c.id, { code, label: text, kind: 'voice' })
+        const status = c.status === 'pass' ? '통과' : c.status === 'conditional' ? '조건부' : '미달'
+        const node = chip({ id: c.id, code, file: c.file, weak: c.status === 'fail',
+          title: `${c.cand} · 들린 말: ${c.heard || '-'} · ${c.f0 || '?'} Hz · ${c.dur}s · 자동 검사 ${status}`,
+          badge: (c.f0 ? `<i>${c.f0}Hz</i>` : '') + (c.inGame ? '<span class="badge game">게임</span>' : '') })
+        node.dataset.cand = c.cand
+        box.append(node)
+      }
+      row.append(box)
+      lines.append(row)
+    }
+  }
+
+  // ---- effects
+  const rows = document.getElementById('sfx-rows')
+  for (const n of data.sfx.names) {
+    const row = el('div', { className: 'sfx-row' })
+    const range = n.range ? `${n.range[0]}–${n.range[1]}초` : ''
+    row.append(el('div', { className: 'name' }, `<b>${esc(n.label)}</b><small>${esc(n.id)} · ${range}</small>`))
+    const box = el('div', { className: 'clips' })
+    const these = data.sfx.clips.filter((c) => c.name === n.id).sort(newer)
+    const count = {}
+    for (const c of these) {
+      const i = count[c.round] = (count[c.round] || 0) + 1
+      const code = roundName[c.round] + '·' + i
+      codes.set(c.id, { code, label: `${n.label}(${n.id})`, kind: 'sfx' })
+      box.append(chip({ id: c.id, code, file: c.file,
+        title: `${c.dur}s${c.trimmed ? ' · 끝을 페이드로 자름' : ''}${c.inGame ? ' · 지금 게임에 들어감' : ''}`,
+        badge: c.inGame ? '<span class="badge game">게임</span>' : c.round === 'a1' ? '' : '<span class="badge new">3D 액션</span>' }))
+    }
+    const synthId = 'synth-' + n.id
+    codes.set(synthId, { code: '합성', label: `${n.label}(${n.id})`, kind: 'sfx' })
+    box.append(chip({ id: synthId, code: '합성', synthName: n.id, title: '예전 합성음' }))
+    row.append(box)
+    const redo = el('button', { type: 'button', className: 'redo' }, '다시 뽑기')
+    redo.setAttribute('aria-pressed', String(state.redo.includes(n.id)))
+    redo.addEventListener('click', () => {
+      const set = new Set(state.redo)
+      set.has(n.id) ? set.delete(n.id) : set.add(n.id)
+      state.redo = [...set]
+      redo.setAttribute('aria-pressed', String(set.has(n.id)))
+      save()
+    })
+    row.append(redo)
+    rows.append(row)
+  }
+
+  // ---- memo, summary, copy
+  const note = document.getElementById('note')
+  note.value = state.note
+  note.addEventListener('input', () => { state.note = note.value; save() })
+
+  function summary() {
+    const out = ['[지피짱 목소리]', '전체 후보: ' + (state.cand || '(안 고름)')]
+    const voiceByLine = new Map()
+    const sfxByName = new Map()
+    for (const id of picks) {
+      const info = codes.get(id)
+      if (!info) continue
+      const map = info.kind === 'voice' ? voiceByLine : sfxByName
+      if (!map.has(info.label)) map.set(info.label, [])
+      map.get(info.label).push(id.startsWith('synth-') ? '합성' : `${info.code} (${id})`)
+    }
+    for (const group of data.voice.groups) {
+      for (const text of new Set(data.voice.clips.filter((c) => c.group === group.key).map((c) => c.text)))
+        if (voiceByLine.has(text)) out.push(`${text}: ${voiceByLine.get(text).join(', ')}`)
+    }
+    out.push('', '[효과음]')
+    for (const n of data.sfx.names) {
+      const label = `${n.label}(${n.id})`
+      const parts = sfxByName.get(label) || []
+      if (state.redo.includes(n.id)) parts.push('다시 뽑기')
+      if (parts.length) out.push(`${label}: ${parts.join(', ')}`)
+    }
+    if (state.note.trim()) out.push('', '[메모]', state.note.trim())
+    return out.join('\n')
+  }
+  const preview = document.getElementById('preview')
+  function refresh() {
+    for (const box of candBox.children) {
+      box.classList.toggle('chosen', box.dataset.cand === state.cand)
+      box.querySelector('.eye').setAttribute('aria-pressed', String(!state.hide.includes(box.dataset.cand)))
+    }
+    for (const node of lines.querySelectorAll('.chip')) node.classList.toggle('hidden', state.hide.includes(node.dataset.cand))
+    const n = picks.size + state.redo.length + (state.cand ? 1 : 0)
+    document.getElementById('count').textContent = `선택 ${picks.size} · 다시 뽑기 ${state.redo.length}${state.cand ? ' · 전체 후보 ' + state.cand : ''}`
+    if (!preview.hidden) preview.textContent = summary()
+    return n
+  }
+  document.getElementById('show').addEventListener('click', () => {
+    preview.hidden = !preview.hidden
+    refresh()
+  })
+  document.getElementById('copy').addEventListener('click', async (event) => {
+    const text = summary(), button = event.currentTarget
+    try { await navigator.clipboard.writeText(text) }
+    catch {
+      const area = el('textarea', { value: text })
+      document.body.append(area); area.select(); document.execCommand('copy'); area.remove()
+    }
+    button.textContent = '복사됨'
+    button.classList.add('done')
+    setTimeout(() => { button.textContent = '선택 복사'; button.classList.remove('done') }, 1400)
+  })
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('고른 것을 모두 지울까요?')) return
+    picks.clear()
+    Object.assign(state, { picks: [], cand: '', hide: [], redo: [], note: '' })
+    note.value = ''
+    for (const p of document.querySelectorAll('.pick')) p.setAttribute('aria-pressed', 'false')
+    for (const c of document.querySelectorAll('.chip')) c.classList.remove('picked')
+    for (const r of document.querySelectorAll('.redo')) r.setAttribute('aria-pressed', 'false')
+    save()
+  })
+  refresh()
+})()
+</script>
+</body>
+</html>

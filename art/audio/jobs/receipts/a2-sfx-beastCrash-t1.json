@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-beastCrash-t1",
+ "prompt_id": "8e97d029-fe4e-4b96-819b-068b7ae7e39f",
+ "client_id": "8e97d029-fe4e-4b96-819b-068b7ae7e39f",
+ "prefix": "ccta/audio/a2-sfx-beastCrash-t1-8e97d029",
+ "job": {
+  "id": "a2-sfx-beastCrash-t1",
+  "name": "beastCrash",
+  "take": 1,
+  "segments": 4,
+  "frames": 192,
+  "seed": 3703128908,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant monster smashing into a stone wall, massive rubble crash. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "252c676e592ffb29f6088f922a221beacac7408ea88ec25b722396abe1dd8510",
+ "done": "2026-12-05T20:35:58",
+ "execution_seconds": 12.02
+}

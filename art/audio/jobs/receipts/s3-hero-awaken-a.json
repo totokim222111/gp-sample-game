@@ -1,0 +1,22 @@
+{
+ "id": "s3-hero-awaken-a",
+ "prompt_id": "b570ba0f-a185-4d17-9ecd-a7d95fbc2318",
+ "client_id": "b570ba0f-a185-4d17-9ecd-a7d95fbc2318",
+ "prefix": "ccta/audio/s3-hero-awaken-a-b570ba0f",
+ "job": {
+  "id": "s3-hero-awaken-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate fierce awakening shouts as dark power erupts, intense and commanding, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타올라라!  전부 태워 버린다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 1934602046,
+  "ref": "refs/hero.wav",
+  "cue": "hero-awaken",
+  "speaker": "hero",
+  "text": "타올라라!  전부 태워 버린다!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "9e57125db2f80b5a397ea837c522d180e2ced1656924af794c7648c0d949c17c",
+ "done": "2026-12-02T22:13:02"
+}

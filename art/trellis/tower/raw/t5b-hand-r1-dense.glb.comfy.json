@@ -1,0 +1,9 @@
+{
+  "prompt_id": "bb145a21-98eb-49ad-95ea-8a73a53ffcaf",
+  "output": "art\\trellis\\tower\\raw\\t5b-hand-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "5a0258be52aede91fa9877e350db64d62260239f2cc88ea54f31c1d7ad63ccc6"
+}

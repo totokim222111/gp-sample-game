@@ -1,0 +1,557 @@
+import * as T from 'three'
+import { LancerSkin, type HeroOverride, type Outfit } from './lancer-skin'
+import { Court } from './court'
+import type { Boss } from '../entities/boss/boss'
+import { Lancer, type SpearSkin } from './model'
+import { tuning } from '../data/tuning'
+import { MotionBlur, type BlurMode } from './blur'
+import type { CombatFx } from './combat-fx'
+import { MiniLabels } from './mini-labels'
+import { loadFortress, type FortressAssets } from './fortress'
+import { installSunDepth,sunDirection,sunColor,sunStrength } from './sun'
+import { Atmosphere } from './atmosphere'
+import type { GraphicsQuality, Quality } from './quality'
+import { DestructionAssets } from './destruction-assets'
+import { DestructionEffects } from './destruction-fx'
+import { pillarStage } from '../world/objects'
+import { skyDome } from './sky-dome'
+import { SoldierShadows } from './soldier-shadows'
+import type { Vec } from '../core/math'
+import type { Game } from '../core/game'
+import { uploadUsed } from './buffers'
+import { viewDistance, type CameraView } from './camera-view'
+
+const columnShadowLayer = 2
+const outfitKey = 'ccta.outfit'
+function storedOutfit(): Outfit {
+  try {
+    if (localStorage.getItem(outfitKey) === 'light') return 'light'
+  } catch { /* Storage can be disabled. */ }
+  return 'jacket'
+}
+
+export class Stage {
+  scene = new T.Scene()
+  camera = new T.PerspectiveCamera(60, 1, 0.1, 170)
+  renderer: T.WebGLRenderer
+  hero: SpearSkin = new Lancer()
+  private heroOverride?: HeroOverride
+  private selectedOutfit: Outfit
+  private outfitRequest = 0
+  private heroReady = Promise.resolve()
+  private heroSkins = new Map<Outfit, Promise<LancerSkin>>()
+  get outfit() { return this.selectedOutfit }
+  court: Court
+  assets?: FortressAssets
+  destruction?: DestructionAssets
+  breakEffects?: DestructionEffects
+  private columnArt: { states: T.Object3D[]; stump: T.Group; phase: number; mounted: number; rising: number }[] = []
+  private columnShadows: { batch: T.InstancedMesh; sources: T.Mesh[]; drawn: T.Mesh[] }[] = []
+  private columnShadowsDirty = false
+  private columnShadowBounds = new T.Sphere()
+  mode: 'loading' | 'graybox' | 'fortress' = 'loading'
+  private gray = new T.Group()
+  private air?: Atmosphere
+  private ambient = new T.AmbientLight(0xd5e1e1,1.42)
+  private quality?: Quality
+  private shaderTier?: Quality
+  private warmModels?: T.Group
+  private warmCamera = new T.PerspectiveCamera(54, 1, .1, 170)
+  get tier() { return this.graphics.effective }
+  focus = new T.Vector3()
+  blur = new MotionBlur()
+  miniLabels = new MiniLabels(this.scene)
+  yaw = 0
+  pitch = 27
+  view: CameraView = 'mid'
+  reviewCamera?: {pos:number[];quat:number[];fov:number}
+  private target = new T.Vector3()
+  private sun = new T.DirectionalLight(0xffe6c5, 2.12)
+  private intro = false
+  private sight = new T.Vector3()
+  private obstacle = new T.Vector3()
+  private closest = new T.Vector3()
+  private shadowCasters: {
+    root: T.Object3D
+    visible: boolean
+    meshes: { mesh: T.Object3D; world: T.Matrix4 }[]
+  }[] = []
+  private shadowLight = new T.Vector3(Infinity, 0, 0)
+  private shadowTarget = new T.Vector3()
+  private lastShadowCheck = -Infinity
+  private pendingShadow = false
+  constructor(canvas: HTMLCanvasElement, private graphics: GraphicsQuality) {
+    const override = new URLSearchParams(location.search).get('hero')
+    this.heroOverride = override === 'classic' || override === 'lancer' ? override : undefined
+    this.selectedOutfit = this.heroOverride ? 'jacket' : storedOutfit()
+    // The scene stays at the origin. Leave moving descendants to mark their own transforms.
+    this.scene.matrixAutoUpdate = false
+    this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+    this.renderer.debug.checkShaderErrors = !import.meta.env.PROD || new URLSearchParams(location.search).has('shader-check')
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.graphics.pixelRatioLimit))
+    this.renderer.shadowMap.enabled = this.graphics.liveShadows
+    this.renderer.shadowMap.autoUpdate = false
+    this.scene.background = new T.Color(0xb4b8aa)
+    this.scene.fog = new T.FogExp2(0xaeb5a9, 0.017)
+    this.renderer.outputColorSpace = T.SRGBColorSpace
+    this.scene.add(this.ambient, this.sun, this.sun.target, this.gray)
+    this.sun.castShadow = this.graphics.liveShadows
+    this.sun.shadow.mapSize.set(1024, 1024)
+    Object.assign(this.sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, far: 65 })
+    this.sun.shadow.bias = -0.0006
+    this.court = new Court(this.gray)
+    this.scene.add(this.hero.root)
+    this.trackShadowCaster(this.hero.root)
+    this.scene.onBeforeRender = () => this.updateShadowMap()
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.shaderTier = undefined
+      this.renderer.shadowMap.needsUpdate = true
+    })
+    const resize = () => {
+      this.renderer.setSize(innerWidth, innerHeight, false)
+      this.camera.aspect = innerWidth / innerHeight
+      this.camera.updateProjectionMatrix()
+    }
+    resize()
+    window.addEventListener('resize', resize)
+  }
+  private loadHero(outfit: Outfit) {
+    let pending = this.heroSkins.get(outfit)
+    if (!pending) {
+      pending = LancerSkin.load(this.renderer, outfit, this.heroOverride).catch((error) => {
+        this.heroSkins.delete(outfit)
+        throw error
+      })
+      this.heroSkins.set(outfit, pending)
+    }
+    return pending
+  }
+  private replaceHero(skin: LancerSkin) {
+    const previous = this.hero
+    const old = previous.root
+    if (previous instanceof LancerSkin) skin.copyPoseFrom(previous)
+    else {
+      skin.root.position.copy(old.position)
+      skin.root.quaternion.copy(old.quaternion)
+      skin.root.visible = old.visible
+      old.traverse(o => { if (o instanceof T.Mesh) { o.geometry.dispose(); o.material.dispose() } })
+    }
+    this.scene.remove(old)
+    this.shadowCasters = this.shadowCasters.filter(c => c.root !== old)
+    this.hero = skin
+    this.scene.add(skin.root)
+    this.trackShadowCaster(skin.root)
+  }
+  async setOutfit(outfit: Outfit): Promise<void> {
+    if (outfit !== 'jacket' && outfit !== 'light') throw new RangeError('Unknown outfit '+outfit)
+    if (this.heroOverride) return
+    const request = ++this.outfitRequest
+    await this.heroReady
+    if (request !== this.outfitRequest || this.mode === 'graybox' ||
+        (outfit === this.outfit && this.hero instanceof LancerSkin)) return
+    let skin: LancerSkin
+    try {
+      skin = await this.loadHero(outfit)
+    } catch (error) {
+      if (request === this.outfitRequest) throw error
+      return
+    }
+    if (request !== this.outfitRequest || this.hero === skin) return
+    this.replaceHero(skin)
+    this.selectedOutfit = outfit
+    try { localStorage.setItem(outfitKey, outfit) } catch { /* Keep the session selection. */ }
+    this.renderer.domElement.dispatchEvent(new CustomEvent('ccta:outfitchange', { bubbles: true, detail: { outfit } }))
+  }
+  async load(graybox: boolean, prepare: (group: T.Group, art?: DestructionAssets)=>Promise<void>) {
+    const overlay = document.querySelector<HTMLElement>('#art-loading')!
+    if (graybox) {
+      this.mode = 'graybox'
+      const group = new T.Group()
+      await prepare(group)
+      this.warmCombat(group)
+      return
+    }
+    overlay.hidden = false
+    const fortress = loadFortress(overlay.querySelector('progress')!)
+    this.heroReady = fortress.then(async () => {
+      try {
+        this.replaceHero(await this.loadHero(this.outfit))
+      } catch (error) { console.warn('창술사 모델을 불러오지 못해 마네킹을 사용합니다.',error) }
+    }, () => {})
+    try {
+      const assets = await fortress
+      await this.heroReady
+      const columns = this.court.columns.map((old,index) => {
+        const crown = [1,7].includes(index) ? 'standard' : [3,8].includes(index) ? 'firecup' : undefined
+        const model = assets.model('pillar',crown)
+        model.position.copy(old.position)
+        model.updateMatrix()
+        model.matrixAutoUpdate = false
+        model.visible = old.visible
+        this.scene.add(model)
+        return model
+      })
+      this.court.columns = columns
+      this.scene.remove(this.gray)
+      this.gray.traverse(o => {
+        if (o instanceof T.Mesh) { o.geometry.dispose(); o.material.dispose(); if (o instanceof T.InstancedMesh) o.dispose() }
+      })
+      this.gray.clear()
+      this.scene.add(assets.court)
+      // The dome draws the dusk sky; the equirect stays as the lighting probe's source only.
+      this.scene.background = null
+      this.scene.add(skyDome(assets.sky))
+      this.scene.environment = assets.probe
+      this.scene.environmentIntensity = .47
+      this.scene.fog = new T.FogExp2(0x929eaf,.0068)
+      this.ambient.color.setRGB(.30,.44,.68)
+      this.ambient.intensity = .86
+      this.sun.color.copy(sunColor)
+      this.sun.intensity = sunStrength
+      installSunDepth(this.scene,assets.sunDepth)
+      this.batchColumnShadows()
+      this.renderer.toneMapping = T.ACESFilmicToneMapping
+      this.air = new Atmosphere(this.scene)
+      this.assets = assets
+      try {
+        this.destruction = await DestructionAssets.load(this.scene,assets)
+        this.columnArt = this.court.columns.map(root => {
+          const intact = root.children[0]
+          const cracked = this.destruction!.model('pillar-cracked',true)
+          const damaged = this.destruction!.model('pillar-damaged',true)
+          const stump = this.destruction!.model('pillar-stump',true)
+          cracked.visible = damaged.visible = stump.visible = false
+          stump.position.copy(root.position)
+          return {states:[intact,cracked,damaged],stump,phase:0,mounted:0,rising:-Infinity}
+        })
+        this.breakEffects = new DestructionEffects(this.destruction.layer,this.destruction.mask)
+      } catch (error) { console.warn('파괴 모델을 불러오지 못해 기본 도형을 사용합니다.',error) }
+      if (!this.destruction) for (const root of this.court.columns) this.trackShadowCaster(root)
+      const warm = new T.Group()
+      await prepare(warm,this.destruction)
+      this.mode = 'fortress'
+      this.warmCombat(warm)
+    } catch (error) {
+      console.warn('안뜰 에셋을 불러오지 못해 그레이박스를 사용합니다.', error)
+      this.mode = 'graybox'
+      // Say so: the review found visitors on slow lines dropped into grey mannequins with no explanation.
+      const notice = document.querySelector<HTMLElement>('#art-failed')
+      if (notice) notice.hidden = false
+      const group = new T.Group()
+      await prepare(group)
+      this.warmCombat(group)
+    } finally { overlay.hidden = true }
+  }
+  warmCombat(group: T.Group) {
+    const fallbackDebris = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshStandardMaterial({ flatShading: true }), 1)
+    fallbackDebris.setColorAt(0, new T.Color())
+    fallbackDebris.count = 0
+    group.add(fallbackDebris)
+    this.warmModels = group
+    const restore = this.destruction?.showForWarmup(group)
+    this.breakEffects?.showForWarmup()
+    this.miniLabels.warm(this.renderer)
+    try {
+      this.warmScene([this.scene], true)
+    } finally {
+      this.breakEffects?.clear()
+      restore?.()
+    }
+  }
+  // All warm-up drawing is synchronous and goes to a private target, so an
+  // animation frame cannot see temporary visibility or render-target changes.
+  warmScene(roots: readonly T.Object3D[], post = false) {
+    const r = this.renderer, camera = this.warmCamera
+    camera.position.set(0, 3, -7)
+    camera.lookAt(0, 2.35, 0)
+    const previous = r.getRenderTarget()
+    const target = new T.WebGLRenderTarget(8, 8, {type:T.HalfFloatType})
+    const hidden: T.Object3D[] = [], culled: T.Object3D[] = []
+    const shadows = this.graphics.liveShadows
+    r.shadowMap.enabled = this.sun.castShadow = shadows
+    if (this.sun.position.lengthSq() < 1) this.sun.position.copy(sunDirection).multiplyScalar(38)
+    r.shadowMap.needsUpdate = true
+    const all = roots.includes(this.scene)
+    if (all && this.warmModels) this.scene.add(this.warmModels)
+    try {
+      // Graybox can render straight to the canvas or use hit/dash blur.
+      if (!this.assets) {
+        r.setRenderTarget(null)
+        for (const root of roots) r.compile(root, camera, this.scene)
+      }
+      r.setRenderTarget(target)
+      for (const root of roots) {
+        root.traverse(object => {
+          if (!object.visible) { hidden.push(object); object.visible = true }
+          if (object.frustumCulled) { culled.push(object); object.frustumCulled = false }
+        })
+        r.compile(root, camera, this.scene)
+      }
+      if (all) this.destruction?.compileShards(r, camera, this.scene)
+      r.render(this.scene, camera)
+      if (all) SoldierShadows.active?.warm(r)
+      if (post) this.blur.warm(r, target)
+      r.getContext().finish()
+      if (all) this.shaderTier = this.graphics.effective
+    } catch (error) {
+      console.warn('전투 렌더링 예열을 완료하지 못했습니다.',error)
+    } finally {
+      for (const object of hidden) object.visible = false
+      for (const object of culled) object.frustumCulled = true
+      r.setRenderTarget(previous)
+      target.dispose()
+      if (all) this.warmModels?.removeFromParent()
+      r.shadowMap.needsUpdate = true
+    }
+  }
+  resetColumns() {
+    for (const [i,art] of this.columnArt.entries()) {
+      art.phase = -1
+      art.rising = -Infinity
+      art.stump.visible = false
+      art.stump.removeFromParent()
+      const root = this.court.columns[i]
+      root.position.y = 0
+      root.updateMatrix()
+      this.columnShadowsDirty = true
+    }
+  }
+  private batchColumnShadows() {
+    // All intact shafts share geometry. Keep their exact depth silhouettes in
+    // one instanced draw per primitive, separate from the regular color pass.
+    const groups = new Map<T.BufferGeometry,T.Mesh[]>()
+    for (const root of this.court.columns) root.children[0].traverse(object=>{
+      if (!(object instanceof T.Mesh) || !object.castShadow) return
+      object.castShadow = false
+      if (!object.geometry.boundingSphere) object.geometry.computeBoundingSphere()
+      const sources = groups.get(object.geometry)
+      if (sources) sources.push(object)
+      else groups.set(object.geometry,[object])
+    })
+    this.sun.shadow.camera.layers.enable(columnShadowLayer)
+    this.columnShadows = [...groups.values()].map(sources=>{
+      const batch = new T.InstancedMesh(sources[0].geometry,sources[0].material,sources.length)
+      batch.castShadow = true
+      batch.frustumCulled = false
+      batch.matrixAutoUpdate = false
+      batch.layers.set(columnShadowLayer)
+      batch.instanceMatrix.setUsage(T.DynamicDrawUsage)
+      this.scene.add(batch)
+      return {batch,sources,drawn:[]}
+    })
+    this.columnShadowsDirty = true
+  }
+  private updateColumnShadows() {
+    this.sun.shadow.updateMatrices(this.sun)
+    const frustum = this.sun.shadow.getFrustum()
+    for (const {batch,sources,drawn} of this.columnShadows) {
+      let dirty = this.columnShadowsDirty
+      batch.count = 0
+      for (const source of sources) {
+        let root: T.Object3D | null = source
+        while (root && root !== this.scene && root.visible) root = root.parent
+        if (root !== this.scene) continue
+        this.columnShadowBounds.copy(source.geometry.boundingSphere!).applyMatrix4(source.matrixWorld)
+        if (!frustum.intersectsSphere(this.columnShadowBounds)) continue
+        const i = batch.count++
+        if (this.columnShadowsDirty || drawn[i] !== source) {
+          batch.setMatrixAt(i,source.matrixWorld)
+          drawn[i] = source
+          dirty = true
+        }
+      }
+      drawn.length = batch.count
+      batch.visible = batch.count > 0
+      if (dirty) uploadUsed(batch.instanceMatrix,batch.count)
+    }
+    this.columnShadowsDirty = false
+  }
+  columnVisuals() {
+    return this.columnArt.map(({phase,stump},i)=>({phase,stump:stump.visible,y:this.court.columns[i].position.y}))
+  }
+  updateColumns(columns: Game['columns'], tick: number, repaired: (pos: Vec)=>void) {
+    let changed = false
+    for (let i=0;i<this.court.columns.length;i++) {
+      const root = this.court.columns[i], column = columns[i]
+      const phase = column ? pillarStage(column.hp) : 3
+      const art = this.columnArt[i]
+      if (!art) {
+        changed ||= root.visible !== (phase !== 3)
+        root.visible = phase !== 3
+        continue
+      }
+      if (art.phase !== phase) {
+        if (phase === 0 && art.phase > 0 && column) {
+          if (art.phase === 3) art.rising = tick
+          repaired(column.pos)
+        }
+        art.phase = phase
+        root.visible = phase !== 3
+        art.states[art.mounted]?.removeFromParent()
+        art.stump.removeFromParent()
+        art.mounted = phase
+        const model = art.states[phase]
+        if (model) {
+          model.visible = true
+          root.add(model)
+        }
+        art.stump.visible = phase === 3 && !!column
+        if (art.stump.visible) this.scene.add(art.stump)
+        changed = true
+      }
+      if (art.rising > -Infinity) {
+        const age = tick-art.rising
+        const height = 5.24*(T.MathUtils.smoothstep(age,0,23)-1)
+        if (root.position.y !== height) {
+          root.position.y = height
+          root.updateMatrix()
+          changed = true
+        }
+        if (age >= 23) art.rising = -Infinity
+      }
+    }
+    if (changed) {
+      this.columnShadowsDirty = true
+      this.renderer.shadowMap.needsUpdate = true
+    }
+  }
+  trackShadowCaster(root: T.Object3D) {
+    const meshes: { mesh: T.Object3D; world: T.Matrix4 }[] = []
+    root.traverse((mesh) => {
+      if (mesh.castShadow || mesh instanceof T.Bone) meshes.push({ mesh, world: new T.Matrix4() })
+    })
+    this.shadowCasters.push({ root, visible: false, meshes })
+    this.renderer.shadowMap.needsUpdate = true
+  }
+  private updateShadowMap() {
+    if (!this.renderer.shadowMap.enabled) return
+    // Keep simulation-rate shadows on medium and half-rate on low, even on an
+    // uncapped display. Carry prop/instancing invalidations to the next update.
+    if (this.assets && this.quality !== 'high') {
+      const now = performance.now()
+      this.pendingShadow ||= this.renderer.shadowMap.needsUpdate
+      if (this.sun.shadow.map && now-this.lastShadowCheck < (this.quality === 'low' ? 32 : 16)) {
+        this.renderer.shadowMap.needsUpdate = false
+        return
+      }
+      this.lastShadowCheck = now
+      this.renderer.shadowMap.needsUpdate = this.pendingShadow
+      this.pendingShadow = false
+    }
+    // Three has already updated world transforms. A static light and identical
+    // caster transforms produce the same depth map, even when the camera moves.
+    let dirty =
+      !this.shadowLight.equals(this.sun.position) || !this.shadowTarget.equals(this.sun.target.position)
+    if (this.columnShadows.length && (dirty || this.columnShadowsDirty)) this.updateColumnShadows()
+    if (dirty) {
+      this.shadowLight.copy(this.sun.position)
+      this.shadowTarget.copy(this.sun.target.position)
+    }
+    for (const caster of this.shadowCasters) {
+      if (caster.visible !== caster.root.visible) {
+        caster.visible = caster.root.visible
+        dirty = true
+      }
+      if (!caster.visible) continue
+      for (const { mesh, world } of caster.meshes) {
+        if (mesh.matrixWorld.equals(world)) continue
+        world.copy(mesh.matrixWorld)
+        dirty = true
+      }
+    }
+    if (dirty) this.renderer.shadowMap.needsUpdate = true
+  }
+  frame(
+    dt: number, title: boolean, shake: number, zoom: number,
+    subject: T.Vector3 | undefined, bosses: readonly Boss[],
+    blur: number, blurMode: BlurMode, blurYaw: number, fx?: CombatFx,
+  ) {
+    const p = this.hero.root.position
+    if (title) {
+      // Close enough for the outfit choice on the title screen to read at phone size.
+      this.camera.position.set(1.26, 1.34, -2.74)
+      this.camera.lookAt(1.47, 1.02, 0.12)
+    } else {
+      this.target.copy(subject ?? p)
+      this.target.y += 1.08
+      if (this.intro !== Boolean(subject)) this.focus.copy(this.target)
+      else this.focus.lerp(this.target, 1 - Math.exp(-13 * dt))
+      this.intro = Boolean(subject)
+      const beastIntro=subject && bosses.some(b=>b.intro && b.type==='behemoth')
+      const pitch = ((subject?9:this.pitch) * Math.PI) / 180,
+        d = subject ? (bosses.length>1?12:beastIntro?7.6:bosses[0]?.type==='breaker'?8.7:5.4) : viewDistance[this.view],
+        // Over-the-shoulder offset shrinks with the distance so the close view keeps the hero centred.
+        shoulder = subject ? 0.52 : 0.52 * d / viewDistance.far
+      const yaw = subject ? Math.atan2(subject.x - p.x, subject.z - p.z) + (beastIntro ? .87 : .46) : this.yaw
+      this.camera.position.copy(this.focus)
+      this.camera.position.x += -Math.sin(yaw) * Math.cos(pitch) * d - shoulder * Math.cos(yaw)
+      this.camera.position.z += -Math.cos(yaw) * Math.cos(pitch) * d + shoulder * Math.sin(yaw)
+      this.camera.position.y += Math.sin(pitch) * d
+      this.camera.position.x += Math.sin(performance.now() * 0.089) * shake
+      this.camera.position.y += Math.cos(performance.now() * 0.073) * shake * 0.6
+      this.sight.subVectors(this.camera.position, this.focus)
+      const length = this.sight.length()
+      this.sight.normalize()
+      let clearance = length
+      const avoid = (x: number, y: number, z: number, r: number) => {
+        this.obstacle.set(x, y, z).sub(this.focus)
+        const along = this.obstacle.dot(this.sight)
+        if (along < 0 || along > length + r) return
+        const side = this.closest.copy(this.sight).multiplyScalar(along).distanceToSquared(this.obstacle)
+        if (side < r * r)
+          clearance = Math.min(clearance, Math.max(1.3, along - Math.sqrt(r * r - side) - 0.15))
+      }
+      for (const c of this.court.columns)
+        if (c.visible) for (const y of [1, 2.5, 4.1, 5]) avoid(c.position.x, y, c.position.z, 1.2)
+      if (!subject) for (const boss of bosses) {
+        const bottom = boss.height + boss.elevation
+        for (const body of boss.bodies()) {
+          avoid(body.pos.x, bottom + boss.stats.height * 0.42, body.pos.z, body.radius * 1.45)
+          avoid(body.pos.x, bottom + boss.stats.height * 0.8, body.pos.z, body.radius)
+        }
+      }
+      this.camera.position.copy(this.focus).addScaledVector(this.sight, clearance)
+      const edge = Math.hypot(this.camera.position.x, this.camera.position.z)
+      if (edge > 43.4) {
+        this.camera.position.x *= 43.4 / edge
+        this.camera.position.z *= 43.4 / edge
+      }
+      this.camera.lookAt(this.focus)
+    }
+    const fov = tuning.camera.fov - zoom
+    if (this.camera.fov !== fov) {
+      this.camera.fov = fov
+      this.camera.updateProjectionMatrix()
+    }
+    const ratio = Math.min(devicePixelRatio, this.graphics.pixelRatioLimit)
+    if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio)
+    if (this.shaderTier !== this.graphics.effective) this.warmScene([this.scene], this.shaderTier === undefined)
+    if (this.assets) {
+      const quality = this.graphics.effective
+      if (this.quality !== quality) {
+        this.quality = quality
+        this.assets.softShadows.value = quality === 'high'
+        const size = quality === 'high' ? 1536 : quality === 'medium' ? 1024 : 512
+        this.sun.shadow.mapSize.set(size,size)
+        this.sun.shadow.map?.dispose()
+        this.sun.shadow.map = null
+        this.renderer.shadowMap.needsUpdate = true
+      }
+      this.air?.update(dt,p,quality)
+      this.sun.position.copy(p).addScaledVector(sunDirection,38)
+    } else this.sun.position.set(p.x + 12, 22, p.z - 8)
+    this.sun.target.position.copy(p)
+    if (this.reviewCamera) {
+      this.camera.position.fromArray(this.reviewCamera.pos)
+      this.camera.quaternion.fromArray(this.reviewCamera.quat)
+      this.camera.fov = this.reviewCamera.fov
+      this.camera.updateProjectionMatrix()
+      this.camera.updateMatrixWorld()
+    }
+    this.miniLabels.layout(this.camera)
+    this.renderer.info.reset()
+    this.renderer.info.autoReset = false
+    if (this.assets) SoldierShadows.active?.render(this.renderer)
+    this.blur.render(this.renderer, this.scene, this.camera, blur, blurMode, blurYaw, this.quality, fx)
+  }
+}

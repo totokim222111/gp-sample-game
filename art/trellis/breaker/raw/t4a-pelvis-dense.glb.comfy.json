@@ -1,0 +1,9 @@
+{
+  "prompt_id": "b1b18421-fa19-42b9-9a81-53c20557de25",
+  "output": "art\\trellis\\breaker\\raw\\t4a-pelvis-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "602d21eab43384c270b7f93e1d8b5a49a0bf776ba38c9cf084385f733dd11ad2"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-explode-t1",
+ "prompt_id": "54a08979-d23e-40bb-b141-dccdea16f24c",
+ "client_id": "54a08979-d23e-40bb-b141-dccdea16f24c",
+ "prefix": "ccta/audio/a2-sfx-explode-t1-54a08979",
+ "job": {
+  "id": "a2-sfx-explode-t1",
+  "name": "explode",
+  "take": 1,
+  "segments": 4,
+  "frames": 243,
+  "seed": 2725779660,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a powder keg explosion, punchy boom with crackle and falling debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 2.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "9e49287558ca1b8cdb65ad06061f8fd48833243f7501fde8f6b164b98e0750b2",
+ "done": "2026-12-05T20:32:21",
+ "execution_seconds": 20.445
+}

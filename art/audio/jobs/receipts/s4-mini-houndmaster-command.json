@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-houndmaster-command",
+ "prompt_id": "3b920069-df58-48cc-8b46-d2532587fd9f",
+ "client_id": "3b920069-df58-48cc-8b46-d2532587fd9f",
+ "prefix": "ccta/audio/s4-mini-houndmaster-command-3b920069",
+ "job": {
+  "id": "s4-mini-houndmaster-command",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate sharp loud barked commands to attack dogs, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 물어!  물어!  물어! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 466260488,
+  "ref": "refs/houndmaster.wav",
+  "cue": "mini-houndmaster-command",
+  "speaker": "houndmaster",
+  "text": "물어!  물어!  물어!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-houndmaster-7fa911dbf2a6.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "cec286d01cdaeca187d8c8393426dbf6d463fe77d9f8b3f8e3a4b5e67886d553",
+ "done": "2026-12-02T22:48:51"
+}

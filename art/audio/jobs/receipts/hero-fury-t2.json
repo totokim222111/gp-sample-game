@@ -1,0 +1,21 @@
+{
+ "id": "hero-fury-t2",
+ "prompt_id": "2cb2f637-835b-4253-bd49-162f54edfdbe",
+ "client_id": "2cb2f637-835b-4253-bd49-162f54edfdbe",
+ "prefix": "ccta/audio/hero-fury-t2-2cb2f637",
+ "job": {
+  "id": "hero-fury-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: one explosive furious charging scream, maximum power, raw. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 비켜어어어! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1618667130,
+  "ref": "refs/hero.wav",
+  "cue": "hero-fury",
+  "speaker": "hero",
+  "text": "비켜어어어!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:54",
+ "sha256": "495daae8575c4fc0627372b08ffd87bf253fa59570c146d95ac737927cba4699",
+ "done": "2026-12-02T21:16:33"
+}

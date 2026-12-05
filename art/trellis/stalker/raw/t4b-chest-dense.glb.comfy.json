@@ -1,0 +1,9 @@
+{
+  "prompt_id": "ad604ad2-5c66-4bab-8a80-9ee265578884",
+  "output": "art\\trellis\\stalker\\raw\\t4b-chest-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "b569bf7e0e1e7dc327b09ab2f8e5af550d382781493ebfd84715a27f1297db96"
+}

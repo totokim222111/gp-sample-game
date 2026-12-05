@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a0a912c2-aa0a-4f71-9fa4-8b64d11f617c",
+  "output": "art\\trellis\\breaker\\raw\\t4a-hand-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "11ec32168b4fb42c011e5c168d413c875409c9b843232267e867b8dd992474e8"
+}

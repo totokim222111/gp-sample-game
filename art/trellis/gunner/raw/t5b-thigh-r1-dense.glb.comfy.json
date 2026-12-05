@@ -1,0 +1,9 @@
+{
+  "prompt_id": "b0dbde87-de8b-4868-b07d-e4d212746ef5",
+  "output": "art\\trellis\\gunner\\raw\\t5b-thigh-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "62ea2a5fea8a1de7f13e3a56e6e1deb804e461cfdcf00184c78dd0e90b947f43"
+}

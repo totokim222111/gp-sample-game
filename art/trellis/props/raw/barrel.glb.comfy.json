@@ -1,0 +1,9 @@
+{
+  "prompt_id": "70b9b550-d4b7-4a06-a16a-d28d4df972de",
+  "output": "art\\trellis\\props\\raw\\barrel.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "914da8706464ab305131bd616ec182ecbc0455b6af3cf9b619babbd3f6c8838a"
+}

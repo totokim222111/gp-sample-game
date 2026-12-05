@@ -1,0 +1,20 @@
+{
+ "id": "music-boss-b",
+ "prompt_id": "cebc9dad-0fef-4c95-b161-59f5c7024584",
+ "client_id": "cebc9dad-0fef-4c95-b161-59f5c7024584",
+ "prefix": "ccta/audio/music-boss-b-cebc9dad",
+ "job": {
+  "id": "music-boss-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Heavy, slow, crushing dark medieval boss battle music, 90 BPM: massive deep war drums on every beat, distorted low brass, grinding cellos and double basses, ominous and weighty. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1545222914,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-boss"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "34196c03e27a8a12eb316d20ff7a0d714199d16478c06e87e1638b2484a56cd8",
+ "done": "2026-12-02T21:56:15"
+}

@@ -1,0 +1,954 @@
+{
+  "forearm-pbr": {
+    "prompt_id": "b77304ef-e08f-4bf6-a3e4-dc778144eeee",
+    "status": "success",
+    "mesh": "pbr",
+    "precision": "bf16",
+    "input_sha256": "c864687f6ed18a81e285f32fcdfc9351c0c49492aa2f569242656a036c69883b",
+    "queue_seconds": 1203.048,
+    "execution_seconds": 170.591,
+    "gpu_board_Wh": 1.8526,
+    "gpu_power_coverage_fraction": 0.977,
+    "gpu_mean_W": 40.01,
+    "cached_nodes": [
+      "40",
+      "117",
+      "118",
+      "15",
+      "199",
+      "125",
+      "108",
+      "279",
+      "126",
+      "87"
+    ],
+    "raw": {
+      "bytes": 1804392,
+      "triangles": 4322,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.16275238990783691,
+          -0.48357298970222473,
+          -0.14529693126678467
+        ],
+        "max": [
+          0.16774940490722656,
+          0.4896653890609741,
+          0.1568511724472046
+        ]
+      },
+      "images": [
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 860441,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 745990,
+          "mime": "image/png"
+        }
+      ],
+      "uses_vertex_color": false,
+      "material_channels": [
+        [
+          "metallicFactor",
+          "roughnessFactor",
+          "baseColorFactor",
+          "baseColorTexture",
+          "metallicRoughnessTexture"
+        ]
+      ],
+      "uses_tangent_normal_map": false
+    },
+    "mesh_review": {
+      "blender_import_xyz": [
+        0.3305017948150635,
+        0.30214810371398926,
+        0.9732383489608765
+      ],
+      "source_triangles": 4321,
+      "source_topology": {
+        "connected_components": 1,
+        "largest_components_vertices": [
+          1524
+        ],
+        "boundary_edges": 1340,
+        "non_manifold_edges": 1509
+      },
+      "source_color": [
+        [
+          "Image_0",
+          [
+            1024,
+            1024
+          ]
+        ],
+        [
+          "Image_1",
+          [
+            1024,
+            1024
+          ]
+        ]
+      ],
+      "source_vertex_color_layers": [],
+      "source_metallic": "texture",
+      "source_roughness": "texture",
+      "upright_rotation_x_then_z_deg": [
+        0.0,
+        0.0
+      ],
+      "source_height_upright": 0.9732383489608765,
+      "normalized_xyz": [
+        0.33958977460861206,
+        0.31045642495155334,
+        1.0
+      ],
+      "color_projection_fallback_pixels": 0,
+      "reversed_normal_pixels_filtered": 112221,
+      "normal_valid_pixels": 262144,
+      "normal_varied_pixels": 104045,
+      "budget_target": 600,
+      "budget_triangles": 600,
+      "budget_topology": {
+        "connected_components": 1,
+        "largest_components_vertices": [
+          262
+        ],
+        "boundary_edges": 0,
+        "non_manifold_edges": 0
+      },
+      "budget_texture_resolution": 512,
+      "budget_voxel_repair_size": 0.018,
+      "budget_projection_envelope_repair": false,
+      "budget_bytes": 726764
+    },
+    "budget": {
+      "bytes": 726764,
+      "triangles": 600,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.16677793860435486,
+          -0.4915781617164612,
+          -0.1574251651763916
+        ],
+        "max": [
+          0.16215179860591888,
+          0.49846893548965454,
+          0.14814679324626923
+        ]
+      },
+      "images": [
+        {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 200764,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 245436,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 252422,
+          "mime": "image/png"
+        }
+      ],
+      "uses_vertex_color": false,
+      "material_channels": [
+        [
+          "baseColorTexture",
+          "metallicRoughnessTexture"
+        ]
+      ],
+      "uses_tangent_normal_map": true
+    }
+  },
+  "head-dense": {
+    "prompt_id": "9f8b3842-b4b9-4c4b-8426-6d770b50b5b0",
+    "status": "success",
+    "mesh": "dense",
+    "precision": "bf16",
+    "input_sha256": "f04006686725b76a2607921dcd276b8d6b13ac86a25c02f9df68f972c1a79efc",
+    "queue_seconds": 1201.451,
+    "execution_seconds": 76.219,
+    "gpu_board_Wh": 1.4623,
+    "gpu_power_coverage_fraction": 1.0,
+    "gpu_mean_W": 69.07,
+    "cached_nodes": [
+      "40",
+      "117",
+      "118",
+      "15",
+      "199",
+      "125",
+      "108",
+      "279",
+      "126",
+      "87"
+    ],
+    "raw": {
+      "bytes": 99791820,
+      "triangles": 4442074,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.23676681518554688,
+          -0.4997596740722656,
+          -0.3267507553100586
+        ],
+        "max": [
+          0.23681259155273438,
+          0.4989814758300781,
+          0.32795047760009766
+        ]
+      },
+      "images": [],
+      "uses_vertex_color": true,
+      "material_channels": [
+        [
+          "metallicFactor",
+          "roughnessFactor",
+          "baseColorFactor"
+        ]
+      ],
+      "uses_tangent_normal_map": false
+    },
+    "mesh_review": {
+      "blender_import_xyz": [
+        0.47357940673828125,
+        0.6547012329101562,
+        0.9987411499023438
+      ],
+      "source_triangles": 4442074,
+      "source_topology": {
+        "vertices": 1933042,
+        "method": "native index incidence",
+        "boundary_edges": 198231,
+        "non_manifold_edges": 558897
+      },
+      "source_color": [],
+      "source_vertex_color_layers": [
+        "Color"
+      ],
+      "source_metallic": 0.0,
+      "source_roughness": 1.0,
+      "upright_rotation_x_then_z_deg": [
+        0.0,
+        0.0
+      ],
+      "source_height_upright": 0.9987411499023438,
+      "normalized_xyz": [
+        0.4741763174533844,
+        0.6555263996124268,
+        1.0
+      ],
+      "color_projection_fallback_pixels": 0,
+      "reversed_normal_pixels_filtered": 288871,
+      "normal_valid_pixels": 1048576,
+      "normal_varied_pixels": 238419,
+      "budget_target": 1300,
+      "budget_triangles": 1298,
+      "budget_topology": {
+        "connected_components": 3,
+        "largest_components_vertices": [
+          650,
+          3,
+          3
+        ],
+        "boundary_edges": 6,
+        "non_manifold_edges": 0
+      },
+      "budget_texture_resolution": 1024,
+      "budget_voxel_repair_size": 0.018,
+      "budget_projection_envelope_repair": false,
+      "budget_bytes": 1646260
+    },
+    "budget": {
+      "bytes": 1646260,
+      "triangles": 1298,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.23297792673110962,
+          -0.5045458674430847,
+          -0.32851529121398926
+        ],
+        "max": [
+          0.23493348062038422,
+          0.4997831881046295,
+          0.3238416016101837
+        ]
+      },
+      "images": [
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 661204,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 826034,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 68854,
+          "mime": "image/png"
+        }
+      ],
+      "uses_vertex_color": true,
+      "material_channels": [
+        [
+          "baseColorTexture",
+          "metallicRoughnessTexture"
+        ]
+      ],
+      "uses_tangent_normal_map": true
+    }
+  },
+  "head-pbr": {
+    "prompt_id": "a7e15fb2-7432-41bd-b0b4-cecb487a68dd",
+    "status": "success",
+    "mesh": "pbr",
+    "precision": "bf16",
+    "input_sha256": "f04006686725b76a2607921dcd276b8d6b13ac86a25c02f9df68f972c1a79efc",
+    "queue_seconds": 908.067,
+    "execution_seconds": 291.284,
+    "gpu_board_Wh": 4.7104,
+    "gpu_power_coverage_fraction": 0.929,
+    "gpu_mean_W": 62.69,
+    "cached_nodes": [],
+    "raw": {
+      "bytes": 1901416,
+      "triangles": 4028,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.23134803771972656,
+          -0.39714810252189636,
+          -0.31820619106292725
+        ],
+        "max": [
+          0.2261047214269638,
+          0.4888748526573181,
+          0.2973986268043518
+        ]
+      },
+      "images": [
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1097531,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 608913,
+          "mime": "image/png"
+        }
+      ],
+      "uses_vertex_color": false,
+      "material_channels": [
+        [
+          "metallicFactor",
+          "roughnessFactor",
+          "baseColorFactor",
+          "baseColorTexture",
+          "metallicRoughnessTexture"
+        ]
+      ],
+      "uses_tangent_normal_map": false
+    },
+    "mesh_review": {
+      "blender_import_xyz": [
+        0.45745277404785156,
+        0.615604817867279,
+        0.8860229253768921
+      ],
+      "source_triangles": 4028,
+      "source_topology": {
+        "connected_components": 1,
+        "largest_components_vertices": [
+          1234
+        ],
+        "boundary_edges": 1035,
+        "non_manifold_edges": 1580
+      },
+      "source_color": [
+        [
+          "Image_0",
+          [
+            1024,
+            1024
+          ]
+        ],
+        [
+          "Image_1",
+          [
+            1024,
+            1024
+          ]
+        ]
+      ],
+      "source_vertex_color_layers": [],
+      "source_metallic": "texture",
+      "source_roughness": "texture",
+      "upright_rotation_x_then_z_deg": [
+        0.0,
+        0.0
+      ],
+      "source_height_upright": 0.8860229253768921,
+      "normalized_xyz": [
+        0.5162990093231201,
+        0.6947956085205078,
+        1.0
+      ],
+      "color_projection_fallback_pixels": 4,
+      "reversed_normal_pixels_filtered": 245514,
+      "normal_valid_pixels": 1048576,
+      "normal_varied_pixels": 273708,
+      "budget_target": 1300,
+      "budget_triangles": 1283,
+      "budget_topology": {
+        "connected_components": 18,
+        "largest_components_vertices": [
+          501,
+          3,
+          3,
+          3,
+          3
+        ],
+        "boundary_edges": 51,
+        "non_manifold_edges": 0
+      },
+      "budget_texture_resolution": 1024,
+      "budget_voxel_repair_size": 0.018,
+      "budget_projection_envelope_repair": false,
+      "budget_bytes": 1771112
+    },
+    "budget": {
+      "bytes": 1771112,
+      "triangles": 1283,
+      "gltf_accessor_bounds": {
+        "min": [
+          -0.24643786251544952,
+          -0.4931143522262573,
+          -0.3426058292388916
+        ],
+        "max": [
+          0.25688090920448303,
+          0.5028014779090881,
+          0.34264275431632996
+        ]
+      },
+      "images": [
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 468103,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 702991,
+          "mime": "image/png"
+        },
+        {
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 537091,
+          "mime": "image/png"
+        }
+      ],
+      "uses_vertex_color": false,
+      "material_channels": [
+        [
+          "baseColorTexture",
+          "metallicRoughnessTexture"
+        ]
+      ],
+      "uses_tangent_normal_map": true
+    }
+  },
+  "t1b": {
+    "parts": {
+      "head": {
+        "source": "t1b-head-dense.glb",
+        "rawTriangles": 3364272,
+        "rawBytes": 79114952,
+        "sourceBounds": [
+          [
+            -0.21734734916687012,
+            -0.3767180213928223,
+            -0.3188471565246582
+          ],
+          [
+            0.21790097999572744,
+            0.36939214515686025,
+            0.4917714481353759
+          ]
+        ],
+        "projectionTriangles": 1197698,
+        "triangles": 1750,
+        "texturePixels": 76899,
+        "nearestDistanceP95": 0.004952928051352501,
+        "retries": 0
+      },
+      "chest": {
+        "source": "t1b-chest-dense.glb",
+        "rawTriangles": 1931254,
+        "rawBytes": 45688944,
+        "sourceBounds": [
+          [
+            -0.2852689933776855,
+            -0.2402605438232422,
+            -0.30864736557006833
+          ],
+          [
+            0.28526146888732906,
+            0.2399484825134277,
+            0.49192068099975583
+          ]
+        ],
+        "projectionTriangles": 718564,
+        "triangles": 1150,
+        "texturePixels": 69747,
+        "nearestDistanceP95": 0.007013971963897346,
+        "retries": 0
+      },
+      "abdomen": {
+        "source": "t1b-abdomen-dense.glb",
+        "rawTriangles": 8060104,
+        "rawBytes": 188714908,
+        "sourceBounds": [
+          [
+            -0.3905448913574219,
+            -0.47984943389892576,
+            -0.48213146209716795
+          ],
+          [
+            0.3904211425781252,
+            0.4651644897460949,
+            0.49819278717041016
+          ]
+        ],
+        "projectionTriangles": 2040357,
+        "triangles": 530,
+        "texturePixels": 119194,
+        "nearestDistanceP95": 0.008988196728751063,
+        "retries": 0
+      },
+      "pelvis": {
+        "source": "t1b-pelvis-dense.glb",
+        "rawTriangles": 4224198,
+        "rawBytes": 100166000,
+        "sourceBounds": [
+          [
+            -0.4230839776992798,
+            -0.32371599197387696,
+            -0.33677370071411133
+          ],
+          [
+            0.42323875427246094,
+            0.3190221166610723,
+            0.3372181129455569
+          ]
+        ],
+        "projectionTriangles": 1415298,
+        "triangles": 1150,
+        "texturePixels": 94755,
+        "nearestDistanceP95": 0.006592648755759001,
+        "retries": 0
+      },
+      "shoulder_l": {
+        "source": "t1b-shoulder_l-dense.glb",
+        "rawTriangles": 2545868,
+        "rawBytes": 60907988,
+        "sourceBounds": [
+          [
+            -0.30297906875610353,
+            -0.38594956398010255,
+            -0.3705735969543457
+          ],
+          [
+            0.3030849266052247,
+            0.3770604896545411,
+            0.49261572837829615
+          ]
+        ],
+        "projectionTriangles": 816648,
+        "triangles": 650,
+        "texturePixels": 92536,
+        "nearestDistanceP95": 0.017686064913868906,
+        "retries": 0
+      },
+      "shoulder_r": {
+        "source": "t1b-shoulder_r-dense.glb",
+        "rawTriangles": 2445334,
+        "rawBytes": 58083480,
+        "sourceBounds": [
+          [
+            -0.49522972106933594,
+            -0.25569614791870116,
+            -0.268079460144043
+          ],
+          [
+            0.4948784933090209,
+            0.25309397315978943,
+            0.2659651861190795
+          ]
+        ],
+        "projectionTriangles": 602299,
+        "triangles": 390,
+        "texturePixels": 135069,
+        "nearestDistanceP95": 0.006726407725363969,
+        "retries": 0
+      },
+      "upperarm": {
+        "source": "t1b-upperarm-r2-dense.glb",
+        "rawTriangles": 2272860,
+        "rawBytes": 53618068,
+        "sourceBounds": [
+          [
+            -0.2400866184234619,
+            -0.25911584854125974,
+            -0.49344736671447753
+          ],
+          [
+            0.23850351905822764,
+            0.2586498260498047,
+            0.4961882266998292
+          ]
+        ],
+        "projectionTriangles": 563341,
+        "triangles": 336,
+        "texturePixels": 231912,
+        "nearestDistanceP95": 0.00832638507708907,
+        "retries": 2
+      },
+      "forearm": {
+        "source": "t1b-forearm-dense.glb",
+        "rawTriangles": 2314734,
+        "rawBytes": 53369304,
+        "sourceBounds": [
+          [
+            -0.2865319299697876,
+            -0.15357955455780029,
+            -0.43674453258514406
+          ],
+          [
+            0.28642845153808594,
+            0.1472530651092523,
+            0.4833397912979125
+          ]
+        ],
+        "projectionTriangles": 678499,
+        "triangles": 560,
+        "texturePixels": 231906,
+        "nearestDistanceP95": 0.01899935631081462,
+        "retries": 2
+      },
+      "hand": {
+        "source": "t1b-hand-dense.glb",
+        "rawTriangles": 1775612,
+        "rawBytes": 42350108,
+        "sourceBounds": [
+          [
+            -0.1947985029220581,
+            -0.21480846405029297,
+            -0.3993218002319336
+          ],
+          [
+            0.19331628227233888,
+            0.21482545280456544,
+            0.49590951347351075
+          ]
+        ],
+        "projectionTriangles": 535278,
+        "triangles": 420,
+        "texturePixels": 100181,
+        "nearestDistanceP95": 0.006699735764414072,
+        "retries": 0
+      },
+      "thigh": {
+        "source": "t1b-thigh-r1-dense.glb",
+        "rawTriangles": 1683800,
+        "rawBytes": 39995204,
+        "sourceBounds": [
+          [
+            -0.19681023406982423,
+            -0.1542224884033203,
+            -0.4977848472595215
+          ],
+          [
+            0.19887445068359355,
+            0.15576099777221675,
+            0.49790382385253906
+          ]
+        ],
+        "projectionTriangles": 422525,
+        "triangles": 340,
+        "texturePixels": 112098,
+        "nearestDistanceP95": 0.005100861657410858,
+        "retries": 1
+      },
+      "shin": {
+        "source": "t1b-shin-dense.glb",
+        "rawTriangles": 1804430,
+        "rawBytes": 42303456,
+        "sourceBounds": [
+          [
+            -0.22805484771728515,
+            -0.15670303344726563,
+            -0.4682493209838867
+          ],
+          [
+            0.22807647705078127,
+            0.15389968872070314,
+            0.4965964126586915
+          ]
+        ],
+        "projectionTriangles": 467357,
+        "triangles": 508,
+        "texturePixels": 105878,
+        "nearestDistanceP95": 0.004519531037658453,
+        "retries": 0
+      },
+      "foot": {
+        "source": "t1b-foot-dense.glb",
+        "rawTriangles": 2888398,
+        "rawBytes": 67820452,
+        "sourceBounds": [
+          [
+            -0.49344332122802737,
+            -0.184423583984375,
+            -0.4425191879272461
+          ],
+          [
+            0.4982100219726564,
+            0.18299586486816422,
+            0.43835367584228546
+          ]
+        ],
+        "projectionTriangles": 736134,
+        "triangles": 360,
+        "texturePixels": 102629,
+        "nearestDistanceP95": 0.005307447188533838,
+        "retries": 0
+      },
+      "spearhead": {
+        "source": "t1b-spearhead-dense.glb",
+        "rawTriangles": 230844,
+        "rawBytes": 5225708,
+        "sourceBounds": [
+          [
+            -0.0873558406829834,
+            -0.046463829994201664,
+            -0.4595043544769287
+          ],
+          [
+            0.07092724132537849,
+            0.04648705101013198,
+            0.47177665901184107
+          ]
+        ],
+        "projectionTriangles": 65599,
+        "triangles": 480,
+        "texturePixels": 45197,
+        "nearestDistanceP95": 0.0027061879634857184,
+        "retries": 0
+      }
+    },
+    "joints": {
+      "neck": {
+        "base": {
+          "clip": "roll",
+          "tick": 20,
+          "bendDegrees": 28.88,
+          "joint": "neck",
+          "gapMeters": 0,
+          "penetrationMeters": 0.08185,
+          "intersectingTrianglePairs": 215
+        }
+      },
+      "waist": {
+        "upper": {
+          "clip": "roll",
+          "tick": 20,
+          "bendDegrees": 47.96,
+          "joint": "chest",
+          "gapMeters": 0,
+          "penetrationMeters": 0.18337,
+          "intersectingTrianglePairs": 369
+        },
+        "lower": {
+          "clip": "roll",
+          "tick": 20,
+          "bendDegrees": 20.56,
+          "joint": "spine1",
+          "gapMeters": 0,
+          "penetrationMeters": 0.08353,
+          "intersectingTrianglePairs": 131
+        }
+      },
+      "shoulder": {
+        "l": {
+          "clip": "light4",
+          "tick": 10,
+          "bendDegrees": 153.32,
+          "joint": "upperarm_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.09235,
+          "intersectingTrianglePairs": 557
+        },
+        "r": {
+          "clip": "heavy2_3",
+          "tick": 16,
+          "bendDegrees": 139.07,
+          "joint": "upperarm_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.06807,
+          "intersectingTrianglePairs": 332
+        }
+      },
+      "elbow": {
+        "l": {
+          "clip": "lift",
+          "tick": 18,
+          "bendDegrees": 165.51,
+          "joint": "forearm_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.03534,
+          "intersectingTrianglePairs": 159
+        },
+        "r": {
+          "clip": "lift",
+          "tick": 18,
+          "bendDegrees": 178.3,
+          "joint": "forearm_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.03165,
+          "intersectingTrianglePairs": 137
+        }
+      },
+      "wrist": {
+        "l": {
+          "clip": "lift",
+          "tick": 18,
+          "bendDegrees": 135.88,
+          "joint": "hand_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.02933,
+          "intersectingTrianglePairs": 189
+        },
+        "r": {
+          "clip": "light4",
+          "tick": 16,
+          "bendDegrees": 156.17,
+          "joint": "hand_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.0262,
+          "intersectingTrianglePairs": 187
+        }
+      },
+      "hip": {
+        "l": {
+          "clip": "roll",
+          "tick": 25,
+          "bendDegrees": 152.61,
+          "joint": "thigh_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.08226,
+          "intersectingTrianglePairs": 84,
+          "tassetIntersectionPairs": 0
+        },
+        "r": {
+          "clip": "roll",
+          "tick": 17,
+          "bendDegrees": 116.45,
+          "joint": "thigh_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.06684,
+          "intersectingTrianglePairs": 86,
+          "tassetIntersectionPairs": 0
+        }
+      },
+      "knee": {
+        "l": {
+          "clip": "roll",
+          "tick": 17,
+          "bendDegrees": 168.55,
+          "joint": "shin_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.03553,
+          "intersectingTrianglePairs": 235
+        },
+        "r": {
+          "clip": "roll",
+          "tick": 15,
+          "bendDegrees": 172.94,
+          "joint": "shin_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.03522,
+          "intersectingTrianglePairs": 211
+        }
+      },
+      "ankle": {
+        "l": {
+          "clip": "dash",
+          "tick": 8,
+          "bendDegrees": 80.32,
+          "joint": "foot_l",
+          "gapMeters": 0,
+          "penetrationMeters": 0.03142,
+          "intersectingTrianglePairs": 205
+        },
+        "r": {
+          "clip": "roll",
+          "tick": 9,
+          "bendDegrees": 99.71,
+          "joint": "foot_r",
+          "gapMeters": 0,
+          "penetrationMeters": 0.02447,
+          "intersectingTrianglePairs": 244
+        }
+      }
+    }
+  }
+}

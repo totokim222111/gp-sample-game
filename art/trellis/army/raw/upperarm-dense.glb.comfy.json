@@ -1,0 +1,9 @@
+{
+  "prompt_id": "64611a9b-5317-496c-b0d9-60f70d1953af",
+  "output": "art\\trellis\\army\\raw\\upperarm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "6231146feef823f74cad644615bd57b305c79f5c0c158f9e7b4b6de60e6f318e"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-houndmaster-hurt",
+ "prompt_id": "668652d0-d1b3-4787-857a-17a9e9fdabce",
+ "client_id": "668652d0-d1b3-4787-857a-17a9e9fdabce",
+ "prefix": "ccta/audio/s4-mini-houndmaster-hurt-668652d0",
+ "job": {
+  "id": "s4-mini-houndmaster-hurt",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate short grunts of pain, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!  읏!  큭! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3821293367,
+  "ref": "refs/houndmaster.wav",
+  "cue": "mini-houndmaster-hurt",
+  "speaker": "houndmaster",
+  "text": null,
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-houndmaster-7fa911dbf2a6.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "0a58e00116e2a3e7338527e0700164e5c2600780eaaacfaf91dfd568bea2787c",
+ "done": "2026-12-02T22:52:05"
+}

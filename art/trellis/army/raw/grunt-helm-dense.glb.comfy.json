@@ -1,0 +1,9 @@
+{
+  "prompt_id": "b16c904b-e3ef-496a-8c04-4a589aeff65a",
+  "output": "art\\trellis\\army\\raw\\grunt-helm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "a19305a8ec053adc0ae90709be26f43878a282e012581b27bd35293883dc452d"
+}

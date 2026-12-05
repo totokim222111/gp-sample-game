@@ -1,0 +1,20 @@
+{
+ "id": "music-duel-a",
+ "prompt_id": "0f0e3f5b-20de-47b6-a53b-99991bd9ea02",
+ "client_id": "0f0e3f5b-20de-47b6-a53b-99991bd9ea02",
+ "prefix": "ccta/audio/music-duel-a-0f0e3f5b",
+ "job": {
+  "id": "music-duel-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Tense stripped-down dark duel music, 100 BPM: a single frame drum pulse, sparse plucked low strings, a thin high violin tremolo, lots of space, cold and dangerous. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 769521538,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-duel"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "0f96568ba767fdaca3909eac9c1b4aaaed788982678bbb8d4892a11835b2a682",
+ "done": "2026-12-02T21:59:22"
+}

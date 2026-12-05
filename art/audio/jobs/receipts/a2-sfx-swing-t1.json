@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-swing-t1",
+ "prompt_id": "414bccdc-dc63-42d4-bf0d-5ba68dc29e08",
+ "client_id": "414bccdc-dc63-42d4-bf0d-5ba68dc29e08",
+ "prefix": "ccta/audio/a2-sfx-swing-t1-414bccdc",
+ "job": {
+  "id": "a2-sfx-swing-t1",
+  "name": "swing",
+  "take": 1,
+  "segments": 4,
+  "frames": 124,
+  "seed": 829432642,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a fast spear swipe whoosh, sharp airy swoosh with a bright metallic edge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.35 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "cd422ab261da74f8836cac5f1615474cbd80e282ce6dce739bba07906da45984",
+ "done": "2026-12-05T20:26:26",
+ "execution_seconds": 13.293
+}

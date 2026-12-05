@@ -1,0 +1,20 @@
+{
+ "id": "music-battle-a",
+ "prompt_id": "25421be4-0acb-43ae-ac2f-60c03f9d1761",
+ "client_id": "25421be4-0acb-43ae-ac2f-60c03f9d1761",
+ "prefix": "ccta/audio/music-battle-a-25421be4",
+ "job": {
+  "id": "music-battle-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Driving dark medieval war music: pounding taiko-like war drums and frame drums in a steady 120 BPM march rhythm, aggressive low string ostinato, cello and double bass, brass stabs, relentless forward momentum. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 378894629,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-battle"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "7384c20eeb18580eb3863a992eb9872d51d65cf8708889bc3edcda9c0b907605",
+ "done": "2026-12-02T21:48:09"
+}

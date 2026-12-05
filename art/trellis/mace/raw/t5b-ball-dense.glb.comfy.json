@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a5d5f527-7d4e-4022-a23a-d11aa06ec5b6",
+  "output": "art\\trellis\\mace\\raw\\t5b-ball-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "c985a36086a973f4728bc4113079b60a292db9d9fbc8b58e357bca72fdff0ca7"
+}

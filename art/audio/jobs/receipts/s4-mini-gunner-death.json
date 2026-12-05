@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-gunner-death",
+ "prompt_id": "779eb9d0-381a-4979-b394-9830237f93b4",
+ "client_id": "779eb9d0-381a-4979-b394-9830237f93b4",
+ "prefix": "ccta/audio/s4-mini-gunner-death-779eb9d0",
+ "job": {
+  "id": "s4-mini-gunner-death",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate dying cries, the second one long and fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 끄아악!  으아아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3164023604,
+  "ref": "refs/gunner.wav",
+  "cue": "mini-gunner-death",
+  "speaker": "gunner",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-gunner-ac8b4186049a.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "238179d345bc7111c5609cdf115df32bf76b37de64adc0f70316a55204774754",
+ "done": "2026-12-02T22:53:24"
+}

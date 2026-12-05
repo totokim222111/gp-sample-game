@@ -1,0 +1,9 @@
+{
+  "prompt_id": "e651e431-e93d-4ef9-b8da-457697b83d3f",
+  "output": "art\\trellis\\breaker\\raw\\t4a-head-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f9b6c6792e18ca9e9e6cb60fca8c7577078f599a36542fe152a77b42d9d8b280"
+}

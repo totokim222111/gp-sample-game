@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-chargeStep-t1",
+ "prompt_id": "e1d0cb48-95f6-4733-b262-5165908fabee",
+ "client_id": "e1d0cb48-95f6-4733-b262-5165908fabee",
+ "prefix": "ccta/audio/a2-sfx-chargeStep-t1-e1d0cb48",
+ "job": {
+  "id": "a2-sfx-chargeStep-t1",
+  "name": "chargeStep",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 909870412,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy armored brute stomping, deep thud with metal rattle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "79abc3b6beb078839840e6771db0b4a629d1cbfb9707fc7c9a582ed3075ac317",
+ "done": "2026-12-05T20:31:13",
+ "execution_seconds": 10.906
+}

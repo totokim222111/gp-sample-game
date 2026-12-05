@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-awaken-t2",
+ "prompt_id": "02c66852-95e8-494f-a67d-c16f70c7179e",
+ "client_id": "02c66852-95e8-494f-a67d-c16f70c7179e",
+ "prefix": "ccta/audio/a2-sfx-awaken-t2-02c66852",
+ "job": {
+  "id": "a2-sfx-awaken-t2",
+  "name": "awaken",
+  "take": 2,
+  "segments": 5,
+  "frames": 277,
+  "seed": 1962848179,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a dark flame power-up, deep whooshing roar of black fire igniting. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "2e90a923289cda8efba9d708f61b01e314f26461eadaf1f57aae5eb03a6e4599",
+ "done": "2026-12-05T20:39:31",
+ "execution_seconds": 13.306
+}

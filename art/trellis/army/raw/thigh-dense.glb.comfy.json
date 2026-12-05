@@ -1,0 +1,9 @@
+{
+  "prompt_id": "98df074d-bf2f-4552-b7d5-78e2329f8706",
+  "output": "art\\trellis\\army\\raw\\thigh-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "67f1ea23fcdd9681f8116443a35a535dd5239ecadd1a57b8d2994e9d1b47733d"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "6f9ead2c-4405-4750-b18a-b24477672526",
+  "output": "art\\trellis\\hero\\raw\\t1b-spearhead-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "cd7563b4fed92eda0ce955622d0746944ed1e78ebabf5f85733d6e2d0251d341"
+}

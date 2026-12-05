@@ -1,0 +1,9 @@
+{
+  "prompt_id": "dd4beae0-3195-46b2-9466-0148097beb5f",
+  "output": "art\\trellis\\tower\\raw\\t5b-upperarm-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "62a4a8e8ce622f4dc7681b4d24e7b047f99f3a413fa5fb904c1fcc60f80f99ea"
+}

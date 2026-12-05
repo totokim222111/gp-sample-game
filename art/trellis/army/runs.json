@@ -1,0 +1,82 @@
+{
+  "cape": {
+    "prompt_id": "c6f7696a-6a4a-427c-82c3-e0d6a9fc5cee",
+    "status": "success",
+    "runtimeSeconds": 13.988
+  },
+  "cuirass": {
+    "prompt_id": "0cc37ec3-35e5-4110-a9ad-4a3718052be9",
+    "status": "success",
+    "runtimeSeconds": 15.777
+  },
+  "dagger": {
+    "prompt_id": "16b95fdb-5ef2-4bb5-8642-f447f8ccd26a",
+    "status": "success",
+    "runtimeSeconds": 12.969
+  },
+  "foot": {
+    "prompt_id": "8ce12b71-6316-44df-a490-3a09582e7866",
+    "status": "success",
+    "runtimeSeconds": 16.219
+  },
+  "forearm": {
+    "prompt_id": "16b16788-b717-4478-8a6f-0b273dc810c9",
+    "status": "success",
+    "runtimeSeconds": 12.444
+  },
+  "grunt-helm": {
+    "prompt_id": "b16c904b-e3ef-496a-8c04-4a589aeff65a",
+    "status": "success",
+    "runtimeSeconds": 17.591
+  },
+  "hand": {
+    "prompt_id": "0e4ae7e2-c15f-48a8-9242-1f7d9f2a81c4",
+    "status": "success",
+    "runtimeSeconds": 15.564
+  },
+  "pelvis": {
+    "prompt_id": "1dc297aa-8eac-4f9c-9cb9-eaddb3abbe63",
+    "status": "success",
+    "runtimeSeconds": 15.881
+  },
+  "shield": {
+    "prompt_id": "a85125f0-3b76-434f-9998-3d2b7a3b4c45",
+    "status": "success",
+    "runtimeSeconds": 13.124
+  },
+  "shield-helm": {
+    "prompt_id": "710e1338-57ac-4920-8652-dc82974b3cc4",
+    "status": "success",
+    "runtimeSeconds": 17.415
+  },
+  "shin": {
+    "prompt_id": "0e25accb-fe8e-4ba1-9075-1c1d6246263d",
+    "status": "success",
+    "runtimeSeconds": 12.824
+  },
+  "spear": {
+    "prompt_id": "b08a3e98-38d8-499d-a2f4-537d94032c9f",
+    "status": "success",
+    "runtimeSeconds": 15.466
+  },
+  "thigh": {
+    "prompt_id": "98df074d-bf2f-4552-b7d5-78e2329f8706",
+    "status": "success",
+    "runtimeSeconds": 17.094
+  },
+  "thigh-r1": {
+    "prompt_id": "a6022f81-9f36-4d8d-87ce-a2878c94875d",
+    "status": "success",
+    "runtimeSeconds": 15.78
+  },
+  "torso": {
+    "prompt_id": "dfbc59cd-0612-4742-9e22-0bd1f5a225af",
+    "status": "success",
+    "runtimeSeconds": 24.208
+  },
+  "upperarm": {
+    "prompt_id": "64611a9b-5317-496c-b0d9-60f70d1953af",
+    "status": "success",
+    "runtimeSeconds": 16.381
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "a1-chatjip-b-lines-t1",
+ "prompt_id": "2242d358-cfa0-4b4f-ad50-1416a4e084ff",
+ "client_id": "2242d358-cfa0-4b4f-ad50-1416a4e084ff",
+ "prefix": "ccta/audio/a1-chatjip-b-lines-t1-2242d358",
+ "job": {
+  "id": "a1-chatjip-b-lines-t1",
+  "candidate": "B",
+  "group": "lines",
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 124,
+  "seed": 975264013,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: the first line is a confident battle start, the second a bright victory; perform exactly 2 utterances in the written order, with 1.5 seconds of complete silence between each; quiet after the last; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!  해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a1-chatjip-b-d21349f5012a.wav",
+ "submitted": "2026-12-05T19:40:30",
+ "sha256": "f7230b1a7dc68c9dc6ec6201321ab9b30a20364c223aa6082d419fdbb859c211",
+ "done": "2026-12-05T19:51:50",
+ "execution_seconds": 13.754
+}

@@ -1,0 +1,21 @@
+{
+ "id": "hero-line-t6",
+ "prompt_id": "10ba7156-7a69-4a33-9365-533dca32c0c6",
+ "client_id": "10ba7156-7a69-4a33-9365-533dca32c0c6",
+ "prefix": "ccta/audio/hero-line-t6-10ba7156",
+ "job": {
+  "id": "hero-line-t6",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: taunting, breathless but fierce. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 더 와 봐! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2903467060,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "더 와 봐!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:55",
+ "sha256": "a3381e8826876f88dafdc5161dc6315064ac63dc9213c5ac32205044985aff2b",
+ "done": "2026-12-02T21:23:17"
+}

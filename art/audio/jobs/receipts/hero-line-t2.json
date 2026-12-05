@@ -1,0 +1,21 @@
+{
+ "id": "hero-line-t2",
+ "prompt_id": "376589d5-b0c4-4bf4-80e7-131ecee8de60",
+ "client_id": "376589d5-b0c4-4bf4-80e7-131ecee8de60",
+ "prefix": "ccta/audio/hero-line-t2-376589d5",
+ "job": {
+  "id": "hero-line-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: gritted teeth, defiant, refusing to fall. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 아직 안 쓰러져! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2185166395,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "아직 안 쓰러져!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:55",
+ "sha256": "7bfe10f3a6bbca3d33e2c045982e26ad9c21af5460531331f50a1b33826d5ebf",
+ "done": "2026-12-02T21:22:14"
+}

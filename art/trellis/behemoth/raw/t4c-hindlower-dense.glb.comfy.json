@@ -1,0 +1,9 @@
+{
+  "prompt_id": "06d87bce-a2b0-4a77-9c0c-6eca4ef1b542",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-hindlower-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "189917209cc26018a1d435a57c5fa1c848f401c475ab9bed9b6372574039e6e5"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "92e824ae-a882-4208-9135-88562bfb720c",
+  "output": "art\\trellis\\stalker\\raw\\t4b-hand-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "a7c3775ab08fab5333e465cf498f9adc6930e96734ec44872156f6cb5544504c"
+}

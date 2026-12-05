@@ -1,0 +1,19 @@
+{
+ "id": "a1-chatjip-b-ref-t1",
+ "prompt_id": "e18100fd-a207-4b12-8068-10c5ea77e8a4",
+ "client_id": "e18100fd-a207-4b12-8068-10c5ea77e8a4",
+ "prefix": "ccta/audio/a1-chatjip-b-ref-t1-e18100fd",
+ "job": {
+  "id": "a1-chatjip-b-ref-t1",
+  "candidate": "B",
+  "text": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "frames": 141,
+  "seed": 3452144289,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell. Natural Korean dramatic voice acting. Speak only the new script. Delivery: calm and steady, evenly articulate both sentences in five to seven seconds, with a natural pause at the full stop, no exclamation or added words; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:32",
+ "sha256": "8831d76de633292911f01114bca4b5cc1a3c90314035d64df283295439e31ef1",
+ "done": "2026-12-05T19:38:17",
+ "execution_seconds": 101.569
+}

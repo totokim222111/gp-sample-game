@@ -1,0 +1,9 @@
+{
+  "prompt_id": "de97ce92-b635-401d-b889-5f2f8d628768",
+  "output": "art\\trellis\\mace\\raw\\t5b-head-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "bfdfc14af94790459e8f9452c3d8daebcba1d7fe97a193294beafa4400d39765"
+}

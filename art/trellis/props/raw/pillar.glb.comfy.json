@@ -1,0 +1,9 @@
+{
+  "prompt_id": "6d92ae17-f1c7-4145-a830-3a3b1e030a84",
+  "output": "art\\trellis\\props\\raw\\pillar.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "2c159f62332ac824bdb121be4a03b17e3af7c57a90a1446d6e4ad4b1db663d8c"
+}

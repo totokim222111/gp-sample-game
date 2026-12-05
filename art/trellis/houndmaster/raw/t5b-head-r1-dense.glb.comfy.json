@@ -1,0 +1,9 @@
+{
+  "prompt_id": "d77315f5-1bd7-43fc-8c1b-518a94834852",
+  "output": "art\\trellis\\houndmaster\\raw\\t5b-head-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "9bbaf67798c94ab0b92fd1fe85c7a5cf34fe0430d311359fbdc8da5a4c5fc910"
+}

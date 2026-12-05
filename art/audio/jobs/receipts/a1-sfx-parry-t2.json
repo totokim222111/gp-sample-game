@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-parry-t2",
+ "prompt_id": "daeacadd-fa3f-4b74-8135-bb33daac5c2d",
+ "client_id": "daeacadd-fa3f-4b74-8135-bb33daac5c2d",
+ "prefix": "ccta/audio/a1-sfx-parry-t2-daeacadd",
+ "job": {
+  "id": "a1-sfx-parry-t2",
+  "name": "parry",
+  "segments": 5,
+  "frames": 209,
+  "seed": 2843373873,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword parrying a spear, bright ringing metal clash, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:39",
+ "sha256": "32be6809a2230b7119781b5bc182841bff03aca45f51cff87e19ee61f622971f",
+ "done": "2026-12-05T19:48:26",
+ "execution_seconds": 10.901
+}

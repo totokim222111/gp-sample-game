@@ -1,0 +1,21 @@
+{
+ "id": "a2-chatjip-i-ref-t1",
+ "prompt_id": "15085f6a-906b-48ef-8f64-5e4ba1228c52",
+ "client_id": "15085f6a-906b-48ef-8f64-5e4ba1228c52",
+ "prefix": "ccta/audio/a2-chatjip-i-ref-t1-15085f6a",
+ "job": {
+  "id": "a2-chatjip-i-ref-t1",
+  "candidate": "I",
+  "take": 1,
+  "text": "좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐 둬!",
+  "frames": 124,
+  "seed": 1064983306,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 14-year-old-sounding heroine voiced by a Korean anime and game voice actress, very high, lively and lovely, small but fierce shouts. Natural Korean dramatic voice acting. Speak only the new script. Delivery: bright, high and energetic, smiling confidence. Keep the whole line lifted in a clear high register, including the last word. Leave a quiet beat at both ends. Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐 둬! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:34",
+ "sha256": "a05fdc453d499e406589ec5792d7d78b59033df3fcd09a7bebd526b110191cc6",
+ "done": "2026-12-05T20:26:12",
+ "execution_seconds": 10.765
+}

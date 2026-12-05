@@ -1,0 +1,1736 @@
+{
+ "B2": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-b2-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-b2-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-b2-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-b2-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-b2-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-b2-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ },
+ "C2": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-c2-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-c2-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-c2-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-c2-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-c2-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-c2-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ },
+ "F": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-f-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-f-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-f-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-f-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-f-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-f-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ },
+ "G": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-g-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-g-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-g-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-g-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-g-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-g-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ },
+ "H": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-h-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-h-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-h-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-h-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-h-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-h-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ },
+ "I": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-i-light-missing-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light-missing-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light-missing-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light-missing-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-i-light2-missing-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light2-missing-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light2-missing-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-light2-missing-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-i-heavy-missing-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-heavy-missing-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-heavy-missing-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-i-hurt-missing-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-hurt-missing-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-hurt-missing-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-hurt-missing-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-hurt-missing-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 0,
+   "items": [
+    {
+     "id": "a2-chatjip-i-lines-missing-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    },
+    {
+     "id": "a2-chatjip-i-lines-missing-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "flags": [
+      "no eligible reference"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": null
+  }
+ }
+}

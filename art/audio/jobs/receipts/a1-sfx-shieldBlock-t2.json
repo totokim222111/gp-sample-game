@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-shieldBlock-t2",
+ "prompt_id": "fc2dfb63-7401-4896-adee-54647a883a9e",
+ "client_id": "fc2dfb63-7401-4896-adee-54647a883a9e",
+ "prefix": "ccta/audio/a1-sfx-shieldBlock-t2-fc2dfb63",
+ "job": {
+  "id": "a1-sfx-shieldBlock-t2",
+  "name": "shieldBlock",
+  "segments": 5,
+  "frames": 192,
+  "seed": 1032163115,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon striking a large iron shield, heavy metallic clang, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:39",
+ "sha256": "0000b3f51cd6d2c4da530ef40a1c676d17ad627c863b5cdd621da2c1c58a1e1a",
+ "done": "2026-12-05T19:47:49",
+ "execution_seconds": 10.536
+}

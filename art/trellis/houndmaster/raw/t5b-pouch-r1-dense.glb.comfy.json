@@ -1,0 +1,9 @@
+{
+  "prompt_id": "eb4b63e3-0629-4d22-b2e9-13d89cacbe28",
+  "output": "art\\trellis\\houndmaster\\raw\\t5b-pouch-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "9c79b913ac2de275dee9242390cf8fab38eb5ba9a6e165fe440ced602ede70b7"
+}

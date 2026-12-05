@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Chatjip turnaround</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;color:#edf3f4;background:#121b20;font:17px system-ui,sans-serif}
+  h1{margin:0 24px 2px;font-size:28px;font-weight:650}
+  header{padding-top:18px;height:120px}
+  .columns{display:grid;grid-template-columns:repeat(8,1fr);margin:14px 8px 0}
+  .columns span{text-align:center;grid-column:span 4}
+  .angles{display:flex;justify-content:space-around;color:#9fb6be;font-size:15px;margin:9px 8px}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<header><h1>Chatjip · outfit turnaround</h1>
+<div class="columns"><span id="source">Source</span><span id="game">Game asset</span></div>
+<div class="angles"><span>Front</span><span>Side</span><span>Back</span><span>¾</span><span>Front</span><span>Side</span><span>Back</span><span>¾</span></div></header>
+<script type="module">
+import * as T from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+const width=window.innerWidth,height=window.innerHeight-120
+renderer.setSize(width,height)
+renderer.setPixelRatio(1)
+renderer.setScissorTest(true)
+renderer.outputColorSpace=T.SRGBColorSpace
+renderer.toneMapping=T.NeutralToneMapping
+document.body.append(renderer.domElement)
+const ktx=new KTX2Loader().setTranscoderPath('/assets/').detectSupport(renderer).setWorkerLimit(2)
+const hidden=new Set(await fetch('/__h2_hidden.json').then(r=>r.json()))
+const files=['/__h2_original.glb','/assets/hero.glb']
+const gltf=await Promise.all(files.map(path=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx).loadAsync(path)))
+const pmrem=new T.PMREMGenerator(renderer)
+const studio=new RoomEnvironment()
+const {texture}=pmrem.fromScene(studio,.04)
+studio.dispose()
+const tile=width/8
+const center=new T.Vector3(0,.85,0)
+for(const [i,model] of gltf.entries()){
+  const root=model.scene
+  const scene=new T.Scene()
+  scene.background=new T.Color(0x26353c)
+  scene.environment=texture
+  scene.environmentIntensity=.9
+  scene.add(root)
+  const sun=new T.DirectionalLight(0xffedda,2.2)
+  sun.position.set(-3,4,4)
+  scene.add(sun,new T.HemisphereLight(0xfffaf5,0x7e9daf,.45))
+  root.traverse(o=>{
+    if(hidden.has(o.name)||o.name.includes('outline')||o.name==='Flask'||o.name==='spear') o.visible=false
+    if(o.isMesh) o.frustumCulled=false
+  })
+  const json=model.parser.json
+  const triangles=json.meshes.flatMap(m=>m.primitives).reduce((n,p)=>n+json.accessors[p.indices??p.attributes.POSITION].count/3,0)
+  const bytes=json.images.reduce((n,image)=>n+json.bufferViews[image.bufferView].byteLength,0)
+  const label=document.querySelector(i===0?'#source':'#game')
+  label.textContent=`${i===0?'Source':'Game asset'}   ·   ${triangles.toLocaleString('en-US')} tris   ·   ${(bytes/1e6).toFixed(2)} MB textures`
+  for(const [j,a] of [0,Math.PI/2,Math.PI,Math.PI/4].entries()){
+    const aspect=(tile-4)/height
+    const camera=new T.OrthographicCamera(-.975*aspect,.975*aspect,.975,-.975,.1,20)
+    camera.position.set(Math.sin(a)*4,center.y,Math.cos(a)*4)
+    camera.lookAt(center)
+    const x=Math.floor((4*i+j)*tile)+2
+    renderer.setViewport(x,0,Math.floor(tile)-4,height)
+    renderer.setScissor(x,0,Math.floor(tile)-4,height)
+    renderer.render(scene,camera)
+  }
+}
+ktx.dispose()
+window.turnaroundReady=true
+</script>
+</body>
+</html>

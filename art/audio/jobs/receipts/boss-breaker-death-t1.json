@@ -1,0 +1,21 @@
+{
+ "id": "boss-breaker-death-t1",
+ "prompt_id": "16bd99bf-5567-4b5f-8f3b-c96d94453c11",
+ "client_id": "16bd99bf-5567-4b5f-8f3b-c96d94453c11",
+ "prefix": "ccta/audio/boss-breaker-death-t1-16bd99bf",
+ "job": {
+  "id": "boss-breaker-death-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one long deep dying groan, a giant collapsing. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크어어어어... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1952232236,
+  "ref": "refs/breaker.wav",
+  "cue": "boss-breaker-death",
+  "speaker": "breaker",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-breaker-b0a4a3f2612f.wav",
+ "submitted": "2026-12-02T21:09:59",
+ "sha256": "210b1617dee5764cfd023f79ce3c4b9e08728bb8cb61cba25bb0ede301b99952",
+ "done": "2026-12-02T21:43:17"
+}

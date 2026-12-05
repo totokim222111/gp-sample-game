@@ -1,0 +1,9 @@
+{
+  "prompt_id": "1a6d7d27-cdae-4672-aaa9-c3c43881160b",
+  "output": "art\\trellis\\hero\\raw\\t1b-shin-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "303e09619421e82473f51320d1f54724dbf7930c11b003bc9258427dfd515de3"
+}

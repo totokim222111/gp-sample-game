@@ -1,0 +1,134 @@
+{
+  "old_triangles": 1752,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 0,
+    "projected_texels": 180736,
+    "unresolved_texels": 0
+  },
+  "stages": {
+    "pillar-cracked": {
+      "triangles": 1874,
+      "components": 46,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 452,
+        "pillar-core": 9,
+        "iron": 552
+      }
+    },
+    "pillar-damaged": {
+      "triangles": 1856,
+      "components": 49,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 443,
+        "pillar-core": 9,
+        "iron": 550
+      }
+    },
+    "pillar-stump": {
+      "triangles": 164,
+      "components": 3,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 115,
+        "pillar-core": 2
+      }
+    },
+    "shard-pillar-0": {
+      "triangles": 644,
+      "components": 15,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 107,
+        "pillar-core": 4,
+        "iron": 199
+      }
+    },
+    "shard-pillar-1": {
+      "triangles": 462,
+      "components": 15,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 104,
+        "pillar-core": 4,
+        "iron": 138
+      }
+    },
+    "shard-pillar-2": {
+      "triangles": 834,
+      "components": 24,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 134,
+        "pillar-core": 5,
+        "iron": 295
+      }
+    },
+    "shard-pillar-3": {
+      "triangles": 420,
+      "components": 10,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 129,
+        "pillar-core": 3,
+        "iron": 116
+      }
+    },
+    "carry-pillar-0": {
+      "triangles": 644,
+      "components": 15,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 107,
+        "pillar-core": 4,
+        "iron": 199
+      }
+    },
+    "carry-pillar-1": {
+      "triangles": 834,
+      "components": 24,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-pillar-course-pbr": 134,
+        "pillar-core": 5,
+        "iron": 295
+      }
+    }
+  },
+  "new_triangles": 1680,
+  "baseline_bounds": [
+    [
+      -1.0750000476837158,
+      -1.0750000476837158,
+      0.0
+    ],
+    [
+      1.0750000476837158,
+      1.0750000476837158,
+      5.239999771118164
+    ]
+  ],
+  "bounds": [
+    [
+      -1.0750000476837158,
+      -1.0750000476837158,
+      0.0
+    ],
+    [
+      1.0750000476837158,
+      1.0750001668930054,
+      5.239999771118164
+    ]
+  ]
+}

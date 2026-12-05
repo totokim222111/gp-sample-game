@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-loot-t2",
+ "prompt_id": "49bd3430-3b5b-4a62-9668-b6fd29de47ab",
+ "client_id": "49bd3430-3b5b-4a62-9668-b6fd29de47ab",
+ "prefix": "ccta/audio/a2-sfx-loot-t2-49bd3430",
+ "job": {
+  "id": "a2-sfx-loot-t2",
+  "name": "loot",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 2027326154,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an item pickup, short bright jingle of coins and metal. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:37",
+ "sha256": "ae9bd64049ee04f9d5390cf85335bdf7af61f4ff21a36a8704340cf6d4cbb679",
+ "done": "2026-12-05T20:40:01",
+ "execution_seconds": 16.295
+}

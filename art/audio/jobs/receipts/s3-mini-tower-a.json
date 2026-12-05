@@ -1,0 +1,31 @@
+{
+ "id": "s3-mini-tower-a",
+ "prompt_id": "c092365b-022a-4bf8-899a-90f2466d6e95",
+ "client_id": "c092365b-022a-4bf8-899a-90f2466d6e95",
+ "prefix": "ccta/audio/s3-mini-tower-a-c092365b",
+ "job": {
+  "id": "s3-mini-tower-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a loud clipped military command; then one short controlled grunt of pain; then one strained dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 대열 맞춰 전진!  크윽!  크흐윽... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 2892254389,
+  "ref": "refs/tower.wav",
+  "cue": null,
+  "multi": [
+   "mini-tower-entrance",
+   "mini-tower-hurt",
+   "mini-tower-death"
+  ],
+  "texts": [
+   "대열 맞춰 전진!",
+   null,
+   null
+  ],
+  "speaker": "tower",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-tower-1ebfbd8caea5.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "8dd6973bf2ca8d61a284d81c81bba968624b89d3a5f166478abcf8e572c6e915",
+ "done": "2026-12-02T22:23:09"
+}

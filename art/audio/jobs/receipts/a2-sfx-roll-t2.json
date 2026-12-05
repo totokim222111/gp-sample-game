@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-roll-t2",
+ "prompt_id": "f6be14cd-72a3-4cf3-9c69-1e376b094403",
+ "client_id": "f6be14cd-72a3-4cf3-9c69-1e376b094403",
+ "prefix": "ccta/audio/a2-sfx-roll-t2-f6be14cd",
+ "job": {
+  "id": "a2-sfx-roll-t2",
+  "name": "roll",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2619537677,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a quick combat dodge roll, cloth and light armor rustle with a soft body thud. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "57718fb61d15372968171d5027a6df728437ed58c42d0a685cee83a8bb4db764",
+ "done": "2026-12-05T20:29:31",
+ "execution_seconds": 13.918
+}

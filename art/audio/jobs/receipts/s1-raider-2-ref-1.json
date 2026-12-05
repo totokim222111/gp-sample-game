@@ -1,0 +1,17 @@
+{
+ "id": "s1-raider-2-ref-1",
+ "prompt_id": "0551f875-d54a-4fe6-8041-d02723134523",
+ "client_id": "0551f875-d54a-4fe6-8041-d02723134523",
+ "prefix": "ccta/audio/s1-raider-2-ref-1-0551f875",
+ "job": {
+  "id": "s1-raider-2-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Speak only the new script. Delivery: excited, greedy and shrill, laughing at the start. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 히히, 저기 있다! 먼저 잡는 놈이 저 창을 갖는 거다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 893389013,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "d9cf84d108f890943ab927c4454b0cdab11b89158c97ac615cd9db445c70439b",
+ "done": "2026-12-02T20:58:21"
+}

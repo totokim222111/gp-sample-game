@@ -1,0 +1,9 @@
+{
+  "prompt_id": "de14afe3-6879-4d29-82a6-3e9a5ad0c6a3",
+  "output": "art\\trellis\\armored\\raw\\t5a-tasset-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f33130577334da285a28ab14e4aea6d453aadf9c150de5c4aa0d8e671776897f"
+}

@@ -1,0 +1,2075 @@
+{
+  "version": 1,
+  "generated": "2026-12-02",
+  "engine": "MiniMax H3 (local ComfyUI), provisional voices pending owner approval",
+  "cues": {
+    "boss-behemoth-charge": {
+      "category": "boss",
+      "files": [
+        "voice/boss-behemoth-charge-1.mp3",
+        "voice/boss-behemoth-charge-2.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        4.385,
+        4.655
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.14,
+        -5.59
+      ],
+      "text": [
+        null,
+        null
+      ]
+    },
+    "boss-behemoth-death": {
+      "category": "boss",
+      "files": [
+        "voice/boss-behemoth-death.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        5.135
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -4.02
+      ],
+      "text": [
+        null
+      ]
+    },
+    "boss-behemoth-hurt": {
+      "category": "boss",
+      "files": [
+        "voice/boss-behemoth-hurt-1.mp3",
+        "voice/boss-behemoth-hurt-2.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.43,
+        1.52
+      ],
+      "lufs": [
+        -18.4,
+        -18.5
+      ],
+      "truePeak": [
+        -4.56,
+        -4.87
+      ],
+      "text": [
+        null,
+        null
+      ]
+    },
+    "boss-behemoth-roar": {
+      "category": "boss",
+      "files": [
+        "voice/boss-behemoth-roar-1.mp3",
+        "voice/boss-behemoth-roar-2.mp3",
+        "voice/boss-behemoth-roar-3.mp3"
+      ],
+      "gain": 1.0,
+      "duration": [
+        4.01,
+        3.94,
+        3.79
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.42,
+        -5.32,
+        -5.72
+      ],
+      "text": [
+        null,
+        null,
+        null
+      ]
+    },
+    "boss-breaker-attack": {
+      "category": "boss",
+      "files": [
+        "voice/boss-breaker-attack-1.mp3",
+        "voice/boss-breaker-attack-2.mp3",
+        "voice/boss-breaker-attack-3.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.35,
+        2.03,
+        1.595
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.73,
+        -4.38,
+        -6.03
+      ],
+      "text": [
+        null,
+        null,
+        null
+      ]
+    },
+    "boss-breaker-death": {
+      "category": "boss",
+      "files": [
+        "voice/boss-breaker-death.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.75
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -6.7
+      ],
+      "text": [
+        null
+      ]
+    },
+    "boss-breaker-entrance": {
+      "category": "boss",
+      "files": [
+        "voice/boss-breaker-entrance.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.77
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -4.18
+      ],
+      "text": [
+        "모조리 부숴 주마."
+      ]
+    },
+    "boss-breaker-phase": {
+      "category": "boss",
+      "files": [
+        "voice/boss-breaker-phase.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.86
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -6.16
+      ],
+      "text": [
+        null
+      ]
+    },
+    "boss-breaker-stagger": {
+      "category": "boss",
+      "files": [
+        "voice/boss-breaker-stagger.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        0.71
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -2.65
+      ],
+      "text": [
+        null
+      ]
+    },
+    "boss-stalker-attack": {
+      "category": "boss",
+      "files": [
+        "voice/boss-stalker-attack-1.mp3",
+        "voice/boss-stalker-attack-2.mp3",
+        "voice/boss-stalker-attack-3.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        0.97,
+        0.49,
+        0.42
+      ],
+      "lufs": [
+        -18.5,
+        -18.4,
+        -18.3
+      ],
+      "truePeak": [
+        -2.16,
+        -2.31,
+        -2.46
+      ],
+      "text": [
+        null,
+        null,
+        null
+      ]
+    },
+    "boss-stalker-death": {
+      "category": "boss",
+      "files": [
+        "voice/boss-stalker-death.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.0
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -1.64
+      ],
+      "text": [
+        "이걸로 됐다."
+      ]
+    },
+    "boss-stalker-entrance": {
+      "category": "boss",
+      "files": [
+        "voice/boss-stalker-entrance.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        0.95
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -3.9
+      ],
+      "text": [
+        "늦었군."
+      ]
+    },
+    "boss-stalker-phase": {
+      "category": "boss",
+      "files": [
+        "voice/boss-stalker-phase.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        1.71
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -2.11
+      ],
+      "text": [
+        null
+      ]
+    },
+    "boss-stalker-stagger": {
+      "category": "boss",
+      "files": [
+        "voice/boss-stalker-stagger.mp3"
+      ],
+      "gain": 0.95,
+      "duration": [
+        0.34
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -3.67
+      ],
+      "text": [
+        null
+      ]
+    },
+    "hero-awaken": {
+      "category": "hero",
+      "files": [
+        "voice/hero-awaken-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        0.885
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -4.23
+      ],
+      "text": [
+        "타올라라!"
+      ],
+      "source": [
+        "a3-chatjip-c2-skill-t2-3"
+      ]
+    },
+    "hero-blood": {
+      "category": "hero",
+      "files": [
+        "voice/hero-blood-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        1.305
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -5.7
+      ],
+      "text": [
+        "피가 끓어오른다!"
+      ],
+      "source": [
+        "a3-chatjip-b2-skill-t2-4"
+      ]
+    },
+    "hero-death": {
+      "category": "hero",
+      "files": [
+        "voice/hero-death-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        2.205
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -4.19
+      ],
+      "text": [
+        "으윽… 여기까지…"
+      ],
+      "source": [
+        "a3-chatjip-b2-hurt-t2-5"
+      ]
+    },
+    "hero-down": {
+      "category": "hero",
+      "files": [
+        "voice/hero-down-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        1.355
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -8.67
+      ],
+      "text": [
+        "꺄아악!"
+      ],
+      "source": [
+        "a1-chatjip-b-hurt-t2-4"
+      ]
+    },
+    "hero-fury": {
+      "category": "hero",
+      "files": [
+        "voice/hero-fury-1.mp3"
+      ],
+      "gain": 1.0,
+      "duration": [
+        0.645
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -2.04
+      ],
+      "text": [
+        "끝이다!"
+      ],
+      "source": [
+        "a1-chatjip-c-heavy-t1-2"
+      ]
+    },
+    "hero-hurt": {
+      "category": "hero",
+      "files": [
+        "voice/hero-hurt-1.mp3",
+        "voice/hero-hurt-2.mp3",
+        "voice/hero-hurt-3.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        0.325,
+        1.175,
+        0.535
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.5
+      ],
+      "truePeak": [
+        -5.85,
+        -7.41,
+        -6.62
+      ],
+      "text": [
+        "큿!",
+        "아악!",
+        "윽!"
+      ],
+      "source": [
+        "a1-chatjip-c-hurt-t2-2",
+        "a1-chatjip-b-hurt-t1-3",
+        "a3-chatjip-b2-hurt-t1-1"
+      ]
+    },
+    "hero-light": {
+      "category": "hero",
+      "files": [
+        "voice/hero-light-1.mp3",
+        "voice/hero-light-2.mp3",
+        "voice/hero-light-3.mp3",
+        "voice/hero-light-4.mp3",
+        "voice/hero-light-5.mp3",
+        "voice/hero-light-6.mp3"
+      ],
+      "gain": 0.75,
+      "duration": [
+        0.525,
+        0.515,
+        0.484,
+        0.254,
+        0.585,
+        0.505
+      ],
+      "lufs": [
+        -18.5,
+        -18.4,
+        -18.4,
+        -18.4,
+        -18.5,
+        -18.4
+      ],
+      "truePeak": [
+        -2.35,
+        -4.32,
+        -2.26,
+        -5.47,
+        -6.02,
+        -8.19
+      ],
+      "text": [
+        "핫!",
+        "얍!",
+        "하앗!",
+        "에잇!",
+        "세잇!",
+        "하압!"
+      ],
+      "source": [
+        "a3-chatjip-c3-light-t1-1",
+        "a3-chatjip-b2-light-t1-2",
+        "a1-chatjip-b-light-t1-3",
+        "a1-chatjip-b-light-t2-4",
+        "a3-chatjip-b3-light2-t1-2",
+        "a3-chatjip-c3-light2-t1-3"
+      ]
+    },
+    "hero-line": {
+      "category": "hero",
+      "files": [
+        "voice/hero-line-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        1.135
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -3.43
+      ],
+      "text": [
+        "창끝에 맡겨!"
+      ],
+      "source": [
+        "a1-chatjip-c-lines-t1-1"
+      ]
+    },
+    "hero-pant": {
+      "category": "hero",
+      "files": [
+        "voice/hero-pant-1.mp3"
+      ],
+      "gain": 0.6,
+      "duration": [
+        3.665
+      ],
+      "lufs": [
+        -18.7
+      ],
+      "truePeak": [
+        -2.13
+      ],
+      "text": [
+        "하아… 하아…"
+      ],
+      "source": [
+        "a3-chatjip-c3-skill-t1-5"
+      ]
+    },
+    "hero-roll": {
+      "category": "hero",
+      "files": [
+        "voice/hero-roll-1.mp3",
+        "voice/hero-roll-2.mp3"
+      ],
+      "gain": 0.6,
+      "duration": [
+        0.525,
+        0.515
+      ],
+      "lufs": [
+        -18.5,
+        -18.4
+      ],
+      "truePeak": [
+        -2.35,
+        -4.32
+      ],
+      "text": [
+        "핫!",
+        "얍!"
+      ],
+      "source": [
+        "a3-chatjip-c3-light-t1-1",
+        "a3-chatjip-b2-light-t1-2"
+      ]
+    },
+    "hero-smash": {
+      "category": "hero",
+      "files": [
+        "voice/hero-smash-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        0.715
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -7.51
+      ],
+      "text": [
+        "하아앗!"
+      ],
+      "source": [
+        "a1-chatjip-c-heavy-t1-1"
+      ]
+    },
+    "hero-victory": {
+      "category": "hero",
+      "files": [
+        "voice/hero-victory-1.mp3"
+      ],
+      "gain": 0.9,
+      "duration": [
+        0.695
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -2.44
+      ],
+      "text": [
+        "해냈다!"
+      ],
+      "source": [
+        "a1-chatjip-c-lines-t1-2"
+      ]
+    },
+    "hero-whirl": {
+      "category": "hero",
+      "files": [
+        "voice/hero-whirl-1.mp3"
+      ],
+      "gain": 0.7,
+      "duration": [
+        0.895
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -9.52
+      ],
+      "text": [
+        "에에잇!"
+      ],
+      "source": [
+        "a1-chatjip-c-heavy-t1-3"
+      ]
+    },
+    "mini-armored-attack": {
+      "category": "mini",
+      "files": [
+        "voice/mini-armored-attack-1.mp3",
+        "voice/mini-armored-attack-2.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.685,
+        2.5
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.84,
+        -5.97
+      ],
+      "text": [
+        null,
+        null
+      ],
+      "suspect": [
+        false,
+        true
+      ]
+    },
+    "mini-armored-death": {
+      "category": "mini",
+      "files": [
+        "voice/mini-armored-death.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.3
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -5.51
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-armored-entrance": {
+      "category": "mini",
+      "files": [
+        "voice/mini-armored-entrance.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.86
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -2.12
+      ],
+      "text": [
+        "지나갈 수 없다."
+      ]
+    },
+    "mini-armored-hurt": {
+      "category": "mini",
+      "files": [
+        "voice/mini-armored-hurt.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.81
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -3.59
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-gunner-attack": {
+      "category": "mini",
+      "files": [
+        "voice/mini-gunner-attack-1.mp3",
+        "voice/mini-gunner-attack-2.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.05,
+        0.72
+      ],
+      "lufs": [
+        -18.5,
+        -18.3
+      ],
+      "truePeak": [
+        -6.69,
+        -8.19
+      ],
+      "text": [
+        null,
+        null
+      ]
+    },
+    "mini-gunner-death": {
+      "category": "mini",
+      "files": [
+        "voice/mini-gunner-death.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.68
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -6.04
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-gunner-entrance": {
+      "category": "mini",
+      "files": [
+        "voice/mini-gunner-entrance.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        2.3
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -4.79
+      ],
+      "text": [
+        "포 장전 완료!"
+      ]
+    },
+    "mini-gunner-fire": {
+      "category": "mini",
+      "files": [
+        "voice/mini-gunner-fire.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.13
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -5.69
+      ],
+      "text": [
+        "발사!"
+      ]
+    },
+    "mini-gunner-hurt": {
+      "category": "mini",
+      "files": [
+        "voice/mini-gunner-hurt.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.65
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -8.11
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-houndmaster-attack": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-attack-1.mp3",
+        "voice/mini-houndmaster-attack-2.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.47,
+        0.48
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -3.35,
+        -2.1
+      ],
+      "text": [
+        null,
+        null
+      ]
+    },
+    "mini-houndmaster-command": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-command.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.58
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -7.04
+      ],
+      "text": [
+        "물어!"
+      ],
+      "suspect": [
+        true
+      ]
+    },
+    "mini-houndmaster-death": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-death.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.78
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -6.15
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-houndmaster-entrance": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-entrance.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.89
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -5.81
+      ],
+      "text": [
+        "냄새를 맡았다, 얘들아."
+      ]
+    },
+    "mini-houndmaster-hurt": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-hurt.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.79
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -9.99
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-houndmaster-whistle": {
+      "category": "mini",
+      "files": [
+        "voice/mini-houndmaster-whistle.mp3"
+      ],
+      "gain": 0.7,
+      "duration": [
+        0.69
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -14.89
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-mace-attack": {
+      "category": "mini",
+      "files": [
+        "voice/mini-mace-attack-1.mp3",
+        "voice/mini-mace-attack-2.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.11,
+        1.08
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.48,
+        -7.12
+      ],
+      "text": [
+        null,
+        null
+      ]
+    },
+    "mini-mace-death": {
+      "category": "mini",
+      "files": [
+        "voice/mini-mace-death.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.7
+      ],
+      "lufs": [
+        -18.8
+      ],
+      "truePeak": [
+        -1.61
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-mace-entrance": {
+      "category": "mini",
+      "files": [
+        "voice/mini-mace-entrance.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        1.13
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -6.62
+      ],
+      "text": [
+        "으깨 주마!"
+      ]
+    },
+    "mini-mace-hurt": {
+      "category": "mini",
+      "files": [
+        "voice/mini-mace-hurt.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.56
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -6.94
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-tower-attack": {
+      "category": "mini",
+      "files": [
+        "voice/mini-tower-attack-1.mp3",
+        "voice/mini-tower-attack-2.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.73,
+        0.72
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.16,
+        -5.88
+      ],
+      "text": [
+        null,
+        null
+      ],
+      "suspect": [
+        false,
+        true
+      ]
+    },
+    "mini-tower-death": {
+      "category": "mini",
+      "files": [
+        "voice/mini-tower-death.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.67
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -2.91
+      ],
+      "text": [
+        null
+      ]
+    },
+    "mini-tower-entrance": {
+      "category": "mini",
+      "files": [
+        "voice/mini-tower-entrance.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        2.39
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -4.22
+      ],
+      "text": [
+        "대열 맞춰 전진!"
+      ]
+    },
+    "mini-tower-hurt": {
+      "category": "mini",
+      "files": [
+        "voice/mini-tower-hurt.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        0.54
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -4.18
+      ],
+      "text": [
+        null
+      ]
+    },
+    "raider-attack": {
+      "category": "raider",
+      "files": [
+        "voice/raider-attack-1.mp3",
+        "voice/raider-attack-2.mp3",
+        "voice/raider-attack-3.mp3",
+        "voice/raider-attack-4.mp3",
+        "voice/raider-attack-5.mp3",
+        "voice/raider-attack-6.mp3"
+      ],
+      "gain": 0.55,
+      "duration": [
+        0.49,
+        0.64,
+        0.84,
+        0.96,
+        0.28,
+        0.79
+      ],
+      "lufs": [
+        -18.5,
+        -18.4,
+        -18.4,
+        -18.4,
+        -18.7,
+        -18.4
+      ],
+      "truePeak": [
+        -4.82,
+        -7.4,
+        -8.83,
+        -3.58,
+        -1.63,
+        -7.86
+      ],
+      "text": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "raider-charge": {
+      "category": "raider",
+      "files": [
+        "voice/raider-charge-1.mp3",
+        "voice/raider-charge-2.mp3",
+        "voice/raider-charge-3.mp3",
+        "voice/raider-charge-4.mp3"
+      ],
+      "gain": 0.55,
+      "duration": [
+        1.51,
+        1.29,
+        2.05,
+        1.91
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4,
+        -18.8
+      ],
+      "truePeak": [
+        -9.84,
+        -8.24,
+        -6.62,
+        -1.79
+      ],
+      "text": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "suspect": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "raider-death": {
+      "category": "raider",
+      "files": [
+        "voice/raider-death-1.mp3",
+        "voice/raider-death-2.mp3",
+        "voice/raider-death-3.mp3",
+        "voice/raider-death-4.mp3",
+        "voice/raider-death-5.mp3",
+        "voice/raider-death-6.mp3",
+        "voice/raider-death-7.mp3",
+        "voice/raider-death-8.mp3"
+      ],
+      "gain": 0.5,
+      "duration": [
+        1.1,
+        0.51,
+        0.47,
+        0.96,
+        1.05,
+        0.59,
+        1.25,
+        0.44
+      ],
+      "lufs": [
+        -18.4,
+        -18.5,
+        -18.4,
+        -18.4,
+        -18.5,
+        -18.5,
+        -18.5,
+        -18.4
+      ],
+      "truePeak": [
+        -4.69,
+        -7.25,
+        -6.14,
+        -2.81,
+        -3.69,
+        -5.15,
+        -5.97,
+        -3.34
+      ],
+      "text": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "raider-hurt": {
+      "category": "raider",
+      "files": [
+        "voice/raider-hurt-1.mp3",
+        "voice/raider-hurt-2.mp3",
+        "voice/raider-hurt-3.mp3",
+        "voice/raider-hurt-4.mp3",
+        "voice/raider-hurt-5.mp3",
+        "voice/raider-hurt-6.mp3"
+      ],
+      "gain": 0.55,
+      "duration": [
+        0.59,
+        0.58,
+        0.87,
+        0.5,
+        0.75,
+        0.73
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.5,
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -7.48,
+        -7.16,
+        -6.09,
+        -3.77,
+        -3.08,
+        -5.78
+      ],
+      "text": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "raider-taunt": {
+      "category": "raider",
+      "files": [
+        "voice/raider-taunt-1.mp3",
+        "voice/raider-taunt-2.mp3",
+        "voice/raider-taunt-3.mp3",
+        "voice/raider-taunt-4.mp3"
+      ],
+      "gain": 0.55,
+      "duration": [
+        2.1,
+        1.17,
+        1.01,
+        1.33
+      ],
+      "lufs": [
+        -18.4,
+        -18.5,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -4.44,
+        -6.18,
+        -3.99,
+        -4.92
+      ],
+      "text": [
+        "저 창잡이 잡아!",
+        "저기다 저기!",
+        "밀어붙여!",
+        "천천히 조여라!"
+      ]
+    },
+    "raider-warcry": {
+      "category": "raider",
+      "files": [
+        "voice/raider-warcry-1.mp3",
+        "voice/raider-warcry-2.mp3",
+        "voice/raider-warcry-3.mp3"
+      ],
+      "gain": 0.6,
+      "duration": [
+        4.835,
+        5.175,
+        4.495
+      ],
+      "lufs": [
+        -18.5,
+        -18.5,
+        -18.4
+      ],
+      "truePeak": [
+        -9.25,
+        -5.53,
+        -7.18
+      ],
+      "text": [
+        null,
+        null,
+        null
+      ]
+    },
+    "music-prepare": {
+      "category": "music",
+      "files": [
+        "music/music-prepare-a.mp3"
+      ],
+      "gain": 0.45,
+      "duration": [
+        61.376
+      ],
+      "lufs": [
+        -20.4
+      ],
+      "truePeak": [
+        -4.57
+      ],
+      "text": [
+        null
+      ],
+      "loopStart": 1.0,
+      "loopEnd": 60.376,
+      "loops": [
+        [
+          1.0,
+          60.376
+        ]
+      ]
+    },
+    "music-battle": {
+      "category": "music",
+      "files": [
+        "music/music-battle-a.mp3",
+        "music/music-battle-b.mp3"
+      ],
+      "gain": 0.5,
+      "duration": [
+        71.888,
+        73.712
+      ],
+      "lufs": [
+        -20.4,
+        -20.4
+      ],
+      "truePeak": [
+        -12.35,
+        -11.84
+      ],
+      "text": [
+        null,
+        null
+      ],
+      "loopStart": 1.0,
+      "loopEnd": 70.888,
+      "loops": [
+        [
+          1.0,
+          70.888
+        ],
+        [
+          1.0,
+          72.712
+        ]
+      ]
+    },
+    "music-mini": {
+      "category": "music",
+      "files": [
+        "music/music-mini-a.mp3"
+      ],
+      "gain": 0.5,
+      "duration": [
+        67.232
+      ],
+      "lufs": [
+        -20.4
+      ],
+      "truePeak": [
+        -12.41
+      ],
+      "text": [
+        null
+      ],
+      "loopStart": 1.0,
+      "loopEnd": 66.232,
+      "loops": [
+        [
+          1.0,
+          66.232
+        ]
+      ]
+    },
+    "music-boss": {
+      "category": "music",
+      "files": [
+        "music/music-boss-a.mp3",
+        "music/music-boss-b.mp3"
+      ],
+      "gain": 0.55,
+      "duration": [
+        71.008,
+        70.256
+      ],
+      "lufs": [
+        -20.4,
+        -20.4
+      ],
+      "truePeak": [
+        -12.23,
+        -10.99
+      ],
+      "text": [
+        null,
+        null
+      ],
+      "loopStart": 1.0,
+      "loopEnd": 70.008,
+      "loops": [
+        [
+          1.0,
+          70.008
+        ],
+        [
+          1.0,
+          69.256
+        ]
+      ]
+    },
+    "music-duel": {
+      "category": "music",
+      "files": [
+        "music/music-duel-a.mp3"
+      ],
+      "gain": 0.5,
+      "duration": [
+        69.392
+      ],
+      "lufs": [
+        -20.4
+      ],
+      "truePeak": [
+        -10.51
+      ],
+      "text": [
+        null
+      ],
+      "loopStart": 1.0,
+      "loopEnd": 68.392,
+      "loops": [
+        [
+          1.0,
+          68.392
+        ]
+      ]
+    },
+    "stinger-boss": {
+      "category": "stinger",
+      "files": [
+        "music/stinger-boss.mp3"
+      ],
+      "gain": 0.8,
+      "duration": [
+        6.35
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -7.13
+      ],
+      "text": [
+        null
+      ]
+    },
+    "stinger-victory": {
+      "category": "stinger",
+      "files": [
+        "music/stinger-victory.mp3"
+      ],
+      "gain": 0.75,
+      "duration": [
+        6.1
+      ],
+      "lufs": [
+        -18.4
+      ],
+      "truePeak": [
+        -8.78
+      ],
+      "text": [
+        null
+      ]
+    },
+    "stinger-defeat": {
+      "category": "stinger",
+      "files": [
+        "music/stinger-defeat.mp3"
+      ],
+      "gain": 0.7,
+      "duration": [
+        6.565
+      ],
+      "lufs": [
+        -18.5
+      ],
+      "truePeak": [
+        -4.33
+      ],
+      "text": [
+        null
+      ]
+    },
+    "sfx-swing": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/swing-1.mp3"
+      ],
+      "duration": [
+        0.35
+      ],
+      "lufs": [
+        -15.67
+      ],
+      "truePeak": [
+        -2.98
+      ]
+    },
+    "sfx-hit": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/hit-1.mp3"
+      ],
+      "duration": [
+        0.4
+      ],
+      "lufs": [
+        -16.44
+      ],
+      "truePeak": [
+        -4.42
+      ]
+    },
+    "sfx-crit": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/crit-1.mp3"
+      ],
+      "duration": [
+        0.597
+      ],
+      "lufs": [
+        -16.43
+      ],
+      "truePeak": [
+        -4.29
+      ]
+    },
+    "sfx-furyWind": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/furyWind-1.mp3"
+      ],
+      "duration": [
+        1.0
+      ],
+      "lufs": [
+        -16.4
+      ],
+      "truePeak": [
+        -2.7
+      ]
+    },
+    "sfx-roll": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/roll-1.mp3"
+      ],
+      "duration": [
+        0.437
+      ],
+      "lufs": [
+        -17.53
+      ],
+      "truePeak": [
+        -2.15
+      ]
+    },
+    "sfx-hurt": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/hurt-1.mp3"
+      ],
+      "duration": [
+        0.4
+      ],
+      "lufs": [
+        -16.53
+      ],
+      "truePeak": [
+        -2.49
+      ]
+    },
+    "sfx-break": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/break-1.mp3"
+      ],
+      "duration": [
+        0.557
+      ],
+      "lufs": [
+        -16.61
+      ],
+      "truePeak": [
+        -2.14
+      ]
+    },
+    "sfx-pulse": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/pulse-1.mp3"
+      ],
+      "duration": [
+        0.5
+      ],
+      "lufs": [
+        -16.39
+      ],
+      "truePeak": [
+        -5.21
+      ]
+    },
+    "sfx-chargeStep": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/chargeStep-1.mp3"
+      ],
+      "duration": [
+        0.4
+      ],
+      "lufs": [
+        -16.43
+      ],
+      "truePeak": [
+        -3.73
+      ]
+    },
+    "sfx-fuse": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/fuse-1.mp3"
+      ],
+      "duration": [
+        1.25
+      ],
+      "lufs": [
+        -16.4
+      ],
+      "truePeak": [
+        -1.79
+      ]
+    },
+    "sfx-explode": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/explode-1.mp3"
+      ],
+      "duration": [
+        2.0
+      ],
+      "lufs": [
+        -16.52
+      ],
+      "truePeak": [
+        -1.34
+      ]
+    },
+    "sfx-drum": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/drum-1.mp3",
+        "sfx/drum-2.mp3"
+      ],
+      "duration": [
+        0.667,
+        0.697
+      ],
+      "lufs": [
+        -16.49,
+        -16.48
+      ],
+      "truePeak": [
+        -3.03,
+        -2.9
+      ]
+    },
+    "sfx-shieldBlock": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/shieldBlock-1.mp3",
+        "sfx/shieldBlock-2.mp3"
+      ],
+      "duration": [
+        0.6,
+        0.6
+      ],
+      "lufs": [
+        -17.9,
+        -17.54
+      ],
+      "truePeak": [
+        -1.56,
+        -2.05
+      ]
+    },
+    "sfx-blades": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/blades-1.mp3",
+        "sfx/blades-2.mp3"
+      ],
+      "duration": [
+        0.477,
+        0.5
+      ],
+      "lufs": [
+        -16.32,
+        -16.31
+      ],
+      "truePeak": [
+        -4.08,
+        -4.14
+      ]
+    },
+    "sfx-bladeReady": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/bladeReady-1.mp3"
+      ],
+      "duration": [
+        0.307
+      ],
+      "lufs": [
+        -17.93
+      ],
+      "truePeak": [
+        -3.71
+      ]
+    },
+    "sfx-parry": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/parry-1.mp3",
+        "sfx/parry-2.mp3"
+      ],
+      "duration": [
+        0.8,
+        0.8
+      ],
+      "lufs": [
+        -16.85,
+        -16.39
+      ],
+      "truePeak": [
+        -2.15,
+        -2.28
+      ]
+    },
+    "sfx-beastRoar": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/beastRoar-1.mp3",
+        "sfx/beastRoar-2.mp3",
+        "sfx/beastRoar-3.mp3"
+      ],
+      "duration": [
+        1.8,
+        1.247,
+        1.767
+      ],
+      "lufs": [
+        -16.43,
+        -16.45,
+        -16.45
+      ],
+      "truePeak": [
+        -5.55,
+        -2.77,
+        -3.94
+      ]
+    },
+    "sfx-beastCrash": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/beastCrash-1.mp3"
+      ],
+      "duration": [
+        1.2
+      ],
+      "lufs": [
+        -16.44
+      ],
+      "truePeak": [
+        -2.38
+      ]
+    },
+    "sfx-shieldBreak": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/shieldBreak-1.mp3"
+      ],
+      "duration": [
+        1.0
+      ],
+      "lufs": [
+        -16.43
+      ],
+      "truePeak": [
+        -2.33
+      ]
+    },
+    "sfx-mortarBreak": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/mortarBreak-1.mp3"
+      ],
+      "duration": [
+        1.0
+      ],
+      "lufs": [
+        -16.44
+      ],
+      "truePeak": [
+        -2.82
+      ]
+    },
+    "sfx-mortarFire": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/mortarFire-1.mp3",
+        "sfx/mortarFire-2.mp3"
+      ],
+      "duration": [
+        0.8,
+        0.8
+      ],
+      "lufs": [
+        -16.45,
+        -16.52
+      ],
+      "truePeak": [
+        -2.77,
+        -2.51
+      ]
+    },
+    "sfx-houndWhistle": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/houndWhistle-1.mp3"
+      ],
+      "duration": [
+        0.317
+      ],
+      "lufs": [
+        -11.39
+      ],
+      "truePeak": [
+        -3.46
+      ]
+    },
+    "sfx-houndLeap": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/houndLeap-1.mp3",
+        "sfx/houndLeap-2.mp3"
+      ],
+      "duration": [
+        0.5,
+        0.5
+      ],
+      "lufs": [
+        -16.49,
+        -16.44
+      ],
+      "truePeak": [
+        -5.52,
+        -3.08
+      ]
+    },
+    "sfx-blood": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/blood-1.mp3"
+      ],
+      "duration": [
+        0.8
+      ],
+      "lufs": [
+        -16.44
+      ],
+      "truePeak": [
+        -5.69
+      ]
+    },
+    "sfx-insight": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/insight-1.mp3"
+      ],
+      "duration": [
+        0.7
+      ],
+      "lufs": [
+        -16.36
+      ],
+      "truePeak": [
+        -2.46
+      ]
+    },
+    "sfx-awaken": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/awaken-1.mp3"
+      ],
+      "duration": [
+        1.6
+      ],
+      "lufs": [
+        -16.45
+      ],
+      "truePeak": [
+        -4.32
+      ]
+    },
+    "sfx-loot": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/loot-1.mp3"
+      ],
+      "duration": [
+        0.427
+      ],
+      "lufs": [
+        -18.54
+      ],
+      "truePeak": [
+        -2.69
+      ]
+    },
+    "sfx-fury": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/fury-1.mp3"
+      ],
+      "duration": [
+        1.2
+      ],
+      "lufs": [
+        -16.4
+      ],
+      "truePeak": [
+        -2.47
+      ]
+    },
+    "sfx-hoof": {
+      "category": "effects",
+      "gain": 1.0,
+      "files": [
+        "sfx/hoof-1.mp3",
+        "sfx/hoof-2.mp3"
+      ],
+      "duration": [
+        0.4,
+        0.4
+      ],
+      "lufs": [
+        -16.44,
+        -16.44
+      ],
+      "truePeak": [
+        -4.75,
+        -4.23
+      ]
+    }
+  }
+}

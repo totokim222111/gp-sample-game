@@ -1,0 +1,21 @@
+{
+ "id": "boss-breaker-stagger-t1",
+ "prompt_id": "a909580d-2760-4424-9d40-1a34202c9cbc",
+ "client_id": "a909580d-2760-4424-9d40-1a34202c9cbc",
+ "prefix": "ccta/audio/boss-breaker-stagger-t1-a909580d",
+ "job": {
+  "id": "boss-breaker-stagger-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one deep heavy grunt as armour cracks, surprised. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크윽! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 3265729620,
+  "ref": "refs/breaker.wav",
+  "cue": "boss-breaker-stagger",
+  "speaker": "breaker",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-breaker-b0a4a3f2612f.wav",
+ "submitted": "2026-12-02T21:09:59",
+ "sha256": "bbae9e8ced8ac22949a47192e96763d032b5b25b8fe723d963eb8813e940776e",
+ "done": "2026-12-02T21:43:05"
+}

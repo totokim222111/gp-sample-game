@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-mortarFire-t3",
+ "prompt_id": "c262e749-fb3c-4f3a-bef4-aab5aa1f3c25",
+ "client_id": "c262e749-fb3c-4f3a-bef4-aab5aa1f3c25",
+ "prefix": "ccta/audio/a1-sfx-mortarFire-t3-c262e749",
+ "job": {
+  "id": "a1-sfx-mortarFire-t3",
+  "name": "mortarFire",
+  "segments": 4,
+  "frames": 158,
+  "seed": 1723779928,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a small siege mortar firing, deep cannon thump with a hollow pop, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. The microphone hears only one isolated 0.55-second event at each onset (0.30, 2.05, 3.80, 5.55 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:49:47",
+ "sha256": "2536535838006b60a334cf10f18204ac31c3d4edf60069bc2f85126dcf9cad43",
+ "done": "2026-12-05T19:57:59",
+ "execution_seconds": 11.549
+}

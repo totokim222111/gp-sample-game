@@ -1,0 +1,22 @@
+{
+ "id": "s4-raider-attack-2",
+ "prompt_id": "814db3ea-ae05-4bfe-b254-d19d85c0db53",
+ "client_id": "814db3ea-ae05-4bfe-b254-d19d85c0db53",
+ "prefix": "ccta/audio/s4-raider-attack-2-814db3ea",
+ "job": {
+  "id": "s4-raider-attack-2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate shrill quick attack yells, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 이얍!  캬앗!  하앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2072611578,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-attack",
+  "speaker": "raider-2",
+  "text": null,
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-2-422113f29b7b.wav",
+ "submitted": "2026-12-02T22:42:58",
+ "sha256": "b37f42f1d5cbca6404a5b670c39d847f0b4c04c16ebcf70dcea349335fbb09c0",
+ "done": "2026-12-02T22:46:24"
+}

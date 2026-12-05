@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-houndLeap-t1",
+ "prompt_id": "0fd32528-9a61-46c6-8c0b-e0b608851acc",
+ "client_id": "0fd32528-9a61-46c6-8c0b-e0b608851acc",
+ "prefix": "ccta/audio/a2-sfx-houndLeap-t1-0fd32528",
+ "job": {
+  "id": "a2-sfx-houndLeap-t1",
+  "name": "houndLeap",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 112882963,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a war hound pouncing, claws scraping stone with a quick whoosh. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "c65f603876ba6c4475884596a6ebbf6de6fddb94fc0780cc1b3cd9f1b79ec29f",
+ "done": "2026-12-05T20:38:01",
+ "execution_seconds": 10.924
+}

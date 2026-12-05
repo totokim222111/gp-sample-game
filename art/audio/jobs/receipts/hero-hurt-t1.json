@@ -1,0 +1,21 @@
+{
+ "id": "hero-hurt-t1",
+ "prompt_id": "96351ef6-a089-4f89-b7ce-612a3defb693",
+ "client_id": "96351ef6-a089-4f89-b7ce-612a3defb693",
+ "prefix": "ccta/audio/hero-hurt-t1-96351ef6",
+ "job": {
+  "id": "hero-hurt-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: four separate short pained grunts from being struck, gritted teeth, each different, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!  큭!  아윽!  읏! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 739438162,
+  "ref": "refs/hero.wav",
+  "cue": "hero-hurt",
+  "speaker": "hero",
+  "text": null,
+  "segments": 4
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:54",
+ "sha256": "450090c4c5e7a8fec0b2d7987dba344bfea75eabcc1736a403982ef2b5f8220d",
+ "done": "2026-12-02T21:18:06"
+}

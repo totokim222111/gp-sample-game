@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-bladeReady-t1",
+ "prompt_id": "156ff26f-82c9-4117-b3b5-a37da5d6aff0",
+ "client_id": "156ff26f-82c9-4117-b3b5-a37da5d6aff0",
+ "prefix": "ccta/audio/a1-sfx-bladeReady-t1-156ff26f",
+ "job": {
+  "id": "a1-sfx-bladeReady-t1",
+  "name": "bladeReady",
+  "segments": 4,
+  "frames": 158,
+  "seed": 654830600,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a sword drawn from its scabbard, rising metallic scrape, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "6803fbc8077d6c6e23f17904eb1905b9175933e2164fbf13b2be7c36761028e0",
+ "done": "2026-12-05T19:42:45",
+ "execution_seconds": 10.402
+}

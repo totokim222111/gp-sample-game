@@ -1,0 +1,21 @@
+{
+ "id": "hero-line-t1",
+ "prompt_id": "a1a9f99a-8525-4732-9e99-7bf8fa6ddb96",
+ "client_id": "a1a9f99a-8525-4732-9e99-7bf8fa6ddb96",
+ "prefix": "ccta/audio/hero-line-t1-a1a9f99a",
+ "job": {
+  "id": "hero-line-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: a sharp commanding battle shout. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 길을 열어라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1117765749,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "길을 열어라!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:55",
+ "sha256": "987d9a8ff7a360dcd6898f8c6fe8cae72cf1c6fe42ef1a2ffb083e5825dd90a4",
+ "done": "2026-12-02T21:21:55"
+}

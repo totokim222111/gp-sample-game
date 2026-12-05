@@ -1,0 +1,9 @@
+{
+  "prompt_id": "7f661e83-9158-42c7-978d-2c150d816bfd",
+  "output": "art\\trellis\\tower\\raw\\t5b-forearm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "c520648541d7ba3e019439a2cfd16d546ba5137853176c915605edc3b481c77c"
+}

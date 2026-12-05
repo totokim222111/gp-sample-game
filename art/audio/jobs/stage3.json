@@ -1,0 +1,552 @@
+[
+ {
+  "id": "s3-hero-fury-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate explosive charging battle shouts, each the biggest possible, raw and fierce, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아아아앗!  비켜어어어!  끝이다아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 4024224354,
+  "ref": "refs/hero.wav",
+  "cue": "hero-fury",
+  "speaker": "hero",
+  "text": "하아아아앗!  비켜어어어!  끝이다아아!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-fury-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate explosive all-out charging screams at maximum power, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 이야아아앗!  가아아아앗!  하아아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 562261227,
+  "ref": "refs/hero.wav",
+  "cue": "hero-fury",
+  "speaker": "hero",
+  "text": null,
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-whirl-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate long sustained battle yells, each held steadily for about two seconds while spinning a spear, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아아아아아아앗!  우아아아아아아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 1210950605,
+  "ref": "refs/hero.wav",
+  "cue": "hero-whirl",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-death-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate death sounds: first a sharp final scream, then a long weak dying groan fading out, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크아아아악!  으으으윽... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 250945290,
+  "ref": "refs/hero.wav",
+  "cue": "hero-death",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-death-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate death sounds: a choked final cry, then a last fading exhale, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 아아악!  하아아... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3305350674,
+  "ref": "refs/hero.wav",
+  "cue": "hero-death",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-awaken-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate fierce awakening shouts as dark power erupts, intense and commanding, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타올라라!  전부 태워 버린다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 1934602046,
+  "ref": "refs/hero.wav",
+  "cue": "hero-awaken",
+  "speaker": "hero",
+  "text": "타올라라!  전부 태워 버린다!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-awaken-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate low, burning, furious declarations rising in power, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타올라라!  전부 태워 버린다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 835812681,
+  "ref": "refs/hero.wav",
+  "cue": "hero-awaken",
+  "speaker": "hero",
+  "text": "타올라라!  전부 태워 버린다!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-blood-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate low feral growls through clenched teeth, dangerous and controlled, each about two seconds, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 그르르르르르...  크르르르르르... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 379628267,
+  "ref": "refs/hero.wav",
+  "cue": "hero-blood",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-victory-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate quiet lines, out of breath but firm and defiant after a hard fight, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 끝났다.  다음은 누구냐. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 919254044,
+  "ref": "refs/hero.wav",
+  "cue": "hero-victory",
+  "speaker": "hero",
+  "text": "끝났다.  다음은 누구냐.",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-victory-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate low tired victory lines, calm and cold, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 끝났다.  다음은 누구냐. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 4293351495,
+  "ref": "refs/hero.wav",
+  "cue": "hero-victory",
+  "speaker": "hero",
+  "text": "끝났다.  다음은 누구냐.",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-pant-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate bouts of exhausted heavy panting, completely out of breath, no words, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아... 하아... 하아...  허억... 허억... 후우... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 2344489950,
+  "ref": "refs/hero.wav",
+  "cue": "hero-pant",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-line-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate short battle shouts: a commanding order, a defiant refusal through gritted teeth, a loud one-word challenge, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 길을 열어라!  아직 안 쓰러져!  덤벼! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 605697078,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "길을 열어라!  아직 안 쓰러져!  덤벼!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-line-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate short battle shouts: determined, a fierce vow, then a breathless taunt, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 여기서 끝낸다!  한 놈도 못 지나간다!  더 와 봐! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 209,
+  "seed": 4023097905,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "여기서 끝낸다!  한 놈도 못 지나간다!  더 와 봐!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-hero-line-c",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate fierce battle shouts, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 길을 열어라!  여기서 끝낸다!  덤벼! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 3691638107,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "길을 열어라!  여기서 끝낸다!  덤벼!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-charge-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate loud charging yells running forward, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우와아아아!  덤벼라아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 38222714,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-1",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-charge-2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate shrill wild charging screams, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 죽여어어어!  끼야아아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 961743530,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-2",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-charge-3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep bellowing charge yells, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우오오오오!  크아아아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 684012732,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-3",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-taunt-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate loud barked orders to the other soldiers, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 저 창잡이 잡아!  한꺼번에 덤벼! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2616557318,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-1",
+  "text": "저 창잡이 잡아!  한꺼번에 덤벼!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-taunt-2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate excited shrill shouts, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포위해, 포위해!  저기다 저기! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3722698941,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-2",
+  "text": "포위해, 포위해!  저기다 저기!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-raider-taunt-3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep commanding roars, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 밀어붙여!  천천히 조여라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2661094156,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-3",
+  "text": "밀어붙여!  천천히 조여라!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-armored-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first says the line slowly, flat and booming; then one short deep muffled grunt of pain; then one long deep dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 지나갈 수 없다.  크윽!  크어어억... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3720568053,
+  "ref": "refs/armored.wav",
+  "cue": null,
+  "multi": [
+   "mini-armored-entrance",
+   "mini-armored-hurt",
+   "mini-armored-death"
+  ],
+  "texts": [
+   "지나갈 수 없다.",
+   null,
+   null
+  ],
+  "speaker": "armored",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-armored-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first says the line slowly, flat and booming; then one short deep muffled grunt of pain; then one long deep dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 지나갈 수 없다.  크윽!  크어어억... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 618101663,
+  "ref": "refs/armored.wav",
+  "cue": null,
+  "multi": [
+   "mini-armored-entrance",
+   "mini-armored-hurt",
+   "mini-armored-death"
+  ],
+  "texts": [
+   "지나갈 수 없다.",
+   null,
+   null
+  ],
+  "speaker": "armored",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-mace-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a savage gleeful threatening roar of the line; then one short angry grunt of pain; then one loud savage death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으깨 주마!  크억!  크아아아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 806570728,
+  "ref": "refs/mace.wav",
+  "cue": null,
+  "multi": [
+   "mini-mace-entrance",
+   "mini-mace-hurt",
+   "mini-mace-death"
+  ],
+  "texts": [
+   "으깨 주마!",
+   null,
+   null
+  ],
+  "speaker": "mace",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-mace-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a savage gleeful threatening roar of the line; then one short angry grunt of pain; then one loud savage death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으깨 주마!  크억!  크아아아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3849550430,
+  "ref": "refs/mace.wav",
+  "cue": null,
+  "multi": [
+   "mini-mace-entrance",
+   "mini-mace-hurt",
+   "mini-mace-death"
+  ],
+  "texts": [
+   "으깨 주마!",
+   null,
+   null
+  ],
+  "speaker": "mace",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-houndmaster-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a sneering cruel line; then one sharp loud barked command to attack dogs; then one short pained hiss; then one sharp death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 냄새를 맡았다 얘들아.  물어!  윽!  으아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 1476473278,
+  "ref": "refs/houndmaster.wav",
+  "cue": null,
+  "multi": [
+   "mini-houndmaster-entrance",
+   "mini-houndmaster-command",
+   "mini-houndmaster-hurt",
+   "mini-houndmaster-death"
+  ],
+  "texts": [
+   "냄새를 맡았다, 얘들아.",
+   "물어!",
+   null,
+   null
+  ],
+  "speaker": "houndmaster",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-houndmaster-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a sneering cruel line; then one sharp loud barked command to attack dogs; then one short pained hiss; then one sharp death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 냄새를 맡았다 얘들아.  물어!  윽!  으아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 3304309177,
+  "ref": "refs/houndmaster.wav",
+  "cue": null,
+  "multi": [
+   "mini-houndmaster-entrance",
+   "mini-houndmaster-command",
+   "mini-houndmaster-hurt",
+   "mini-houndmaster-death"
+  ],
+  "texts": [
+   "냄새를 맡았다, 얘들아.",
+   "물어!",
+   null,
+   null
+  ],
+  "speaker": "houndmaster",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-tower-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a loud clipped military command; then one short controlled grunt of pain; then one strained dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 대열 맞춰 전진!  크윽!  크흐윽... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 2892254389,
+  "ref": "refs/tower.wav",
+  "cue": null,
+  "multi": [
+   "mini-tower-entrance",
+   "mini-tower-hurt",
+   "mini-tower-death"
+  ],
+  "texts": [
+   "대열 맞춰 전진!",
+   null,
+   null
+  ],
+  "speaker": "tower",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-tower-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a loud clipped military command; then one short controlled grunt of pain; then one strained dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 대열 맞춰 전진!  크윽!  크흐윽... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 2345488019,
+  "ref": "refs/tower.wav",
+  "cue": null,
+  "multi": [
+   "mini-tower-entrance",
+   "mini-tower-hurt",
+   "mini-tower-death"
+  ],
+  "texts": [
+   "대열 맞춰 전진!",
+   null,
+   null
+  ],
+  "speaker": "tower",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-gunner-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a fast manic gleeful report; then one loud excited firing command; then one short shrill yelp of pain; then one shrill death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포 장전 완료!  발사!  으악!  끄아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 527805262,
+  "ref": "refs/gunner.wav",
+  "cue": null,
+  "multi": [
+   "mini-gunner-entrance",
+   "mini-gunner-fire",
+   "mini-gunner-hurt",
+   "mini-gunner-death"
+  ],
+  "texts": [
+   "포 장전 완료!",
+   "발사!",
+   null,
+   null
+  ],
+  "speaker": "gunner",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-mini-gunner-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a fast manic gleeful report; then one loud excited firing command; then one short shrill yelp of pain; then one shrill death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포 장전 완료!  발사!  으악!  끄아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 1778685174,
+  "ref": "refs/gunner.wav",
+  "cue": null,
+  "multi": [
+   "mini-gunner-entrance",
+   "mini-gunner-fire",
+   "mini-gunner-hurt",
+   "mini-gunner-death"
+  ],
+  "texts": [
+   "포 장전 완료!",
+   "발사!",
+   null,
+   null
+  ],
+  "speaker": "gunner",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-boss-breaker-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first the line, extremely slow, deep and crushing; then one enormous long furious roar; then one deep heavy grunt of surprise as armour cracks; then one long deep dying groan of a collapsing giant, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 모조리 부숴 주마.  크아아아아아!  크윽!  크어어어어... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 2394062680,
+  "ref": "refs/breaker.wav",
+  "cue": null,
+  "multi": [
+   "boss-breaker-entrance",
+   "boss-breaker-phase",
+   "boss-breaker-stagger",
+   "boss-breaker-death"
+  ],
+  "texts": [
+   "모조리 부숴 주마.",
+   null,
+   null,
+   null
+  ],
+  "speaker": "breaker",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-boss-breaker-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first the line, extremely slow, deep and crushing; then one enormous long furious roar; then one deep heavy grunt of surprise as armour cracks; then one long deep dying groan of a collapsing giant, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 모조리 부숴 주마.  크아아아아아!  크윽!  크어어어어... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 909550785,
+  "ref": "refs/breaker.wav",
+  "cue": null,
+  "multi": [
+   "boss-breaker-entrance",
+   "boss-breaker-phase",
+   "boss-breaker-stagger",
+   "boss-breaker-death"
+  ],
+  "texts": [
+   "모조리 부숴 주마.",
+   null,
+   null,
+   null
+  ],
+  "speaker": "breaker",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-boss-stalker-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a quiet cold murmur; then one sharp cold piercing shout; then one short clipped surprised grunt; then a quiet final whisper, fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 늦었군.  하아아앗!  큭.  이걸로 됐다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 332611028,
+  "ref": "refs/stalker.wav",
+  "cue": null,
+  "multi": [
+   "boss-stalker-entrance",
+   "boss-stalker-phase",
+   "boss-stalker-stagger",
+   "boss-stalker-death"
+  ],
+  "texts": [
+   "늦었군.",
+   null,
+   null,
+   "이걸로 됐다."
+  ],
+  "speaker": "stalker",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ {
+  "id": "s3-boss-stalker-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a quiet cold murmur; then one sharp cold piercing shout; then one short clipped surprised grunt; then a quiet final whisper, fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 늦었군.  하아아앗!  큭.  이걸로 됐다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 32873108,
+  "ref": "refs/stalker.wav",
+  "cue": null,
+  "multi": [
+   "boss-stalker-entrance",
+   "boss-stalker-phase",
+   "boss-stalker-stagger",
+   "boss-stalker-death"
+  ],
+  "texts": [
+   "늦었군.",
+   null,
+   null,
+   "이걸로 됐다."
+  ],
+  "speaker": "stalker",
+  "segments": 4,
+  "min_gap": 0.45
+ }
+]

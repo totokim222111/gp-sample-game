@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-crit-t1",
+ "prompt_id": "93c2bd31-45d0-440b-aaf2-69be6deb399d",
+ "client_id": "93c2bd31-45d0-440b-aaf2-69be6deb399d",
+ "prefix": "ccta/audio/a1-sfx-crit-t1-93c2bd31",
+ "job": {
+  "id": "a1-sfx-crit-t1",
+  "name": "crit",
+  "segments": 4,
+  "frames": 158,
+  "seed": 152186813,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a critical spear hit, sharp metallic shing over a heavy impact, bright ring, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:36",
+ "sha256": "b6a06f19d959c13b44adcd9770715f7eee57611dd5f6fafd727fc3add0de0211",
+ "done": "2026-12-05T19:40:17",
+ "execution_seconds": 10.691
+}

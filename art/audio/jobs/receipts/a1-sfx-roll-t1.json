@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-roll-t1",
+ "prompt_id": "d258e79c-d531-4235-9436-35ab7c31e052",
+ "client_id": "d258e79c-d531-4235-9436-35ab7c31e052",
+ "prefix": "ccta/audio/a1-sfx-roll-t1-d258e79c",
+ "job": {
+  "id": "a1-sfx-roll-t1",
+  "name": "roll",
+  "segments": 4,
+  "frames": 141,
+  "seed": 1437987300,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fighter rolling on stone ground, cloth rustle and a soft body thump, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.25 to 0.60 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "24ddada59f760b08340f1d9f07658acc0ff9ef4475109f447b3ade6a121802a8",
+ "done": "2026-12-05T19:40:50",
+ "execution_seconds": 11.269
+}

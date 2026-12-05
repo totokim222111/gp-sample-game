@@ -1,0 +1,21 @@
+{
+ "id": "mini-armored-attack-t1",
+ "prompt_id": "56332086-e924-4a93-a94d-1d0d1bb53f05",
+ "client_id": "56332086-e924-4a93-a94d-1d0d1bb53f05",
+ "prefix": "ccta/audio/mini-armored-attack-t1-56332086",
+ "job": {
+  "id": "mini-armored-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep heavy attack grunts from inside a helmet, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흐읍!  우웁! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2383670394,
+  "ref": "refs/armored.wav",
+  "cue": "mini-armored-attack",
+  "speaker": "armored",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-armored-79dde6934bff.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "bd1f6020dfd812a8162a076132f73a8ea3fbcb9e06c7b0e2e3742f6cf9f240b4",
+ "done": "2026-12-02T21:32:21"
+}

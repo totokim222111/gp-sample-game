@@ -1,0 +1,21 @@
+{
+ "id": "raider-warcry-t3",
+ "prompt_id": "0bff9867-8aae-40ad-92b1-0d66e1ebee24",
+ "client_id": "0bff9867-8aae-40ad-92b1-0d66e1ebee24",
+ "prefix": "ccta/audio/raider-warcry-t3-0bff9867",
+ "job": {
+  "id": "raider-warcry-t3",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, a band of about ten rough Korean male raider soldiers shout together at the same time as a wave of attackers arrives on a medieval battlefield. Many overlapping male voices. Delivery: a ragged shouted order answered by a roaring crowd. <d>[Korean] 밀어붙여라아! 우와아아! </d>\noverall_soundscape: A dry close crowd of male voices shouting together. No weapons, no footsteps, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2249995089,
+  "ref": null,
+  "cue": "raider-warcry",
+  "speaker": "crowd",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "fd5fe00333a2467d30c8421de9300045a80d05587d1ac307247770608301e932",
+ "done": "2026-12-02T21:31:24"
+}

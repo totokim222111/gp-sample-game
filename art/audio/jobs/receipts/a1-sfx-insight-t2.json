@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-insight-t2",
+ "prompt_id": "e43d8d1e-e034-4324-9620-1c6d32e7e310",
+ "client_id": "e43d8d1e-e034-4324-9620-1c6d32e7e310",
+ "prefix": "ccta/audio/a1-sfx-insight-t2-e43d8d1e",
+ "job": {
+  "id": "a1-sfx-insight-t2",
+  "name": "insight",
+  "segments": 5,
+  "frames": 192,
+  "seed": 883485480,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a crisp bright chime of sudden focus, clean high bell ping, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.70 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:40",
+ "sha256": "5fbe27eb8be57aacb1cc467a915c2ac670a112e4162a8b7324af475403fa6421",
+ "done": "2026-12-05T19:50:28",
+ "execution_seconds": 11.347
+}

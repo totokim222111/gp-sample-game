@@ -1,0 +1,21 @@
+{
+ "id": "mini-armored-hurt-t1",
+ "prompt_id": "6d1113e4-4a01-4fd1-ba74-d536250584dd",
+ "client_id": "6d1113e4-4a01-4fd1-ba74-d536250584dd",
+ "prefix": "ccta/audio/mini-armored-hurt-t1-6d1113e4",
+ "job": {
+  "id": "mini-armored-hurt-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one short deep muffled grunt of pain. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크윽! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1398030338,
+  "ref": "refs/armored.wav",
+  "cue": "mini-armored-hurt",
+  "speaker": "armored",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-armored-79dde6934bff.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "831ae92476a7b4f0a50be9873dc1773f6b5f69732e9eb8b464074c1f9a4170f2",
+ "done": "2026-12-02T21:33:23"
+}

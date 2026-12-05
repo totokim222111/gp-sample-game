@@ -1,0 +1,116 @@
+{
+  "old_triangles": 106,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 0,
+    "projected_texels": 144168,
+    "unresolved_texels": 0
+  },
+  "pieces": {
+    "shard-rock-0": {
+      "triangles": 70,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 27,
+        "pillar-core": 4
+      }
+    },
+    "shard-rock-1": {
+      "triangles": 64,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 23,
+        "pillar-core": 6
+      }
+    },
+    "shard-rock-2": {
+      "triangles": 68,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 27,
+        "pillar-core": 4
+      }
+    },
+    "shard-rock-3": {
+      "triangles": 74,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 26,
+        "pillar-core": 6
+      }
+    },
+    "shard-rock-4": {
+      "triangles": 60,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 21,
+        "pillar-core": 4
+      }
+    },
+    "shard-rock-5": {
+      "triangles": 74,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 24,
+        "pillar-core": 6
+      }
+    },
+    "shard-rock-6": {
+      "triangles": 70,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 29,
+        "pillar-core": 4
+      }
+    },
+    "shard-rock-7": {
+      "triangles": 58,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-rock-pbr": 17,
+        "pillar-core": 6
+      }
+    }
+  },
+  "new_triangles": 106,
+  "baseline_bounds": [
+    [
+      -0.5400000214576721,
+      -0.5,
+      0.0
+    ],
+    [
+      0.5400000214576721,
+      0.5,
+      0.9300000071525574
+    ]
+  ],
+  "bounds": [
+    [
+      -0.5400000214576721,
+      -0.5,
+      0.0
+    ],
+    [
+      0.5400000214576721,
+      0.4999999701976776,
+      0.9300000071525574
+    ]
+  ]
+}

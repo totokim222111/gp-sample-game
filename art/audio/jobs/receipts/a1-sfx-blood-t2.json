@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-blood-t2",
+ "prompt_id": "96e8cab9-f5da-4aac-a357-2263c29523ee",
+ "client_id": "96e8cab9-f5da-4aac-a357-2263c29523ee",
+ "prefix": "ccta/audio/a1-sfx-blood-t2-96e8cab9",
+ "job": {
+  "id": "a1-sfx-blood-t2",
+  "name": "blood",
+  "segments": 5,
+  "frames": 209,
+  "seed": 2805631757,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a deep heartbeat thump with a rush of blood, visceral low pulse, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:40",
+ "sha256": "7a0e7630e09dcb3679b86c8da9d65e52542a46a7c8c533fd9bc72996bdaccd3b",
+ "done": "2026-12-05T19:50:16",
+ "execution_seconds": 10.882
+}

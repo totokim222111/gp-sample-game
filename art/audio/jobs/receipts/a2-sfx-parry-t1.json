@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-parry-t1",
+ "prompt_id": "c2eb25fc-bba9-44d4-864b-32a0f4f8d97f",
+ "client_id": "c2eb25fc-bba9-44d4-864b-32a0f4f8d97f",
+ "prefix": "ccta/audio/a2-sfx-parry-t1-c2eb25fc",
+ "job": {
+  "id": "a2-sfx-parry-t1",
+  "name": "parry",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 2941770924,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a perfect parry, bright ringing metal clash with a sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "719f8266882d37313f489995ad7a151ad9bc430448921f1ab6df97bcf1448354",
+ "done": "2026-12-05T20:34:39",
+ "execution_seconds": 10.658
+}

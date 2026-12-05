@@ -1,0 +1,12 @@
+a2-chatjip-b2-ref-t1 {'candidate': 'B2', 'take': 1, 'duration': 5.0, 'heard': '����, ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 517.4, 'voiced': 0.607, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-c2-ref-t1 {'candidate': 'C2', 'take': 1, 'duration': 5.0, 'heard': '����! ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 499.8, 'voiced': 0.642, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-f-ref-t1 {'candidate': 'F', 'take': 1, 'duration': 5.0, 'heard': '����, ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 378.8, 'voiced': 0.594, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-g-ref-t1 {'candidate': 'G', 'take': 1, 'duration': 5.0, 'heard': '����, ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 463.6, 'voiced': 0.591, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-h-ref-t1 {'candidate': 'H', 'take': 1, 'duration': 5.0, 'heard': '����, ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 372.3, 'voiced': 0.534, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-i-ref-t1 {'candidate': 'I', 'take': 1, 'duration': 5.0, 'heard': '����! ���õ� ������ ����! �� â���� �� ����!', 'f0Hz': 440.2, 'voiced': 0.565, 'flags': ['script mismatch or additional words'], 'out': None}
+submitted a2-chatjip-b2-ref-t2 4ccfea78-55bb-4b01-898f-97a3057767a6
+submitted a2-chatjip-c2-ref-t2 deec5f22-5f31-4164-8100-3a132b6acfc0
+submitted a2-chatjip-f-ref-t2 2ff0c01c-7c35-4919-85e2-a1c523041880
+submitted a2-chatjip-g-ref-t2 57fca568-feba-4e4d-876b-66ac736dc852
+submitted a2-chatjip-h-ref-t2 2a5abb33-3474-41d6-b97c-443e1b718839
+submitted a2-chatjip-i-ref-t2 c80c69b9-a134-40c6-91d6-dcfa7f79e267

@@ -1,0 +1,21 @@
+{
+ "id": "boss-behemoth-roar-t1",
+ "prompt_id": "54605c54-2952-4843-8452-6bbae78dd6c5",
+ "client_id": "54605c54-2952-4843-8452-6bbae78dd6c5",
+ "prefix": "ccta/audio/boss-behemoth-roar-t1-54605c54",
+ "job": {
+  "id": "boss-behemoth-roar-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, a single enormous horned war beast, a six-meter armored bull-like monster with a huge chest, so its voice is extremely deep, heavy and cavernous, lets out one long, deep, terrifying roar that shakes the air, then falls silent. No humans, no speech, no words.\noverall_soundscape: One dry close-miked enormous animal vocalisation, very low and powerful. Silence underneath, no other animals, no footsteps, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 3900265358,
+  "ref": null,
+  "cue": "boss-behemoth-roar",
+  "speaker": "beast",
+  "text": null,
+  "segments": 3
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:00",
+ "sha256": "51be1d16d3165a7dd6ecaf5a184d9ed6a51a743caa2ca274e6619f962d660061",
+ "done": "2026-12-02T21:44:30"
+}

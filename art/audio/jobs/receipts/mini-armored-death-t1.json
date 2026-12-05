@@ -1,0 +1,21 @@
+{
+ "id": "mini-armored-death-t1",
+ "prompt_id": "502eb6a3-74e8-4bed-b159-52e543dcec8e",
+ "client_id": "502eb6a3-74e8-4bed-b159-52e543dcec8e",
+ "prefix": "ccta/audio/mini-armored-death-t1-502eb6a3",
+ "job": {
+  "id": "mini-armored-death-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one deep muffled dying groan, heavy collapse. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크어어억... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 450770897,
+  "ref": "refs/armored.wav",
+  "cue": "mini-armored-death",
+  "speaker": "armored",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-armored-79dde6934bff.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "156ff0f78706887b01dec5996c4bc0ba513fb5cd328ead45f343a21a4621130b",
+ "done": "2026-12-02T21:34:06"
+}

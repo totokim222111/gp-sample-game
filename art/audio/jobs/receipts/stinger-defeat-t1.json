@@ -1,0 +1,18 @@
+{
+ "id": "stinger-defeat-t1",
+ "prompt_id": "d7693509-3afd-4f9c-beb8-cacfb2cf7f80",
+ "client_id": "d7693509-3afd-4f9c-beb8-cacfb2cf7f80",
+ "prefix": "ccta/audio/stinger-defeat-t1-d7693509",
+ "job": {
+  "id": "stinger-defeat-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short sorrowful defeat sting: a low descending cello phrase over a soft deep drum, fading out. About four seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 42763764,
+  "ref": null,
+  "cue": "stinger-defeat"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "97e5b7cc965cebf4b4bc9234868fa6f8463d0f708860140658d99e3762feb970",
+ "done": "2026-12-02T22:00:16"
+}

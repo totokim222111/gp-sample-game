@@ -1,0 +1,9 @@
+{
+  "prompt_id": "74053b52-cb10-426c-845d-788938ae7da4",
+  "output": "art\\trellis\\terrain\\raw\\battlement.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "ad8d2ccec9152876ed433753eb93f78deea1427bcad2a817178ee3451fb7bfc9"
+}

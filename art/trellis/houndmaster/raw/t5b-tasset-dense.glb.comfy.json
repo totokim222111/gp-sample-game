@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a6fc7dce-c701-4367-88ed-57e05ebb9154",
+  "output": "art\\trellis\\houndmaster\\raw\\t5b-tasset-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "9dc4562bb44f4bb381844c5125a8686871274036e6e47e051897bf625d8c890c"
+}

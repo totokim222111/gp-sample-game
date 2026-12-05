@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-drum-t2",
+ "prompt_id": "8018c7e1-91a4-4820-a77c-ab1cf6f5ee1d",
+ "client_id": "8018c7e1-91a4-4820-a77c-ab1cf6f5ee1d",
+ "prefix": "ccta/audio/a2-sfx-drum-t2-8018c7e1",
+ "job": {
+  "id": "a2-sfx-drum-t2",
+  "name": "drum",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 3472846014,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a single war drum hit, deep boomy skin drum. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "5c51d37fb8f423bde3686b336223f6c8601c606c1ee41dfe21a6c4a853628fe7",
+ "done": "2026-12-05T20:33:12",
+ "execution_seconds": 14.113
+}

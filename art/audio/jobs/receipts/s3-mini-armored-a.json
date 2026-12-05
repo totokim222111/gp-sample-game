@@ -1,0 +1,31 @@
+{
+ "id": "s3-mini-armored-a",
+ "prompt_id": "c6183278-2a27-4a36-83f2-e31d8b4e01e4",
+ "client_id": "c6183278-2a27-4a36-83f2-e31d8b4e01e4",
+ "prefix": "ccta/audio/s3-mini-armored-a-c6183278",
+ "job": {
+  "id": "s3-mini-armored-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first says the line slowly, flat and booming; then one short deep muffled grunt of pain; then one long deep dying groan, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 지나갈 수 없다.  크윽!  크어어억... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3720568053,
+  "ref": "refs/armored.wav",
+  "cue": null,
+  "multi": [
+   "mini-armored-entrance",
+   "mini-armored-hurt",
+   "mini-armored-death"
+  ],
+  "texts": [
+   "지나갈 수 없다.",
+   null,
+   null
+  ],
+  "speaker": "armored",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-armored-79dde6934bff.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "351aa854e4740b49bab3fd46b138c5100c9e6017e1d041bed3ca7d018180f78c",
+ "done": "2026-12-02T22:22:02"
+}

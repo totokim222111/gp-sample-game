@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-fuse-t3",
+ "prompt_id": "02f13b90-bea9-4453-a422-f495ea2a9cab",
+ "client_id": "02f13b90-bea9-4453-a422-f495ea2a9cab",
+ "prefix": "ccta/audio/a1-sfx-fuse-t3-02f13b90",
+ "job": {
+  "id": "a1-sfx-fuse-t3",
+  "name": "fuse",
+  "segments": 4,
+  "frames": 226,
+  "seed": 1954808078,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a burning fuse hissing and sputtering, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.90 to 1.60 seconds, including its natural decay. The microphone hears only one isolated 1.25-second event at each onset (0.30, 2.75, 5.20, 7.65 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:49:47",
+ "sha256": "2d6c62e4b254f9d84580fbcbc5db918a651fdc6c95f7dd1edd6aded121eb5378",
+ "done": "2026-12-05T19:56:10",
+ "execution_seconds": 11.945
+}

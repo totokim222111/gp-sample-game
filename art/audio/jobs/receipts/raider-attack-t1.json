@@ -1,0 +1,21 @@
+{
+ "id": "raider-attack-t1",
+ "prompt_id": "d696a7eb-164e-47e0-90f0-84a7c28ba867",
+ "client_id": "d696a7eb-164e-47e0-90f0-84a7c28ba867",
+ "prefix": "ccta/audio/raider-attack-t1-d696a7eb",
+ "job": {
+  "id": "raider-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate rough attack grunts swinging an axe, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흐압!  으랴! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 3749235263,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-attack",
+  "speaker": "raider-1",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-1-9c6715027417.wav",
+ "submitted": "2026-12-02T21:09:55",
+ "sha256": "0fdfe0f6d4f4b4a9329fa44ff806deaf729298f3603c2409bb677ff143868c46",
+ "done": "2026-12-02T21:23:43"
+}

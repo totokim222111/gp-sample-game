@@ -1,0 +1,17 @@
+{
+ "id": "s1-raider-3-ref-1",
+ "prompt_id": "3830f220-ff34-4915-b07b-494f116cab5c",
+ "client_id": "3830f220-ff34-4915-b07b-494f116cab5c",
+ "prefix": "ccta/audio/s1-raider-3-ref-1-3830f220",
+ "job": {
+  "id": "s1-raider-3-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Speak only the new script. Delivery: slow, low and menacing, almost growled. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 서두르지 마라. 지쳐 쓰러질 때까지 둘러싸고 기다린다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 1839964059,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "2d5eb82f428ac86ff7386d63a059f637e425b635bd90955e5bbb617d35ce4dae",
+ "done": "2026-12-02T20:58:39"
+}

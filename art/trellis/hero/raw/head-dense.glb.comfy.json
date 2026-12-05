@@ -1,0 +1,9 @@
+{
+  "prompt_id": "9f8b3842-b4b9-4c4b-8426-6d770b50b5b0",
+  "output": "art\\trellis\\hero\\raw\\head-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f04006686725b76a2607921dcd276b8d6b13ac86a25c02f9df68f972c1a79efc"
+}

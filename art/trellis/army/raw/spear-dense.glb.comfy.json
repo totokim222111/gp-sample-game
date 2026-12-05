@@ -1,0 +1,9 @@
+{
+  "prompt_id": "b08a3e98-38d8-499d-a2f4-537d94032c9f",
+  "output": "art\\trellis\\army\\raw\\spear-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "dccdcabff16cfcff29b577a30c861213d25373d4d02a44e00bd35f8e9305c97d"
+}

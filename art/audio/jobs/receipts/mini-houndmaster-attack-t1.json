@@ -1,0 +1,21 @@
+{
+ "id": "mini-houndmaster-attack-t1",
+ "prompt_id": "e04fbefd-d6d7-4101-9353-89b8f307387e",
+ "client_id": "e04fbefd-d6d7-4101-9353-89b8f307387e",
+ "prefix": "ccta/audio/mini-houndmaster-attack-t1-e04fbefd",
+ "job": {
+  "id": "mini-houndmaster-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate sharp whip-crack exertions, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흣!  챠앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2395510415,
+  "ref": "refs/houndmaster.wav",
+  "cue": "mini-houndmaster-attack",
+  "speaker": "houndmaster",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-houndmaster-7fa911dbf2a6.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "bbc1c4384e9764f3dea442a28500de8c1724a44cdda0fdcc06c5b17950d55e16",
+ "done": "2026-12-02T21:36:30"
+}

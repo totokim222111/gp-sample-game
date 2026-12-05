@@ -1,0 +1,9 @@
+{
+  "prompt_id": "2dec3242-7a16-4678-b009-e56d295a451b",
+  "output": "art\\trellis\\props\\raw\\cart.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "41bcb4f702fa7f322bf56adca58568613640ccec91be53142339d432501c4240"
+}

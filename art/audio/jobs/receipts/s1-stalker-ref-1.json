@@ -1,0 +1,17 @@
+{
+ "id": "s1-stalker-ref-1",
+ "prompt_id": "44d1668f-0114-4483-9e60-5ebc840eaf78",
+ "client_id": "44d1668f-0114-4483-9e60-5ebc840eaf78",
+ "prefix": "ccta/audio/s1-stalker-ref-1-44d1668f",
+ "job": {
+  "id": "s1-stalker-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking. Natural Korean dramatic voice acting. Speak only the new script. Delivery: quiet, cold and unhurried, almost a murmur, no emotion. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 늦었군. 소리 내지 마라. 금방 끝난다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1454908540,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "5dd6dfa3bef8fa04546630e18e0cd57956bcf191bd96ca22b95af91436b68a12",
+ "done": "2026-12-02T21:00:06"
+}

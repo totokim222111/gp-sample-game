@@ -1,0 +1,31 @@
+{
+ "id": "s3-mini-mace-b",
+ "prompt_id": "32ab4a99-8406-4956-bf3e-4bfabcfbfc58",
+ "client_id": "32ab4a99-8406-4956-bf3e-4bfabcfbfc58",
+ "prefix": "ccta/audio/s3-mini-mace-b-32ab4a99",
+ "job": {
+  "id": "s3-mini-mace-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a savage gleeful threatening roar of the line; then one short angry grunt of pain; then one loud savage death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으깨 주마!  크억!  크아아아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3849550430,
+  "ref": "refs/mace.wav",
+  "cue": null,
+  "multi": [
+   "mini-mace-entrance",
+   "mini-mace-hurt",
+   "mini-mace-death"
+  ],
+  "texts": [
+   "으깨 주마!",
+   null,
+   null
+  ],
+  "speaker": "mace",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-mace-9b51a0c4f1e8.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "4befd7d17a8066e937da341a4438711f91f578d3b737e3a1b593153cb7002c65",
+ "done": "2026-12-02T22:22:33"
+}

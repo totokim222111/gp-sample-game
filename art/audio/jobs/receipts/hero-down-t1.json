@@ -1,0 +1,21 @@
+{
+ "id": "hero-down-t1",
+ "prompt_id": "826e31c4-05c1-4f21-b457-d1f56c080d4c",
+ "client_id": "826e31c4-05c1-4f21-b457-d1f56c080d4c",
+ "prefix": "ccta/audio/hero-down-t1-826e31c4",
+ "job": {
+  "id": "hero-down-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate pained cries of being knocked to the ground, heavy impact, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크아악!  으아윽! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 391244447,
+  "ref": "refs/hero.wav",
+  "cue": "hero-down",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:54",
+ "sha256": "f37c10b0f4e95ed308e8aca2b3db3c5f2bf52fff04f7518b237df5268c60cf22",
+ "done": "2026-12-02T21:18:26"
+}

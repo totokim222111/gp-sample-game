@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-blades-t5",
+ "prompt_id": "4768e2b0-d109-4ba2-a74c-fd736004c08a",
+ "client_id": "4768e2b0-d109-4ba2-a74c-fd736004c08a",
+ "prefix": "ccta/audio/a1-sfx-blades-t5-4768e2b0",
+ "job": {
+  "id": "a1-sfx-blades-t5",
+  "name": "blades",
+  "segments": 4,
+  "frames": 141,
+  "seed": 844282643,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: twin swords slashing quickly, two fast metallic swishes, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. The microphone hears only one isolated 0.35-second event at each onset (0.30, 1.85, 3.40, 4.95 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Render four hard-cut identical studio setups. The prop starts at rest on each slate, makes one brief attack with a very short dry release, and is stopped immediately. Physical sound only. No cinematic score, sustained bed, room reverb, or overlapping tails. Both short swishes fit inside one cue. No sword clash or ringing metal after the swishes. The screen is black for the entire clip. This is an edited audio-only foley test with literal gaps of silence between separate one-shot recordings, and no score or soundtrack. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:03:40",
+ "sha256": "2d781262847e120c8d40d8d04a6408da399b80d446634f8d779d21b7b3fb51c5",
+ "done": "2026-12-05T20:04:35",
+ "execution_seconds": 12.412
+}

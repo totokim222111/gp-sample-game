@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-hoof-t1",
+ "prompt_id": "af92f0f2-a3c2-4475-9132-7ffa5dc37066",
+ "client_id": "af92f0f2-a3c2-4475-9132-7ffa5dc37066",
+ "prefix": "ccta/audio/a1-sfx-hoof-t1-af92f0f2",
+ "job": {
+  "id": "a1-sfx-hoof-t1",
+  "name": "hoof",
+  "segments": 4,
+  "frames": 141,
+  "seed": 3371815346,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy beast hoof stomp on stone, deep thud, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "05a2af485e878bbeb8b0eb2f19a45e2f0a5bf4ae7bcb5e4550ceac3ec554cc99",
+ "done": "2026-12-05T19:43:04",
+ "execution_seconds": 9.235
+}

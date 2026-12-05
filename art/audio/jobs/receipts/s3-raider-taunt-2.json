@@ -1,0 +1,22 @@
+{
+ "id": "s3-raider-taunt-2",
+ "prompt_id": "dbee0f80-9736-4a66-a9cc-2d7ecc1b0fa8",
+ "client_id": "dbee0f80-9736-4a66-a9cc-2d7ecc1b0fa8",
+ "prefix": "ccta/audio/s3-raider-taunt-2-dbee0f80",
+ "job": {
+  "id": "s3-raider-taunt-2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate excited shrill shouts, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포위해, 포위해!  저기다 저기! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3722698941,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-2",
+  "text": "포위해, 포위해!  저기다 저기!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-2-422113f29b7b.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "ccb0a08a3236c655258e1750deb5d5caad492e136dc5d38e03b8b1764b55f8bf",
+ "done": "2026-12-02T22:15:52"
+}

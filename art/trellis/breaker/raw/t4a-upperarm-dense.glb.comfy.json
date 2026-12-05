@@ -1,0 +1,9 @@
+{
+  "prompt_id": "7e1eaedb-81a4-43f6-9a87-a39a68474bfb",
+  "output": "art\\trellis\\breaker\\raw\\t4a-upperarm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "fa611a910e99c0b03a52af6c6bdb4d2ce62aca8e21b72a1eabc45eea29aace42"
+}

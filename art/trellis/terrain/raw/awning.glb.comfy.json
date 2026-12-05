@@ -1,0 +1,9 @@
+{
+  "prompt_id": "90fff691-814b-4c11-8977-ee5184fc7aa3",
+  "output": "art\\trellis\\terrain\\raw\\awning.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f08a534d71f9d3e24c9d14689dc50f651f2ccfe4fe848844d21a5712f9b46a26"
+}

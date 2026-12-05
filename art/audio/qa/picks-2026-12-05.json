@@ -1,0 +1,26 @@
+{
+  "note": "사용자가 pick.html에서 고른 것(2026-12-05). 음성은 B와 C 톤만 쓴다.",
+  "voice": {
+    "hero-light": ["a1-chatjip-b-light-t1-1", "a1-chatjip-c-light-t2-2", "a1-chatjip-b-light-t1-3", "a1-chatjip-b-light-t2-4"],
+    "hero-smash": ["a1-chatjip-c-heavy-t1-1"],
+    "hero-fury": ["a1-chatjip-c-heavy-t1-2"],
+    "hero-whirl": ["a1-chatjip-c-heavy-t1-3"],
+    "hero-hurt": ["a1-chatjip-c-hurt-t2-2", "a1-chatjip-b-hurt-t1-3"],
+    "hero-down": ["a1-chatjip-b-hurt-t2-4"],
+    "hero-line": ["a1-chatjip-c-lines-t1-1"],
+    "hero-victory": ["a1-chatjip-c-lines-t1-2"]
+  },
+  "sfx": {
+    "swing": ["a1-sfx-swing-t3-1"], "hit": ["a1-sfx-hit-t3-1"], "crit": ["a1-sfx-crit-t4-1"],
+    "furyWind": ["a1-sfx-furyWind-t2-10"], "fury": "redo", "roll": ["a1-sfx-roll-t1-1"], "hurt": ["a1-sfx-hurt-t2-3"],
+    "break": ["a1-sfx-break-t1-4"], "pulse": ["a1-sfx-pulse-t2-1"], "chargeStep": ["a1-sfx-chargeStep-t2-2"],
+    "fuse": ["a1-sfx-fuse-t3-1"], "explode": ["a1-sfx-explode-t4-4"], "drum": ["a1-sfx-drum-t2-4", "a1-sfx-drum-t2-1"],
+    "shieldBlock": ["a1-sfx-shieldBlock-t2-3", "a1-sfx-shieldBlock-t2-7"], "blades": ["a1-sfx-blades-t2-3"],
+    "bladeReady": ["a1-sfx-bladeReady-t1-6"], "parry": ["a1-sfx-parry-t3-6", "a1-sfx-parry-t3-3"], "hoof": "synth",
+    "beastRoar": ["a1-sfx-beastRoar-t3-1", "a1-sfx-beastRoar-t2-1"], "beastCrash": ["a1-sfx-beastCrash-t1-1"],
+    "shieldBreak": ["a1-sfx-shieldBreak-t1-4"], "mortarBreak": ["a1-sfx-mortarBreak-t3-6"],
+    "mortarFire": ["a1-sfx-mortarFire-t4-3", "a1-sfx-mortarFire-t4-2"], "houndWhistle": ["a1-sfx-houndWhistle-t1-9"],
+    "houndLeap": ["a1-sfx-houndLeap-t3-3"], "blood": ["a1-sfx-blood-t1-3"], "insight": ["a1-sfx-insight-t1-1"],
+    "awaken": ["a1-sfx-awaken-t3-1"], "loot": ["a1-sfx-loot-t2-1"]
+  }
+}

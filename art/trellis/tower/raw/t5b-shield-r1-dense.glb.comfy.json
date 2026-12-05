@@ -1,0 +1,9 @@
+{
+  "prompt_id": "132dfa5b-ea44-4ba4-b859-72a1ecf24c1d",
+  "output": "art\\trellis\\tower\\raw\\t5b-shield-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "2e574172c8ce50d486e603327ccc7c8a8fd0c9a74db3bde0441f9e185582bfda"
+}

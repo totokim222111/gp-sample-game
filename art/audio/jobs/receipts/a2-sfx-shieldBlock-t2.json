@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-shieldBlock-t2",
+ "prompt_id": "399ca17c-9487-496b-a256-086e73045ace",
+ "client_id": "399ca17c-9487-496b-a256-086e73045ace",
+ "prefix": "ccta/audio/a2-sfx-shieldBlock-t2-399ca17c",
+ "job": {
+  "id": "a2-sfx-shieldBlock-t2",
+  "name": "shieldBlock",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2646521533,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a weapon blocked by a big iron shield, heavy metallic clang with ring. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "6113cc29a94b5b78c135fd37f5c40309194d294b9527a4cd4ef6317a7f2316b4",
+ "done": "2026-12-05T20:33:37",
+ "execution_seconds": 12.121
+}

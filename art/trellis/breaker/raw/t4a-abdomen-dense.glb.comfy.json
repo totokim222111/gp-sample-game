@@ -1,0 +1,9 @@
+{
+  "prompt_id": "6e00d024-6e72-4766-b704-81c25bc6630d",
+  "output": "art\\trellis\\breaker\\raw\\t4a-abdomen-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "ce1712b8b711b73846116f3d22dc82689e5816845c13c7c18b8dda3cbe9e0815"
+}

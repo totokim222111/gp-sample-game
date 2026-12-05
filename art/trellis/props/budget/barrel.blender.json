@@ -1,0 +1,135 @@
+{
+  "baseline": {
+    "baseline_triangles": 1356,
+    "bounds_m": [
+      [
+        -0.44999998807907104,
+        -0.44999998807907104,
+        0.0
+      ],
+      [
+        0.44999998807907104,
+        0.44999998807907104,
+        1.0499999523162842
+      ]
+    ]
+  },
+  "budget": {
+    "triangles": 1356,
+    "components": 1,
+    "boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "material_faces": {},
+    "normal_source_triangles": 379532,
+    "texture_size": 1024,
+    "projection_missed_texels": 70,
+    "projection_unresolved_texels": 0,
+    "reversed_normal_texels": 883,
+    "projected_texels": 763843,
+    "bake_seconds": 18.31
+  },
+  "process_seconds": 31.17,
+  "fracture": {
+    "pieces": [
+      {
+        "name": "shard-barrel-0",
+        "triangles": 484,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 216,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-1",
+        "triangles": 496,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 238,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-2",
+        "triangles": 490,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 226,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-3",
+        "triangles": 532,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 239,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-4",
+        "triangles": 504,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 221,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-5",
+        "triangles": 490,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 227,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-6",
+        "triangles": 480,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 217,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      },
+      {
+        "name": "shard-barrel-7",
+        "triangles": 516,
+        "components": 1,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "material_faces": {
+          "barrel baked PBR": 224,
+          "Inside oak": 37,
+          "Exposed oak fibers": 2
+        }
+      }
+    ],
+    "closed_pieces": 8,
+    "cut_material": "Exposed oak fibers",
+    "inside_material": "Inside oak"
+  }
+}

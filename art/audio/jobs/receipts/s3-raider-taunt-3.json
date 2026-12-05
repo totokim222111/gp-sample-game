@@ -1,0 +1,22 @@
+{
+ "id": "s3-raider-taunt-3",
+ "prompt_id": "d695b3f8-8be5-4dfe-b583-33aecfe81557",
+ "client_id": "d695b3f8-8be5-4dfe-b583-33aecfe81557",
+ "prefix": "ccta/audio/s3-raider-taunt-3-d695b3f8",
+ "job": {
+  "id": "s3-raider-taunt-3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep commanding roars, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 밀어붙여!  천천히 조여라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2661094156,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-3",
+  "text": "밀어붙여!  천천히 조여라!",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-3-e6df7a158f3e.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "d847be88acc467c37fe9867f602baa709383fdd80cb550d820d02eed11e67c3b",
+ "done": "2026-12-02T22:16:29"
+}

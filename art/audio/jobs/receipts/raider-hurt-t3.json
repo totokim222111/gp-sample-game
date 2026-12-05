@@ -1,0 +1,21 @@
+{
+ "id": "raider-hurt-t3",
+ "prompt_id": "73f0b797-1d77-4511-83f5-29a8f6bed3c8",
+ "client_id": "73f0b797-1d77-4511-83f5-29a8f6bed3c8",
+ "prefix": "ccta/audio/raider-hurt-t3-73f0b797",
+ "job": {
+  "id": "raider-hurt-t3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep pained grunts, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 끄윽!  우억! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 117011605,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-hurt",
+  "speaker": "raider-3",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-3-e6df7a158f3e.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "8c3ef3005eda0655c5a125b5b7a185f5a74b0dc7928950ed9ba8f8ce40e8d177",
+ "done": "2026-12-02T21:25:12"
+}

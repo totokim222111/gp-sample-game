@@ -1,0 +1,33 @@
+{
+ "id": "s3-boss-breaker-a",
+ "prompt_id": "d1309ece-a787-4852-b57b-11afeabafb33",
+ "client_id": "d1309ece-a787-4852-b57b-11afeabafb33",
+ "prefix": "ccta/audio/s3-boss-breaker-a-d1309ece",
+ "job": {
+  "id": "s3-boss-breaker-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a gigantic Korean male brute warlord, an enormous gate-smashing giant, extremely deep slow rumbling bass, heavy chest resonance, each word dragged out and crushing, growling breath. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first the line, extremely slow, deep and crushing; then one enormous long furious roar; then one deep heavy grunt of surprise as armour cracks; then one long deep dying groan of a collapsing giant, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 모조리 부숴 주마.  크아아아아아!  크윽!  크어어어어... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 2394062680,
+  "ref": "refs/breaker.wav",
+  "cue": null,
+  "multi": [
+   "boss-breaker-entrance",
+   "boss-breaker-phase",
+   "boss-breaker-stagger",
+   "boss-breaker-death"
+  ],
+  "texts": [
+   "모조리 부숴 주마.",
+   null,
+   null,
+   null
+  ],
+  "speaker": "breaker",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-breaker-b0a4a3f2612f.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "5542837e1f84bc1d8b3817d460c0887d33653e5a0db26ff1fa49a30f302c83dc",
+ "done": "2026-12-02T22:23:57"
+}

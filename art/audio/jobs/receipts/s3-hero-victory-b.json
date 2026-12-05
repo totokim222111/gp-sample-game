@@ -1,0 +1,22 @@
+{
+ "id": "s3-hero-victory-b",
+ "prompt_id": "a603acdf-2902-4b77-b7e9-8f1aea2b93c2",
+ "client_id": "a603acdf-2902-4b77-b7e9-8f1aea2b93c2",
+ "prefix": "ccta/audio/s3-hero-victory-b-a603acdf",
+ "job": {
+  "id": "s3-hero-victory-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate low tired victory lines, calm and cold, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 끝났다.  다음은 누구냐. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 4293351495,
+  "ref": "refs/hero.wav",
+  "cue": "hero-victory",
+  "speaker": "hero",
+  "text": "끝났다.  다음은 누구냐.",
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "8284bc26e17b17b7a913f3beea537a6aad13b351a62470d238f978790cfed413",
+ "done": "2026-12-02T22:13:51"
+}

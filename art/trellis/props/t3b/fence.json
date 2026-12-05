@@ -1,0 +1,116 @@
+{
+  "old_triangles": 376,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 0,
+    "projected_texels": 139616,
+    "unresolved_texels": 0
+  },
+  "pieces": {
+    "shard-fence-0": {
+      "triangles": 220,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 198,
+        "t3b-fresh-wood-fibers": 2
+      }
+    },
+    "shard-fence-1": {
+      "triangles": 196,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 166,
+        "t3b-fresh-wood-fibers": 2
+      }
+    },
+    "shard-fence-2": {
+      "triangles": 24,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 7,
+        "t3b-fresh-wood-fibers": 2
+      }
+    },
+    "shard-fence-3": {
+      "triangles": 56,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 17,
+        "t3b-fresh-wood-fibers": 3
+      }
+    },
+    "shard-fence-4": {
+      "triangles": 72,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 28,
+        "t3b-fresh-wood-fibers": 3
+      }
+    },
+    "shard-fence-5": {
+      "triangles": 64,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 24,
+        "t3b-fresh-wood-fibers": 3
+      }
+    },
+    "shard-fence-6": {
+      "triangles": 66,
+      "components": 2,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 21,
+        "t3b-fresh-wood-fibers": 4
+      }
+    },
+    "shard-fence-7": {
+      "triangles": 34,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-fence-pbr": 13,
+        "t3b-fresh-wood-fibers": 2
+      }
+    }
+  },
+  "new_triangles": 376,
+  "baseline_bounds": [
+    [
+      -0.5249999761581421,
+      -0.2800000011920929,
+      0.0
+    ],
+    [
+      0.5249999761581421,
+      0.2800000011920929,
+      0.8999999761581421
+    ]
+  ],
+  "bounds": [
+    [
+      -0.5249999761581421,
+      -0.2800000011920929,
+      0.0
+    ],
+    [
+      0.5249999761581421,
+      0.2800000011920929,
+      0.8999999165534973
+    ]
+  ]
+}

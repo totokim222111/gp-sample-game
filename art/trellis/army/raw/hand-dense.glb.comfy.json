@@ -1,0 +1,9 @@
+{
+  "prompt_id": "0e4ae7e2-c15f-48a8-9242-1f7d9f2a81c4",
+  "output": "art\\trellis\\army\\raw\\hand-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "696575d78b25589627d4dcad51d682a157cd7b340921b754b4b27308098ed79e"
+}

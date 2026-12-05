@@ -1,0 +1,2492 @@
+{
+ "a1-chatjip-a-light-t1": {
+  "candidate": "A",
+  "group": "light",
+  "regions": 5,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.54,
+    "짧은"
+   ],
+   [
+    0.54,
+    0.86,
+    "정의"
+   ],
+   [
+    0.86,
+    1.38,
+    "오늘보"
+   ],
+   [
+    1.38,
+    2.3,
+    "금진매종이다."
+   ],
+   [
+    2.98,
+    3.5,
+    "핫!"
+   ],
+   [
+    3.7,
+    4.4,
+    "얍!"
+   ],
+   [
+    4.84,
+    5.56,
+    "핫!"
+   ],
+   [
+    5.92,
+    6.82,
+    "에잇!"
+   ]
+  ],
+  "regionTranscripts": [
+   "짧은 정의 오늘보 금진매종이다.",
+   "핫!",
+   "얍!",
+   "핫!",
+   "에잇!"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-light-t1-1",
+    "item": 0,
+    "text": "핫!",
+    "heard": "핫!",
+    "status": "fail",
+    "f0Hz": 341.4,
+    "voiced": 0.5,
+    "duration": 0.274,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-a-light-t1-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "얍!",
+    "status": "pass",
+    "f0Hz": 275.7,
+    "voiced": 1.0,
+    "duration": 0.304,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-a-light-t1-4",
+    "item": 3,
+    "text": "에잇!",
+    "heard": "에잇!",
+    "status": "pass",
+    "f0Hz": 249.2,
+    "voiced": 0.75,
+    "duration": 0.374,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t1-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-heavy-t1": {
+  "candidate": "A",
+  "group": "heavy",
+  "regions": 5,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    2.22,
+    3.62,
+    "끝이다"
+   ],
+   [
+    3.62,
+    6.24,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "",
+   "끝이다",
+   "",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-heavy-t1-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": null,
+    "voiced": 0.0,
+    "duration": 1.045,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-a-heavy-t1-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다",
+    "status": "pass",
+    "f0Hz": 247.0,
+    "voiced": 0.628,
+    "duration": 0.675,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-a-heavy-t1-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이트",
+    "status": "conditional",
+    "f0Hz": 252.8,
+    "voiced": 0.538,
+    "duration": 1.035,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-hurt-t1": {
+  "candidate": "A",
+  "group": "hurt",
+  "regions": 5,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    3.7800000000000002,
+    4.7,
+    "6."
+   ],
+   [
+    4.98,
+    5.66,
+    "킷."
+   ],
+   [
+    6.04,
+    6.58,
+    "아하크."
+   ],
+   [
+    7.02,
+    7.76,
+    "까악."
+   ],
+   [
+    8.12,
+    8.44,
+    "으크."
+   ],
+   [
+    8.72,
+    9.52,
+    "여기까지."
+   ]
+  ],
+  "regionTranscripts": [
+   "6.",
+   "킷.",
+   "아하크.",
+   "까악.",
+   "으크. 여기까지."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-hurt-t1-2",
+    "item": 1,
+    "text": "큿!",
+    "heard": "킷.",
+    "status": "fail",
+    "f0Hz": 363.8,
+    "voiced": 0.722,
+    "duration": 0.285,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-hurt-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-a-hurt-t1-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "아하크.",
+    "status": "fail",
+    "f0Hz": 326.0,
+    "voiced": 0.354,
+    "duration": 1.035,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-hurt-t1-3.wav"
+   },
+   {
+    "id": "a1-chatjip-a-hurt-t1-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "까악.",
+    "status": "fail",
+    "f0Hz": 300.6,
+    "voiced": 0.761,
+    "duration": 0.725,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-hurt-t1-4.wav"
+   },
+   {
+    "id": "a1-chatjip-a-hurt-t1-5",
+    "item": 4,
+    "text": "으윽… 여기까지…",
+    "heard": "으크. 여기까지.",
+    "status": "conditional",
+    "f0Hz": 235.9,
+    "voiced": 0.528,
+    "duration": 1.985,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-hurt-t1-5.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-lines-t1": {
+  "candidate": "A",
+  "group": "lines",
+  "regions": 3,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.82,
+    "창끝에"
+   ],
+   [
+    0.82,
+    1.2,
+    "맡겨"
+   ],
+   [
+    3.7,
+    4.9,
+    "해냈다."
+   ]
+  ],
+  "regionTranscripts": [
+   "창끝에 맡겨",
+   "",
+   "해냈다."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-lines-t1-1",
+    "item": 0,
+    "text": "창끝에 맡겨!",
+    "heard": "창끝에 맡겨",
+    "status": "fail",
+    "f0Hz": 245.6,
+    "voiced": 0.787,
+    "duration": 1.265,
+    "flags": [
+     "source clipping"
+    ],
+    "wav": null
+   },
+   {
+    "id": "a1-chatjip-a-lines-t1-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다.",
+    "status": "fail",
+    "f0Hz": 365.9,
+    "voiced": 0.721,
+    "duration": 0.675,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-lines-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-light-t1": {
+  "candidate": "B",
+  "group": "light",
+  "regions": 5,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.82,
+    "하트"
+   ],
+   [
+    0.82,
+    1.96,
+    "야"
+   ],
+   [
+    1.96,
+    3.8,
+    "하트"
+   ],
+   [
+    3.8,
+    6.98,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "하트",
+   "야",
+   "하트",
+   "에이트",
+   ""
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-light-t1-1",
+    "item": 0,
+    "text": "핫!",
+    "heard": "하트",
+    "status": "conditional",
+    "f0Hz": 406.0,
+    "voiced": 0.611,
+    "duration": 0.274,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-light-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-b-light-t1-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "야",
+    "status": "conditional",
+    "f0Hz": 346.3,
+    "voiced": 0.9,
+    "duration": 0.314,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-light-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-b-light-t1-3",
+    "item": 2,
+    "text": "하앗!",
+    "heard": "하트",
+    "status": "conditional",
+    "f0Hz": 336.5,
+    "voiced": 0.581,
+    "duration": 0.484,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-light-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-heavy-t1": {
+  "candidate": "B",
+  "group": "heavy",
+  "regions": 4,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    2.2,
+    3.6,
+    "하트..."
+   ],
+   [
+    3.6,
+    5.0,
+    "끝이다..."
+   ],
+   [
+    5.0,
+    6.16,
+    "에이드!"
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "하트...",
+   "끝이다...",
+   "에이드!"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-heavy-t1-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하트...",
+    "status": "conditional",
+    "f0Hz": 61.4,
+    "voiced": 0.111,
+    "duration": 1.005,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-heavy-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-b-heavy-t1-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다...",
+    "status": "pass",
+    "f0Hz": 346.4,
+    "voiced": 0.698,
+    "duration": 0.685,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-heavy-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-b-heavy-t1-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이드!",
+    "status": "conditional",
+    "f0Hz": 351.4,
+    "voiced": 0.659,
+    "duration": 0.695,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-heavy-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-hurt-t1": {
+  "candidate": "B",
+  "group": "hurt",
+  "regions": 7,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    2.78,
+    "유그..."
+   ],
+   [
+    2.78,
+    4.48,
+    "퀴즈..."
+   ],
+   [
+    4.48,
+    5.74,
+    "아아크..."
+   ],
+   [
+    5.74,
+    8.08,
+    "아아크..."
+   ],
+   [
+    8.08,
+    10.08,
+    "으흐..."
+   ],
+   [
+    10.08,
+    10.6,
+    "여기까지..."
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "유그...",
+   "퀴즈...",
+   "아아크...",
+   "아아크...",
+   "으흐...",
+   "여기까지..."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-hurt-t1-2",
+    "item": 1,
+    "text": "큿!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 336.5,
+    "voiced": 0.909,
+    "duration": 0.345,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-hurt-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-b-hurt-t1-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "아아크...",
+    "status": "conditional",
+    "f0Hz": 477.2,
+    "voiced": 0.365,
+    "duration": 1.175,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-hurt-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-lines-t1": {
+  "candidate": "B",
+  "group": "lines",
+  "regions": 3,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    1.1,
+    1.9,
+    "참치말"
+   ],
+   [
+    1.9,
+    2.18,
+    "참"
+   ],
+   [
+    2.18,
+    2.66,
+    "끗끗하게"
+   ],
+   [
+    2.66,
+    3.06,
+    "맡겨."
+   ],
+   [
+    4.06,
+    4.86,
+    "해냈다."
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "참치말 참 끗끗하게 맡겨.",
+   "해냈다."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-lines-t1-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다.",
+    "status": "pass",
+    "f0Hz": 332.6,
+    "voiced": 0.732,
+    "duration": 0.655,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-lines-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-light-t1": {
+  "candidate": "D",
+  "group": "light",
+  "regions": 4,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    2.5,
+    "〈ハット〉"
+   ],
+   [
+    2.5,
+    3.2,
+    "〈ヤップ〉"
+   ],
+   [
+    4.58,
+    5.28,
+    "〈ハット〉"
+   ],
+   [
+    5.98,
+    7.28,
+    "〈エイト〉"
+   ]
+  ],
+  "regionTranscripts": [
+   "〈ハット〉",
+   "〈ヤップ〉",
+   "〈ハット〉",
+   "〈エイト〉"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-light-t1-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "〈ヤップ〉",
+    "status": "conditional",
+    "f0Hz": 183.0,
+    "voiced": 1.0,
+    "duration": 0.254,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-light-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-d-light-t1-4",
+    "item": 3,
+    "text": "에잇!",
+    "heard": "〈エイト〉",
+    "status": "conditional",
+    "f0Hz": 199.5,
+    "voiced": 0.645,
+    "duration": 0.494,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-light-t1-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-heavy-t1": {
+  "candidate": "D",
+  "group": "heavy",
+  "regions": 4,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.56,
+    "하드"
+   ],
+   [
+    1.56,
+    2.86,
+    "끝이다"
+   ],
+   [
+    2.86,
+    5.1,
+    "에일에"
+   ],
+   [
+    5.1,
+    6.08,
+    "에이드"
+   ]
+  ],
+  "regionTranscripts": [
+   "하드",
+   "끝이다",
+   "에일에",
+   "에이드"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-heavy-t1-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다",
+    "status": "pass",
+    "f0Hz": 180.8,
+    "voiced": 0.526,
+    "duration": 0.595,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-heavy-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-d-heavy-t1-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이드",
+    "status": "conditional",
+    "f0Hz": 204.2,
+    "voiced": 0.611,
+    "duration": 0.575,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-heavy-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-hurt-t1": {
+  "candidate": "D",
+  "group": "hurt",
+  "regions": 7,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    0.88,
+    "유,"
+   ],
+   [
+    1.48,
+    2.9,
+    "퀴즈."
+   ],
+   [
+    4.74,
+    5.44,
+    "아야,"
+   ],
+   [
+    6.2,
+    6.88,
+    "카아아그."
+   ],
+   [
+    7.88,
+    9.28,
+    "으흐,"
+   ],
+   [
+    9.34,
+    9.74,
+    "여기까지."
+   ]
+  ],
+  "regionTranscripts": [
+   "유,",
+   "퀴즈.",
+   "",
+   "아야,",
+   "카아아그.",
+   "으흐,",
+   "여기까지."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-hurt-t1-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 62.1,
+    "voiced": 0.238,
+    "duration": 1.665,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-hurt-t1-3.wav"
+   },
+   {
+    "id": "a1-chatjip-d-hurt-t1-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "카아아그.",
+    "status": "conditional",
+    "f0Hz": 220.1,
+    "voiced": 0.471,
+    "duration": 0.805,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-hurt-t1-4.wav"
+   },
+   {
+    "id": "a1-chatjip-d-hurt-t1-5",
+    "item": 4,
+    "text": "으윽… 여기까지…",
+    "heard": "여기까지.",
+    "status": "conditional",
+    "f0Hz": 184.0,
+    "voiced": 0.745,
+    "duration": 0.815,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-hurt-t1-5.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-lines-t1": {
+  "candidate": "D",
+  "group": "lines",
+  "regions": 2,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.24,
+    "창끝에"
+   ],
+   [
+    1.24,
+    1.6,
+    "맡겨"
+   ],
+   [
+    1.6,
+    3.22,
+    "해냈다."
+   ]
+  ],
+  "regionTranscripts": [
+   "창끝에 맡겨",
+   "해냈다."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-lines-t1-1",
+    "item": 0,
+    "text": "창끝에 맡겨!",
+    "heard": "창끝에 맡겨",
+    "status": "pass",
+    "f0Hz": 217.6,
+    "voiced": 0.6,
+    "duration": 1.035,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-lines-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-d-lines-t1-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다.",
+    "status": "pass",
+    "f0Hz": 227.2,
+    "voiced": 0.55,
+    "duration": 0.635,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-lines-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-light-t1": {
+  "candidate": "E",
+  "group": "light",
+  "regions": 4,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.28,
+    "핫"
+   ],
+   [
+    1.28,
+    2.46,
+    "야"
+   ],
+   [
+    2.46,
+    4.6,
+    "핫"
+   ],
+   [
+    4.6,
+    6.76,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "핫",
+   "야",
+   "핫",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-e-light-t1-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "야",
+    "status": "conditional",
+    "f0Hz": 208.9,
+    "voiced": 0.812,
+    "duration": 0.254,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-light-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-heavy-t1": {
+  "candidate": "E",
+  "group": "heavy",
+  "regions": 3,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.86,
+    "하트"
+   ],
+   [
+    1.86,
+    3.44,
+    "끝이다"
+   ],
+   [
+    3.44,
+    6.18,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "하트",
+   "끝이다",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-e-heavy-t1-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하트",
+    "status": "conditional",
+    "f0Hz": 60.0,
+    "voiced": 0.098,
+    "duration": 0.815,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-heavy-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-e-heavy-t1-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다",
+    "status": "pass",
+    "f0Hz": 179.8,
+    "voiced": 0.512,
+    "duration": 0.655,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-heavy-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-e-heavy-t1-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이트",
+    "status": "conditional",
+    "f0Hz": 223.3,
+    "voiced": 0.625,
+    "duration": 0.755,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-heavy-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-hurt-t1": {
+  "candidate": "E",
+  "group": "hurt",
+  "regions": 5,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    1.24,
+    "유..."
+   ],
+   [
+    1.24,
+    3.88,
+    "키트..."
+   ],
+   [
+    3.88,
+    6.06,
+    "아야악..."
+   ],
+   [
+    6.06,
+    7.76,
+    "쾌야악..."
+   ],
+   [
+    7.76,
+    9.62,
+    "으흐..."
+   ],
+   [
+    9.62,
+    10.54,
+    "여기까지..."
+   ]
+  ],
+  "regionTranscripts": [
+   "유...",
+   "키트...",
+   "아야악...",
+   "쾌야악...",
+   "으흐... 여기까지..."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-e-hurt-t1-2",
+    "item": 1,
+    "text": "큿!",
+    "heard": "키트...",
+    "status": "conditional",
+    "f0Hz": null,
+    "voiced": 0.0,
+    "duration": 0.475,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-hurt-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-e-hurt-t1-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "아야악...",
+    "status": "conditional",
+    "f0Hz": 326.9,
+    "voiced": 0.694,
+    "duration": 0.775,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-hurt-t1-3.wav"
+   },
+   {
+    "id": "a1-chatjip-e-hurt-t1-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "쾌야악...",
+    "status": "conditional",
+    "f0Hz": 358.6,
+    "voiced": 0.618,
+    "duration": 0.875,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-hurt-t1-4.wav"
+   },
+   {
+    "id": "a1-chatjip-e-hurt-t1-5",
+    "item": 4,
+    "text": "으윽… 여기까지…",
+    "heard": "으흐... 여기까지...",
+    "status": "conditional",
+    "f0Hz": 147.7,
+    "voiced": 0.654,
+    "duration": 2.125,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-hurt-t1-5.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-lines-t1": {
+  "candidate": "E",
+  "group": "lines",
+  "regions": 2,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.26,
+    "창끝에"
+   ],
+   [
+    1.26,
+    1.62,
+    "맡겨"
+   ],
+   [
+    1.62,
+    4.04,
+    "해냈다"
+   ]
+  ],
+  "regionTranscripts": [
+   "창끝에 맡겨",
+   "해냈다"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-e-lines-t1-1",
+    "item": 0,
+    "text": "창끝에 맡겨!",
+    "heard": "창끝에 맡겨",
+    "status": "pass",
+    "f0Hz": 213.8,
+    "voiced": 0.631,
+    "duration": 1.025,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-lines-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-e-lines-t1-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다",
+    "status": "pass",
+    "f0Hz": 203.0,
+    "voiced": 0.625,
+    "duration": 0.635,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-lines-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-light-t2": {
+  "candidate": "A",
+  "group": "light",
+  "regions": 5,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.64,
+    "보너스"
+   ],
+   [
+    0.64,
+    0.86,
+    "도브"
+   ],
+   [
+    0.86,
+    1.22,
+    "다테"
+   ],
+   [
+    2.0,
+    2.78,
+    "핫"
+   ],
+   [
+    2.78,
+    3.82,
+    "얍"
+   ],
+   [
+    3.82,
+    5.0,
+    "핫"
+   ],
+   [
+    5.64,
+    6.16,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "보너스 도브 다테",
+   "핫",
+   "얍",
+   "핫",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-light-t2-1",
+    "item": 0,
+    "text": "핫!",
+    "heard": "핫",
+    "status": "fail",
+    "f0Hz": 417.9,
+    "voiced": 0.562,
+    "duration": 0.254,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-a-light-t2-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "얍",
+    "status": "pass",
+    "f0Hz": 257.2,
+    "voiced": 1.0,
+    "duration": 0.274,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t2-2.wav"
+   },
+   {
+    "id": "a1-chatjip-a-light-t2-3",
+    "item": 2,
+    "text": "하앗!",
+    "heard": "핫",
+    "status": "fail",
+    "f0Hz": 329.7,
+    "voiced": 0.611,
+    "duration": 0.284,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t2-3.wav"
+   },
+   {
+    "id": "a1-chatjip-a-light-t2-4",
+    "item": 3,
+    "text": "에잇!",
+    "heard": "에이트",
+    "status": "conditional",
+    "f0Hz": 241.4,
+    "voiced": 0.774,
+    "duration": 0.494,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-light-t2-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-lines-t2": {
+  "candidate": "A",
+  "group": "lines",
+  "regions": 2,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.7,
+    "창"
+   ],
+   [
+    0.7,
+    1.16,
+    "끝에"
+   ],
+   [
+    1.16,
+    1.58,
+    "맡겨"
+   ],
+   [
+    3.0,
+    4.16,
+    "해냈다"
+   ]
+  ],
+  "regionTranscripts": [
+   "창 끝에 맡겨",
+   "해냈다"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-lines-t2-1",
+    "item": 0,
+    "text": "창끝에 맡겨!",
+    "heard": "창 끝에 맡겨",
+    "status": "fail",
+    "f0Hz": 347.3,
+    "voiced": 0.75,
+    "duration": 1.215,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-lines-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-a-lines-t2-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다",
+    "status": "fail",
+    "f0Hz": 407.2,
+    "voiced": 0.816,
+    "duration": 0.775,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-lines-t2-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-heavy-t2": {
+  "candidate": "A",
+  "group": "heavy",
+  "regions": 4,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    0.36,
+    "내"
+   ],
+   [
+    0.36,
+    0.54,
+    "꾸"
+   ],
+   [
+    0.54,
+    0.82,
+    "써도"
+   ],
+   [
+    0.82,
+    1.32,
+    "까하다."
+   ],
+   [
+    1.9,
+    2.9,
+    "하앗."
+   ],
+   [
+    3.88,
+    4.38,
+    "끝이다."
+   ],
+   [
+    5.34,
+    6.02,
+    "에이트."
+   ]
+  ],
+  "regionTranscripts": [
+   "내 꾸 써도 까하다.",
+   "하앗.",
+   "끝이다.",
+   "에이트."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-heavy-t2-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하앗.",
+    "status": "fail",
+    "f0Hz": 339.4,
+    "voiced": 0.319,
+    "duration": 0.745,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-a-heavy-t2-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다.",
+    "status": "fail",
+    "f0Hz": 365.9,
+    "voiced": 0.659,
+    "duration": 0.645,
+    "flags": [
+     "outside registered pitch range"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t2-2.wav"
+   },
+   {
+    "id": "a1-chatjip-a-heavy-t2-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이트.",
+    "status": "conditional",
+    "f0Hz": 235.9,
+    "voiced": 0.76,
+    "duration": 0.795,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-heavy-t2-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-a-hurt-t2": {
+  "candidate": "A",
+  "group": "hurt",
+  "regions": 8,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    0.96,
+    "입보단"
+   ],
+   [
+    0.96,
+    1.5,
+    "무릎"
+   ],
+   [
+    1.5,
+    1.94,
+    "법원"
+   ],
+   [
+    1.94,
+    2.32,
+    "터지."
+   ],
+   [
+    2.66,
+    3.2,
+    "유,"
+   ],
+   [
+    3.46,
+    4.12,
+    "규,"
+   ],
+   [
+    4.76,
+    5.56,
+    "칙,"
+   ],
+   [
+    5.74,
+    5.98,
+    "아,"
+   ],
+   [
+    6.24,
+    7.02,
+    "칙!"
+   ],
+   [
+    7.66,
+    8.08,
+    "으,"
+   ],
+   [
+    8.42,
+    9.52,
+    "여기까지."
+   ]
+  ],
+  "regionTranscripts": [
+   "입보단",
+   "무릎 법원 터지.",
+   "유,",
+   "규,",
+   "칙,",
+   "아,",
+   "칙!",
+   "으, 여기까지."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-a-hurt-t2-5",
+    "item": 4,
+    "text": "으윽… 여기까지…",
+    "heard": "으, 여기까지.",
+    "status": "conditional",
+    "f0Hz": 261.7,
+    "voiced": 0.521,
+    "duration": 2.235,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-a-hurt-t2-5.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-light-t2": {
+  "candidate": "B",
+  "group": "light",
+  "regions": 4,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    2.32,
+    "야."
+   ],
+   [
+    3.54,
+    4.24,
+    "하트."
+   ],
+   [
+    5.66,
+    6.36,
+    "에이트."
+   ]
+  ],
+  "regionTranscripts": [
+   "야.",
+   "",
+   "",
+   ""
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-light-t2-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "야.",
+    "status": "fail",
+    "f0Hz": 339.4,
+    "voiced": 0.938,
+    "duration": 0.254,
+    "flags": [
+     "source starts or ends mid-sound"
+    ],
+    "wav": null
+   },
+   {
+    "id": "a1-chatjip-b-light-t2-4",
+    "item": 3,
+    "text": "에잇!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 242.8,
+    "voiced": 1.0,
+    "duration": 0.254,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-light-t2-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-heavy-t2": {
+  "candidate": "B",
+  "group": "heavy",
+  "regions": 4,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.26,
+    "하아트"
+   ],
+   [
+    3.1199999999999997,
+    4.0,
+    "끝이다"
+   ],
+   [
+    4.52,
+    6.2,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "하아트",
+   "끝이다",
+   "",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-heavy-t2-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하아트",
+    "status": "conditional",
+    "f0Hz": 344.3,
+    "voiced": 0.612,
+    "duration": 0.775,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-heavy-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-b-heavy-t2-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다",
+    "status": "fail",
+    "f0Hz": 327.9,
+    "voiced": 0.51,
+    "duration": 0.815,
+    "flags": [
+     "source starts or ends mid-sound"
+    ],
+    "wav": null
+   },
+   {
+    "id": "a1-chatjip-b-heavy-t2-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이트",
+    "status": "conditional",
+    "f0Hz": 375.6,
+    "voiced": 0.558,
+    "duration": 0.685,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-heavy-t2-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-hurt-t2": {
+  "candidate": "B",
+  "group": "hurt",
+  "regions": 7,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    1.5,
+    "유욱..."
+   ],
+   [
+    1.5,
+    3.14,
+    "크큰..."
+   ],
+   [
+    3.14,
+    4.46,
+    "아..."
+   ],
+   [
+    4.46,
+    5.98,
+    "껴아아..."
+   ],
+   [
+    7.98,
+    9.38,
+    "으그..."
+   ],
+   [
+    9.38,
+    10.62,
+    "여기까지..."
+   ]
+  ],
+  "regionTranscripts": [
+   "유욱...",
+   "크큰...",
+   "아...",
+   "껴아아...",
+   "",
+   "으그...",
+   "여기까지..."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-hurt-t2-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "껴아아...",
+    "status": "conditional",
+    "f0Hz": 538.8,
+    "voiced": 0.741,
+    "duration": 1.355,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-hurt-t2-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-b-lines-t2": {
+  "candidate": "B",
+  "group": "lines",
+  "regions": 4,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    1.3000000000000003,
+    2.14,
+    "창끝에게"
+   ],
+   [
+    2.14,
+    2.56,
+    "맡겨?"
+   ],
+   [
+    4.06,
+    4.9,
+    "해냈다."
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "창끝에게 맡겨?",
+   "",
+   "해냈다."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-b-lines-t2-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다.",
+    "status": "pass",
+    "f0Hz": 415.5,
+    "voiced": 0.805,
+    "duration": 0.655,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-b-lines-t2-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-c-light-t1": {
+  "candidate": "C",
+  "group": "light",
+  "regions": 1,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.04,
+    "안일지마"
+   ],
+   [
+    1.04,
+    1.54,
+    "무까지면"
+   ],
+   [
+    1.54,
+    1.76,
+    "따라"
+   ],
+   [
+    1.76,
+    2.24,
+    "무까지"
+   ],
+   [
+    2.24,
+    2.46,
+    "한다."
+   ],
+   [
+    2.82,
+    3.6,
+    "핫!"
+   ],
+   [
+    3.78,
+    4.52,
+    "얍!"
+   ],
+   [
+    4.94,
+    5.64,
+    "핫!"
+   ],
+   [
+    6.08,
+    6.98,
+    "에잇!"
+   ]
+  ],
+  "regionTranscripts": [
+   "안일지마 무까지면 따라 무까지 한다. 핫! 얍! 핫! 에잇!"
+  ],
+  "clips": []
+ },
+ "a1-chatjip-c-heavy-t1": {
+  "candidate": "C",
+  "group": "heavy",
+  "regions": 4,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.24,
+    "하아트"
+   ],
+   [
+    1.24,
+    2.42,
+    "끝이다"
+   ],
+   [
+    4.9399999999999995,
+    6.34,
+    "에이트"
+   ]
+  ],
+  "regionTranscripts": [
+   "하아트",
+   "끝이다",
+   "",
+   "에이트"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-c-heavy-t1-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하아트",
+    "status": "conditional",
+    "f0Hz": 399.0,
+    "voiced": 0.756,
+    "duration": 0.715,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-heavy-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-c-heavy-t1-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다",
+    "status": "pass",
+    "f0Hz": 417.9,
+    "voiced": 0.171,
+    "duration": 0.645,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-heavy-t1-2.wav"
+   },
+   {
+    "id": "a1-chatjip-c-heavy-t1-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이트",
+    "status": "conditional",
+    "f0Hz": 423.9,
+    "voiced": 0.571,
+    "duration": 0.895,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-heavy-t1-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-c-hurt-t1": {
+  "candidate": "C",
+  "group": "hurt",
+  "regions": 8,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    8.879999999999999,
+    10.28,
+    "으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으"
+   ]
+  ],
+  "regionTranscripts": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-c-hurt-t1-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 349.4,
+    "voiced": 0.81,
+    "duration": 0.995,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-hurt-t1-3.wav"
+   },
+   {
+    "id": "a1-chatjip-c-hurt-t1-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 294.7,
+    "voiced": 0.217,
+    "duration": 0.725,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-hurt-t1-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-c-lines-t1": {
+  "candidate": "C",
+  "group": "lines",
+  "regions": 4,
+  "expected": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.14,
+    "창끝에"
+   ],
+   [
+    1.14,
+    1.52,
+    "맡겨"
+   ],
+   [
+    3.5400000000000005,
+    4.94,
+    "해냈다"
+   ]
+  ],
+  "regionTranscripts": [
+   "창끝에 맡겨",
+   "",
+   "",
+   "해냈다"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-c-lines-t1-1",
+    "item": 0,
+    "text": "창끝에 맡겨!",
+    "heard": "창끝에 맡겨",
+    "status": "pass",
+    "f0Hz": 349.4,
+    "voiced": 0.69,
+    "duration": 1.135,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-lines-t1-1.wav"
+   },
+   {
+    "id": "a1-chatjip-c-lines-t1-2",
+    "item": 1,
+    "text": "해냈다!",
+    "heard": "해냈다",
+    "status": "pass",
+    "f0Hz": 413.1,
+    "voiced": 0.341,
+    "duration": 0.695,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-lines-t1-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-light-t2": {
+  "candidate": "D",
+  "group": "light",
+  "regions": 5,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.82,
+    "핫"
+   ],
+   [
+    1.82,
+    2.52,
+    "얍"
+   ],
+   [
+    2.8,
+    3.66,
+    "야"
+   ],
+   [
+    3.66,
+    5.18,
+    "핫"
+   ],
+   [
+    5.18,
+    6.68,
+    "에이드"
+   ]
+  ],
+  "regionTranscripts": [
+   "핫",
+   "얍",
+   "야",
+   "핫",
+   "에이드"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-light-t2-1",
+    "item": 0,
+    "text": "핫!",
+    "heard": "핫",
+    "status": "pass",
+    "f0Hz": 60.0,
+    "voiced": 0.387,
+    "duration": 0.494,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-light-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-d-light-t2-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "얍",
+    "status": "pass",
+    "f0Hz": 182.4,
+    "voiced": 0.933,
+    "duration": 0.224,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-light-t2-2.wav"
+   },
+   {
+    "id": "a1-chatjip-d-light-t2-3",
+    "item": 2,
+    "text": "하앗!",
+    "heard": "핫",
+    "status": "conditional",
+    "f0Hz": null,
+    "voiced": 0.0,
+    "duration": 0.484,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-light-t2-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-heavy-t2": {
+  "candidate": "D",
+  "group": "heavy",
+  "regions": 3,
+  "expected": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.5,
+    "하트."
+   ],
+   [
+    2.24,
+    3.0,
+    "끝이다."
+   ],
+   [
+    4.6,
+    5.66,
+    "에이."
+   ]
+  ],
+  "regionTranscripts": [
+   "하트.",
+   "끝이다.",
+   "에이."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-heavy-t2-1",
+    "item": 0,
+    "text": "하아앗!",
+    "heard": "하트.",
+    "status": "conditional",
+    "f0Hz": 204.8,
+    "voiced": 0.417,
+    "duration": 0.765,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-heavy-t2-1.wav"
+   },
+   {
+    "id": "a1-chatjip-d-heavy-t2-2",
+    "item": 1,
+    "text": "끝이다!",
+    "heard": "끝이다.",
+    "status": "pass",
+    "f0Hz": 211.4,
+    "voiced": 0.632,
+    "duration": 0.605,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-heavy-t2-2.wav"
+   },
+   {
+    "id": "a1-chatjip-d-heavy-t2-3",
+    "item": 2,
+    "text": "에에잇!",
+    "heard": "에이.",
+    "status": "conditional",
+    "f0Hz": 206.5,
+    "voiced": 0.66,
+    "duration": 0.795,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-heavy-t2-3.wav"
+   }
+  ]
+ },
+ "a1-chatjip-d-hurt-t2": {
+  "candidate": "D",
+  "group": "hurt",
+  "regions": 7,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    1.4,
+    "유그,"
+   ],
+   [
+    2.04,
+    2.54,
+    "글치,"
+   ],
+   [
+    3.24,
+    4.2,
+    "아약,"
+   ],
+   [
+    5.1,
+    5.82,
+    "껴아악,"
+   ],
+   [
+    7.0,
+    8.46,
+    "으그,"
+   ],
+   [
+    9.9,
+    9.9,
+    "여기까지."
+   ]
+  ],
+  "regionTranscripts": [
+   "유그,",
+   "글치,",
+   "아약,",
+   "껴아악,",
+   "",
+   "으그,",
+   ""
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-d-hurt-t2-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "",
+    "status": "fail",
+    "f0Hz": null,
+    "voiced": 0.0,
+    "duration": 0.345,
+    "flags": [
+     "source starts or ends mid-sound"
+    ],
+    "wav": "work/a1/voice/a1-chatjip-d-hurt-t2-3.wav"
+   },
+   {
+    "id": "a1-chatjip-d-hurt-t2-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 184.0,
+    "voiced": 0.712,
+    "duration": 0.825,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-d-hurt-t2-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-light-t2": {
+  "candidate": "E",
+  "group": "light",
+  "regions": 4,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.16,
+    "hat"
+   ]
+  ],
+  "regionTranscripts": [
+   "hat",
+   "",
+   "",
+   ""
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-e-light-t2-4",
+    "item": 3,
+    "text": "에잇!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 186.1,
+    "voiced": 1.0,
+    "duration": 0.234,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-e-light-t2-4.wav"
+   }
+  ]
+ },
+ "a1-chatjip-e-hurt-t2": {
+  "candidate": "E",
+  "group": "hurt",
+  "regions": 6,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    2.04,
+    "유"
+   ],
+   [
+    2.04,
+    3.82,
+    "크릴"
+   ],
+   [
+    3.82,
+    5.62,
+    "아야"
+   ],
+   [
+    5.62,
+    6.96,
+    "깨아그"
+   ],
+   [
+    6.96,
+    8.42,
+    "으흑"
+   ],
+   [
+    8.42,
+    9.78,
+    "여기까지"
+   ]
+  ],
+  "regionTranscripts": [
+   "유",
+   "크릴",
+   "아야",
+   "깨아그",
+   "으흑",
+   "여기까지"
+  ],
+  "clips": []
+ },
+ "a1-chatjip-c-light-t2": {
+  "candidate": "C",
+  "group": "light",
+  "regions": 4,
+  "expected": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "words": [
+   [
+    0.0,
+    1.1,
+    "하트"
+   ],
+   [
+    1.76,
+    2.46,
+    "야"
+   ],
+   [
+    3.0,
+    4.32,
+    "하트"
+   ],
+   [
+    5.0,
+    6.98,
+    "에이터"
+   ]
+  ],
+  "regionTranscripts": [
+   "하트",
+   "야",
+   "하트",
+   "에이터"
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-c-light-t2-2",
+    "item": 1,
+    "text": "얍!",
+    "heard": "야",
+    "status": "conditional",
+    "f0Hz": 345.3,
+    "voiced": 0.895,
+    "duration": 0.294,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-light-t2-2.wav"
+   }
+  ]
+ },
+ "a1-chatjip-c-hurt-t2": {
+  "candidate": "C",
+  "group": "hurt",
+  "regions": 8,
+  "expected": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "words": [
+   [
+    0.0,
+    2.4,
+    "유흑...클..."
+   ],
+   [
+    2.4,
+    3.94,
+    "끄!"
+   ],
+   [
+    5.98,
+    7.38,
+    "아아...끼아악!"
+   ],
+   [
+    9.2,
+    10.0,
+    "으흑...여기까지..."
+   ]
+  ],
+  "regionTranscripts": [
+   "유흑...클...",
+   "",
+   "끄!",
+   "",
+   "",
+   "아아...끼아악!",
+   "",
+   "으흑...여기까지..."
+  ],
+  "clips": [
+   {
+    "id": "a1-chatjip-c-hurt-t2-2",
+    "item": 1,
+    "text": "큿!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 447.9,
+    "voiced": 0.333,
+    "duration": 0.325,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-hurt-t2-2.wav"
+   },
+   {
+    "id": "a1-chatjip-c-hurt-t2-3",
+    "item": 2,
+    "text": "아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 413.1,
+    "voiced": 0.767,
+    "duration": 0.675,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-hurt-t2-3.wav"
+   },
+   {
+    "id": "a1-chatjip-c-hurt-t2-4",
+    "item": 3,
+    "text": "꺄아악!",
+    "heard": "",
+    "status": "conditional",
+    "f0Hz": 283.8,
+    "voiced": 0.618,
+    "duration": 0.535,
+    "flags": [],
+    "wav": "work/a1/voice/a1-chatjip-c-hurt-t2-4.wav"
+   }
+  ]
+ }
+}

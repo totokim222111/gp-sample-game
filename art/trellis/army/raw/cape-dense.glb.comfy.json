@@ -1,0 +1,9 @@
+{
+  "prompt_id": "c6f7696a-6a4a-427c-82c3-e0d6a9fc5cee",
+  "output": "art\\trellis\\army\\raw\\cape-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "69780a6b8489197ee378a46206b4e25977e01d4c255d9ef48b41f088b528cb35"
+}

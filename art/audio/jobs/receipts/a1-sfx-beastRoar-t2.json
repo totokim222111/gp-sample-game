@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-beastRoar-t2",
+ "prompt_id": "2e1bb18b-a251-438e-8239-9c367ed6bf0f",
+ "client_id": "2e1bb18b-a251-438e-8239-9c367ed6bf0f",
+ "prefix": "ccta/audio/a1-sfx-beastRoar-t2-2e1bb18b",
+ "job": {
+  "id": "a1-sfx-beastRoar-t2",
+  "name": "beastRoar",
+  "segments": 5,
+  "frames": 294,
+  "seed": 478837465,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a huge horned beast roaring, deep guttural animal roar, no human voice, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 1.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:39",
+ "sha256": "77e8cba39809a2f98b20d56dd86bce0ebc761db1956d24cd1911fe565870780f",
+ "done": "2026-12-05T19:48:51",
+ "execution_seconds": 12.788
+}

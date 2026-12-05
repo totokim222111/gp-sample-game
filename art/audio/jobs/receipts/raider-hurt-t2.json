@@ -1,0 +1,21 @@
+{
+ "id": "raider-hurt-t2",
+ "prompt_id": "9f7cccc1-3b21-42d5-bd3d-69b8995cecbc",
+ "client_id": "9f7cccc1-3b21-42d5-bd3d-69b8995cecbc",
+ "prefix": "ccta/audio/raider-hurt-t2-9f7cccc1",
+ "job": {
+  "id": "raider-hurt-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate short yelps of pain, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으악!  끽! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 818380151,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-hurt",
+  "speaker": "raider-2",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-2-422113f29b7b.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "83f7ce7e916dd19fc64270307ed9974b3b27f78a44899a1506b14b389e4b49b2",
+ "done": "2026-12-02T21:24:47"
+}

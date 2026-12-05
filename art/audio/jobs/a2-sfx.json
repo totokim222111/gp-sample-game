@@ -1,0 +1,582 @@
+[
+ {
+  "id": "a2-sfx-swing-t1",
+  "name": "swing",
+  "take": 1,
+  "segments": 4,
+  "frames": 124,
+  "seed": 829432642,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a fast spear swipe whoosh, sharp airy swoosh with a bright metallic edge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.35 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-swing-t2",
+  "name": "swing",
+  "take": 2,
+  "segments": 5,
+  "frames": 158,
+  "seed": 3418251834,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a fast spear swipe whoosh, sharp airy swoosh with a bright metallic edge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.35 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hit-t1",
+  "name": "hit",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 320452734,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy melee hit on an enemy, punchy body thump layered with a crunchy leather slap. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hit-t2",
+  "name": "hit",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 2741701871,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy melee hit on an enemy, punchy body thump layered with a crunchy leather slap. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-crit-t1",
+  "name": "crit",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 4290240600,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a critical strike, sharp metallic slash shing over a heavy bass impact and a bright sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-crit-t2",
+  "name": "crit",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2915141299,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a critical strike, sharp metallic slash shing over a heavy bass impact and a bright sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-furyWind-t1",
+  "name": "furyWind",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 2103816822,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a power charge-up, rising swirling wind with an energy shimmer. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-furyWind-t2",
+  "name": "furyWind",
+  "take": 2,
+  "segments": 5,
+  "frames": 226,
+  "seed": 2425046378,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a power charge-up, rising swirling wind with an energy shimmer. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-fury-t1",
+  "name": "fury",
+  "take": 1,
+  "segments": 4,
+  "frames": 192,
+  "seed": 2954775473,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge finisher impact, explosive bass boom with a bright metal crack and fast-decaying debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-fury-t2",
+  "name": "fury",
+  "take": 2,
+  "segments": 5,
+  "frames": 243,
+  "seed": 1666585018,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge finisher impact, explosive bass boom with a bright metal crack and fast-decaying debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-roll-t1",
+  "name": "roll",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 3418688173,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a quick combat dodge roll, cloth and light armor rustle with a soft body thud. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-roll-t2",
+  "name": "roll",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2619537677,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a quick combat dodge roll, cloth and light armor rustle with a soft body thud. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hurt-t1",
+  "name": "hurt",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 2029330363,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: the player character getting hit, solid punchy impact with a short crunch. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hurt-t2",
+  "name": "hurt",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3053275064,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: the player character getting hit, solid punchy impact with a short crunch. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-break-t1",
+  "name": "break",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 1076726219,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a wooden crate smashed by a weapon, sharp splintering crack and wood debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.35 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-break-t2",
+  "name": "break",
+  "take": 2,
+  "segments": 5,
+  "frames": 226,
+  "seed": 2853439300,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a wooden crate smashed by a weapon, sharp splintering crack and wood debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.35 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-pulse-t1",
+  "name": "pulse",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 2431068790,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a magical energy pulse, deep whump with a sparkling shimmer tail. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-pulse-t2",
+  "name": "pulse",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3068720831,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a magical energy pulse, deep whump with a sparkling shimmer tail. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-chargeStep-t1",
+  "name": "chargeStep",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 909870412,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy armored brute stomping, deep thud with metal rattle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-chargeStep-t2",
+  "name": "chargeStep",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3294854244,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy armored brute stomping, deep thud with metal rattle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-fuse-t1",
+  "name": "fuse",
+  "take": 1,
+  "segments": 4,
+  "frames": 226,
+  "seed": 3193763687,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a lit bomb fuse, crackling hissing sparks. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.90 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-fuse-t2",
+  "name": "fuse",
+  "take": 2,
+  "segments": 5,
+  "frames": 294,
+  "seed": 754268405,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a lit bomb fuse, crackling hissing sparks. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.90 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-explode-t1",
+  "name": "explode",
+  "take": 1,
+  "segments": 4,
+  "frames": 243,
+  "seed": 2725779660,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a powder keg explosion, punchy boom with crackle and falling debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 2.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-explode-t2",
+  "name": "explode",
+  "take": 2,
+  "segments": 5,
+  "frames": 311,
+  "seed": 1355165816,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a powder keg explosion, punchy boom with crackle and falling debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 2.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-drum-t1",
+  "name": "drum",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 2705656542,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a single war drum hit, deep boomy skin drum. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-drum-t2",
+  "name": "drum",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 3472846014,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a single war drum hit, deep boomy skin drum. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-shieldBlock-t1",
+  "name": "shieldBlock",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 3268374275,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a weapon blocked by a big iron shield, heavy metallic clang with ring. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-shieldBlock-t2",
+  "name": "shieldBlock",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2646521533,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a weapon blocked by a big iron shield, heavy metallic clang with ring. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-blades-t1",
+  "name": "blades",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 2531893932,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: twin blades slashing, two fast metallic swishes in quick succession. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-blades-t2",
+  "name": "blades",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3890677386,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: twin blades slashing, two fast metallic swishes in quick succession. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-bladeReady-t1",
+  "name": "bladeReady",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 1672389802,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a blade drawn and readied, bright metallic shing. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-bladeReady-t2",
+  "name": "bladeReady",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 2123045046,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a blade drawn and readied, bright metallic shing. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-parry-t1",
+  "name": "parry",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 2941770924,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a perfect parry, bright ringing metal clash with a sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-parry-t2",
+  "name": "parry",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 2844513927,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a perfect parry, bright ringing metal clash with a sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hoof-t1",
+  "name": "hoof",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 379002190,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant beast stomp, deep heavy thud with a ground shake. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-hoof-t2",
+  "name": "hoof",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3345051228,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant beast stomp, deep heavy thud with a ground shake. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-beastRoar-t1",
+  "name": "beastRoar",
+  "take": 1,
+  "segments": 4,
+  "frames": 226,
+  "seed": 3854176661,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge horned monster roar, deep guttural creature roar, no human voice. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-beastRoar-t2",
+  "name": "beastRoar",
+  "take": 2,
+  "segments": 5,
+  "frames": 294,
+  "seed": 38725054,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge horned monster roar, deep guttural creature roar, no human voice. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-beastCrash-t1",
+  "name": "beastCrash",
+  "take": 1,
+  "segments": 4,
+  "frames": 192,
+  "seed": 3703128908,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant monster smashing into a stone wall, massive rubble crash. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-beastCrash-t2",
+  "name": "beastCrash",
+  "take": 2,
+  "segments": 5,
+  "frames": 243,
+  "seed": 769996553,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant monster smashing into a stone wall, massive rubble crash. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-shieldBreak-t1",
+  "name": "shieldBreak",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 1625770931,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an iron shield shattering, metal crack and clattering shards. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-shieldBreak-t2",
+  "name": "shieldBreak",
+  "take": 2,
+  "segments": 5,
+  "frames": 226,
+  "seed": 4093187443,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an iron shield shattering, metal crack and clattering shards. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-mortarBreak-t1",
+  "name": "mortarBreak",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 3956559253,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a stone mortar cracking apart, heavy stone crunch with debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-mortarBreak-t2",
+  "name": "mortarBreak",
+  "take": 2,
+  "segments": 5,
+  "frames": 226,
+  "seed": 170794738,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a stone mortar cracking apart, heavy stone crunch with debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-mortarFire-t1",
+  "name": "mortarFire",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 2014509839,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a siege mortar shot, deep cannon thump with a hollow pop. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-mortarFire-t2",
+  "name": "mortarFire",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 3267266819,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a siege mortar shot, deep cannon thump with a hollow pop. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-houndWhistle-t1",
+  "name": "houndWhistle",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 3270472345,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a sharp two-tone command whistle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.60 seconds including its decay. Start and end in silence. The whistle has two distinct piercing tones, lower then higher, both between 2 and 3 kHz.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-houndWhistle-t2",
+  "name": "houndWhistle",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 3044209783,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a sharp two-tone command whistle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.60 seconds including its decay. Start and end in silence. The whistle has two distinct piercing tones, lower then higher, both between 2 and 3 kHz.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-houndLeap-t1",
+  "name": "houndLeap",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 112882963,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a war hound pouncing, claws scraping stone with a quick whoosh. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-houndLeap-t2",
+  "name": "houndLeap",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 1207834961,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a war hound pouncing, claws scraping stone with a quick whoosh. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-blood-t1",
+  "name": "blood",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 3998542034,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a blood-rage power-up, deep heartbeat thump with a visceral surge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-blood-t2",
+  "name": "blood",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 1866734560,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a blood-rage power-up, deep heartbeat thump with a visceral surge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-insight-t1",
+  "name": "insight",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 3366775809,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a perfect-dodge focus cue, crisp bright chime with a soft whoosh. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-insight-t2",
+  "name": "insight",
+  "take": 2,
+  "segments": 5,
+  "frames": 192,
+  "seed": 1936017973,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a perfect-dodge focus cue, crisp bright chime with a soft whoosh. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-awaken-t1",
+  "name": "awaken",
+  "take": 1,
+  "segments": 4,
+  "frames": 226,
+  "seed": 3127518833,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a dark flame power-up, deep whooshing roar of black fire igniting. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-awaken-t2",
+  "name": "awaken",
+  "take": 2,
+  "segments": 5,
+  "frames": 277,
+  "seed": 1962848179,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a dark flame power-up, deep whooshing roar of black fire igniting. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-loot-t1",
+  "name": "loot",
+  "take": 1,
+  "segments": 4,
+  "frames": 141,
+  "seed": 1189187864,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an item pickup, short bright jingle of coins and metal. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a2-sfx-loot-t2",
+  "name": "loot",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 2027326154,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an item pickup, short bright jingle of coins and metal. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a2411a20-11e7-42bb-9a5b-6aa45e63c362",
+  "output": "art\\trellis\\terrain\\raw\\scaffold.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "07cd2336c6081a7aa28d94c7eaf519e24f3106e9646ef04d2d820ff26dee38ed"
+}

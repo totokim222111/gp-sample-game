@@ -1,0 +1,9 @@
+{
+  "prompt_id": "22e35017-8cb8-4e26-ab8b-2c4939998de5",
+  "output": "art\\trellis\\tower\\raw\\t5b-shin-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f16be797f2370277789e062ca560aff9f124702581c90d59dad0aea576545b72"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "edaec842-b884-4a75-9247-15efe2ae3826",
+  "output": "art\\trellis\\stalker\\raw\\t4b-sabre-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "c3fa8b62c661f79b53659677480c37dd98a72df1bfb3c3736fce82da1d0201f7"
+}

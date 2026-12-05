@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-pulse-t2",
+ "prompt_id": "fd6d87fe-3322-4324-89e3-7c613afac1b4",
+ "client_id": "fd6d87fe-3322-4324-89e3-7c613afac1b4",
+ "prefix": "ccta/audio/a2-sfx-pulse-t2-fd6d87fe",
+ "job": {
+  "id": "a2-sfx-pulse-t2",
+  "name": "pulse",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3068720831,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a magical energy pulse, deep whump with a sparkling shimmer tail. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.20 to 0.50 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "e9b35ba2b9876f052f74525bb112f1d34011fbe8da6e26dafda183243e1619fd",
+ "done": "2026-12-05T20:31:00",
+ "execution_seconds": 12.203
+}

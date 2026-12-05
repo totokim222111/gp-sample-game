@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-mortarBreak-t1",
+ "prompt_id": "3c35596d-2e2f-4562-9c0c-00370686b4bd",
+ "client_id": "3c35596d-2e2f-4562-9c0c-00370686b4bd",
+ "prefix": "ccta/audio/a2-sfx-mortarBreak-t1-3c35596d",
+ "job": {
+  "id": "a2-sfx-mortarBreak-t1",
+  "name": "mortarBreak",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 3956559253,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a stone mortar cracking apart, heavy stone crunch with debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "945a7c75c72e414497dd803882de4ab74cce1b42aaa2589b666e0531324a2929",
+ "done": "2026-12-05T20:36:53",
+ "execution_seconds": 11.672
+}

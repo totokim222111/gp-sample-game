@@ -1,0 +1,9 @@
+{
+  "prompt_id": "1dc297aa-8eac-4f9c-9cb9-eaddb3abbe63",
+  "output": "art\\trellis\\army\\raw\\pelvis-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "5c7c37be73da0d9d405156498e9526b628be2404da97a97e39f841ddfa07d168"
+}

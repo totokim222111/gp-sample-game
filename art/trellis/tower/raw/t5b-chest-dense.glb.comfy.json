@@ -1,0 +1,9 @@
+{
+  "prompt_id": "1c1ceea2-055c-46c1-ad8d-10da0832d3c8",
+  "output": "art\\trellis\\tower\\raw\\t5b-chest-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "c79b0da683cb7a7646cf71574e6dfe940f720b3121b27312f59cb86584632483"
+}

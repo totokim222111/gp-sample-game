@@ -1,0 +1,28 @@
+{
+ "id": "a1-chatjip-e-hurt-t2",
+ "prompt_id": "644c9d44-2676-4a66-b6f3-852d8f0efb35",
+ "client_id": "644c9d44-2676-4a66-b6f3-852d8f0efb35",
+ "prefix": "ccta/audio/a1-chatjip-e-hurt-t2-644c9d44",
+ "job": {
+  "id": "a1-chatjip-e-hurt-t2",
+  "candidate": "E",
+  "group": "hurt",
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a1-chatjip-e.wav",
+  "frames": 260,
+  "seed": 1608857759,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, soft-spoken but tough, slightly husky edge on a youthful mid register, earnest gritty effort sounds. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: the first two are small flinches, the third a hard hit, the fourth a knockdown scream, the fifth a fading defeat; perform exactly 5 utterances in the written order, with 1.5 seconds of complete silence between each; quiet after the last; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive; begin with the first scripted utterance after a very brief silence; treat each line as an isolated studio cue; no introductions, no interjections other than the script, and no repetition. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a1-chatjip-e-95fcd3828ecf.wav",
+ "submitted": "2026-12-05T19:55:05",
+ "sha256": "c2d88eff134a3d040c72497bfe67a0dafc38c746ca49d794465dfc1e30711aa9",
+ "done": "2026-12-05T20:01:45",
+ "execution_seconds": 15.915
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "02ea50f8-dc87-42eb-969c-eed64b91acf0",
+  "output": "art\\trellis\\mortar\\raw\\t5b-barrel-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "c6629d60712bc043205ec7eac3a11d39f2b6459489d3360549a9169bebbec6ad"
+}

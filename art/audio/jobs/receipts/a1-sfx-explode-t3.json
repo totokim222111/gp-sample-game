@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-explode-t3",
+ "prompt_id": "07f19cd4-02e5-4a44-9733-1a18d80f4b91",
+ "client_id": "07f19cd4-02e5-4a44-9733-1a18d80f4b91",
+ "prefix": "ccta/audio/a1-sfx-explode-t3-07f19cd4",
+ "job": {
+  "id": "a1-sfx-explode-t3",
+  "name": "explode",
+  "segments": 4,
+  "frames": 243,
+  "seed": 2718481786,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a powder keg explosion, deep blast with rumble and falling debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.80 to 2.00 seconds, including its natural decay. The microphone hears only one isolated 1.40-second event at each onset (0.30, 2.90, 5.50, 8.10 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:49:47",
+ "sha256": "efae2acb53e9eb3b11aa82b02064ae7717c86e571a15eddf2ea1c307e979cb13",
+ "done": "2026-12-05T19:56:22",
+ "execution_seconds": 11.957
+}

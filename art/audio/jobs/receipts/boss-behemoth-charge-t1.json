@@ -1,0 +1,21 @@
+{
+ "id": "boss-behemoth-charge-t1",
+ "prompt_id": "400f7fff-4282-47fb-b0b9-0e6e7404528c",
+ "client_id": "400f7fff-4282-47fb-b0b9-0e6e7404528c",
+ "prefix": "ccta/audio/boss-behemoth-charge-t1-400f7fff",
+ "job": {
+  "id": "boss-behemoth-charge-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, a single enormous horned war beast, a six-meter armored bull-like monster with a huge chest, so its voice is extremely deep, heavy and cavernous, snorts hard twice and then bellows one furious deep charging bellow as it starts to run. No humans, no speech, no words.\noverall_soundscape: One dry close-miked enormous animal vocalisation, very low and powerful. Silence underneath, no other animals, no footsteps, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 3134090984,
+  "ref": null,
+  "cue": "boss-behemoth-charge",
+  "speaker": "beast",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:00",
+ "sha256": "58326849205ceedc7a95a2f257c6a7d1f5c9ec736b326938cbffa64b43754d28",
+ "done": "2026-12-02T21:44:42"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-beastCrash-t4",
+ "prompt_id": "9d4cf9df-b12f-44a5-a0c9-4c1e042426cb",
+ "client_id": "9d4cf9df-b12f-44a5-a0c9-4c1e042426cb",
+ "prefix": "ccta/audio/a1-sfx-beastCrash-t4-9d4cf9df",
+ "job": {
+  "id": "a1-sfx-beastCrash-t4",
+  "name": "beastCrash",
+  "segments": 4,
+  "frames": 192,
+  "seed": 1174978562,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a giant beast crashing into a stone wall, heavy rubble crash, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. The microphone hears only one isolated 0.85-second event at each onset (0.30, 2.35, 4.40, 6.45 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Render four hard-cut identical studio setups. The prop starts at rest on each slate, makes one brief attack with a very short dry release, and is stopped immediately. Physical sound only. No cinematic score, sustained bed, room reverb, or overlapping tails. One initial hit with a short burst of rubble, then the debris completely stops. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:58:18",
+ "sha256": "80a5564619425a5421be8dc1bda167559461fd6750dbdd860786d76e06be6c98",
+ "done": "2026-12-05T20:03:15",
+ "execution_seconds": 11.629
+}

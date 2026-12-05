@@ -1,0 +1,9 @@
+{
+  "prompt_id": "52ec74af-2a80-4678-b78a-22cf9bbf575a",
+  "output": "art\\trellis\\stalker\\raw\\t4b-foot-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "b1089ac68eae1c5fd5f167f9378a0377b1b4ff1e7451fffd25dfe48a6e23e826"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "6278d47b-a111-44e6-9e31-944c9289f856",
+  "output": "art\\trellis\\breaker\\raw\\t4a-chest-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "a116663d30e39d2bf556fe92b3de864b06daa2f421f67037bdc78b735e6edea8"
+}

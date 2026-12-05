@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-hit-t1",
+ "prompt_id": "43267ff3-667b-4dfd-b1b5-d7e54d646d19",
+ "client_id": "43267ff3-667b-4dfd-b1b5-d7e54d646d19",
+ "prefix": "ccta/audio/a1-sfx-hit-t1-43267ff3",
+ "job": {
+  "id": "a1-sfx-hit-t1",
+  "name": "hit",
+  "segments": 4,
+  "frames": 141,
+  "seed": 306402199,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a spear blade striking a leather-armored body, meaty thud with a short slap, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:35",
+ "sha256": "de024a2394fd7ee53c3e4d815c2d01e51dd00d1fed177f3c3a5247a8909c2417",
+ "done": "2026-12-05T19:40:05",
+ "execution_seconds": 10.936
+}

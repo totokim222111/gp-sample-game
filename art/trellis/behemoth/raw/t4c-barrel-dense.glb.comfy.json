@@ -1,0 +1,9 @@
+{
+  "prompt_id": "8bc0b833-290b-463b-bd88-2f1eaf4463bb",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-barrel-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "eef667056dd27b68ee267f1445caf07dbf338480ea44dcefa278754be5ef9ca3"
+}

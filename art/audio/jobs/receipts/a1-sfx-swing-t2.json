@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-swing-t2",
+ "prompt_id": "6091463e-d4a8-4396-9489-f75dc6c8f850",
+ "client_id": "6091463e-d4a8-4396-9489-f75dc6c8f850",
+ "prefix": "ccta/audio/a1-sfx-swing-t2-6091463e",
+ "job": {
+  "id": "a1-sfx-swing-t2",
+  "name": "swing",
+  "segments": 5,
+  "frames": 158,
+  "seed": 1369613182,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a fast spear swing whoosh cutting through the air, short airy swish, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.35 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:38",
+ "sha256": "cdddec93d1f956aba62c0a5fcc9abff2fe296b0843744e0bb4571eb43d2c61d0",
+ "done": "2026-12-05T19:45:15",
+ "execution_seconds": 9.695
+}

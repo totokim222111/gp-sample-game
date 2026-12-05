@@ -1,0 +1,17 @@
+{
+ "id": "s1-hero-b-efforts",
+ "prompt_id": "b34c72be-39c4-4486-8aa2-e37529168305",
+ "client_id": "b34c72be-39c4-4486-8aa2-e37529168305",
+ "prefix": "ccta/audio/s1-hero-b-efforts-b34c72be",
+ "job": {
+  "id": "s1-hero-b-efforts",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Speak only the new script. Delivery: four separate spear-fight exertion shouts, the last one the strongest, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!  하앗!  윽!  하아아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2046608307,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "8b1902e51b1612de3158283fe5f0ad48b40995a7b37745035180e39be452b6af",
+ "done": "2026-12-02T20:55:34"
+}

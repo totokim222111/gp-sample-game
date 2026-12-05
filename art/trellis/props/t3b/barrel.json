@@ -1,0 +1,124 @@
+{
+  "old_triangles": 1356,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 51927,
+    "projected_texels": 179035,
+    "unresolved_texels": 0
+  },
+  "pieces": {
+    "shard-barrel-0": {
+      "triangles": 614,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 223,
+        "t3b-barrel-interior": 38,
+        "t3b-fresh-wood-fibers": 32
+      }
+    },
+    "shard-barrel-1": {
+      "triangles": 612,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 238,
+        "t3b-barrel-interior": 37,
+        "t3b-fresh-wood-fibers": 31
+      }
+    },
+    "shard-barrel-2": {
+      "triangles": 618,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 234,
+        "t3b-barrel-interior": 38,
+        "t3b-fresh-wood-fibers": 31
+      }
+    },
+    "shard-barrel-3": {
+      "triangles": 640,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 234,
+        "t3b-barrel-interior": 37,
+        "t3b-fresh-wood-fibers": 31
+      }
+    },
+    "shard-barrel-4": {
+      "triangles": 616,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 233,
+        "t3b-barrel-interior": 36,
+        "t3b-fresh-wood-fibers": 30
+      }
+    },
+    "shard-barrel-5": {
+      "triangles": 598,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 217,
+        "t3b-barrel-interior": 38,
+        "t3b-fresh-wood-fibers": 31
+      }
+    },
+    "shard-barrel-6": {
+      "triangles": 606,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 224,
+        "t3b-barrel-interior": 38,
+        "t3b-fresh-wood-fibers": 32
+      }
+    },
+    "shard-barrel-7": {
+      "triangles": 640,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-barrel-pbr": 223,
+        "t3b-barrel-interior": 38,
+        "t3b-fresh-wood-fibers": 33
+      }
+    }
+  },
+  "new_triangles": 1356,
+  "baseline_bounds": [
+    [
+      -0.44999998807907104,
+      -0.44999998807907104,
+      0.0
+    ],
+    [
+      0.44999998807907104,
+      0.44999998807907104,
+      1.0499999523162842
+    ]
+  ],
+  "bounds": [
+    [
+      -0.44999998807907104,
+      -0.44999998807907104,
+      0.0
+    ],
+    [
+      0.44999998807907104,
+      0.44999998807907104,
+      1.0499999523162842
+    ]
+  ]
+}

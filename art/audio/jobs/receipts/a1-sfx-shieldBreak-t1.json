@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-shieldBreak-t1",
+ "prompt_id": "70a13a49-0d2c-4c5b-991c-4727d5e500be",
+ "client_id": "70a13a49-0d2c-4c5b-991c-4727d5e500be",
+ "prefix": "ccta/audio/a1-sfx-shieldBreak-t1-70a13a49",
+ "job": {
+  "id": "a1-sfx-shieldBreak-t1",
+  "name": "shieldBreak",
+  "segments": 4,
+  "frames": 175,
+  "seed": 2827055713,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: an iron shield shattering, metal cracking and pieces clattering, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "b627e28cac9f16b5a1ebce7d85ba4b7f8289264f9f6b27c3a90bb4dde715bb45",
+ "done": "2026-12-05T19:43:41",
+ "execution_seconds": 9.677
+}

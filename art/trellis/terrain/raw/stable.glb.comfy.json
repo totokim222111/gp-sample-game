@@ -1,0 +1,9 @@
+{
+  "prompt_id": "0a1961f9-6492-41e5-bb9b-9d7c3ab71fe7",
+  "output": "art\\trellis\\terrain\\raw\\stable.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "81a4a2379389eb5ca944b49022933d4dfd17cf0a0d7242431aaabf2022aa28da"
+}

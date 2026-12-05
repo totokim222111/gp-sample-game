@@ -1,0 +1,9 @@
+{
+  "prompt_id": "081001ea-a291-455f-8cae-99c3c23c9cae",
+  "output": "art\\trellis\\mortar\\raw\\t5b-base-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "892c0f74d631b2d6d295f2a79ea53d1847c79066fec51e65f1ab833c27ff4a5f"
+}

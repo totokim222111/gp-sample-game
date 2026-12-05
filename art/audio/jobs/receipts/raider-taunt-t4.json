@@ -1,0 +1,21 @@
+{
+ "id": "raider-taunt-t4",
+ "prompt_id": "6124165b-c5d7-45c9-8767-12871aef04f2",
+ "client_id": "6124165b-c5d7-45c9-8767-12871aef04f2",
+ "prefix": "ccta/audio/raider-taunt-t4-6124165b",
+ "job": {
+  "id": "raider-taunt-t4",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: a scornful shouted order. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 한꺼번에 덤벼! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2569232850,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-1",
+  "text": "한꺼번에 덤벼!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-1-9c6715027417.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "e7e267cb0b09b3e3cbf5747caf43570d5fa326e7ef4f529294468c3daa5268df",
+ "done": "2026-12-02T21:28:39"
+}

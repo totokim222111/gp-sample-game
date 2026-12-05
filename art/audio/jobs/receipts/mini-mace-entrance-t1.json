@@ -1,0 +1,21 @@
+{
+ "id": "mini-mace-entrance-t1",
+ "prompt_id": "b3da40a8-bb26-4cc5-ad64-904ebe52e826",
+ "client_id": "b3da40a8-bb26-4cc5-ad64-904ebe52e826",
+ "prefix": "ccta/audio/mini-mace-entrance-t1-b3da40a8",
+ "job": {
+  "id": "mini-mace-entrance-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: a savage gleeful roar. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으깨 주마! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1905932416,
+  "ref": "refs/mace.wav",
+  "cue": "mini-mace-entrance",
+  "speaker": "mace",
+  "text": "으깨 주마!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-mace-9b51a0c4f1e8.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "935677a709b3778969c7cfc022c66ff260e186cb58a7bd1204e6b5df04389b65",
+ "done": "2026-12-02T21:34:25"
+}

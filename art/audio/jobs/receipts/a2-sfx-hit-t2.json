@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-hit-t2",
+ "prompt_id": "39e0a31e-1fff-4f4a-bc9f-83e8b5809fbf",
+ "client_id": "39e0a31e-1fff-4f4a-bc9f-83e8b5809fbf",
+ "prefix": "ccta/audio/a2-sfx-hit-t2-39e0a31e",
+ "job": {
+  "id": "a2-sfx-hit-t2",
+  "name": "hit",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 2741701871,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a heavy melee hit on an enemy, punchy body thump layered with a crunchy leather slap. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "79b3abe33ea6becf9af43dce24c7e4db9a8575a3aaec8e82bb9bb34293973009",
+ "done": "2026-12-05T20:27:18",
+ "execution_seconds": 14.932
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "9e6822a7-78ba-4347-b343-e100132cff7b",
+  "output": "art\\trellis\\props\\raw\\jar.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "44645a00ad4d5043109ec5d595c3f5ee182034ce5e718a9b03cba4412fa9eaed"
+}

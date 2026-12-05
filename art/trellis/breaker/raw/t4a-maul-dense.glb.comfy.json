@@ -1,0 +1,9 @@
+{
+  "prompt_id": "be3cda43-35f6-4303-9586-569a7100c2b4",
+  "output": "art\\trellis\\breaker\\raw\\t4a-maul-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f331403e7d27ba6573a25532c012e0aa4e7c9011833ba0c3a6c36cc333335acc"
+}

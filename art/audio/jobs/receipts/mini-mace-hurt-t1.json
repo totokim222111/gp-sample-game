@@ -1,0 +1,21 @@
+{
+ "id": "mini-mace-hurt-t1",
+ "prompt_id": "ba271c84-3004-436e-bae7-e340b9e46aa2",
+ "client_id": "ba271c84-3004-436e-bae7-e340b9e46aa2",
+ "prefix": "ccta/audio/mini-mace-hurt-t1-ba271c84",
+ "job": {
+  "id": "mini-mace-hurt-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one short angry grunt of pain. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크억! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1043493604,
+  "ref": "refs/mace.wav",
+  "cue": "mini-mace-hurt",
+  "speaker": "mace",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-mace-9b51a0c4f1e8.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "62bef359554e7c90c0f912b3a781ec2f63cb4507f6980d4b9aff39a9852c22ae",
+ "done": "2026-12-02T21:34:56"
+}

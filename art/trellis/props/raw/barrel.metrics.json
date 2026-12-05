@@ -1,0 +1,55 @@
+{
+  "prompt_id": "70b9b550-d4b7-4a06-a16a-d28d4df972de",
+  "output": "art\\trellis\\props\\raw\\barrel.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "914da8706464ab305131bd616ec182ecbc0455b6af3cf9b619babbd3f6c8838a",
+  "status": "success",
+  "server_submitted_ms": 1795454830900,
+  "server_started_ms": 1795454899739,
+  "server_finished_ms": 1795454956175,
+  "queue_seconds": 68.839,
+  "run_seconds": 56.436,
+  "raw": {
+    "triangles": 5253842,
+    "bytes": 123661980,
+    "gltf_bounds": [
+      [
+        -0.41031455993652344,
+        -0.45436573028564453,
+        -0.41077613830566406
+      ],
+      [
+        0.4094066619873047,
+        0.4846954345703125,
+        0.40943241119384766
+      ]
+    ],
+    "vertex_color": true,
+    "normal": false,
+    "base_color": false,
+    "orm": false
+  },
+  "budget": {
+    "triangles": 1356,
+    "bytes": 2407860,
+    "gltf_bounds": [
+      [
+        -0.44999998807907104,
+        0,
+        -0.44999998807907104
+      ],
+      [
+        0.44999998807907104,
+        1.0499999523162842,
+        0.44999998807907104
+      ]
+    ],
+    "vertex_color": false,
+    "normal": true,
+    "base_color": true,
+    "orm": true
+  }
+}

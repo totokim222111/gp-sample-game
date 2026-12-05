@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-gunner-fire",
+ "prompt_id": "2862d21e-8189-461a-8010-df225a2c24d8",
+ "client_id": "2862d21e-8189-461a-8010-df225a2c24d8",
+ "prefix": "ccta/audio/s4-mini-gunner-fire-2862d21e",
+ "job": {
+  "id": "s4-mini-gunner-fire",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate loud excited firing commands, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 발사!  발사!  발사! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3475496898,
+  "ref": "refs/gunner.wav",
+  "cue": "mini-gunner-fire",
+  "speaker": "gunner",
+  "text": "발사!  발사!  발사!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-gunner-ac8b4186049a.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "afa7c1fba64864564e79736b0c9c651d4505b3e00f0acf7218b8b440f7ab3db5",
+ "done": "2026-12-02T22:48:32"
+}

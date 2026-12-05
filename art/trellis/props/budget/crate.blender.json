@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "baseline_triangles": 1988,
+    "bounds_m": [
+      [
+        -0.5,
+        -0.48500001430511475,
+        0.0
+      ],
+      [
+        0.5,
+        0.48500001430511475,
+        0.8899999856948853
+      ]
+    ]
+  },
+  "budget": {
+    "triangles": 1988,
+    "components": 1,
+    "boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "material_faces": {},
+    "normal_source_triangles": 118192,
+    "texture_size": 1024,
+    "projection_missed_texels": 138,
+    "projection_unresolved_texels": 0,
+    "reversed_normal_texels": 19558,
+    "projected_texels": 739192,
+    "bake_seconds": 22.08
+  },
+  "process_seconds": 37.2
+}

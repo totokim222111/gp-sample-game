@@ -1,0 +1,9 @@
+{
+  "prompt_id": "456322c3-8e42-4e1b-baf3-6c2480f0b780",
+  "output": "art\\trellis\\stalker\\raw\\t4b-shin-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "e3bc79fcb8a63d3d161b94323bc1d6a11fb8be3ae49da23b423b1063822e0cee"
+}

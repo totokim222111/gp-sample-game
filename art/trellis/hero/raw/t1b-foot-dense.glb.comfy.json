@@ -1,0 +1,9 @@
+{
+  "prompt_id": "322c4dc9-defd-457e-a677-ccb6a4a87067",
+  "output": "art\\trellis\\hero\\raw\\t1b-foot-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "160fc545ab973b5eec4ef450988bb0cbc38a0976b6f9f475b1aafb31961c5f70"
+}

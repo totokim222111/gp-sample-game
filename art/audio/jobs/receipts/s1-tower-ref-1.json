@@ -1,0 +1,17 @@
+{
+ "id": "s1-tower-ref-1",
+ "prompt_id": "3070a094-8a77-4798-9b8d-59b5d1111d45",
+ "client_id": "3070a094-8a77-4798-9b8d-59b5d1111d45",
+ "prefix": "ccta/audio/s1-tower-ref-1-3070a094",
+ "job": {
+  "id": "s1-tower-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Speak only the new script. Delivery: loud clipped military commands, steady rhythm. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 방패 세워! 대열 유지! 한 발씩, 천천히 밀어라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 3320664082,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "bff13241f10de0cd216377340fca9c1afd32933c43600c4cef4635884ca4bbca",
+ "done": "2026-12-02T20:59:29"
+}

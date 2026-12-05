@@ -1,0 +1,9 @@
+{
+  "prompt_id": "0cc37ec3-35e5-4110-a9ad-4a3718052be9",
+  "output": "art\\trellis\\army\\raw\\cuirass-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "b73231c86be12e75d7ed30eb241e19c5fffb5326fa3fc06313c88be60694f760"
+}

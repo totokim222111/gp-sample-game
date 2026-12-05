@@ -1,0 +1,659 @@
+.touch-only,
+#touch-controls {
+  display: none;
+}
+.touch-mode .desktop-only,
+.touch-mode .potion-slot kbd,
+.touch-mode #skill-hud {
+  display: none;
+}
+.touch-mode .touch-only {
+  display: revert;
+}
+.touch-mode .keys.touch-only {
+  display: grid;
+}
+.primary .start-label {
+  font-size: inherit;
+}
+.sheet-body {
+  display: contents;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* No double-tap zoom anywhere; pinch is blocked separately in touch.ts. */
+  touch-action: manipulation;
+}
+.touch-mode {
+  --gutter-top: max(8px, env(safe-area-inset-top));
+  --gutter-right: max(12px, env(safe-area-inset-right));
+  --gutter-bottom: max(10px, env(safe-area-inset-bottom));
+  --gutter-left: max(12px, env(safe-area-inset-left));
+  --usable-width: calc(100vw - var(--gutter-left) - var(--gutter-right));
+  --usable-height: calc(100dvh - var(--gutter-top) - var(--gutter-bottom));
+  -webkit-text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+.touch-mode body {
+  overscroll-behavior: none;
+}
+/* touch-action is not inherited and stops at inner scrollers, so every element gets it: menus may
+   only scroll vertically (no zoom, no double-tap zoom); the battle surfaces below take none. */
+.touch-mode * {
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.touch-mode :is(body, #arena, #ui) {
+  height: 100dvh;
+}
+.touch-mode :is(#arena, #battle [data-touch-action], #touch-pause, #touch-view, #rotate-device, input[type='range']) {
+  touch-action: none;
+}
+.touch-mode #screen {
+  padding: var(--gutter-top) var(--gutter-right) var(--gutter-bottom) var(--gutter-left);
+  touch-action: pan-y;
+}
+.touch-mode #screen.start {
+  padding-block: 0;
+  padding-left: 0;
+}
+.touch-mode :is(.intro, .sheet, .result-gear) {
+  overscroll-behavior: contain;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.touch-mode .intro {
+  width: min(380px, var(--usable-width));
+  min-width: 0;
+  padding: max(14px, var(--gutter-top)) 18px max(14px, var(--gutter-bottom)) max(20px, var(--gutter-left));
+  height: 100dvh;
+  overflow-y: auto;
+}
+.touch-mode .intro .seal {
+  display: none;
+}
+.touch-mode .intro h1 {
+  white-space: normal;
+}
+.touch-mode .intro .place {
+  margin-bottom: 10px;
+}
+.touch-mode .keys div {
+  min-height: 23px;
+  gap: 8px;
+}
+.touch-mode .keys dt {
+  flex: 0 0 6em;
+}
+.touch-mode .sheet {
+  max-width: var(--usable-width);
+  max-height: var(--usable-height);
+  padding: 16px 20px;
+}
+.touch-mode .sheet h2 {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+.touch-mode #screen :is(.primary, .secondary, .gear-item, select, summary) {
+  min-height: 44px;
+}
+.touch-mode .primary {
+  margin-top: 12px;
+  padding-block: 8px;
+}
+.touch-mode .paused .sheet {
+  width: min(490px, var(--usable-width));
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 1fr 1fr;
+  gap: 8px;
+}
+.touch-mode .paused :is(h2, .keys) {
+  grid-column: 1 / -1;
+}
+.touch-mode .paused :is(.primary, .secondary) {
+  margin: 0;
+}
+.touch-mode .paused .secondary {
+  text-align: center;
+}
+.touch-mode .key-settings {
+  width: min(612px, var(--usable-width));
+}
+.touch-mode :is(.key-settings, .result-sheet) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.touch-mode .sheet-body {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #66716a #222a28;
+}
+.touch-mode .graphics-settings {
+  flex-wrap: wrap;
+}
+.touch-mode .effect-settings {
+  margin-block: 4px 10px;
+}
+.touch-mode .effect-settings > div {
+  grid-template-columns: 7.5em minmax(44px, 1fr) 5ch;
+  min-height: 44px;
+}
+.touch-mode .effect-settings output {
+  white-space: nowrap;
+}
+.touch-mode .settings-actions {
+  flex-shrink: 0;
+  margin-top: 8px;
+  justify-content: flex-end;
+  background: #222a28;
+  border-top: 1px solid #45514b;
+  padding-top: 6px;
+}
+.touch-mode .preparation {
+  width: min(1112px, var(--usable-width));
+  padding: 0 16px 16px;
+  scroll-padding-top: 90px;
+}
+.touch-mode .prepare-head {
+  padding: 8px 0;
+  gap: 8px;
+}
+.touch-mode .prepare-head h2 {
+  margin-bottom: 2px;
+}
+.touch-mode .prepare-head .primary {
+  margin: 0;
+}
+.touch-mode .prepare-columns {
+  grid-template-columns: minmax(170px, 1fr) minmax(275px, 1.8fr) minmax(142px, .9fr);
+  gap: 10px;
+}
+.touch-mode .prepare-columns .prepare-inspect,
+.touch-mode .prepare-stats {
+  grid-area: auto;
+}
+.touch-mode .prepare-columns section + section {
+  padding-left: 10px;
+}
+.touch-mode .allocation > div {
+  grid-template-columns: 1fr 44px minmax(2ch, 30px) 44px;
+}
+.touch-mode .allocation button {
+  min-height: 44px;
+}
+.touch-mode .bag {
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+}
+.touch-mode :is(.bag > *, .bulk-dismantle button) {
+  min-height: 48px;
+}
+.touch-mode .gear-item small {
+  font-size: 12px;
+}
+.touch-mode .skill-key.touch-only {
+  display: inline;
+}
+.touch-mode .result-sheet .result-gear {
+  max-height: none;
+}
+.touch-mode .result-sheet .primary {
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.touch-mode .result-gear summary {
+  align-content: center;
+}
+
+.touch-mode .top {
+  top: var(--gutter-top);
+  left: var(--gutter-left);
+  max-width: calc(var(--usable-width) - 76px);
+  height: auto;
+  min-height: 36px;
+  padding: 3px 8px;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.touch-mode .top div {
+  gap: 4px;
+}
+.touch-mode .top b {
+  font-size: 14px;
+}
+.touch-mode .top .time svg {
+  width: 12px;
+  height: 18px;
+}
+.touch-mode :is(.top small, .stat span, .boss-caption, #save-error) {
+  font-size: 12px;
+}
+.touch-mode #gate-notice {
+  right: auto;
+  left: 0;
+  top: calc(100% + 64px);
+}
+.touch-mode .vitals {
+  left: var(--gutter-left);
+  top: calc(var(--gutter-top) + 40px);
+  bottom: auto;
+  width: 164px;
+  padding: 5px 8px 2px;
+}
+.touch-mode .vitals :is(.stat, .meter) {
+  margin-bottom: 3px;
+}
+.touch-mode #battle {
+  --potion-width: 236px;
+  --bottom-actions-width: 190px;
+  --potion-left: clamp(var(--gutter-left), 40%, calc(
+    100vw - var(--gutter-right) - var(--potion-width) - var(--bottom-actions-width) - 10px
+  ));
+}
+.touch-mode #potions {
+  position: fixed;
+  left: var(--potion-left);
+  bottom: var(--gutter-bottom);
+  grid-template-columns: repeat(4, 56px);
+  gap: 4px;
+}
+.touch-mode #potions .potion-slot {
+  --cut: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+  height: 56px;
+  pointer-events: auto;
+  cursor: pointer;
+  isolation: isolate;
+  border: 0;
+  background: #a7b09e8c;
+  clip-path: var(--cut);
+}
+/* Same cut-corner face as the action buttons: the slot's background is the outline. */
+.touch-mode #potions .potion-slot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1.5px;
+  clip-path: var(--cut);
+  background: linear-gradient(#323d38bd, #151b19cc);
+}
+.touch-mode #potions .potion-slot[data-held] {
+  background: #f1ead2;
+  transform: scale(.94);
+}
+/* Lighter frame on phones: the arena and the hero matter more than the panels. */
+.touch-mode :is(.top, .vitals) {
+  background: #1a201eb3;
+  border-color: #b2baaa40;
+}
+.touch-mode .top div:has(#score) {
+  display: none;
+}
+.touch-mode #potions .potion-slot b {
+  font-size: 14px;
+}
+.touch-mode .combo,
+.touch-mode .has-boss .combo {
+  bottom: calc(var(--gutter-bottom) + 64px);
+  left: calc(var(--potion-left) + var(--potion-width) / 2);
+  right: auto;
+  max-width: 26%;
+  transform: translateX(-50%);
+}
+.touch-mode :is(#bossbar, #bossbar.multiple) {
+  top: calc(var(--gutter-top) + 42px);
+  bottom: auto;
+  left: max(calc(var(--gutter-left) + 174px), calc(50% - min(27%, 310px)));
+  right: auto;
+  transform: none;
+  width: min(54%, 620px, calc(var(--usable-width) - 255px));
+  padding: 6px 8px;
+  gap: 6px;
+}
+.touch-mode .boss-caption {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.touch-mode #bossbar .meter:not(.poise) {
+  height: 5px;
+}
+.touch-mode #bossIntro {
+  top: 28%;
+  max-width: var(--usable-width);
+  padding: 5px 12px;
+  white-space: normal;
+  text-align: center;
+}
+.touch-mode #loot-toast {
+  left: var(--gutter-left);
+  top: calc(var(--gutter-top) + 126px);
+}
+.touch-mode #art-failed:not([hidden]) {
+  top: var(--gutter-top);
+  max-width: min(520px, var(--usable-width));
+}
+.touch-mode #art-failed button {
+  min-height: 44px;
+}
+.touch-mode #save-rejected {
+  bottom: var(--gutter-bottom);
+  max-width: var(--usable-width);
+}
+
+.touch-mode #touch-controls {
+  display: block;
+  position: absolute;
+  inset: 0;
+  --s: 1;
+}
+/* Cut-corner buttons in the HUD's angular language. The button's own background is the outline;
+   ::before is the face, inset by the outline width and clipped to the same octagon. */
+#touch-controls button {
+  --cut: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  --edge: #b6bea7a6;
+  --face: linear-gradient(#323d38c7, #151b19d6);
+  position: absolute;
+  isolation: isolate;
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  color: #ecece5;
+  background: var(--edge);
+  clip-path: var(--cut);
+  font: 700 12px 'Malgun Gothic', '맑은 고딕', sans-serif;
+  letter-spacing: .03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: transform 70ms ease-out;
+}
+#touch-controls button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1.5px;
+  clip-path: var(--cut);
+  background: var(--face);
+}
+#touch-controls button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+#touch-controls svg .solid {
+  fill: currentColor;
+  stroke: none;
+}
+#touch-controls svg .trail {
+  opacity: .42;
+}
+#touch-controls button[data-held] {
+  --edge: #f1ead2;
+  --face: linear-gradient(#5b695fe8, #343f39ed);
+  transform: scale(.93);
+}
+#touch-controls #touch-pause {
+  top: var(--gutter-top);
+  right: var(--gutter-right);
+  width: 56px;
+  height: 56px;
+  --edge: #9aa48f8c;
+  --face: #1a201ec2;
+}
+#touch-pause svg {
+  opacity: .9;
+}
+#touch-controls #touch-view {
+  top: var(--gutter-top);
+  right: calc(var(--gutter-right) + 62px);
+  width: 56px;
+  height: 56px;
+  --edge: #9aa48f8c;
+  --face: #1a201ec2;
+  gap: 0;
+}
+#touch-view svg {
+  width: 22px;
+  height: 22px;
+}
+
+.touch-actions {
+  position: absolute;
+  right: var(--gutter-right);
+  bottom: var(--gutter-bottom);
+  width: calc(var(--s) * 219px);
+  height: calc(var(--s) * 219px);
+  pointer-events: none;
+}
+/* Arc around the attack button: the most-pressed buttons are the biggest and closest to the thumb's
+   resting point; the three that come and go sit on the outer edge where a stray tap is unlikely. */
+#touch-controls .touch-actions button {
+  right: calc(var(--s) * var(--x));
+  bottom: calc(var(--s) * var(--y));
+  width: calc(var(--s) * var(--size));
+  height: calc(var(--s) * var(--size));
+}
+#touch-controls [data-touch-action='light'] {
+  --x: 0px;
+  --y: 0px;
+  --size: 96px;
+  --edge: #dccb9ccc;
+  --face: linear-gradient(#3b4540cf, #1a201edc);
+  font-size: 14px;
+}
+#touch-controls [data-touch-action='light'] svg {
+  width: calc(var(--s) * 36px);
+  height: calc(var(--s) * 36px);
+}
+#touch-controls [data-touch-action='heavy'] {
+  --x: 110px;
+  --y: 10px;
+  --size: 76px;
+  font-size: 13px;
+}
+#touch-controls [data-touch-action='heavy'] svg {
+  width: calc(var(--s) * 30px);
+  height: calc(var(--s) * 30px);
+}
+#touch-controls [data-touch-action='roll'] {
+  --x: 14px;
+  --y: 114px;
+  --size: 68px;
+}
+#touch-controls [data-touch-action='roll'] svg {
+  width: calc(var(--s) * 27px);
+  height: calc(var(--s) * 27px);
+}
+#touch-controls [data-touch-action='use'] {
+  --x: 91px;
+  --y: 91px;
+  --size: 56px;
+  --edge: #c9c2a8b3;
+}
+#touch-controls [data-touch-action='blood'] {
+  --x: 163px;
+  --y: 103px;
+  --size: 56px;
+  --edge: #e7978ed9;
+  --face: linear-gradient(#45201fdb, #1f1011e6);
+  color: #f6b2a8;
+}
+#touch-controls [data-touch-action='awaken'] {
+  --x: 103px;
+  --y: 163px;
+  --size: 56px;
+  --edge: #d9925fd9;
+  --face: linear-gradient(#3a1d1ddb, #120a0de8);
+  color: #f5b98a;
+}
+#touch-controls :is([data-touch-action='use'], [data-touch-action='blood'], [data-touch-action='awaken']) svg {
+  width: 22px;
+  height: 22px;
+}
+#touch-controls :is([data-touch-action='use'], [data-touch-action='blood'], [data-touch-action='awaken']):not([hidden]) {
+  animation: touch-appear .18s ease-out;
+}
+@keyframes touch-appear {
+  from {
+    opacity: 0;
+    transform: scale(.72);
+  }
+}
+#touch-controls [data-touch-action='heavy'].fury-ready {
+  --edge: #fff0c0;
+  --face: linear-gradient(#f2d699, #c3934a);
+  color: #2a2318;
+  animation: fury-edge .42s ease-in-out infinite alternate;
+}
+@keyframes fury-edge {
+  to {
+    background: #b98a45;
+  }
+}
+
+/* Floating stick. The inner circle marks the rim: push past it to dash. */
+#touch-stick,
+#touch-stick-rest {
+  position: fixed;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+#touch-stick {
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #c9d0bba6;
+  background: radial-gradient(circle, #141a1840 0 69%, #141a1873 70%);
+}
+#touch-stick::before {
+  content: '';
+  position: absolute;
+  /* Dash rim: 60 px from the centre of the 156 px ring. */
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid #e9c98566;
+}
+#touch-stick i,
+#touch-stick-rest i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e4d4;
+  background: radial-gradient(circle at 50% 38%, #66746a, #2c3531);
+}
+#touch-stick span {
+  position: absolute;
+  top: -21px;
+  color: #f0d79a;
+  font: 700 12px 'Malgun Gothic', '맑은 고딕', sans-serif;
+  letter-spacing: .08em;
+  opacity: 0;
+  transition: opacity 80ms;
+}
+#touch-stick[data-dash] {
+  border-color: #f0d79a;
+  background: radial-gradient(circle, #141a1840 0 69%, #e9c98547 70%);
+}
+#touch-stick[data-dash]::before {
+  border-color: #f0d79ad9;
+}
+#touch-stick[data-dash] i {
+  border-color: #fff0c0;
+  background: radial-gradient(circle at 50% 38%, #f6dea4, #b98a45);
+}
+#touch-stick[data-dash] span {
+  opacity: 1;
+}
+#touch-stick.tired[data-dash] {
+  filter: grayscale(1) opacity(.65);
+}
+#touch-stick-rest {
+  left: calc(var(--gutter-left) + 104px);
+  bottom: calc(var(--gutter-bottom) + 100px);
+  transform: translate(-50%, 50%);
+  border: 1px solid #c9d0bb47;
+  background: #141a1821;
+}
+#touch-stick-rest i {
+  opacity: .32;
+}
+#touch-stick:not([hidden]) ~ #touch-stick-rest {
+  display: none;
+}
+#rotate-device {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter-top) var(--gutter-right) var(--gutter-bottom) var(--gutter-left);
+  background: #222a28;
+  color: #edede5;
+  font: 700 26px Batang, '바탕', serif;
+}
+
+@media (min-height: 570px) {
+  .touch-mode #battle {
+    --bottom-actions-width: 232px;
+  }
+  .touch-mode #touch-controls {
+    --s: 1.22;
+  }
+  #touch-controls .touch-actions button {
+    font-size: 14px;
+  }
+  #touch-controls .touch-actions [data-touch-action='light'] {
+    font-size: 16px;
+  }
+}
+@media (min-width: 730px) {
+  .touch-mode .effect-settings:not(.touch-only) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .touch-mode .prepare-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+  .touch-mode .prepare-columns .prepare-inspect {
+    grid-area: 2 / 2;
+  }
+  .touch-mode .prepare-stats {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 560px) {
+  .touch-mode .prepare-columns .prepare-inspect {
+    order: 0;
+  }
+  .touch-mode .prepare-actions {
+    flex-direction: row;
+  }
+  .touch-mode .prepare-head .primary {
+    width: auto;
+  }
+}

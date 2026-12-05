@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-mace-death",
+ "prompt_id": "9fcb26b2-3d9a-4088-8b7a-43f3aa006baf",
+ "client_id": "9fcb26b2-3d9a-4088-8b7a-43f3aa006baf",
+ "prefix": "ccta/audio/s4-mini-mace-death-9fcb26b2",
+ "job": {
+  "id": "s4-mini-mace-death",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate dying cries, the second one long and fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크아아아악!  으아아아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 3382648458,
+  "ref": "refs/mace.wav",
+  "cue": "mini-mace-death",
+  "speaker": "mace",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-mace-9b51a0c4f1e8.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "6813f4138fdf11d729c5084bddf18e80f3ed668677ed700dd7697ea7d11e9273",
+ "done": "2026-12-02T22:51:53"
+}

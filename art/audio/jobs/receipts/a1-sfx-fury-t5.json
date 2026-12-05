@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-fury-t5",
+ "prompt_id": "b83b0fbb-f379-4b6c-8eaa-7f1d0f347e4b",
+ "client_id": "b83b0fbb-f379-4b6c-8eaa-7f1d0f347e4b",
+ "prefix": "ccta/audio/a1-sfx-fury-t5-b83b0fbb",
+ "job": {
+  "id": "a1-sfx-fury-t5",
+  "name": "fury",
+  "segments": 4,
+  "frames": 192,
+  "seed": 513814417,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a massive spear impact shockwave, deep boom with crunching stone debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. The microphone hears only one isolated 0.85-second event at each onset (0.30, 2.35, 4.40, 6.45 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Render four hard-cut identical studio setups. The prop starts at rest on each slate, makes one brief attack with a very short dry release, and is stopped immediately. Physical sound only. No cinematic score, sustained bed, room reverb, or overlapping tails. One bass-heavy hit and a compact crumble immediately after it. Keep the room completely dead. The screen is black for the entire clip. This is an edited audio-only foley test with literal gaps of silence between separate one-shot recordings, and no score or soundtrack. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:03:40",
+ "sha256": "de4879b11988b5fd222233bbe680c2cfc7cc96a92bfa3398a0a12887475cfc32",
+ "done": "2026-12-05T20:04:23",
+ "execution_seconds": 11.569
+}

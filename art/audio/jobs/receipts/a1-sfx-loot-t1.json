@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-loot-t1",
+ "prompt_id": "44eb7636-5e69-4d22-89c0-308e6443d10d",
+ "client_id": "44eb7636-5e69-4d22-89c0-308e6443d10d",
+ "prefix": "ccta/audio/a1-sfx-loot-t1-44eb7636",
+ "job": {
+  "id": "a1-sfx-loot-t1",
+  "name": "loot",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2880197998,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: picking up treasure, short bright coin and metal jingle, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:38",
+ "sha256": "3b9a06f16fd8ed7fbf4a1b33cb72d4243e857d50130e66a02474990e58cd1765",
+ "done": "2026-12-05T19:45:09",
+ "execution_seconds": 9.216
+}

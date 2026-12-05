@@ -1,0 +1,17 @@
+{
+ "id": "s1-hero-c-efforts",
+ "prompt_id": "e63b2db2-ff9f-4494-9b51-5673213103ef",
+ "client_id": "e63b2db2-ff9f-4494-9b51-5673213103ef",
+ "prefix": "ccta/audio/s1-hero-c-efforts-e63b2db2",
+ "job": {
+  "id": "s1-hero-c-efforts",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman lancer around twenty in a serious historical action drama. Cool, clear alto with crisp edges, calm and cold resolve, sharp exhalations and tight focused shouts. Youthful timbre, restrained emotion, no cuteness, no squeals. Natural Korean dramatic voice acting. Speak only the new script. Delivery: four separate spear-fight exertion shouts, the last one the strongest, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!  하앗!  윽!  하아아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3741399837,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "f5f0c0b9a9df2bd69653f54e44c6b432765b0c869beb48840418284db494a82a",
+ "done": "2026-12-02T20:56:12"
+}

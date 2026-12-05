@@ -1,0 +1,810 @@
+[
+ {
+  "id": "a3-chatjip-b3-light-t1",
+  "candidate": "B3",
+  "group": "light",
+  "take": 1,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 175,
+  "seed": 1800160396,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-light-t2",
+  "candidate": "B3",
+  "group": "light",
+  "take": 2,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 175,
+  "seed": 1185650525,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-light2-t1",
+  "candidate": "B3",
+  "group": "light2",
+  "take": 1,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 175,
+  "seed": 371409959,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-light2-t2",
+  "candidate": "B3",
+  "group": "light2",
+  "take": 2,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 175,
+  "seed": 3754952722,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-heavy-t1",
+  "candidate": "B3",
+  "group": "heavy",
+  "take": 1,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 158,
+  "seed": 1042871786,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-heavy-t2",
+  "candidate": "B3",
+  "group": "heavy",
+  "take": 2,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 158,
+  "seed": 553488542,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-hurt-t1",
+  "candidate": "B3",
+  "group": "hurt",
+  "take": 1,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 260,
+  "seed": 2750729741,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-hurt-t2",
+  "candidate": "B3",
+  "group": "hurt",
+  "take": 2,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 260,
+  "seed": 111109761,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-lines-t1",
+  "candidate": "B3",
+  "group": "lines",
+  "take": 1,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 124,
+  "seed": 1586241702,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-lines-t2",
+  "candidate": "B3",
+  "group": "lines",
+  "take": 2,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 124,
+  "seed": 1843518992,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-skill-t1",
+  "candidate": "B3",
+  "group": "skill",
+  "take": 1,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 294,
+  "seed": 2378198534,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b3-skill-t2",
+  "candidate": "B3",
+  "group": "skill",
+  "take": 2,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a1-chatjip-b.wav",
+  "frames": 294,
+  "seed": 3715906240,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-light-t1",
+  "candidate": "C3",
+  "group": "light",
+  "take": 1,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 175,
+  "seed": 3848962939,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-light-t2",
+  "candidate": "C3",
+  "group": "light",
+  "take": 2,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 175,
+  "seed": 1987289448,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-light2-t1",
+  "candidate": "C3",
+  "group": "light2",
+  "take": 1,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 175,
+  "seed": 2044818060,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-light2-t2",
+  "candidate": "C3",
+  "group": "light2",
+  "take": 2,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 175,
+  "seed": 2908023399,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-heavy-t1",
+  "candidate": "C3",
+  "group": "heavy",
+  "take": 1,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 158,
+  "seed": 2366753724,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-heavy-t2",
+  "candidate": "C3",
+  "group": "heavy",
+  "take": 2,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 158,
+  "seed": 1382162161,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-hurt-t1",
+  "candidate": "C3",
+  "group": "hurt",
+  "take": 1,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 260,
+  "seed": 148411522,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-hurt-t2",
+  "candidate": "C3",
+  "group": "hurt",
+  "take": 2,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 260,
+  "seed": 3049193064,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-lines-t1",
+  "candidate": "C3",
+  "group": "lines",
+  "take": 1,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 124,
+  "seed": 2302700773,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-lines-t2",
+  "candidate": "C3",
+  "group": "lines",
+  "take": 2,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 124,
+  "seed": 2949790381,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-skill-t1",
+  "candidate": "C3",
+  "group": "skill",
+  "take": 1,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 294,
+  "seed": 2003536436,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c3-skill-t2",
+  "candidate": "C3",
+  "group": "skill",
+  "take": 2,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 294,
+  "seed": 769626544,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-light-t1",
+  "candidate": "B2",
+  "group": "light",
+  "take": 1,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 175,
+  "seed": 2923228745,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-light-t2",
+  "candidate": "B2",
+  "group": "light",
+  "take": 2,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 175,
+  "seed": 1175551458,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-light2-t1",
+  "candidate": "B2",
+  "group": "light2",
+  "take": 1,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 175,
+  "seed": 3933416968,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-light2-t2",
+  "candidate": "B2",
+  "group": "light2",
+  "take": 2,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 175,
+  "seed": 2530008183,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-heavy-t1",
+  "candidate": "B2",
+  "group": "heavy",
+  "take": 1,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 158,
+  "seed": 1633521229,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-heavy-t2",
+  "candidate": "B2",
+  "group": "heavy",
+  "take": 2,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 158,
+  "seed": 3978087726,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-hurt-t1",
+  "candidate": "B2",
+  "group": "hurt",
+  "take": 1,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 260,
+  "seed": 1389367447,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-hurt-t2",
+  "candidate": "B2",
+  "group": "hurt",
+  "take": 2,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 260,
+  "seed": 3769925151,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-lines-t1",
+  "candidate": "B2",
+  "group": "lines",
+  "take": 1,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 124,
+  "seed": 1381776641,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-lines-t2",
+  "candidate": "B2",
+  "group": "lines",
+  "take": 2,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 124,
+  "seed": 4001733482,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-skill-t1",
+  "candidate": "B2",
+  "group": "skill",
+  "take": 1,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 294,
+  "seed": 4152941607,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-b2-skill-t2",
+  "candidate": "B2",
+  "group": "skill",
+  "take": 2,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 294,
+  "seed": 684974499,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-light-t1",
+  "candidate": "C2",
+  "group": "light",
+  "take": 1,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 175,
+  "seed": 2211384131,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-light-t2",
+  "candidate": "C2",
+  "group": "light",
+  "take": 2,
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 175,
+  "seed": 2913777837,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!\n얍!\n하앗!\n에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-light2-t1",
+  "candidate": "C2",
+  "group": "light2",
+  "take": 1,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 175,
+  "seed": 1441126832,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-light2-t2",
+  "candidate": "C2",
+  "group": "light2",
+  "take": 2,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 175,
+  "seed": 3823652142,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-heavy-t1",
+  "candidate": "C2",
+  "group": "heavy",
+  "take": 1,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 158,
+  "seed": 1769065777,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-heavy-t2",
+  "candidate": "C2",
+  "group": "heavy",
+  "take": 2,
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 158,
+  "seed": 2995336048,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, a long rising battle cry with full voice that builds power and releases on a strong shout; a kiai, not breathing or panting. Second, a shouted finisher line, fierce and triumphant. Third, a sustained full-voiced yell while spinning the spear. Perform exactly 3 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-hurt-t1",
+  "candidate": "C2",
+  "group": "hurt",
+  "take": 1,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 260,
+  "seed": 3439499772,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-hurt-t2",
+  "candidate": "C2",
+  "group": "hurt",
+  "take": 2,
+  "texts": [
+   "윽!",
+   "큿!",
+   "아악!",
+   "꺄아악!",
+   "으윽… 여기까지…"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 260,
+  "seed": 3904976693,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First and second, short voiced grunts of pain, clipped. Third, a sharp pained cry. Fourth, a loud high voiced scream of being knocked down. Fifth, defeated, weak but voiced. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 윽!\n큿!\n아악!\n꺄아악!\n으윽… 여기까지… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-lines-t1",
+  "candidate": "C2",
+  "group": "lines",
+  "take": 1,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 124,
+  "seed": 1605765907,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-lines-t2",
+  "candidate": "C2",
+  "group": "lines",
+  "take": 2,
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 124,
+  "seed": 221729132,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. First, confident battle start. Second, bright victory. Perform exactly 2 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!\n해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-skill-t1",
+  "candidate": "C2",
+  "group": "skill",
+  "take": 1,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 294,
+  "seed": 3989533313,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a3-chatjip-c2-skill-t2",
+  "candidate": "C2",
+  "group": "skill",
+  "take": 2,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a3-chatjip-c2.wav",
+  "frames": 294,
+  "seed": 3381134902,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ }
+]

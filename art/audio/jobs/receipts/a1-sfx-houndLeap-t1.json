@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-houndLeap-t1",
+ "prompt_id": "dbda8622-7a3a-4c94-9efc-28add3c336bb",
+ "client_id": "dbda8622-7a3a-4c94-9efc-28add3c336bb",
+ "prefix": "ccta/audio/a1-sfx-houndLeap-t1-dbda8622",
+ "job": {
+  "id": "a1-sfx-houndLeap-t1",
+  "name": "houndLeap",
+  "segments": 4,
+  "frames": 141,
+  "seed": 577540908,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a large hound leaping, claws scraping stone and a quick whoosh, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "71ca241067d0528409059910f20c95524a65c26c3539b7b5468d6f22d29028f5",
+ "done": "2026-12-05T19:44:19",
+ "execution_seconds": 10.209
+}

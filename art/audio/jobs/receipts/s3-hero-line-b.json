@@ -1,0 +1,22 @@
+{
+ "id": "s3-hero-line-b",
+ "prompt_id": "ff809ddb-2b70-4c53-876f-f2fbd1f9b8cd",
+ "client_id": "ff809ddb-2b70-4c53-876f-f2fbd1f9b8cd",
+ "prefix": "ccta/audio/s3-hero-line-b-ff809ddb",
+ "job": {
+  "id": "s3-hero-line-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: three separate short battle shouts: determined, a fierce vow, then a breathless taunt, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 여기서 끝낸다!  한 놈도 못 지나간다!  더 와 봐! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 209,
+  "seed": 4023097905,
+  "ref": "refs/hero.wav",
+  "cue": "hero-line",
+  "speaker": "hero",
+  "text": "여기서 끝낸다!  한 놈도 못 지나간다!  더 와 봐!",
+  "segments": 3,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "9d7996ac010b2280daf93816e168828e34ef57333d4c3768b631354009760aa9",
+ "done": "2026-12-02T22:14:33"
+}

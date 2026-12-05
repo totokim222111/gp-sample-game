@@ -1,0 +1,9 @@
+{
+  "prompt_id": "29c090a1-8602-4324-abac-45b13e9b220f",
+  "output": "art\\trellis\\props\\raw\\fragment.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "116e82436ae97faa6be2c7e163ebb27c79ad7f828d926c168eea07a06cec91d7"
+}

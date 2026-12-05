@@ -1,0 +1,17 @@
+{
+ "id": "s1-houndmaster-ref-1",
+ "prompt_id": "9dc7200b-868a-4ddd-81ed-672e749fc132",
+ "client_id": "9dc7200b-868a-4ddd-81ed-672e749fc132",
+ "prefix": "ccta/audio/s1-houndmaster-ref-1-9dc7200b",
+ "job": {
+  "id": "s1-houndmaster-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Speak only the new script. Delivery: sneering, quick and cruel, hissing the last word. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 냄새를 맡았다, 얘들아. 오늘 사냥감은 저 창잡이다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 311588938,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "9047fd48a4d3c9f5cc1441bab2388bb58f43df55b0b3972644726c449d8b1e54",
+ "done": "2026-12-02T20:59:23"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-fuse-t1",
+ "prompt_id": "d3cf1313-3b3a-4668-adfa-f901a66b6aff",
+ "client_id": "d3cf1313-3b3a-4668-adfa-f901a66b6aff",
+ "prefix": "ccta/audio/a2-sfx-fuse-t1-d3cf1313",
+ "job": {
+  "id": "a2-sfx-fuse-t1",
+  "name": "fuse",
+  "take": 1,
+  "segments": 4,
+  "frames": 226,
+  "seed": 3193763687,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a lit bomb fuse, crackling hissing sparks. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.90 to 1.60 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "c8969de8fc30accba39c638f3949124a38a49b2761a9e885a0061febea1c5136",
+ "done": "2026-12-05T20:31:44",
+ "execution_seconds": 15.392
+}

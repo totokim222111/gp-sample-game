@@ -1,0 +1,9 @@
+{
+  "prompt_id": "6f68ff72-0fd1-4f3b-9a18-13fb6a3f6467",
+  "output": "art\\trellis\\mace\\raw\\t5b-foot-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "b9617012bd2b8a320dcfcf9a7562a3e52815a73a949cc5b5c919e273f76cd9af"
+}

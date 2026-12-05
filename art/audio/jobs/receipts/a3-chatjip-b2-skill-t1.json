@@ -1,0 +1,29 @@
+{
+ "id": "a3-chatjip-b2-skill-t1",
+ "prompt_id": "6acec776-8fe4-4af0-9bd0-d3d2cfbdc7c1",
+ "client_id": "6acec776-8fe4-4af0-9bd0-d3d2cfbdc7c1",
+ "prefix": "ccta/audio/a3-chatjip-b2-skill-t1-6acec776",
+ "job": {
+  "id": "a3-chatjip-b2-skill-t1",
+  "candidate": "B2",
+  "group": "skill",
+  "take": 1,
+  "texts": [
+   "흡!",
+   "핫!",
+   "타올라라!",
+   "피가 끓어오른다!",
+   "하아… 하아…"
+  ],
+  "ref": "refs/a3-chatjip-b2.wav",
+  "frames": 294,
+  "seed": 4152941607,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. The final cue is athletic breathing as scripted. First and second, a short sharp voiced exhale-kiai as she dodge-rolls, quick and light. Third, a fierce rising battle shout as dark flames erupt around her, powerful and commanding but young. Fourth, an intense shout of sudden fighting spirit, gritty and determined. Fifth, tired athletic panting after an all-out sprint, light and clearly from exertion, not suggestive. Keep both pants together as the last cue, with a short pause within that cue. Perform exactly 5 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흡!\n핫!\n타올라라!\n피가 끓어오른다!\n하아… 하아… </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a3-chatjip-b2-7b70d0fcfbe9.wav",
+ "submitted": "2026-12-05T20:55:14",
+ "sha256": "661ec411698754b457f90b275d6d7a93dd8c7f8ad3021bd7985b88b473562704",
+ "done": "2026-12-05T21:04:45",
+ "execution_seconds": 18.642
+}

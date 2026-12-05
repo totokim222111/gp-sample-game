@@ -1,0 +1,20 @@
+[
+ {
+  "id": "a1-sfx-fury-t5",
+  "name": "fury",
+  "segments": 4,
+  "frames": 192,
+  "seed": 513814417,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a massive spear impact shockwave, deep boom with crunching stone debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. The microphone hears only one isolated 0.85-second event at each onset (0.30, 2.35, 4.40, 6.45 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Render four hard-cut identical studio setups. The prop starts at rest on each slate, makes one brief attack with a very short dry release, and is stopped immediately. Physical sound only. No cinematic score, sustained bed, room reverb, or overlapping tails. One bass-heavy hit and a compact crumble immediately after it. Keep the room completely dead. The screen is black for the entire clip. This is an edited audio-only foley test with literal gaps of silence between separate one-shot recordings, and no score or soundtrack. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-sfx-blades-t5",
+  "name": "blades",
+  "segments": 4,
+  "frames": 141,
+  "seed": 844282643,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: twin swords slashing quickly, two fast metallic swishes, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. The microphone hears only one isolated 0.35-second event at each onset (0.30, 1.85, 3.40, 4.95 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Render four hard-cut identical studio setups. The prop starts at rest on each slate, makes one brief attack with a very short dry release, and is stopped immediately. Physical sound only. No cinematic score, sustained bed, room reverb, or overlapping tails. Both short swishes fit inside one cue. No sword clash or ringing metal after the swishes. The screen is black for the entire clip. This is an edited audio-only foley test with literal gaps of silence between separate one-shot recordings, and no score or soundtrack. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ }
+]

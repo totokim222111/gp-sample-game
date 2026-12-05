@@ -1,0 +1,9 @@
+{
+  "prompt_id": "d6a12421-7be7-46a8-8636-631224c57f35",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-forelower-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "98758dc621f85c3b26f567353827ac15911183a56a25c6ecfb74d3a105f57727"
+}

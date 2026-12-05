@@ -1,0 +1,9 @@
+{
+  "prompt_id": "16b95fdb-5ef2-4bb5-8642-f447f8ccd26a",
+  "output": "art\\trellis\\army\\raw\\dagger-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "559d16e201e06e0cdb1aebf8b31e1a3b98855152c4557d22c68908162978e20e"
+}

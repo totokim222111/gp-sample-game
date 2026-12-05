@@ -1,0 +1,9 @@
+{
+  "prompt_id": "33785b5a-a753-45eb-9064-0d90f99df5f4",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-rump-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "1dc992ec673591d5c2ed92fb173a83883918bc2089d6c498ad7e555dc9d8f894"
+}

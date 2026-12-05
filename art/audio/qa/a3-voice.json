@@ -1,0 +1,1384 @@
+{
+ "B3": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-light-t1-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "하트",
+     "f0Hz": 324.1,
+     "voiced": 0.857,
+     "duration": 0.325,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-light-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-light-t1-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "야",
+     "f0Hz": 251.4,
+     "voiced": 1.0,
+     "duration": 0.275,
+     "status": "conditional",
+     "flags": [
+      "cry pitch below 280 Hz"
+     ],
+     "file": "clips/a3-chatjip-b3-light-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-light-t2-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "하트",
+     "f0Hz": 314.0,
+     "voiced": 0.407,
+     "duration": 0.955,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b3-light-t2-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "에이트",
+     "f0Hz": 274.1,
+     "voiced": 0.594,
+     "duration": 0.605,
+     "status": "conditional",
+     "flags": [
+      "cry pitch below 280 Hz"
+     ],
+     "file": "clips/a3-chatjip-b3-light-t2-4.mp3"
+    }
+   ],
+   "f0Hz": 294.1
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-light2-t1-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "탓,",
+     "f0Hz": 410.7,
+     "voiced": 0.529,
+     "duration": 0.645,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b3-light2-t1-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "세잇,",
+     "f0Hz": 437.6,
+     "voiced": 0.742,
+     "duration": 0.585,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-light2-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-light2-t1-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "합,",
+     "f0Hz": 364.9,
+     "voiced": 0.585,
+     "duration": 0.755,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b3-light2-t1-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "야앗",
+     "f0Hz": 435.1,
+     "voiced": 0.795,
+     "duration": 0.725,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 422.9
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-heavy-t2-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "",
+     "f0Hz": 333.6,
+     "voiced": 0.568,
+     "duration": 0.86,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-heavy-t2-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-heavy-t1-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "끝이다",
+     "f0Hz": 391.0,
+     "voiced": 0.71,
+     "duration": 0.585,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-heavy-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-heavy-t2-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "에이...",
+     "f0Hz": 437.6,
+     "voiced": 0.906,
+     "duration": 0.615,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-heavy-t2-3.mp3"
+    }
+   ],
+   "f0Hz": 391.0
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-hurt-t1-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "유...",
+     "f0Hz": 337.5,
+     "voiced": 1.0,
+     "duration": 0.415,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-hurt-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-hurt-t1-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "크...",
+     "f0Hz": 378.1,
+     "voiced": 0.696,
+     "duration": 0.465,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-hurt-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-hurt-t1-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "아...",
+     "f0Hz": 285.4,
+     "voiced": 1.0,
+     "duration": 0.435,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-hurt-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-hurt-t2-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "꺄아...",
+     "f0Hz": 406.0,
+     "voiced": 0.794,
+     "duration": 1.645,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-hurt-t2-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-hurt-t1-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "으크... 여기까지...",
+     "f0Hz": 222.6,
+     "voiced": 0.664,
+     "duration": 1.955,
+     "status": "conditional",
+     "flags": [
+      "defeat grunt transcription uncertain"
+     ],
+     "file": "clips/a3-chatjip-b3-hurt-t1-5.mp3"
+    }
+   ],
+   "f0Hz": 337.5
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-lines-t1-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "창 끝에 맡겨?",
+     "f0Hz": 359.6,
+     "voiced": 0.639,
+     "duration": 1.075,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-lines-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-lines-t1-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "해냈다!",
+     "f0Hz": 436.4,
+     "voiced": 0.743,
+     "duration": 0.655,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-lines-t1-2.mp3"
+    }
+   ],
+   "f0Hz": 398.0
+  },
+  "skill": {
+   "label": "기술·숨",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b3-skill-t2-1",
+     "item": 0,
+     "text": "흡!",
+     "heard": "",
+     "f0Hz": 347.4,
+     "voiced": 1.0,
+     "duration": 0.255,
+     "status": "fail",
+     "flags": [
+      "source starts mid-sound",
+      "source ends mid-sound"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b3-skill-t2-2",
+     "item": 1,
+     "text": "핫!",
+     "heard": "",
+     "f0Hz": 335.5,
+     "voiced": 0.476,
+     "duration": 0.765,
+     "status": "fail",
+     "flags": [
+      "source ends mid-sound",
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b3-skill-t1-3",
+     "item": 2,
+     "text": "타올라라!",
+     "heard": "타올라라!",
+     "f0Hz": 317.0,
+     "voiced": 0.872,
+     "duration": 0.715,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-skill-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-skill-t1-4",
+     "item": 3,
+     "text": "피가 끓어오른다!",
+     "heard": "피가 끓어오른다!",
+     "f0Hz": 324.1,
+     "voiced": 0.855,
+     "duration": 1.085,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b3-skill-t1-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-b3-skill-t1-5",
+     "item": 4,
+     "text": "하아… 하아…",
+     "heard": "",
+     "f0Hz": 60.0,
+     "voiced": 0.356,
+     "duration": 2.34,
+     "status": "fail",
+     "flags": [
+      "source ends mid-sound"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 324.1
+  }
+ },
+ "C3": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-light-t1-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "핫",
+     "f0Hz": 410.7,
+     "voiced": 0.556,
+     "duration": 0.525,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-light-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-light-t2-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "8 8 8",
+     "f0Hz": 264.8,
+     "voiced": 0.5,
+     "duration": 0.485,
+     "status": "conditional",
+     "flags": [
+      "cry pitch below 280 Hz"
+     ],
+     "file": "clips/a3-chatjip-c3-light-t2-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-light-t2-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "8",
+     "f0Hz": 425.2,
+     "voiced": 0.583,
+     "duration": 0.675,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c3-light-t1-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "에이트",
+     "f0Hz": 70.1,
+     "voiced": 1.0,
+     "duration": 0.165,
+     "status": "fail",
+     "flags": [
+      "source starts mid-sound",
+      "source ends mid-sound",
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 337.8
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-light2-t1-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "탓!",
+     "f0Hz": null,
+     "voiced": 0.0,
+     "duration": 1.335,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c3-light2-t2-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "세이트",
+     "f0Hz": 297.2,
+     "voiced": 0.568,
+     "duration": 0.695,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c3-light2-t1-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "하아프!",
+     "f0Hz": 494.1,
+     "voiced": 0.808,
+     "duration": 0.505,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-light2-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-light2-t1-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "야아트!",
+     "f0Hz": 440.2,
+     "voiced": 0.9,
+     "duration": 0.895,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 440.2
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-heavy-t2-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "하아트!",
+     "f0Hz": 440.2,
+     "voiced": 0.75,
+     "duration": 0.675,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-heavy-t2-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-heavy-t1-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "끝이다!",
+     "f0Hz": 440.2,
+     "voiced": 0.667,
+     "duration": 0.725,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-heavy-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-heavy-t1-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "에이트!",
+     "f0Hz": 451.8,
+     "voiced": 0.185,
+     "duration": 2.63,
+     "status": "fail",
+     "flags": [
+      "source ends mid-sound",
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 440.2
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-hurt-t1-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "f0Hz": 288.1,
+     "voiced": 0.667,
+     "duration": 0.475,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-hurt-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-hurt-t1-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "f0Hz": 80.1,
+     "voiced": 0.812,
+     "duration": 0.695,
+     "status": "fail",
+     "flags": [
+      "source starts mid-sound",
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c3-hurt-t1-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "f0Hz": 381.0,
+     "voiced": 0.793,
+     "duration": 0.555,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-hurt-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-hurt-t2-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "캬",
+     "f0Hz": 406.0,
+     "voiced": 0.575,
+     "duration": 1.265,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-hurt-t2-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-hurt-t1-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "으크...여기까지...",
+     "f0Hz": 231.8,
+     "voiced": 0.826,
+     "duration": 0.835,
+     "status": "conditional",
+     "flags": [
+      "defeat grunt transcription uncertain"
+     ],
+     "file": "clips/a3-chatjip-c3-hurt-t1-5.mp3"
+    }
+   ],
+   "f0Hz": 288.1
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-lines-t2-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "창끝에 맡겨",
+     "f0Hz": 278.9,
+     "voiced": 0.662,
+     "duration": 1.135,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-lines-t2-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-lines-t1-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "해냈다!",
+     "f0Hz": 467.7,
+     "voiced": 0.611,
+     "duration": 0.675,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-lines-t1-2.mp3"
+    }
+   ],
+   "f0Hz": 373.3
+  },
+  "skill": {
+   "label": "기술·숨",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c3-skill-missing-1",
+     "item": 0,
+     "text": "흡!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "file": null,
+     "flags": [
+      "no clean matched segment"
+     ]
+    },
+    {
+     "id": "a3-chatjip-c3-skill-missing-2",
+     "item": 1,
+     "text": "핫!",
+     "heard": "",
+     "status": "fail",
+     "f0Hz": null,
+     "voiced": null,
+     "duration": null,
+     "file": null,
+     "flags": [
+      "no clean matched segment"
+     ]
+    },
+    {
+     "id": "a3-chatjip-c3-skill-t1-3",
+     "item": 2,
+     "text": "타올라라!",
+     "heard": "타올라라",
+     "f0Hz": 401.3,
+     "voiced": 0.756,
+     "duration": 0.755,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-skill-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-skill-t1-4",
+     "item": 3,
+     "text": "피가 끓어오른다!",
+     "heard": "피가 끓어오른다?",
+     "f0Hz": 400.2,
+     "voiced": 0.765,
+     "duration": 1.185,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c3-skill-t1-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-c3-skill-t1-5",
+     "item": 4,
+     "text": "하아… 하아…",
+     "heard": "하.. 하.. 어..",
+     "f0Hz": 333.6,
+     "voiced": 0.224,
+     "duration": 3.665,
+     "status": "conditional",
+     "flags": [
+      "breathing rhythm uncertain"
+     ],
+     "file": "clips/a3-chatjip-c3-skill-t1-5.mp3"
+    }
+   ],
+   "f0Hz": 400.2
+  }
+ },
+ "B2": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-light-t2-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "8",
+     "f0Hz": 587.5,
+     "voiced": 0.407,
+     "duration": 0.535,
+     "status": "fail",
+     "flags": [
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-light-t1-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "Yep!",
+     "f0Hz": 529.5,
+     "voiced": 0.5,
+     "duration": 0.515,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-light-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-light-t1-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "8!",
+     "f0Hz": 626.1,
+     "voiced": 0.433,
+     "duration": 0.575,
+     "status": "fail",
+     "flags": [
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-light-t2-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "8",
+     "f0Hz": 513.0,
+     "voiced": 0.591,
+     "duration": 0.795,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 558.5
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-light2-t2-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "다아쥬...",
+     "f0Hz": 514.5,
+     "voiced": 0.5,
+     "duration": 0.825,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-light2-t2-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "",
+     "f0Hz": 314.9,
+     "voiced": 1.0,
+     "duration": 0.195,
+     "status": "fail",
+     "flags": [
+      "source starts mid-sound",
+      "source ends mid-sound"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-light2-t1-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "하압트",
+     "f0Hz": 60.7,
+     "voiced": 0.148,
+     "duration": 1.065,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-light2-t2-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "야아앗!",
+     "f0Hz": 428.9,
+     "voiced": 0.818,
+     "duration": 1.145,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 371.9
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-heavy-t2-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "하트...",
+     "f0Hz": 314.9,
+     "voiced": 0.404,
+     "duration": 0.925,
+     "status": "fail",
+     "flags": [
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-heavy-t1-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "끝이다!",
+     "f0Hz": 521.9,
+     "voiced": 0.571,
+     "duration": 0.885,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-heavy-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-heavy-t1-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "에이트!",
+     "f0Hz": 396.7,
+     "voiced": 0.569,
+     "duration": 0.905,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-heavy-t1-3.mp3"
+    }
+   ],
+   "f0Hz": 396.7
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-hurt-t1-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "",
+     "f0Hz": 437.6,
+     "voiced": 0.556,
+     "duration": 0.535,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-hurt-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-hurt-t1-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "f0Hz": 490.0,
+     "voiced": 0.71,
+     "duration": 0.585,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-hurt-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-hurt-t1-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "",
+     "f0Hz": 570.8,
+     "voiced": 0.661,
+     "duration": 1.045,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-hurt-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-hurt-t1-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "",
+     "f0Hz": 554.6,
+     "voiced": 0.803,
+     "duration": 1.155,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-hurt-t1-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-hurt-t2-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "으크, 여기까지.",
+     "f0Hz": 283.8,
+     "voiced": 0.674,
+     "duration": 2.205,
+     "status": "conditional",
+     "flags": [
+      "defeat grunt transcription uncertain"
+     ],
+     "file": "clips/a3-chatjip-b2-hurt-t2-5.mp3"
+    }
+   ],
+   "f0Hz": 490.0
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-lines-t1-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "창끝에 맡겨!",
+     "f0Hz": 488.4,
+     "voiced": 0.62,
+     "duration": 1.355,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-lines-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-lines-t1-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "해냈다!",
+     "f0Hz": 520.4,
+     "voiced": 0.653,
+     "duration": 0.875,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-lines-t1-2.mp3"
+    }
+   ],
+   "f0Hz": 504.4
+  },
+  "skill": {
+   "label": "기술·숨",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-b2-skill-t2-1",
+     "item": 0,
+     "text": "흡!",
+     "heard": "",
+     "f0Hz": null,
+     "voiced": 0.0,
+     "duration": 3.895,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range",
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-skill-t2-2",
+     "item": 1,
+     "text": "핫!",
+     "heard": "",
+     "f0Hz": 376.6,
+     "voiced": 0.867,
+     "duration": 0.815,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-b2-skill-t1-3",
+     "item": 2,
+     "text": "타올라라!",
+     "heard": "타올라라!",
+     "f0Hz": 387.6,
+     "voiced": 0.886,
+     "duration": 0.795,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-skill-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-skill-t2-4",
+     "item": 3,
+     "text": "피가 끓어오른다!",
+     "heard": "피가 끓어오른다!",
+     "f0Hz": 496.9,
+     "voiced": 0.803,
+     "duration": 1.305,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-b2-skill-t2-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-b2-skill-t2-5",
+     "item": 4,
+     "text": "하아… 하아…",
+     "heard": "흐으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으으 아",
+     "f0Hz": 60.0,
+     "voiced": 0.287,
+     "duration": 1.68,
+     "status": "conditional",
+     "flags": [
+      "breathing rhythm uncertain"
+     ],
+     "file": "clips/a3-chatjip-b2-skill-t2-5.mp3"
+    }
+   ],
+   "f0Hz": 382.1
+  }
+ },
+ "C2": {
+  "light": {
+   "label": "평타 기합",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-light-t2-1",
+     "item": 0,
+     "text": "핫!",
+     "heard": "하트!",
+     "f0Hz": 622.5,
+     "voiced": 0.321,
+     "duration": 0.545,
+     "status": "fail",
+     "flags": [
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-light-t1-2",
+     "item": 1,
+     "text": "얍!",
+     "heard": "요!",
+     "f0Hz": 496.9,
+     "voiced": 1.0,
+     "duration": 0.325,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-light-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-light-t2-3",
+     "item": 2,
+     "text": "하앗!",
+     "heard": "하트!",
+     "f0Hz": 532.6,
+     "voiced": 0.593,
+     "duration": 0.535,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-light-t2-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-light-t2-4",
+     "item": 3,
+     "text": "에잇!",
+     "heard": "에이터!",
+     "f0Hz": 548.2,
+     "voiced": 0.738,
+     "duration": 0.775,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 540.4
+  },
+  "light2": {
+   "label": "평타 기합 2",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-light2-t2-1",
+     "item": 0,
+     "text": "타앗!",
+     "heard": "다트!",
+     "f0Hz": 579.2,
+     "voiced": 0.792,
+     "duration": 0.865,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-light2-t1-2",
+     "item": 1,
+     "text": "세잇!",
+     "heard": "세트,",
+     "f0Hz": 569.2,
+     "voiced": 0.667,
+     "duration": 0.915,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-light2-t2-3",
+     "item": 2,
+     "text": "하압!",
+     "heard": "",
+     "f0Hz": 474.5,
+     "voiced": 0.586,
+     "duration": 0.555,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-light2-t2-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-light2-t1-4",
+     "item": 3,
+     "text": "야아앗!",
+     "heard": "하,",
+     "f0Hz": 529.5,
+     "voiced": 0.714,
+     "duration": 0.63,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-light2-t1-4.mp3"
+    }
+   ],
+   "f0Hz": 549.4
+  },
+  "heavy": {
+   "label": "강공·퓨리",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-heavy-t1-1",
+     "item": 0,
+     "text": "하아앗!",
+     "heard": "아아!",
+     "f0Hz": 557.8,
+     "voiced": 0.569,
+     "duration": 1.245,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-heavy-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-heavy-t1-2",
+     "item": 1,
+     "text": "끝이다!",
+     "heard": "끝이다!",
+     "f0Hz": 574.1,
+     "voiced": 0.647,
+     "duration": 0.915,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-heavy-t1-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-heavy-t1-3",
+     "item": 2,
+     "text": "에에잇!",
+     "heard": "에이트!",
+     "f0Hz": 445.3,
+     "voiced": 0.475,
+     "duration": 1.065,
+     "status": "fail",
+     "flags": [
+      "voiced ratio below 0.5"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 557.8
+  },
+  "hurt": {
+   "label": "피격·비명",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-hurt-t1-1",
+     "item": 0,
+     "text": "윽!",
+     "heard": "유!",
+     "f0Hz": 466.3,
+     "voiced": 0.565,
+     "duration": 0.465,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-hurt-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-hurt-t2-2",
+     "item": 1,
+     "text": "큿!",
+     "heard": "",
+     "f0Hz": 392.1,
+     "voiced": 0.806,
+     "duration": 0.585,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-hurt-t2-2.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-hurt-t1-3",
+     "item": 2,
+     "text": "아악!",
+     "heard": "아아!",
+     "f0Hz": 520.4,
+     "voiced": 0.738,
+     "duration": 0.765,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-hurt-t1-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-hurt-t2-4",
+     "item": 3,
+     "text": "꺄아악!",
+     "heard": "ゆく、きゅ、あくぎゃーく。うーく、よぎっかじ。",
+     "f0Hz": 368.0,
+     "voiced": 0.839,
+     "duration": 1.085,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-hurt-t2-4.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-hurt-t1-5",
+     "item": 4,
+     "text": "으윽… 여기까지…",
+     "heard": "여기까지.",
+     "f0Hz": 376.6,
+     "voiced": 0.871,
+     "duration": 1.085,
+     "status": "conditional",
+     "flags": [
+      "defeat grunt transcription uncertain"
+     ],
+     "file": "clips/a3-chatjip-c2-hurt-t1-5.mp3"
+    }
+   ],
+   "f0Hz": 392.1
+  },
+  "lines": {
+   "label": "대사",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-lines-t1-1",
+     "item": 0,
+     "text": "창끝에 맡겨!",
+     "heard": "창 끝에 맡겨!",
+     "f0Hz": 477.2,
+     "voiced": 0.765,
+     "duration": 1.385,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-lines-t1-1.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-lines-t1-2",
+     "item": 1,
+     "text": "해냈다!",
+     "heard": "해냈다!",
+     "f0Hz": 480.0,
+     "voiced": 0.56,
+     "duration": 1.955,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-lines-t1-2.mp3"
+    }
+   ],
+   "f0Hz": 478.6
+  },
+  "skill": {
+   "label": "기술·숨",
+   "takes": 2,
+   "items": [
+    {
+     "id": "a3-chatjip-c2-skill-t2-1",
+     "item": 0,
+     "text": "흡!",
+     "heard": "",
+     "f0Hz": 331.7,
+     "voiced": 1.0,
+     "duration": 0.3,
+     "status": "fail",
+     "flags": [
+      "source ends mid-sound"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-skill-t1-2",
+     "item": 1,
+     "text": "핫!",
+     "heard": "다 올라라!",
+     "f0Hz": 463.6,
+     "voiced": 0.833,
+     "duration": 0.955,
+     "status": "fail",
+     "flags": [
+      "cry duration outside range"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-skill-t2-3",
+     "item": 2,
+     "text": "타올라라!",
+     "heard": "타올라라!",
+     "f0Hz": 447.9,
+     "voiced": 0.918,
+     "duration": 0.885,
+     "status": "pass",
+     "flags": [],
+     "file": "clips/a3-chatjip-c2-skill-t2-3.mp3"
+    },
+    {
+     "id": "a3-chatjip-c2-skill-t1-4",
+     "item": 3,
+     "text": "피가 끓어오른다!",
+     "heard": "흐흑,",
+     "f0Hz": 332.6,
+     "voiced": 0.757,
+     "duration": 0.86,
+     "status": "fail",
+     "flags": [
+      "script mismatch or additional words"
+     ],
+     "file": null
+    },
+    {
+     "id": "a3-chatjip-c2-skill-t1-5",
+     "item": 4,
+     "text": "하아… 하아…",
+     "heard": "흐흑...",
+     "f0Hz": 365.9,
+     "voiced": 0.952,
+     "duration": 0.435,
+     "status": "fail",
+     "flags": [
+      "source starts mid-sound",
+      "unscripted speech detected"
+     ],
+     "file": null
+    }
+   ],
+   "f0Hz": 365.9
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "a1-chatjip-a-lines-t1",
+ "prompt_id": "9f3cf53b-3e1b-4477-aaa9-7cebebeb638c",
+ "client_id": "9f3cf53b-3e1b-4477-aaa9-7cebebeb638c",
+ "prefix": "ccta/audio/a1-chatjip-a-lines-t1-9f3cf53b",
+ "job": {
+  "id": "a1-chatjip-a-lines-t1",
+  "candidate": "A",
+  "group": "lines",
+  "texts": [
+   "창끝에 맡겨!",
+   "해냈다!"
+  ],
+  "ref": "..\\voice\\chatjip\\reference.wav",
+  "frames": 124,
+  "seed": 1554024890,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), A Korean female voice actor portrays an 18-year-old athlete. Her voice is light, bright and clearly youthful. Korean animation voice acting with quick, crisp articulation. A dry, matter-of-fact speaking style with a little upbeat lift and energy on the combo and warning. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: the first line is a confident battle start, the second a bright victory; perform exactly 2 utterances in the written order, with 1.5 seconds of complete silence between each; quiet after the last; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 창끝에 맡겨!  해냈다! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-reference-cf61404b11b1.wav",
+ "submitted": "2026-12-05T19:36:34",
+ "sha256": "d7191debf8b8485710bb4847e273271fcfa8212175b7a8fec4ada0cadf40b52b",
+ "done": "2026-12-05T19:39:42",
+ "execution_seconds": 12.657
+}

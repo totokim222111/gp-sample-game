@@ -1,0 +1,21 @@
+{
+ "id": "boss-behemoth-hurt-t1b",
+ "prompt_id": "683f06d8-b32a-46c6-ad2c-0547ac983d6f",
+ "client_id": "683f06d8-b32a-46c6-ad2c-0547ac983d6f",
+ "prefix": "ccta/audio/boss-behemoth-hurt-t1b-683f06d8",
+ "job": {
+  "id": "boss-behemoth-hurt-t1b",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, a single enormous horned war beast, a six-meter armored bull-like monster with a huge chest, so its voice is extremely deep, heavy and cavernous, gives one short deep pained grunt and an angry snort. No humans, no speech, no words.\noverall_soundscape: One dry close-miked enormous animal vocalisation, very low and powerful. Silence underneath, no other animals, no footsteps, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2788543097,
+  "ref": null,
+  "cue": "boss-behemoth-hurt",
+  "speaker": "beast",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:00",
+ "sha256": "270f920a4efe12b7f83983fbc0138d505a119c4a47e25f5e1e07d5edfd505a05",
+ "done": "2026-12-02T21:45:06"
+}

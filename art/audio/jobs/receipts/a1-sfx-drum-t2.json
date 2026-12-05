@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-drum-t2",
+ "prompt_id": "8e689751-0726-4740-b57c-15199c23d066",
+ "client_id": "8e689751-0726-4740-b57c-15199c23d066",
+ "prefix": "ccta/audio/a1-sfx-drum-t2-8e689751",
+ "job": {
+  "id": "a1-sfx-drum-t2",
+  "name": "drum",
+  "segments": 5,
+  "frames": 209,
+  "seed": 3576073785,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a single deep war drum hit, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.30 to 0.80 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:39",
+ "sha256": "081da45cbf9a82a5ffa3a5c50e4385c03c6fa44432656fd990c24874e2a50fe5",
+ "done": "2026-12-05T19:47:43",
+ "execution_seconds": 11.25
+}

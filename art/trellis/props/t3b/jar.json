@@ -1,0 +1,146 @@
+{
+  "old_triangles": 2104,
+  "bake": {
+    "texture_edge": 512,
+    "mask_texels": 0,
+    "projected_texels": 151920,
+    "unresolved_texels": 0
+  },
+  "pieces": {
+    "shard-jar-0": {
+      "triangles": 520,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 271,
+        "t3b-jar-interior": 14,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-1": {
+      "triangles": 544,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 283,
+        "t3b-jar-interior": 17,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-2": {
+      "triangles": 630,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 240,
+        "t3b-jar-interior": 51,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-3": {
+      "triangles": 538,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 274,
+        "t3b-jar-interior": 15,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-4": {
+      "triangles": 496,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 240,
+        "t3b-jar-interior": 17,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-5": {
+      "triangles": 550,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 259,
+        "t3b-jar-interior": 26,
+        "clay-cut": 4
+      }
+    },
+    "shard-jar-6": {
+      "triangles": 470,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 211,
+        "t3b-jar-interior": 23,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-7": {
+      "triangles": 678,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 300,
+        "t3b-jar-interior": 54,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-8": {
+      "triangles": 414,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 224,
+        "t3b-jar-interior": 6,
+        "clay-cut": 3
+      }
+    },
+    "shard-jar-9": {
+      "triangles": 690,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "material_faces": {
+        "t3b-jar-pbr": 321,
+        "t3b-jar-interior": 42,
+        "clay-cut": 4
+      }
+    }
+  },
+  "new_triangles": 2104,
+  "baseline_bounds": [
+    [
+      -0.49000000953674316,
+      -0.49000000953674316,
+      0.0
+    ],
+    [
+      0.49000000953674316,
+      0.49000000953674316,
+      1.0299999713897705
+    ]
+  ],
+  "bounds": [
+    [
+      -0.49000000953674316,
+      -0.49000000953674316,
+      0.0
+    ],
+    [
+      0.49000000953674316,
+      0.4899999499320984,
+      1.0299999713897705
+    ]
+  ]
+}

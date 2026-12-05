@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a85125f0-3b76-434f-9998-3d2b7a3b4c45",
+  "output": "art\\trellis\\army\\raw\\shield-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "dbbeb89956d243685ad57515998545cdd404f5f0aee536c40a8491edd1112811"
+}

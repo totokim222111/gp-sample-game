@@ -1,0 +1,22 @@
+{
+ "id": "s4-mini-houndmaster-death",
+ "prompt_id": "9d9d5f61-954c-454f-8b64-0f8808d30be9",
+ "client_id": "9d9d5f61-954c-454f-8b64-0f8808d30be9",
+ "prefix": "ccta/audio/s4-mini-houndmaster-death-9d9d5f61",
+ "job": {
+  "id": "s4-mini-houndmaster-death",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate dying cries, the second one long and fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으아악!  끄아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 175,
+  "seed": 2193412443,
+  "ref": "refs/houndmaster.wav",
+  "cue": "mini-houndmaster-death",
+  "speaker": "houndmaster",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-houndmaster-7fa911dbf2a6.wav",
+ "submitted": "2026-12-02T22:42:59",
+ "sha256": "2a7d507b86fdb79b3fa1ed1ab1bfa7079b70b804767286f92d28b8b09fa89aab",
+ "done": "2026-12-02T22:52:23"
+}

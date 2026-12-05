@@ -1,0 +1,26 @@
+{
+ "id": "a1-chatjip-d-heavy-t2",
+ "prompt_id": "59537658-45d6-4716-9980-a46ecdc895ff",
+ "client_id": "59537658-45d6-4716-9980-a46ecdc895ff",
+ "prefix": "ccta/audio/a1-chatjip-d-heavy-t2-59537658",
+ "job": {
+  "id": "a1-chatjip-d-heavy-t2",
+  "candidate": "D",
+  "group": "heavy",
+  "texts": [
+   "하아앗!",
+   "끝이다!",
+   "에에잇!"
+  ],
+  "ref": "refs/a1-chatjip-d.wav",
+  "frames": 158,
+  "seed": 2700456345,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 17-year-old heroine in a Korean anime dub, cool and composed but noticeably young, clean mid-high register, restrained but fierce battle cries. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: first a heavy smash with a longer push, second a shouted fury finisher, third a sustained whirlwind spin yell; perform exactly 3 utterances in the written order, with 1.5 seconds of complete silence between each; quiet after the last; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive; begin with the first scripted utterance after a very brief silence; treat each line as an isolated studio cue; no introductions, no interjections other than the script, and no repetition. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하아앗!\n끝이다!\n에에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a1-chatjip-d-7a66f886936d.wav",
+ "submitted": "2026-12-05T19:55:05",
+ "sha256": "c0c84611eb73c3615817e1f46121275883dbf33898c36c5d2a4858d1e2180c6f",
+ "done": "2026-12-05T20:00:51",
+ "execution_seconds": 14.482
+}

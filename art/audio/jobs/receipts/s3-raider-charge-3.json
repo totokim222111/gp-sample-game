@@ -1,0 +1,22 @@
+{
+ "id": "s3-raider-charge-3",
+ "prompt_id": "41bcf8bc-1d7c-4c57-a299-1b0628e7f304",
+ "client_id": "41bcf8bc-1d7c-4c57-a299-1b0628e7f304",
+ "prefix": "ccta/audio/s3-raider-charge-3-41bcf8bc",
+ "job": {
+  "id": "s3-raider-charge-3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep bellowing charge yells, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우오오오오!  크아아아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 684012732,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-3",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-3-e6df7a158f3e.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "4d838fcc437e64b86195daf1f80f8880ea84021d3c684939005d0b4894655132",
+ "done": "2026-12-02T22:15:22"
+}

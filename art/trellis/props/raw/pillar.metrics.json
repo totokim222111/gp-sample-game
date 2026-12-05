@@ -1,0 +1,55 @@
+{
+  "prompt_id": "6d92ae17-f1c7-4145-a830-3a3b1e030a84",
+  "output": "art\\trellis\\props\\raw\\pillar.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "2c159f62332ac824bdb121be4a03b17e3af7c57a90a1446d6e4ad4b1db663d8c",
+  "status": "success",
+  "server_submitted_ms": 1795454811329,
+  "server_started_ms": 1795454811644,
+  "server_finished_ms": 1795454899425,
+  "queue_seconds": 0.315,
+  "run_seconds": 87.781,
+  "raw": {
+    "triangles": 2122346,
+    "bytes": 50835752,
+    "gltf_bounds": [
+      [
+        -0.5001521110534668,
+        -0.26221466064453125,
+        -0.4908466339111328
+      ],
+      [
+        0.4948921203613281,
+        0.2613258361816406,
+        0.4891338348388672
+      ]
+    ],
+    "vertex_color": true,
+    "normal": false,
+    "base_color": false,
+    "orm": false
+  },
+  "budget": {
+    "triangles": 506,
+    "bytes": 2045904,
+    "gltf_bounds": [
+      [
+        -0.8721981048583984,
+        0,
+        -0.8972347378730774
+      ],
+      [
+        0.8721981644630432,
+        0.8339781761169434,
+        0.8972347974777222
+      ]
+    ],
+    "vertex_color": false,
+    "normal": true,
+    "base_color": true,
+    "orm": true
+  }
+}

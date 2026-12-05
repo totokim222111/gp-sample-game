@@ -1,0 +1,30 @@
+{
+ "B3": {
+  "source": "refs/a1-chatjip-b.wav",
+  "file": "refs/a1-chatjip-b.wav",
+  "duration": 5.875,
+  "f0Hz": 218.8,
+  "peakDb": -6.16
+ },
+ "C3": {
+  "source": "refs/a1-chatjip-c.wav",
+  "file": "refs/a1-chatjip-c.wav",
+  "duration": 5.84,
+  "f0Hz": 259.5,
+  "peakDb": -6.01
+ },
+ "B2": {
+  "source": "raw/a2-chatjip-b2-ref-t3.flac",
+  "file": "refs/a3-chatjip-b2.wav",
+  "duration": 5.755,
+  "f0Hz": 411.9,
+  "peakDb": -6.0
+ },
+ "C2": {
+  "source": "raw/a2-chatjip-c2-ref-t3.flac",
+  "file": "refs/a3-chatjip-c2.wav",
+  "duration": 5.425,
+  "f0Hz": 473.1,
+  "peakDb": -6.38
+ }
+}

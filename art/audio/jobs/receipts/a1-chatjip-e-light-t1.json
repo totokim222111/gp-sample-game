@@ -1,0 +1,26 @@
+{
+ "id": "a1-chatjip-e-light-t1",
+ "prompt_id": "e54180f4-472a-4822-935d-5f0e3c79091d",
+ "client_id": "e54180f4-472a-4822-935d-5f0e3c79091d",
+ "prefix": "ccta/audio/a1-chatjip-e-light-t1-e54180f4",
+ "job": {
+  "id": "a1-chatjip-e-light-t1",
+  "candidate": "E",
+  "group": "light",
+  "texts": [
+   "핫!",
+   "얍!",
+   "하앗!",
+   "에잇!"
+  ],
+  "ref": "refs/a1-chatjip-e.wav",
+  "frames": 175,
+  "seed": 601771880,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, soft-spoken but tough, slightly husky edge on a youthful mid register, earnest gritty effort sounds. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: four short sharp kiai, each under 0.5 seconds; perform exactly 4 utterances in the written order, with 1.5 seconds of complete silence between each; quiet after the last; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!  얍!  하앗!  에잇! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a1-chatjip-e-95fcd3828ecf.wav",
+ "submitted": "2026-12-05T19:40:31",
+ "sha256": "720305a99a9c1bdbabdd355c5c79e91c681a4a7119d03102a39d78b48d1406ce",
+ "done": "2026-12-05T19:53:09",
+ "execution_seconds": 13.366
+}

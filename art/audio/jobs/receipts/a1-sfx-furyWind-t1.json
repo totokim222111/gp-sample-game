@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-furyWind-t1",
+ "prompt_id": "57b738c8-3fb4-414d-83c7-ed7c322273c7",
+ "client_id": "57b738c8-3fb4-414d-83c7-ed7c322273c7",
+ "prefix": "ccta/audio/a1-sfx-furyWind-t1-57b738c8",
+ "job": {
+  "id": "a1-sfx-furyWind-t1",
+  "name": "furyWind",
+  "segments": 4,
+  "frames": 175,
+  "seed": 172422471,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a weapon gathering wind, swirling air rising in pitch, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:36",
+ "sha256": "4d88462789f7ec875f38398776e4693619395bfff6a1a2a341d0af83f63841b6",
+ "done": "2026-12-05T19:40:30",
+ "execution_seconds": 9.786
+}

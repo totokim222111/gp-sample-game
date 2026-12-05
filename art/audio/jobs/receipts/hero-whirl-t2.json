@@ -1,0 +1,21 @@
+{
+ "id": "hero-whirl-t2",
+ "prompt_id": "f28d4a5e-9911-4282-9471-fe6001964320",
+ "client_id": "f28d4a5e-9911-4282-9471-fe6001964320",
+ "prefix": "ccta/audio/hero-whirl-t2-f28d4a5e",
+ "job": {
+  "id": "hero-whirl-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: one long sustained fierce yell held for about two seconds, even intensity, like a continuous spinning attack. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우아아아아아아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 3762197293,
+  "ref": "refs/hero.wav",
+  "cue": "hero-whirl",
+  "speaker": "hero",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:54",
+ "sha256": "03f1c1fbf4603c6d9d07c0ed061c9856a897283da7dfbbe8f8b4d1b52c4cad80",
+ "done": "2026-12-02T21:16:01"
+}

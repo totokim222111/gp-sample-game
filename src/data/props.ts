@@ -1,0 +1,20 @@
+export const startingPotions = [1, 1, 1, 1] as const
+export const props = {
+  pillarHp: 600,
+  liftTicks: 30,
+  carrySpeed: 0.7,
+  drinkTicks: 36,
+  drinkCommit: 24,
+  instantHp: 0.35,
+  healFraction: 0.6,
+  healTicks: 720,
+  boostTicks: 900,
+  staminaBoost: 2.5,
+  maxStock: 3,
+  respawn: 2700,
+  pickRange: 2.4,
+  dropChance: 0.32,
+  throwSpeed: 18,
+  throwRange: 15,
+  slamOffset: 2.5,
+}

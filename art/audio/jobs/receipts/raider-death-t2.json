@@ -1,0 +1,21 @@
+{
+ "id": "raider-death-t2",
+ "prompt_id": "8939e2ca-b70a-4d46-815b-1d8efe2311f7",
+ "client_id": "8939e2ca-b70a-4d46-815b-1d8efe2311f7",
+ "prefix": "ccta/audio/raider-death-t2-8939e2ca",
+ "job": {
+  "id": "raider-death-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate short shrill death cries, cut off abruptly, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 으아악!  끄악!  히익! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 907776338,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-death",
+  "speaker": "raider-2",
+  "text": null,
+  "segments": 3
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-2-422113f29b7b.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "1e10574aa44b7583b7f69e28ccc4480454d5ae5b163ad33f51f1699d1194e48a",
+ "done": "2026-12-02T21:25:45"
+}

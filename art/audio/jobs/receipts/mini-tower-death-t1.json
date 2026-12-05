@@ -1,0 +1,21 @@
+{
+ "id": "mini-tower-death-t1",
+ "prompt_id": "3dc6d1df-eb56-4919-9107-8db294da2f76",
+ "client_id": "3dc6d1df-eb56-4919-9107-8db294da2f76",
+ "prefix": "ccta/audio/mini-tower-death-t1-3dc6d1df",
+ "job": {
+  "id": "mini-tower-death-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one strained dying groan. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 크흐윽... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2916264413,
+  "ref": "refs/tower.wav",
+  "cue": "mini-tower-death",
+  "speaker": "tower",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-tower-1ebfbd8caea5.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "c62225689025ef311cc3aeedbc0cf88843bee5efd8d4e07653ca83866c62f0d0",
+ "done": "2026-12-02T21:40:32"
+}

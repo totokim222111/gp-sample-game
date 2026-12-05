@@ -1,0 +1,21 @@
+{
+ "id": "raider-taunt-t1",
+ "prompt_id": "998c07c4-2f60-456a-a9b4-d55cc7ae6a6e",
+ "client_id": "998c07c4-2f60-456a-a9b4-d55cc7ae6a6e",
+ "prefix": "ccta/audio/raider-taunt-t1-998c07c4",
+ "job": {
+  "id": "raider-taunt-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: a loud barked order to the others. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 저 창잡이 잡아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 553762561,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-taunt",
+  "speaker": "raider-1",
+  "text": "저 창잡이 잡아!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-1-9c6715027417.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "608491ba9cba591b5dcbb1c9d669b0b1f332f5bdf7c3854e3efff3431d3c6112",
+ "done": "2026-12-02T21:27:55"
+}

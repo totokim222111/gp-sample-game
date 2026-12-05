@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-pulse-t1",
+ "prompt_id": "ca9bc45d-0c0a-4137-966e-d1c79c1b9d5e",
+ "client_id": "ca9bc45d-0c0a-4137-966e-d1c79c1b9d5e",
+ "prefix": "ccta/audio/a1-sfx-pulse-t1-ca9bc45d",
+ "job": {
+  "id": "a1-sfx-pulse-t1",
+  "name": "pulse",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2900915754,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a short magical energy pulse, soft low whump with a shimmering tail, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "bf7fc1a287cd03f6f81dd8989798431e209ed503211ef8c7f8e733473a741c57",
+ "done": "2026-12-05T19:41:29",
+ "execution_seconds": 10.339
+}

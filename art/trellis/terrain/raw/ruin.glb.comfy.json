@@ -1,0 +1,9 @@
+{
+  "prompt_id": "28f939c0-27bf-4c6e-ac6b-bd77356c2b48",
+  "output": "art\\trellis\\terrain\\raw\\ruin.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f008ccd86f62f2a835f22963480b4950866ec46955bb8c13f69cac428c9b8817"
+}

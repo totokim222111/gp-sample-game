@@ -1,0 +1,9 @@
+{
+  "prompt_id": "a7e15fb2-7432-41bd-b0b4-cecb487a68dd",
+  "output": "art\\trellis\\hero\\raw\\head-pbr.glb",
+  "node": "900",
+  "precision": "bf16",
+  "mesh": "pbr",
+  "project": "ccta",
+  "input_sha256": "f04006686725b76a2607921dcd276b8d6b13ac86a25c02f9df68f972c1a79efc"
+}

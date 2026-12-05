@@ -1,0 +1,28 @@
+{
+ "id": "a3-chatjip-c3-light2-t2",
+ "prompt_id": "3f926fb5-6932-4c61-930d-98f469eb12e3",
+ "client_id": "3f926fb5-6932-4c61-930d-98f469eb12e3",
+ "prefix": "ccta/audio/a3-chatjip-c3-light2-t2-3f926fb5",
+ "job": {
+  "id": "a3-chatjip-c3-light2-t2",
+  "candidate": "C3",
+  "group": "light2",
+  "take": 2,
+  "texts": [
+   "타앗!",
+   "세잇!",
+   "하압!",
+   "야아앗!"
+  ],
+  "ref": "refs/a1-chatjip-c.wav",
+  "frames": 175,
+  "seed": 2908023399,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: Korean anime and game voice acting, studio quality, a young female voice actress performing a teenage heroine. Athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Each is a short, full-voiced martial-arts kiai shouted from the diaphragm with a clear bright vowel, like an anime heroine striking with a spear. Not a breath, not a gasp, not a sigh, not whispered. Perform exactly 4 separate cues in written order, with 1.5 seconds of complete silence between each. Begin and end in silence. Only the written cues, with no introductions, counting, ad libs or repeats. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 타앗!\n세잇!\n하압!\n야아앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": "ccta/ccta-ref-a1-chatjip-c-4ecf937bc320.wav",
+ "submitted": "2026-12-05T20:55:13",
+ "sha256": "be95a583cef4ee01a5d9dde41f2d327468d97c10ba3067102fcbf10a9c1be67b",
+ "done": "2026-12-05T21:00:32",
+ "execution_seconds": 10.039
+}

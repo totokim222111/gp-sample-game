@@ -1,0 +1,21 @@
+{
+ "id": "hero-light-t2",
+ "prompt_id": "69de9ad5-7ba1-4d90-b1a0-2345786a5c6e",
+ "client_id": "69de9ad5-7ba1-4d90-b1a0-2345786a5c6e",
+ "prefix": "ccta/audio/hero-light-t2-69de9ad5",
+ "job": {
+  "id": "hero-light-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: four separate short light attack exhalations, quick and controlled, each different, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 하!  츠앗!  흣!  핫! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3349562035,
+  "ref": "refs/hero.wav",
+  "cue": "hero-light",
+  "speaker": "hero",
+  "text": null,
+  "segments": 4
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:53",
+ "sha256": "be3a3060066cd500fe075ce75b8ec49cf381933a3b5d7a9b132b5f4de5350320",
+ "done": "2026-12-02T21:13:16"
+}

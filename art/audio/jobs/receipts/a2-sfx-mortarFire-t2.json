@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-mortarFire-t2",
+ "prompt_id": "15c24886-1e00-4a1c-be99-09a5749638d0",
+ "client_id": "15c24886-1e00-4a1c-be99-09a5749638d0",
+ "prefix": "ccta/audio/a2-sfx-mortarFire-t2-15c24886",
+ "job": {
+  "id": "a2-sfx-mortarFire-t2",
+  "name": "mortarFire",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 3267266819,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a siege mortar shot, deep cannon thump with a hollow pop. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.30 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "581d6ee9610671e9761e44240b35e979e5436077ea2ba9d4a9c4b9a43506d71b",
+ "done": "2026-12-05T20:37:30",
+ "execution_seconds": 11.637
+}

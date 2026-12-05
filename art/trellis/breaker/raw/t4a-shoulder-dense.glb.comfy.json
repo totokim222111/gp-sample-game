@@ -1,0 +1,9 @@
+{
+  "prompt_id": "7d870c36-03d9-465a-857e-24467729876a",
+  "output": "art\\trellis\\breaker\\raw\\t4a-shoulder-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "09c6a769ae09ea21f3c1677064898942ad48e30f543654f4286d503c4c8271f1"
+}

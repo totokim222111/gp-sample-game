@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-fury-t1",
+ "prompt_id": "de1bfb3e-1ef3-4110-a1a3-f750d3da8191",
+ "client_id": "de1bfb3e-1ef3-4110-a1a3-f750d3da8191",
+ "prefix": "ccta/audio/a1-sfx-fury-t1-de1bfb3e",
+ "job": {
+  "id": "a1-sfx-fury-t1",
+  "name": "fury",
+  "segments": 4,
+  "frames": 192,
+  "seed": 3728956407,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a massive spear impact shockwave, deep boom with crunching stone debris, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.50 to 1.20 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "1720a86c4858e38ed9eae95a9d01c489c52670ca986648a83b66c0453bf599d0",
+ "done": "2026-12-05T19:40:44",
+ "execution_seconds": 12.736
+}

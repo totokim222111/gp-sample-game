@@ -1,0 +1,21 @@
+{
+ "id": "mini-tower-entrance-t1",
+ "prompt_id": "17425ac6-4d06-4ed9-bcf2-98e0bc0b89e2",
+ "client_id": "17425ac6-4d06-4ed9-bcf2-98e0bc0b89e2",
+ "prefix": "ccta/audio/mini-tower-entrance-t1-17425ac6",
+ "job": {
+  "id": "mini-tower-entrance-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: loud clipped military commands. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 방패 세워! 전진! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2752342900,
+  "ref": "refs/tower.wav",
+  "cue": "mini-tower-entrance",
+  "speaker": "tower",
+  "text": "방패 세워! 전진!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-tower-1ebfbd8caea5.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "6e30752df7414cd6bc188e77a878f2f07a70b593fc22613ad8c2171a51ea9467",
+ "done": "2026-12-02T21:39:48"
+}

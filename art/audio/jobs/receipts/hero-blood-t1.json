@@ -1,0 +1,21 @@
+{
+ "id": "hero-blood-t1",
+ "prompt_id": "53fc7ae0-67be-4070-9d65-6f0f83b34a82",
+ "client_id": "53fc7ae0-67be-4070-9d65-6f0f83b34a82",
+ "prefix": "ccta/audio/hero-blood-t1-53fc7ae0",
+ "job": {
+  "id": "hero-blood-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: one low feral growl through clenched teeth, dangerous and controlled, rising slightly. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 그르르르으으... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1464234809,
+  "ref": "refs/hero.wav",
+  "cue": "hero-blood",
+  "speaker": "hero",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:54",
+ "sha256": "2483067ce6285863b856319150165b640fb9ca470b0b61a34a2a361ba777d52d",
+ "done": "2026-12-02T21:19:51"
+}

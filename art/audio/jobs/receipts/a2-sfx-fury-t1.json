@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-fury-t1",
+ "prompt_id": "c80a26aa-0d27-4bf9-8d00-747a348a616c",
+ "client_id": "c80a26aa-0d27-4bf9-8d00-747a348a616c",
+ "prefix": "ccta/audio/a2-sfx-fury-t1-c80a26aa",
+ "job": {
+  "id": "a2-sfx-fury-t1",
+  "name": "fury",
+  "take": 1,
+  "segments": 4,
+  "frames": 192,
+  "seed": 2954775473,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge finisher impact, explosive bass boom with a bright metal crack and fast-decaying debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.50 to 1.20 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "13142f7c696ca40f5ada7aa19f2e1654b62a2a690d1050be33c0cef617a441b0",
+ "done": "2026-12-05T20:28:40",
+ "execution_seconds": 16.112
+}

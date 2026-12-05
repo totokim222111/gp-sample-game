@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-shieldBreak-t1",
+ "prompt_id": "6aa9a07e-4230-49d1-ac2a-376f21d6abdd",
+ "client_id": "6aa9a07e-4230-49d1-ac2a-376f21d6abdd",
+ "prefix": "ccta/audio/a2-sfx-shieldBreak-t1-6aa9a07e",
+ "job": {
+  "id": "a2-sfx-shieldBreak-t1",
+  "name": "shieldBreak",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 1625770931,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: an iron shield shattering, metal crack and clattering shards. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "a532e408f60c4272d89e027f714bb0cad90e62a282940f5f05e7999a428c372e",
+ "done": "2026-12-05T20:36:23",
+ "execution_seconds": 12.454
+}

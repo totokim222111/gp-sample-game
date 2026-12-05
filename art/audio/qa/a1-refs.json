@@ -1,0 +1,44 @@
+{
+ "a1-chatjip-b-ref-t1": {
+  "candidate": "B",
+  "duration": 5.875,
+  "heard": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "f0Hz": 218.8,
+  "flags": [],
+  "out": "refs/a1-chatjip-b.wav"
+ },
+ "a1-chatjip-c-ref-t1": {
+  "candidate": "C",
+  "duration": 5.875,
+  "heard": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와!",
+  "f0Hz": 264.8,
+  "flags": [
+   "source clipping"
+  ],
+  "out": null
+ },
+ "a1-chatjip-d-ref-t1": {
+  "candidate": "D",
+  "duration": 5.39,
+  "heard": "오늘도 창 하나로 끝까지 간다 따라올 수 있으면 따라와",
+  "f0Hz": 166.8,
+  "flags": [],
+  "out": "refs/a1-chatjip-d.wav"
+ },
+ "a1-chatjip-e-ref-t1": {
+  "candidate": "E",
+  "duration": 5.015,
+  "heard": "오늘도 창 하나로 끝까지 간다 따라올 수 있으면 따라와",
+  "f0Hz": 174.7,
+  "flags": [],
+  "out": "refs/a1-chatjip-e.wav"
+ },
+ "a1-chatjip-c-ref-t2": {
+  "candidate": "C",
+  "duration": 5.84,
+  "heard": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "f0Hz": 259.5,
+  "flags": [],
+  "out": "refs/a1-chatjip-c.wav"
+ }
+}

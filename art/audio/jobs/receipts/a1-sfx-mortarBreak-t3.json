@@ -1,0 +1,20 @@
+{
+ "id": "a1-sfx-mortarBreak-t3",
+ "prompt_id": "579db3f5-369a-48cd-a017-ad739a1c43dc",
+ "client_id": "579db3f5-369a-48cd-a017-ad739a1c43dc",
+ "prefix": "ccta/audio/a1-sfx-mortarBreak-t3-579db3f5",
+ "job": {
+  "id": "a1-sfx-mortarBreak-t3",
+  "name": "mortarBreak",
+  "segments": 4,
+  "frames": 175,
+  "seed": 3145066652,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a stone mortar cracking apart, heavy stone crunch, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.40 to 1.00 seconds, including its natural decay. The microphone hears only one isolated 0.70-second event at each onset (0.30, 2.20, 4.10, 6.00 seconds). Absolute digital silence before, between and after events. Keep the release short and completely stopped before the next onset. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:49:47",
+ "sha256": "f079c87d45ccf17cc47878be41cca4e5045e4c2d42d4cd8e77e62c1eaee18a75",
+ "done": "2026-12-05T19:57:47",
+ "execution_seconds": 15.388
+}

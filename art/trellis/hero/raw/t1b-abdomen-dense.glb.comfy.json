@@ -1,0 +1,9 @@
+{
+  "prompt_id": "4b2cba10-caf9-4a7f-bf36-39b9ae5f1520",
+  "output": "art\\trellis\\hero\\raw\\t1b-abdomen-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "0581ab24c0f5c73bc4ed4747326be46614b0c02d23c47ac7e983f96d7ac201c6"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-beastRoar-t2",
+ "prompt_id": "f5714b64-5f47-43eb-94c1-cb1108deeba7",
+ "client_id": "f5714b64-5f47-43eb-94c1-cb1108deeba7",
+ "prefix": "ccta/audio/a2-sfx-beastRoar-t2-f5714b64",
+ "job": {
+  "id": "a2-sfx-beastRoar-t2",
+  "name": "beastRoar",
+  "take": 2,
+  "segments": 5,
+  "frames": 294,
+  "seed": 38725054,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a huge horned monster roar, deep guttural creature roar, no human voice. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.80 to 1.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "3628e4e56f43e1cd840af5f39e92e45915c9a9664c2808f68794f980b8170e2c",
+ "done": "2026-12-05T20:35:46",
+ "execution_seconds": 15.114
+}

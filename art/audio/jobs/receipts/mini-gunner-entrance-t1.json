@@ -1,0 +1,21 @@
+{
+ "id": "mini-gunner-entrance-t1",
+ "prompt_id": "aa0ce9ba-0af3-4b75-a9af-c80a1e6f69c4",
+ "client_id": "aa0ce9ba-0af3-4b75-a9af-c80a1e6f69c4",
+ "prefix": "ccta/audio/mini-gunner-entrance-t1-aa0ce9ba",
+ "job": {
+  "id": "mini-gunner-entrance-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: fast, manic and gleeful. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포 장전 완료! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1946180202,
+  "ref": "refs/gunner.wav",
+  "cue": "mini-gunner-entrance",
+  "speaker": "gunner",
+  "text": "포 장전 완료!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-gunner-ac8b4186049a.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "0909e3279122d1bd850fd9f8a6616ce19b7fa3116ffcf6915508036b12a3df8c",
+ "done": "2026-12-02T21:40:44"
+}

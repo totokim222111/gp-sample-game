@@ -1,0 +1,9 @@
+{
+  "prompt_id": "08ad27f2-09ca-4c14-99db-67a0e5e2626d",
+  "output": "art\\trellis\\stalker\\raw\\t4b-shoulder-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f5c01cf3651a98fec4db9e8dd4fb4daea1e311deb82740d7fc90508df139c635"
+}

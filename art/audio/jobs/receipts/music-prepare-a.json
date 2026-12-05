@@ -1,0 +1,20 @@
+{
+ "id": "music-prepare-a",
+ "prompt_id": "22351af0-b539-4556-b528-d26164d18a6c",
+ "client_id": "22351af0-b539-4556-b528-d26164d18a6c",
+ "prefix": "ccta/audio/music-prepare-a-22351af0",
+ "job": {
+  "id": "music-prepare-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A slow, sparse, melancholic dark medieval instrumental at dusk: low cello drone, distant solo frame drum heartbeat, a lonely bowed fiddle motif, quiet and cold, around 70 BPM. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1707795471,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-prepare"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "e41616ebe38f2ed4f4875db193cedb83a0d09abcae4618e91432951dd18f251b",
+ "done": "2026-12-02T21:46:50"
+}

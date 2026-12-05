@@ -1,0 +1,33 @@
+{
+ "id": "s3-mini-gunner-a",
+ "prompt_id": "1756882a-cfa3-4c5d-a3d8-3f8db1d564b3",
+ "client_id": "1756882a-cfa3-4c5d-a3d8-3f8db1d564b3",
+ "prefix": "ccta/audio/s3-mini-gunner-a-1756882a",
+ "job": {
+  "id": "s3-mini-gunner-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a twitchy Korean male siege gunner in his thirties, dry raspy tenor, quick excitable speech, manic cackling energy. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a fast manic gleeful report; then one loud excited firing command; then one short shrill yelp of pain; then one shrill death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 포 장전 완료!  발사!  으악!  끄아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 527805262,
+  "ref": "refs/gunner.wav",
+  "cue": null,
+  "multi": [
+   "mini-gunner-entrance",
+   "mini-gunner-fire",
+   "mini-gunner-hurt",
+   "mini-gunner-death"
+  ],
+  "texts": [
+   "포 장전 완료!",
+   "발사!",
+   null,
+   null
+  ],
+  "speaker": "gunner",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-gunner-ac8b4186049a.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "8204db2a0e29c158691dc1b39ef32b7758164324fde79190d6c677cf283c79ac",
+ "done": "2026-12-02T22:23:33"
+}

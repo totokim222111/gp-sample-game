@@ -1,0 +1,17 @@
+{
+ "id": "s1-hero-b-ref-1",
+ "prompt_id": "efca8870-5bcb-43d0-b7dd-9cbd6fae1542",
+ "client_id": "efca8870-5bcb-43d0-b7dd-9cbd6fae1542",
+ "prefix": "ccta/audio/s1-hero-b-ref-1-efca8870",
+ "job": {
+  "id": "s1-hero-b-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Speak only the new script. Delivery: low, firm and steady for the first two sentences, then a strong commanding shout on the last one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 아직 안 쓰러져. 한 놈도 이 문은 못 지나간다. 길을 열어라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 2618614573,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "be4b979771f8f3f7bb1b3fb775539d74bd39365539021a376701d5eea19410a6",
+ "done": "2026-12-02T20:55:16"
+}

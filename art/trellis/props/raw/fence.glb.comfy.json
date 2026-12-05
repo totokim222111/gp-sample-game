@@ -1,0 +1,9 @@
+{
+  "prompt_id": "5b75c938-aa25-4ded-96f0-8dc0687526f2",
+  "output": "art\\trellis\\props\\raw\\fence.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "0dd6992014de0b2e3caeaf16b4e84b058c7b4c0fbb83acf3fef76dff559e1ebf"
+}

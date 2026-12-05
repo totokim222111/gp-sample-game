@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-blades-t2",
+ "prompt_id": "e34c6df8-300d-4ead-9b3f-a5154afbabe0",
+ "client_id": "e34c6df8-300d-4ead-9b3f-a5154afbabe0",
+ "prefix": "ccta/audio/a1-sfx-blades-t2-e34c6df8",
+ "job": {
+  "id": "a1-sfx-blades-t2",
+  "name": "blades",
+  "segments": 5,
+  "frames": 175,
+  "seed": 117442819,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: twin swords slashing quickly, two fast metallic swishes, performed 5 separate times with about 1.2 seconds of silence between each. Each event lasts 0.20 to 0.50 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:39",
+ "sha256": "d6117b7ac61ab5da3a6e3346db729f9f5ff947a3212bf61dae23c7281f50977c",
+ "done": "2026-12-05T19:48:01",
+ "execution_seconds": 10.0
+}

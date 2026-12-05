@@ -1,0 +1,18 @@
+{
+ "id": "s1-music-battle-test64",
+ "prompt_id": "1a717f01-2a58-409e-809f-6a462d70e084",
+ "client_id": "1a717f01-2a58-409e-809f-6a462d70e084",
+ "prefix": "ccta/audio/s1-music-battle-test64-1a717f01",
+ "job": {
+  "id": "s1-music-battle-test64",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Driving dark medieval war music: pounding taiko-like war drums and frame drums in a steady 120 BPM march rhythm, aggressive low string ostinato, cello and double bass, brass stabs, relentless forward momentum. Instrumental only, no vocals, no choir.",
+  "frames": 1552,
+  "seed": 3223865692,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "submit_error": "{\"error\": {\"type\": \"prompt_outputs_failed_validation\", \"message\": \"Prompt outputs failed validation\", \"details\": \"\", \"extra_info\": {}}, \"node_errors\": {\"16\": {\"errors\": [{\"type\": \"required_input_missing\", \"message\": \"Required input is missing\", \"details\": \"split_conds_to_windows\", \"extra_info\": {\"input_name\": \"split_conds_to_windows\"}}, {\"type\": \"required_input_missing\", \"message\": \"Required input is missing\", \"details\": \"freenoise\", \"extra_info\": {\"input_name\": \"freenoise\"}}], \"dependent_outputs\": [\"13\"], \"class_type\": \"MiniMaxH3ContextWindows\"}}}"
+}

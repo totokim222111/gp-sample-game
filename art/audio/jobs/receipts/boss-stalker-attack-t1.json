@@ -1,0 +1,21 @@
+{
+ "id": "boss-stalker-attack-t1",
+ "prompt_id": "9bc7b5c7-f927-4315-9713-44fed5d43a39",
+ "client_id": "9bc7b5c7-f927-4315-9713-44fed5d43a39",
+ "prefix": "ccta/audio/boss-stalker-attack-t1-9bc7b5c7",
+ "job": {
+  "id": "boss-stalker-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: three separate very short sharp exhalations while striking with blades, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 핫!  흣!  츠읍! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 1564810432,
+  "ref": "refs/stalker.wav",
+  "cue": "boss-stalker-attack",
+  "speaker": "stalker",
+  "text": null,
+  "segments": 3
+ },
+ "ref_uploaded": "ccta/ccta-ref-stalker-9833dace8f82.wav",
+ "submitted": "2026-12-02T21:09:59",
+ "sha256": "0b6ad7dd59e3eaee7ac5027c3ee64e194fbeb5252698f7d789cbf42c91544ab9",
+ "done": "2026-12-02T21:43:41"
+}

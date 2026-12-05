@@ -1,0 +1,21 @@
+{
+ "id": "mini-houndmaster-whistle-t1",
+ "prompt_id": "5d883e04-63e1-4dd3-b9a0-6df0a5e29dc4",
+ "client_id": "5d883e04-63e1-4dd3-b9a0-6df0a5e29dc4",
+ "prefix": "ccta/audio/mini-houndmaster-whistle-t1-5d883e04",
+ "job": {
+  "id": "mini-houndmaster-whistle-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, one Korean man gives a single sharp, loud two-tone finger whistle to call his hunting dogs. No speech, no words.\noverall_soundscape: One dry close-miked human whistle, short and piercing. Silence underneath, no dogs, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 894912199,
+  "ref": null,
+  "cue": "mini-houndmaster-whistle",
+  "speaker": "whistle",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "17d6e02b9debd118343ae8fa5670e1d7e6d094481d566798e15c512d475c534b",
+ "done": "2026-12-02T21:39:42"
+}

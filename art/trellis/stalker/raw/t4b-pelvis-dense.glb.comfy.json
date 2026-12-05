@@ -1,0 +1,9 @@
+{
+  "prompt_id": "9a60cc49-5a40-46db-bb1a-ebdb176a9b78",
+  "output": "art\\trellis\\stalker\\raw\\t4b-pelvis-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "94c555f97e578f33d40d2e34e6a168a197f0d798cf9a0802618bf71ebc20fa6f"
+}

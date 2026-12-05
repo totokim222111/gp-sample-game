@@ -1,0 +1,19 @@
+{
+ "id": "a1-sfx-chargeStep-t1",
+ "prompt_id": "e22194d4-56ba-446d-b831-5716a8b856d9",
+ "client_id": "e22194d4-56ba-446d-b831-5716a8b856d9",
+ "prefix": "ccta/audio/a1-sfx-chargeStep-t1-e22194d4",
+ "job": {
+  "id": "a1-sfx-chargeStep-t1",
+  "name": "chargeStep",
+  "segments": 4,
+  "frames": 141,
+  "seed": 2213323779,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A dry close-miked foley recording for a fantasy action game: a heavy armored boot stomping on stone, performed 4 separate times with about 1.2 seconds of silence between each. Each event lasts 0.12 to 0.40 seconds, including its natural decay. Start and end in silence.\noverall_soundscape: Only that sound effect, dry and close, silence between hits. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T19:36:37",
+ "sha256": "c4a87272bd72a6e0d11025121c739e04039c03003d87b23ccf25e10971172058",
+ "done": "2026-12-05T19:41:35",
+ "execution_seconds": 9.843
+}

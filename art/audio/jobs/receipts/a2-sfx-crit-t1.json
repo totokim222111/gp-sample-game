@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-crit-t1",
+ "prompt_id": "def39560-1870-4bcc-b393-b918ab792037",
+ "client_id": "def39560-1870-4bcc-b393-b918ab792037",
+ "prefix": "ccta/audio/a2-sfx-crit-t1-def39560",
+ "job": {
+  "id": "a2-sfx-crit-t1",
+  "name": "crit",
+  "take": 1,
+  "segments": 4,
+  "frames": 158,
+  "seed": 4290240600,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a critical strike, sharp metallic slash shing over a heavy bass impact and a bright sparkle. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.25 to 0.70 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "2f15974657b7c8c599c5735f26546fa415fffef59ce787434b4e83a8b5a630e9",
+ "done": "2026-12-05T20:27:30",
+ "execution_seconds": 17.815
+}

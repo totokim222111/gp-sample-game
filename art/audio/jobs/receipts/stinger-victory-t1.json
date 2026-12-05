@@ -1,0 +1,18 @@
+{
+ "id": "stinger-victory-t1",
+ "prompt_id": "45979a55-dff2-497f-a3f8-b69cd3782eda",
+ "client_id": "45979a55-dff2-497f-a3f8-b69cd3782eda",
+ "prefix": "ccta/audio/stinger-victory-t1-45979a55",
+ "job": {
+  "id": "stinger-victory-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short triumphant but weary dark medieval victory sting: war drum roll into a bold low brass chord with strings, then a ringing tail. About four seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 959312695,
+  "ref": null,
+  "cue": "stinger-victory"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "1fd640be3fca61fc30343592d36574a183d11febb5acdbc001dffb6bebbd6c3c",
+ "done": "2026-12-02T22:00:04"
+}

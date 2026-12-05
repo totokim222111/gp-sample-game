@@ -1,0 +1,24 @@
+remaining 0
+done a2-chatjip-b2-ref-t2
+done a2-chatjip-c2-ref-t2
+done a2-chatjip-f-ref-t2
+done a2-chatjip-g-ref-t2
+done a2-chatjip-h-ref-t2
+done a2-chatjip-i-ref-t2
+remaining 0
+a2-chatjip-b2-ref-t2 {'candidate': 'B2', 'take': 2, 'duration': 5.0, 'heard': '좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 495.5, 'voiced': 0.562, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-c2-ref-t2 {'candidate': 'C2', 'take': 2, 'duration': 5.175, 'heard': '좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 477.2, 'voiced': 0.59, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-f-ref-t2 {'candidate': 'F', 'take': 2, 'duration': 5.0, 'heard': '좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 425.2, 'voiced': 0.591, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-g-ref-t2 {'candidate': 'G', 'take': 2, 'duration': 5.0, 'heard': '좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 437.6, 'voiced': 0.623, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-h-ref-t2 {'candidate': 'H', 'take': 2, 'duration': 5.0, 'heard': '좋아, 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 413.1, 'voiced': 0.556, 'flags': ['script mismatch or additional words'], 'out': None}
+a2-chatjip-i-ref-t2 {'candidate': 'I', 'take': 2, 'duration': 5.0, 'heard': '좋아! 오늘도 끝까지 간다! 내 창끝을 잘 봐도!', 'f0Hz': 501.3, 'voiced': 0.633, 'flags': ['script mismatch or additional words'], 'out': None}
+submitted a2-chatjip-b2-ref-t3 bc861511-70d9-46b4-92f0-001cca0f9504
+submitted a2-chatjip-c2-ref-t3 3d99d1ad-3232-43de-84d6-3b996bacf6d9
+submitted a2-chatjip-f-ref-t3 df6f21ee-ce13-420f-9bb9-aea9d9175497
+submitted a2-chatjip-g-ref-t3 78cc606b-3b58-402e-a266-90a36479c8eb
+submitted a2-chatjip-h-ref-t3 fa49991a-cd82-45cf-83a0-3248b9356626
+submitted a2-chatjip-i-ref-t3 5dd4d176-671b-442c-b26d-71886ef2c1f7
+done a2-chatjip-b2-ref-t3
+done a2-chatjip-c2-ref-t3
+done a2-chatjip-f-ref-t3
+done a2-chatjip-g-ref-t3

@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-blood-t2",
+ "prompt_id": "ee477cc6-2194-44f1-91ab-aa3d9ceca0cd",
+ "client_id": "ee477cc6-2194-44f1-91ab-aa3d9ceca0cd",
+ "prefix": "ccta/audio/a2-sfx-blood-t2-ee477cc6",
+ "job": {
+  "id": "a2-sfx-blood-t2",
+  "name": "blood",
+  "take": 2,
+  "segments": 5,
+  "frames": 209,
+  "seed": 1866734560,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a blood-rage power-up, deep heartbeat thump with a visceral surge. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.40 to 0.80 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:36",
+ "sha256": "f8a70f23b5cb2127134ee3daecc1db2205df7c86f48ae2c27b8ff62a5ed72e30",
+ "done": "2026-12-05T20:38:37",
+ "execution_seconds": 11.596
+}

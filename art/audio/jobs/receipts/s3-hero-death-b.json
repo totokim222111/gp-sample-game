@@ -1,0 +1,22 @@
+{
+ "id": "s3-hero-death-b",
+ "prompt_id": "40d46ef8-1850-42ed-8e5c-bb19f7611930",
+ "client_id": "40d46ef8-1850-42ed-8e5c-bb19f7611930",
+ "prefix": "ccta/audio/s3-hero-death-b-40d46ef8",
+ "job": {
+  "id": "s3-hero-death-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate death sounds: a choked final cry, then a last fading exhale, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 아아악!  하아아... </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3305350674,
+  "ref": "refs/hero.wav",
+  "cue": "hero-death",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "837fa9d0b5a88965d39e56cb13c5216552f10a1a0d37ee4f24f75f24109dc4ad",
+ "done": "2026-12-02T22:12:49"
+}

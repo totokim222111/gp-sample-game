@@ -1,0 +1,9 @@
+{
+  "prompt_id": "d508a8ed-e8b8-468f-806f-050ce6979f5c",
+  "output": "art\\trellis\\stalker\\raw\\t4b-upperarm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "1c95e0a182f8a277e57c7b83658d93cb641a307b38e073a60b7b92344a839ed7"
+}

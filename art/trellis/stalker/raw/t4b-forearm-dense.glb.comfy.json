@@ -1,0 +1,9 @@
+{
+  "prompt_id": "100861ce-f16a-467f-861a-ef8c4c585585",
+  "output": "art\\trellis\\stalker\\raw\\t4b-forearm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "fec48ca6c404ecf2e010c6e8fce880fb173fc42901e1e06832f17e251df64358"
+}

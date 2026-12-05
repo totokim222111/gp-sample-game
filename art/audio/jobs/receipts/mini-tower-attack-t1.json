@@ -1,0 +1,21 @@
+{
+ "id": "mini-tower-attack-t1",
+ "prompt_id": "cf86d30a-0dbe-49ee-8dd0-a63502e5352f",
+ "client_id": "cf86d30a-0dbe-49ee-8dd0-a63502e5352f",
+ "prefix": "ccta/audio/mini-tower-attack-t1-cf86d30a",
+ "job": {
+  "id": "mini-tower-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a disciplined Korean male shield-wall captain in his forties, strong commanding baritone, clipped military orders, loud parade-ground authority. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate disciplined forceful shield-bash grunts, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흐압!  하압! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 853987727,
+  "ref": "refs/tower.wav",
+  "cue": "mini-tower-attack",
+  "speaker": "tower",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-tower-1ebfbd8caea5.wav",
+ "submitted": "2026-12-02T21:09:58",
+ "sha256": "f32fed22a9260bb99b31d87a3014b640fccba260433cd0ae64d683ae53721376",
+ "done": "2026-12-02T21:40:07"
+}

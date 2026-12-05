@@ -1,0 +1,9 @@
+{
+  "prompt_id": "f07aa0d7-ec49-481b-9505-1b660b5dc6cd",
+  "output": "art\\trellis\\breaker\\raw\\t4a-forearm-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "202063a6ff1f383f3bd83896721cf622aa05b36a62b701d58ed983df05ca470e"
+}

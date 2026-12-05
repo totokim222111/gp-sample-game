@@ -1,0 +1,17 @@
+{
+ "id": "s1-armored-ref-1",
+ "prompt_id": "129b744a-7e70-4afe-8d5a-8363fbe7410f",
+ "client_id": "129b744a-7e70-4afe-8d5a-8363fbe7410f",
+ "prefix": "ccta/audio/s1-armored-ref-1-129b744a",
+ "job": {
+  "id": "s1-armored-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Speak only the new script. Delivery: slow, flat and booming, heavy pauses between phrases. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 이 길은 막혔다. 한 걸음도, 더는, 지나갈 수 없다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 141,
+  "seed": 2480779786,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "443621a8bfad5d4680a455f7d61ed2b06e04d50df93d448caeedcacbcd957e8e",
+ "done": "2026-12-02T20:58:59"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "708c93b8-8872-40f9-837e-ee067c2dc07e",
+  "output": "art\\trellis\\stalker\\raw\\t4b-abdomen-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "f0fd6d16e136e53fc568d4726b2e7e8908e458f34a976608fe77f9586db20801"
+}

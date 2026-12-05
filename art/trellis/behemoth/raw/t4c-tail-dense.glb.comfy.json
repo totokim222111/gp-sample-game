@@ -1,0 +1,9 @@
+{
+  "prompt_id": "864a1a56-8fc6-4541-b9ea-c3adea501ea1",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-tail-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "9a0f138ed593d0aefc4970acdc02660dc77e5746d964a408336e608dc76e8521"
+}

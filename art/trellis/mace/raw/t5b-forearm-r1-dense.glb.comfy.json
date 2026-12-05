@@ -1,0 +1,9 @@
+{
+  "prompt_id": "78d34a1f-c1c5-4e92-903a-3cb5a5e2ceb6",
+  "output": "art\\trellis\\mace\\raw\\t5b-forearm-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "acf76cf8f42955d6832e32722d3d9700bfa104fe812b85e82a6a3b0bbcc7cadf"
+}

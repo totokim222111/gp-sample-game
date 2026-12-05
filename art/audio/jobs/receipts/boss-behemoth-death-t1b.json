@@ -1,0 +1,21 @@
+{
+ "id": "boss-behemoth-death-t1b",
+ "prompt_id": "d4872dc1-c594-4f8b-8128-08c443f7f069",
+ "client_id": "d4872dc1-c594-4f8b-8128-08c443f7f069",
+ "prefix": "ccta/audio/boss-behemoth-death-t1b-d4872dc1",
+ "job": {
+  "id": "boss-behemoth-death-t1b",
+  "prompt": "integrated_multimodal_description: [Shot 1] Off-screen, a single enormous horned war beast, a six-meter armored bull-like monster with a huge chest, so its voice is extremely deep, heavy and cavernous, lets out one long deep dying groan that fades into heavy last breaths. No humans, no speech, no words.\noverall_soundscape: One dry close-miked enormous animal vocalisation, very low and powerful. Silence underneath, no other animals, no footsteps, no environmental sounds, no music.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2028288333,
+  "ref": null,
+  "cue": "boss-behemoth-death",
+  "speaker": "beast",
+  "text": null,
+  "segments": 1
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:00",
+ "sha256": "35c334ba52e8056d611106c1c5166cc47e2cf84c58658381b46201b3a71a52ee",
+ "done": "2026-12-02T21:45:18"
+}

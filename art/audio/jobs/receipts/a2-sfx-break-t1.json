@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-break-t1",
+ "prompt_id": "52a18a7a-a024-473a-a934-cd68ea27f8c3",
+ "client_id": "52a18a7a-a024-473a-a934-cd68ea27f8c3",
+ "prefix": "ccta/audio/a2-sfx-break-t1-52a18a7a",
+ "job": {
+  "id": "a2-sfx-break-t1",
+  "name": "break",
+  "take": 1,
+  "segments": 4,
+  "frames": 175,
+  "seed": 1076726219,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a wooden crate smashed by a weapon, sharp splintering crack and wood debris. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 4 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.35 to 1.00 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "e30ec824a3954a5f88ee34f0811366b4f256292b292bb1dcef0925b276f3e1f7",
+ "done": "2026-12-05T20:30:16",
+ "execution_seconds": 14.774
+}

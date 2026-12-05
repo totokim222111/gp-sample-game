@@ -1,0 +1,17 @@
+{
+ "id": "s1-hero-c-ref-1",
+ "prompt_id": "911585ae-35f9-4eea-b0f6-9b64ce68791b",
+ "client_id": "911585ae-35f9-4eea-b0f6-9b64ce68791b",
+ "prefix": "ccta/audio/s1-hero-c-ref-1-911585ae",
+ "job": {
+  "id": "s1-hero-c-ref-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman lancer around twenty in a serious historical action drama. Cool, clear alto with crisp edges, calm and cold resolve, sharp exhalations and tight focused shouts. Youthful timbre, restrained emotion, no cuteness, no squeals. Natural Korean dramatic voice acting. Speak only the new script. Delivery: low, firm and steady for the first two sentences, then a strong commanding shout on the last one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 아직 안 쓰러져. 한 놈도 이 문은 못 지나간다. 길을 열어라! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 3135573516,
+  "ref": null
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T20:53:58",
+ "sha256": "452d7b44fdc103fd3f127a6735710ca052046fe17a2d97aaf70c8b1e3d129f71",
+ "done": "2026-12-02T20:55:47"
+}

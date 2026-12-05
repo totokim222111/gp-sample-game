@@ -1,0 +1,9 @@
+{
+  "prompt_id": "75ee97bd-16d1-42e5-9db8-933059c6b72a",
+  "output": "art\\trellis\\hero\\raw\\t1b-shoulder_l-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "af42872eb3eb4e2af157279290983dc917b4f8299f14c2423a82a2346793d3cc"
+}

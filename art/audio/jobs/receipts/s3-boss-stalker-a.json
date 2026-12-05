@@ -1,0 +1,33 @@
+{
+ "id": "s3-boss-stalker-a",
+ "prompt_id": "f8bfce87-624b-4c1a-9d60-4b424bc0c061",
+ "client_id": "f8bfce87-624b-4c1a-9d60-4b424bc0c061",
+ "prefix": "ccta/audio/s3-boss-stalker-a-f8bfce87",
+ "job": {
+  "id": "s3-boss-stalker-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a cold masked Korean male duelist in his thirties, quiet low tenor slightly muffled behind a cloth mask, calm, icy and minimal, speaks softly with lethal precision, sharp short exhalations when striking. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a quiet cold murmur; then one sharp cold piercing shout; then one short clipped surprised grunt; then a quiet final whisper, fading, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 늦었군.  하아아앗!  큭.  이걸로 됐다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 332611028,
+  "ref": "refs/stalker.wav",
+  "cue": null,
+  "multi": [
+   "boss-stalker-entrance",
+   "boss-stalker-phase",
+   "boss-stalker-stagger",
+   "boss-stalker-death"
+  ],
+  "texts": [
+   "늦었군.",
+   null,
+   null,
+   "이걸로 됐다."
+  ],
+  "speaker": "stalker",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-stalker-9833dace8f82.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "8810e756a437b4de463c94999ebf8dad355838ff52da76e3675784318af13887",
+ "done": "2026-12-02T22:24:21"
+}

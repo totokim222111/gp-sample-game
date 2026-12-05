@@ -1,0 +1,22 @@
+{
+ "B3": {
+  "description": "a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress",
+  "summary": "A1 B 참조의 밝고 결연한 중상음, 똑 떨어지는 기합",
+  "refF0Hz": 218.8
+ },
+ "C3": {
+  "description": "a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress",
+  "summary": "A1 C 참조의 높고 반짝이는 음색, 씩씩하고 빠른 기합",
+  "refF0Hz": 259.5
+ },
+ "B2": {
+  "description": "a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell, voiced by a Korean anime and game voice actress",
+  "summary": "A2 B2 참조의 높고 결연한 음색, 똑 떨어지는 기합",
+  "refF0Hz": 411.9
+ },
+ "C2": {
+  "description": "a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly, voiced by a Korean anime and game voice actress",
+  "summary": "A2 C2 참조의 높고 반짝이는 음색, 씩씩하고 빠른 기합",
+  "refF0Hz": 473.1
+ }
+}

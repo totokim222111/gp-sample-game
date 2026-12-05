@@ -1,0 +1,50 @@
+{
+  "name": "courtyard-lancer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/compress-assets.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "deploy": "npm run build && node scripts/deploy.mjs",
+    "art:build": "node art/build.mjs && node art/g2-build.mjs && node art/g6-build.mjs && node art/army-build.mjs && node art/boss-build.mjs && node art/mini-build.mjs",
+    "art:hero": "node art/chatjip/build.mjs",
+    "art:hero:lancer": "node art/hero-review.mjs",
+    "art:breaker": "node art/breaker-build.mjs",
+    "art:stalker": "node art/stalker-build.mjs",
+    "art:behemoth": "node art/behemoth-build.mjs",
+    "art:armored": "node art/armored-build.mjs",
+    "art:mace": "node art/trellis-mini-build.mjs mace",
+    "art:houndmaster": "node art/trellis-mini-build.mjs houndmaster hound",
+    "art:tower": "node art/trellis-mini-build.mjs tower",
+    "art:gunner": "node art/trellis-mini-build.mjs gunner mortar",
+    "art:hound": "node art/trellis-mini-build.mjs hound",
+    "art:mortar": "node art/trellis-mini-build.mjs mortar",
+    "art:preview": "node art/army-build.mjs --preview && node art/build.mjs --preview && node art/boss-build.mjs --preview && node art/mini-build.mjs --preview && node art/g2-build.mjs --preview && node art/g6-preview.mjs --serve"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "lil-gui": "^0.21.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@gpu-tex-enc/basis": "1.16.4",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.165.0"
+  }
+}

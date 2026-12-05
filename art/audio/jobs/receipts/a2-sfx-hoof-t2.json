@@ -1,0 +1,21 @@
+{
+ "id": "a2-sfx-hoof-t2",
+ "prompt_id": "c6febe1e-6b8d-472b-b639-afbdd2b73983",
+ "client_id": "c6febe1e-6b8d-472b-b639-afbdd2b73983",
+ "prefix": "ccta/audio/a2-sfx-hoof-t2-c6febe1e",
+ "job": {
+  "id": "a2-sfx-hoof-t2",
+  "name": "hoof",
+  "take": 2,
+  "segments": 5,
+  "frames": 175,
+  "seed": 3345051228,
+  "save_gain_db": -6,
+  "prompt": "integrated_multimodal_description: [Shot 1] No people, nobody speaks. A punchy designed sound effect for a modern 3D action game: a giant beast stomp, deep heavy thud with a ground shake. Layered and polished like a AAA hack-and-slash game, crisp attack, solid low end, short clean tail. Performed 5 separate times with about 1.2 seconds of silence between each. Each cue lasts 0.12 to 0.40 seconds including its decay. Start and end in silence.\noverall_soundscape: Only that game sound effect, close and dry, silence between. No voices, no breathing, no music, no ambience.\nnon_diegetic_music: N/A"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-05T20:23:35",
+ "sha256": "a237a106a33e8700c5fcebcbbbcd4d7115ad0f919a25efab6e0ac62c18c57fad",
+ "done": "2026-12-05T20:35:15",
+ "execution_seconds": 15.375
+}

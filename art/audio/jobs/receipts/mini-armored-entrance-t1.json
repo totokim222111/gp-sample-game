@@ -1,0 +1,21 @@
+{
+ "id": "mini-armored-entrance-t1",
+ "prompt_id": "d76773d9-3f54-4662-a8af-2b8a9146d441",
+ "client_id": "d76773d9-3f54-4662-a8af-2b8a9146d441",
+ "prefix": "ccta/audio/mini-armored-entrance-t1-d76773d9",
+ "job": {
+  "id": "mini-armored-entrance-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a massive Korean male heavy-armored soldier speaking from inside a closed iron helmet, deep slow booming bass-baritone, muffled and resonant, emotionless and implacable. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: slow, flat, booming and implacable. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 지나갈 수 없다. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 2930872646,
+  "ref": "refs/armored.wav",
+  "cue": "mini-armored-entrance",
+  "speaker": "armored",
+  "text": "지나갈 수 없다.",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-armored-79dde6934bff.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "24872e3a1e38c33ed617f32a3fd0bf613b06d8a4f429f24feb891314eaed8339",
+ "done": "2026-12-02T21:31:55"
+}

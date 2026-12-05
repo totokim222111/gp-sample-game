@@ -1,0 +1,31 @@
+{
+  "tool": "Codex built-in ImageGen",
+  "concept": {
+    "reference": "art/previews/g5b/armored-quarter.png",
+    "prompt": "Create one production concept reference for the exact original Armored midboss in the supplied image, preserving existing proportions, pose and very distinctive silhouette and weapon. Full body 3/4 front, entire hammer and feet visible, on genuine transparent background, isolated with no ground or cast shadow. AAA grounded medieval game PBR material reference with a rounded closed visor helmet and narrow slit, rust red throat scarf and slim rust red sash, barrel-shaped torso with 3 broad overlapping dark charcoal neutral-gray iron lames, broad round three-lame shoulder armor, hanging pointy iron tassets, ball joint covers and roomy closed iron boots. All arms and hands fully covered in dark leather and iron gauntlets, no visible skin anywhere. Keep exactly the large two-ended horizontal cylindrical iron sledgehammer head with bright worn encircling rims, dark wooden shaft, held in right hand to viewer's left. Dark neutral cast iron with very restrained warm surface oxidation in crevices, fine convincing scratches and worn iron edge highlights. Natural neutral broad studio light, no blue cast. No decoration, typography, panels, extra props or background. Preserve this particular classic game asset identity while raising its physical surface fidelity."
+  },
+  "partSheets": {
+    "reference": "concept.png",
+    "prefix": "Generate a reference contact sheet for reconstruction of components from this exact original Armored midboss concept.",
+    "suffix": "The image must have a genuine fully transparent background, no shadows, no text, no cell lines, no supporting mannequins, no exposed skin. Strict cell centers at one quarter and three quarters of the canvas in each axis; generous fully transparent gutters around all four cells, objects each contained in its own square. 3/4 slightly elevated front product view, consistent camera and broad neutral light. Show thick, fully closed dark neutral iron armor castings, subtle warm oxide scratches, naturally worn highlighted edges, and black leather where flexible. No gold, no blue cast. Keep a little perspective so each piece reads as solid and detached.",
+    "cells": [
+      {
+        "files": ["head.png", "chest.png", "hammer.png"],
+        "prompt": "Three isolated armor products in an exactly 2 by 2 cell sheet. Top left is the rounded closed helmet and short dark rust-red scarf collar, upright, eye slit faces camera. Top right is a sleeveless hollow barrel chest cuirass, entire upper torso from neck hole to natural waist, three broad overlapping forged iron breast lames, equally armored back, upright. Bottom left is the horizontal cylindrical hammer HEAD fully isolated, twin steel rims, visible right end, and a short socket nub under the center, with no wooden shaft. Bottom right is entirely empty."
+      },
+      {
+        "files": ["upperarm.png", "forearm.png", "hand.png"],
+        "prompt": "Three isolated armor products in an exactly 2 by 2 cell sheet. Top left is one large rounded triple-lame shoulder pauldron together with the short armored upper-arm sleeve underneath, closed oval at proximal shoulder and distal elbow, upright like a standalone piece of armor. Top right is one fully closed tapered forearm vambrace with bulbous round elbow cup on TOP (largest end) and narrow wrist cuff at BOTTOM, no hand. Bottom left is one closed iron fist gauntlet with the wrist opening pointing UP and knuckles at bottom, fingers unambiguously encased in articulated dark iron and leather, pinch-grip pose. Bottom right is entirely empty."
+      },
+      {
+        "files": ["thigh.png", "shin.png", "foot.png", "tasset.png"],
+        "prompt": "Four isolated armor products in an exactly 2 by 2 cell sheet. Top left is one armored thigh sleeve in dark iron with two broad overlapping lames and domed upper hip padding, thigh top up and knee end down, no knee or shin. Top right is one straight shin greave with round armored knee cup at its TOP and narrow round ankle socket at the bottom, standing upright. Bottom left is one large sturdy plate armored boot and ankle, like armored dark iron footwear, on its sole, toe visibly aimed to camera left. Bottom right is one individual long keel-shaped pointed articulated tasset plate, its broad riveted hinge top pointing up and its angular tip pointing down."
+      }
+    ]
+  },
+  "handRetry": {
+    "reference": "hand.png",
+    "file": "hand-r1.png",
+    "prompt": "Rework this specific original armored game asset isolated as one dark steel fist casting. True transparent background. Same short gauntlet proportions and simple rounded pinched grasp. Rotate the single object ninety degrees in the image plane, so cylindrical wrist cuff on the LEFT and curled closed metal knuckles point to the RIGHT. Slightly elevated 3/4 product view with clear capped round wrist roll, separate raised angular plate segments along finger knuckles, rivets, and a subtle slender dark gap at the thumb; a fully closed dark blackened forged iron and near-black oiled leather construction. Absolutely no exposed skin, peach, pink, red-brown, flesh tone, anatomy, fingernails or fabric edges that read skin. Neutral grays only, with silver scratches on edges giving thickness and black-gray leather seams. No floor or drop shadow, no type, no props."
+  }
+}

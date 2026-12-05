@@ -1,0 +1,22 @@
+{
+ "id": "s3-raider-charge-1",
+ "prompt_id": "2423f947-d3fb-4d18-9f5f-05a4eb3d9685",
+ "client_id": "2423f947-d3fb-4d18-9f5f-05a4eb3d9685",
+ "prefix": "ccta/audio/s3-raider-charge-1-2423f947",
+ "job": {
+  "id": "s3-raider-charge-1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a rough Korean male raider soldier in his thirties, gruff baritone, coarse and aggressive, barking from the chest on a medieval battlefield. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate loud charging yells running forward, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우와아아아!  덤벼라아아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 158,
+  "seed": 38222714,
+  "ref": "refs/raider-1.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-1",
+  "text": null,
+  "segments": 2,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-1-9c6715027417.wav",
+ "submitted": "2026-12-02T21:40:46",
+ "sha256": "404003026cc4874fca3c28b14b8a56b7191b167c4e681576613c0ef838abfd8f",
+ "done": "2026-12-02T22:14:58"
+}

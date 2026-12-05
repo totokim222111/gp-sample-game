@@ -1,0 +1,21 @@
+{
+ "id": "raider-charge-t2",
+ "prompt_id": "37944a18-fb9a-4737-a5dc-dd5f64c4ae13",
+ "client_id": "37944a18-fb9a-4737-a5dc-dd5f64c4ae13",
+ "prefix": "ccta/audio/raider-charge-t2-37944a18",
+ "job": {
+  "id": "raider-charge-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a wiry young Korean male bandit foot soldier in his early twenties, raspy higher tenor, nervy and wild, shrill yelps and snarls. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: one shrill wild charging scream. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 죽여어어! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 649169922,
+  "ref": "refs/raider-2.wav",
+  "cue": "raider-charge",
+  "speaker": "raider-2",
+  "text": "죽여어어!",
+  "segments": 1
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-2-422113f29b7b.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "5a5a01782ad0536c8681bac029310f2aac675adbc2849b663c05103f4c0bc63e",
+ "done": "2026-12-02T21:27:10"
+}

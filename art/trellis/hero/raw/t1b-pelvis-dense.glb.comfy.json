@@ -1,0 +1,9 @@
+{
+  "prompt_id": "ecce2dc0-4358-44bc-933d-0373011ff2cd",
+  "output": "art\\trellis\\hero\\raw\\t1b-pelvis-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "8c4a80a4f6354ae7e1a1d36ab45741c42a6e80878427f4be6b888bbbb84617ed"
+}

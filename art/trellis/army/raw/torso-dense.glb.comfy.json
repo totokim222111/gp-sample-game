@@ -1,0 +1,9 @@
+{
+  "prompt_id": "dfbc59cd-0612-4742-9e22-0bd1f5a225af",
+  "output": "art\\trellis\\army\\raw\\torso-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "e1957907950c24ccc1cdd98c1bd7610e57c8e7bc5d3ab48f7e365c1b94dfec5e"
+}

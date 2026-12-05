@@ -1,0 +1,9 @@
+{
+  "prompt_id": "2eef4d09-4924-49a4-9e63-fc64f19eaf3e",
+  "output": "art\\trellis\\hero\\raw\\t1b-upperarm-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta-hero-t1b",
+  "input_sha256": "943ecfed46c227b2f2f1fe92f3d16cab199fbb9064f85dfb5f92b3d4b023c62f"
+}

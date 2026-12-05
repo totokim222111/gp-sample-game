@@ -1,0 +1,55 @@
+{
+  "prompt_id": "4a5d2b86-a2a3-4303-89a6-0c4f9bd399c3",
+  "output": "art\\trellis\\props\\raw\\crate.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "59c61296f0e4b3d020041db956ee24ef1fdd05ee2e45e06b99963e02df3ddf1a",
+  "status": "success",
+  "server_submitted_ms": 1795454898046,
+  "server_started_ms": 1795455012576,
+  "server_finished_ms": 1795455190154,
+  "queue_seconds": 114.53,
+  "run_seconds": 177.578,
+  "raw": {
+    "triangles": 6959432,
+    "bytes": 166501836,
+    "gltf_bounds": [
+      [
+        -0.5001378059387207,
+        -0.40588855743408203,
+        -0.4866056442260742
+      ],
+      [
+        0.5002250671386719,
+        0.40590858459472656,
+        0.4932088851928711
+      ]
+    ],
+    "vertex_color": true,
+    "normal": false,
+    "base_color": false,
+    "orm": false
+  },
+  "budget": {
+    "triangles": 1988,
+    "bytes": 2226124,
+    "gltf_bounds": [
+      [
+        -0.5,
+        0,
+        -0.48499998450279236
+      ],
+      [
+        0.5,
+        0.8899999856948853,
+        0.48500001430511475
+      ]
+    ],
+    "vertex_color": false,
+    "normal": true,
+    "base_color": true,
+    "orm": true
+  }
+}

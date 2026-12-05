@@ -1,0 +1,33 @@
+{
+ "id": "s3-mini-houndmaster-b",
+ "prompt_id": "dbd6288e-3f42-4392-9efc-0ca620ee2369",
+ "client_id": "dbd6288e-3f42-4392-9efc-0ca620ee2369",
+ "prefix": "ccta/audio/s3-mini-houndmaster-b-dbd6288e",
+ "job": {
+  "id": "s3-mini-houndmaster-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a lean Korean male houndmaster in his thirties, sharp nasal mid tenor, quick cruel commanding barks, sneering. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: first a sneering cruel line; then one sharp loud barked command to attack dogs; then one short pained hiss; then one sharp death cry, with a clear one-and-a-half-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 냄새를 맡았다 얘들아.  물어!  윽!  으아악! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 192,
+  "seed": 3304309177,
+  "ref": "refs/houndmaster.wav",
+  "cue": null,
+  "multi": [
+   "mini-houndmaster-entrance",
+   "mini-houndmaster-command",
+   "mini-houndmaster-hurt",
+   "mini-houndmaster-death"
+  ],
+  "texts": [
+   "냄새를 맡았다, 얘들아.",
+   "물어!",
+   null,
+   null
+  ],
+  "speaker": "houndmaster",
+  "segments": 4,
+  "min_gap": 0.45
+ },
+ "ref_uploaded": "ccta/ccta-ref-houndmaster-7fa911dbf2a6.wav",
+ "submitted": "2026-12-02T21:40:47",
+ "sha256": "c5e83ec2fa7746c40a6a78b019d9dca80f775d9c25bcedd6a778df2db900300f",
+ "done": "2026-12-02T22:22:57"
+}

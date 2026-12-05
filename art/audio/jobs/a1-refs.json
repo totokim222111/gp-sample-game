@@ -1,0 +1,34 @@
+[
+ {
+  "id": "a1-chatjip-b-ref-t1",
+  "candidate": "B",
+  "text": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "frames": 141,
+  "seed": 3452144289,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, young and bright, clear upper-mid register, spirited and determined, crisp short attacks on every yell. Natural Korean dramatic voice acting. Speak only the new script. Delivery: calm and steady, evenly articulate both sentences in five to seven seconds, with a natural pause at the full stop, no exclamation or added words; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-chatjip-c-ref-t1",
+  "candidate": "C",
+  "text": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "frames": 141,
+  "seed": 561642858,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 15-year-old heroine in a Korean anime dub, high and sparkling voice, energetic tomboyish spunk, quick sharp yells that snap off cleanly. Natural Korean dramatic voice acting. Speak only the new script. Delivery: calm and steady, evenly articulate both sentences in five to seven seconds, with a natural pause at the full stop, no exclamation or added words; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-chatjip-d-ref-t1",
+  "candidate": "D",
+  "text": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "frames": 141,
+  "seed": 3312277432,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 17-year-old heroine in a Korean anime dub, cool and composed but noticeably young, clean mid-high register, restrained but fierce battle cries. Natural Korean dramatic voice acting. Speak only the new script. Delivery: calm and steady, evenly articulate both sentences in five to seven seconds, with a natural pause at the full stop, no exclamation or added words; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ },
+ {
+  "id": "a1-chatjip-e-ref-t1",
+  "candidate": "E",
+  "text": "오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와.",
+  "frames": 141,
+  "seed": 2993005879,
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a 16-year-old heroine in a Korean anime dub, soft-spoken but tough, slightly husky edge on a youthful mid register, earnest gritty effort sounds. Natural Korean dramatic voice acting. Speak only the new script. Delivery: calm and steady, evenly articulate both sentences in five to seven seconds, with a natural pause at the full stop, no exclamation or added words; athletic martial-arts effort and pain, never breathy, moaning, flirtatious or suggestive. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 오늘도 창 하나로 끝까지 간다. 따라올 수 있으면 따라와. </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A"
+ }
+]

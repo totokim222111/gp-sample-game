@@ -1,0 +1,20 @@
+{
+ "id": "music-mini-a",
+ "prompt_id": "2dff0a22-94c6-45d6-b6f7-d54d14884677",
+ "client_id": "2dff0a22-94c6-45d6-b6f7-d54d14884677",
+ "prefix": "ccta/audio/music-mini-a-2dff0a22",
+ "job": {
+  "id": "music-mini-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Rising-tension dark medieval battle music, 125 BPM: urgent war drums, tremolo low strings climbing, snare rolls, dissonant brass swells, building pressure. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1895782680,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-mini"
+ },
+ "ref_uploaded": null,
+ "submitted": "2026-12-02T21:10:21",
+ "sha256": "227efbac4bc5161fb37c152d0e61ad0e60b5a964c499ad5ed59c88a69cde1411",
+ "done": "2026-12-02T21:52:50"
+}

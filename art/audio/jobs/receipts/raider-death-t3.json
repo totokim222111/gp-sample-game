@@ -1,0 +1,21 @@
+{
+ "id": "raider-death-t3",
+ "prompt_id": "9a48b34e-3173-43c2-ba8b-f4139ec8f2dd",
+ "client_id": "9a48b34e-3173-43c2-ba8b-f4139ec8f2dd",
+ "prefix": "ccta/audio/raider-death-t3-9a48b34e",
+ "job": {
+  "id": "raider-death-t3",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a hulking Korean male veteran raider in his forties, very deep hoarse bass, slow heavy grunts, gravelly throat. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate deep death groans, cut off abruptly, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 우워억!  크흑! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 4183407830,
+  "ref": "refs/raider-3.wav",
+  "cue": "raider-death",
+  "speaker": "raider-3",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-raider-3-e6df7a158f3e.wav",
+ "submitted": "2026-12-02T21:09:56",
+ "sha256": "0d8c998ee6777214f624b4b7d4c2aec6330077b1e1bad139cd728a398ec490c1",
+ "done": "2026-12-02T21:26:38"
+}

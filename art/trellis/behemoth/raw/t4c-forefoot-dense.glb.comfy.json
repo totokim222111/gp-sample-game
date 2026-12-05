@@ -1,0 +1,9 @@
+{
+  "prompt_id": "ef90685c-cc3d-45ad-8bf3-a5a4bc045381",
+  "output": "art\\trellis\\behemoth\\raw\\t4c-forefoot-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "a90a3872427adb1056c0a23da3fcf523d3e48dbe90ef771920c0f594cbb76aef"
+}

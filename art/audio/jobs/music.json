@@ -1,0 +1,96 @@
+[
+ {
+  "id": "music-prepare-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A slow, sparse, melancholic dark medieval instrumental at dusk: low cello drone, distant solo frame drum heartbeat, a lonely bowed fiddle motif, quiet and cold, around 70 BPM. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1707795471,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-prepare"
+ },
+ {
+  "id": "music-battle-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Driving dark medieval war music: pounding taiko-like war drums and frame drums in a steady 120 BPM march rhythm, aggressive low string ostinato, cello and double bass, brass stabs, relentless forward momentum. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 378894629,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-battle"
+ },
+ {
+  "id": "music-battle-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Driving dark medieval war music: pounding taiko-like war drums and frame drums in a steady 120 BPM march rhythm, aggressive low string ostinato, cello and double bass, brass stabs, relentless forward momentum. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1786887571,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-battle"
+ },
+ {
+  "id": "music-mini-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Rising-tension dark medieval battle music, 125 BPM: urgent war drums, tremolo low strings climbing, snare rolls, dissonant brass swells, building pressure. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1895782680,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-mini"
+ },
+ {
+  "id": "music-boss-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Heavy, slow, crushing dark medieval boss battle music, 90 BPM: massive deep war drums on every beat, distorted low brass, grinding cellos and double basses, ominous and weighty. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 3907252088,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-boss"
+ },
+ {
+  "id": "music-boss-b",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Heavy, slow, crushing dark medieval boss battle music, 90 BPM: massive deep war drums on every beat, distorted low brass, grinding cellos and double basses, ominous and weighty. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 1545222914,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-boss"
+ },
+ {
+  "id": "music-duel-a",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: Tense stripped-down dark duel music, 100 BPM: a single frame drum pulse, sparse plucked low strings, a thin high violin tremolo, lots of space, cold and dangerous. Instrumental only, no vocals, no choir.",
+  "frames": 1926,
+  "seed": 769521538,
+  "ref": null,
+  "ctx": 362,
+  "ctx_overlap": 107,
+  "cue": "music-duel"
+ },
+ {
+  "id": "stinger-boss-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short dark orchestral boss-entrance sting: one huge war drum hit, a deep low brass blast and a rising string swell, then a ringing tail. About three seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 2695689573,
+  "ref": null,
+  "cue": "stinger-boss"
+ },
+ {
+  "id": "stinger-victory-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short triumphant but weary dark medieval victory sting: war drum roll into a bold low brass chord with strings, then a ringing tail. About four seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 959312695,
+  "ref": null,
+  "cue": "stinger-victory"
+ },
+ {
+  "id": "stinger-defeat-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] A dark, empty, still screen. No people, no speech, no singing, no sound effects. Only the instrumental film score plays continuously from start to end.\noverall_soundscape: Silence. No environmental sounds, no voices.\nnon_diegetic_music: A short sorrowful defeat sting: a low descending cello phrase over a soft deep drum, fading out. About four seconds, then silence. Instrumental only.",
+  "frames": 158,
+  "seed": 42763764,
+  "ref": null,
+  "cue": "stinger-defeat"
+ }
+]

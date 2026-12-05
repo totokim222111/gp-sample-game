@@ -1,0 +1,21 @@
+{
+ "id": "hero-smash-t2",
+ "prompt_id": "16ef39a1-2dac-44af-b2f6-bbdff3eed72b",
+ "client_id": "16ef39a1-2dac-44af-b2f6-bbdff3eed72b",
+ "prefix": "ccta/audio/hero-smash-t2-16ef39a1",
+ "job": {
+  "id": "hero-smash-t2",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a young Korean woman spear fighter around twenty-two in a gritty dark fantasy film dub. Low mezzo-soprano with a slight husky grain, breathy effort sounds, fierce and stubborn, short powerful attacks from the gut. Young and strong, never cute or high-pitched. Natural Korean dramatic voice acting. Match the same speaker, voice placement and youthful delivery of <Audio 1>. Speak only the new script. Delivery: two separate strong heavy-strike kiai shouts, forceful, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 이야아앗!  흐읍, 하아! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1347941901,
+  "ref": "refs/hero.wav",
+  "cue": "hero-smash",
+  "speaker": "hero",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-hero-835749e33ba6.wav",
+ "submitted": "2026-12-02T21:09:53",
+ "sha256": "c509ccc1359454a6454be092ebbfb60c0466e8f57bb7ac24641fb5ec8bd9b50e",
+ "done": "2026-12-02T21:14:58"
+}

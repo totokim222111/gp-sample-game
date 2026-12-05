@@ -1,0 +1,33 @@
+{
+  "note": "사용자가 pick.html에서 고른 것 2차(2026-12-05). hero-roll은 사용자가 고른 줄이 없어(구르기 기합 후보 전부 탈락) 고른 평타 기합 중 짧은 두 개를 같이 쓴다.",
+  "voice": {
+    "hero-light": ["a3-chatjip-c3-light-t1-1", "a3-chatjip-b2-light-t1-2", "a1-chatjip-b-light-t1-3", "a1-chatjip-b-light-t2-4", "a3-chatjip-b3-light2-t1-2", "a3-chatjip-c3-light2-t1-3"],
+    "hero-roll": ["a3-chatjip-c3-light-t1-1", "a3-chatjip-b2-light-t1-2"],
+    "hero-smash": ["a1-chatjip-c-heavy-t1-1"],
+    "hero-fury": ["a1-chatjip-c-heavy-t1-2"],
+    "hero-whirl": ["a1-chatjip-c-heavy-t1-3"],
+    "hero-hurt": ["a1-chatjip-c-hurt-t2-2", "a1-chatjip-b-hurt-t1-3", "a3-chatjip-b2-hurt-t1-1"],
+    "hero-down": ["a1-chatjip-b-hurt-t2-4"],
+    "hero-death": ["a3-chatjip-b2-hurt-t2-5"],
+    "hero-awaken": ["a3-chatjip-c2-skill-t2-3"],
+    "hero-blood": ["a3-chatjip-b2-skill-t2-4"],
+    "hero-pant": ["a3-chatjip-c3-skill-t1-5"],
+    "hero-victory": ["a1-chatjip-c-lines-t1-2"],
+    "hero-line": ["a1-chatjip-c-lines-t1-1"]
+  },
+  "sfx": {
+    "swing": ["a2-sfx-swing-t2-3"], "hit": ["a2-sfx-hit-t2-1"], "crit": ["a1-sfx-crit-t4-1"],
+    "furyWind": ["a2-sfx-furyWind-t2-2"], "fury": ["a2-sfx-fury-t2-1"], "roll": ["a1-sfx-roll-t1-1"],
+    "hurt": ["a2-sfx-hurt-t1-1"], "break": ["a1-sfx-break-t1-4"], "pulse": ["a2-sfx-pulse-t2-1"],
+    "chargeStep": ["a2-sfx-chargeStep-t2-2"], "fuse": ["a1-sfx-fuse-t3-1"], "explode": ["a2-sfx-explode-t2-1"],
+    "drum": ["a1-sfx-drum-t2-4", "a1-sfx-drum-t2-1"], "shieldBlock": ["a2-sfx-shieldBlock-t1-1", "a2-sfx-shieldBlock-t1-2"],
+    "blades": ["a1-sfx-blades-t2-3", "a2-sfx-blades-t1-2"], "bladeReady": ["a1-sfx-bladeReady-t1-6"],
+    "parry": ["a2-sfx-parry-t2-1", "a2-sfx-parry-t1-2"], "hoof": ["a2-sfx-hoof-t1-2", "a2-sfx-hoof-t1-1"],
+    "beastRoar": ["a2-sfx-beastRoar-t1-1", "a2-sfx-beastRoar-t2-3", "a2-sfx-beastRoar-t2-4"],
+    "beastCrash": ["a2-sfx-beastCrash-t2-1"], "shieldBreak": ["a2-sfx-shieldBreak-t1-1"],
+    "mortarBreak": ["a2-sfx-mortarBreak-t1-1"], "mortarFire": ["a2-sfx-mortarFire-t1-1", "a2-sfx-mortarFire-t2-2"],
+    "houndWhistle": ["a1-sfx-houndWhistle-t1-9"], "houndLeap": ["a1-sfx-houndLeap-t3-3", "a2-sfx-houndLeap-t2-4"],
+    "blood": ["a2-sfx-blood-t2-1"], "insight": ["a2-sfx-insight-t1-1"], "awaken": ["a2-sfx-awaken-t1-1"],
+    "loot": ["a1-sfx-loot-t2-1"]
+  }
+}

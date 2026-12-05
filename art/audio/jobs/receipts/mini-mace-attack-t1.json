@@ -1,0 +1,21 @@
+{
+ "id": "mini-mace-attack-t1",
+ "prompt_id": "621d2a4f-ac4c-4715-bef5-942dd08a26cc",
+ "client_id": "621d2a4f-ac4c-4715-bef5-942dd08a26cc",
+ "prefix": "ccta/audio/mini-mace-attack-t1-621d2a4f",
+ "job": {
+  "id": "mini-mace-attack-t1",
+  "prompt": "integrated_multimodal_description: [Shot 1] One off-screen native Korean speaker (S1), a brutal Korean male flail-wielding brute in his thirties, thick gravelly baritone, wild and savage, mean laughing growls, heavy breathing. Natural Korean dramatic voice acting. Match the same speaker, voice placement of <Audio 1>. Speak only the new script. Delivery: two separate savage swinging yells, with a clear one-second silence between each one. Speak only the dialogue in the tags, exactly once. Start promptly and finish every syllable. Leave a brief quiet beat after the last syllable. <d>[Korean] 흐랴아!  우랴앗! </d>\noverall_soundscape: One dry close-miked studio voice. Silence underneath, no additional voices, environmental sounds, music, or audible effects.\nnon_diegetic_music: N/A",
+  "frames": 124,
+  "seed": 1743699145,
+  "ref": "refs/mace.wav",
+  "cue": "mini-mace-attack",
+  "speaker": "mace",
+  "text": null,
+  "segments": 2
+ },
+ "ref_uploaded": "ccta/ccta-ref-mace-9b51a0c4f1e8.wav",
+ "submitted": "2026-12-02T21:09:57",
+ "sha256": "7599de8380d88f787c7e5f67a04bf291330d491e363baa16e0566d05650862eb",
+ "done": "2026-12-02T21:34:44"
+}

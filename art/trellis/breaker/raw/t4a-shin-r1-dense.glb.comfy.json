@@ -1,0 +1,9 @@
+{
+  "prompt_id": "483a50da-512a-4cec-8f2e-242538e203f6",
+  "output": "art\\trellis\\breaker\\raw\\t4a-shin-r1-dense.glb",
+  "node": "800",
+  "precision": "bf16",
+  "mesh": "dense",
+  "project": "ccta",
+  "input_sha256": "ddfea09d3012dd815afd2834f563e4c67f5aa50c14cf1636b7fdb6c443362c59"
+}
