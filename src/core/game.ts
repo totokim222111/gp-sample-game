@@ -1091,13 +1091,9 @@ export function bot(g: Game): Input {
     threat = true
   const a = facing(p.pos, near.pos)
   out.move = vec(Math.sin(a), Math.cos(a))
-  out.dash =
-    !p.netted &&
-    ((min > 6.8 && p.stamina >= 44) || (p.state === 'dash' && min > 3 && p.stamina > p.rollCost + 12))
   if ((threat || p.netted) && p.stamina >= p.rollCost && p.state !== 'roll') {
     pressed.push('roll')
     out.move = vec(Math.cos(a), -Math.sin(a))
-    out.dash = false
     botHeld.set(g, false)
     return out
   }
@@ -1146,7 +1142,7 @@ export function bot(g: Game): Input {
       p.has('spinFinish') &&
       p.age >= spinTiming.wind + skillRules.finishTurns * spinTiming.interval
     out.held = !finish && p.stamina > p.rollCost + 1
-  } else if (p.state === 'dash' && out.dash && min < 5.3) {
+  } else if (p.state === 'walk' && p.chain === 0 && min < 5.3 && min > 3) {
     if (!wasHeld) pressed.push('heavy')
     out.held = true
   } else if (min < 4.6) {

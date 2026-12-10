@@ -38,7 +38,6 @@ const guide = (keys: Bindings) => {
     [label('light'), '평타 · 4타 연계'],
     [label('heavy'), '스매시 · 4타 뒤 길게 눌러 선풍'],
     ['스매시 크리', label('heavy') + ' 다시 눌러 퓨리'],
-    [label('dash'), '누르는 동안 대시'],
     [label('roll') + ' / ' + label('rollAlt'), '구르기'],
     [label('use'), '기물 들기 · 놓기'],
     [['p1', 'p2', 'p3', 'p4'].map((key) => label(key as Binding)).join(' '), '물약 사용'],
@@ -47,7 +46,7 @@ const guide = (keys: Bindings) => {
     [label('mute') + ' / ' + label('pause'), '음소거 / 일시정지'],
   ]
   const touchRows = [
-    ['왼쪽 빈 곳', '끌어서 이동 · 끝까지 밀면 대시'],
+    ['왼쪽 빈 곳', '끌어서 달리기'],
     ['오른쪽 빈 곳', '끌어서 시점 회전'],
     ['평타', '연달아 탭하면 4타 연계'],
     ['스매시', '4타 뒤 길게 누르면 선풍'],

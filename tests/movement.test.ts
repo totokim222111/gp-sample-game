@@ -57,50 +57,63 @@ it('평타 방향의 이동 입력 우선과 큰 적·벽 정지, 졸개 밀어�
   expect(p.pos.z).toBeCloseTo(44.66)
 })
 
-it('대시 속도·시작 4·초당 12 소모, 키나 방향 해제 및 탈진', () => {
+it('이동은 늘 달리기: 초당 9m, 스태미나 소모 없음, 예전 대시 키는 무시, 지치면 걷기 속도의 절반', () => {
   const p = new Player()
-  for (let i = 0; i < 60; i++) p.step(dashing)
-  expect(p.pos.z).toBeCloseTo(9)
-  expect(p.stamina).toBeCloseTo(84)
-  p.step(walking)
+  const full = p.stamina
+  for (let i = 0; i < 60; i++) p.step(walking)
   expect(p.state).toBe('walk')
-  p.step(dashing)
-  p.step({ ...neutral(), dash: true })
-  expect(p.state).toBe('idle')
-  p.stamina = 4.3
-  p.step(dashing)
-  p.step(dashing)
-  expect(p.stamina).toBe(0)
-  expect(p.state).toBe('walk')
-  p.step(dashing)
-  expect(p.state).toBe('walk')
-  expect(p.stamina).toBe(0)
+  expect(p.pos.z).toBeCloseTo(tuning.player.speed, 1)
+  expect(p.stamina).toBe(full)
+  const old = new Player()
+  for (let i = 0; i < 60; i++) old.step(dashing)
+  expect(old.pos).toEqual(p.pos)
+  expect(old.stamina).toBe(full)
+  const tired = new Player()
+  tired.exhaustUntil = 1000
+  for (let i = 0; i < 60; i++) tired.step(walking)
+  expect(tired.pos.z).toBeCloseTo(tuning.player.walkSpeed * 0.5, 1)
 })
 
-it('대시 좌클릭 평1, 우클릭 대시 스매시 2.5m 및 퓨리 준비, 구르기 취소', () => {
-  function dash(button: Input['pressed'][number]) {
+it('달리다 물약을 쓰면 걷는 속도로 걸으며 마시고, 다 마시면 다시 달린다', () => {
+  const p = new Player()
+  for (let i = 0; i < 10; i++) p.step(walking)
+  p.step({ ...walking, pressed: ['p1'] })
+  expect(p.state).toBe('drink')
+  const start = p.pos.z
+  for (let i = 0; i < 30; i++) p.step(walking)
+  expect(p.state).toBe('drink')
+  expect(p.pos.z - start).toBeCloseTo(tuning.player.walkSpeed * 30 / 60, 1)
+  for (let i = 0; i < tuning.props.drinkTicks; i++) p.step(walking)
+  expect(p.state).toBe('walk')
+  const resumed = p.pos.z
+  p.step(walking)
+  expect(p.pos.z - resumed).toBeCloseTo(tuning.player.speed / 60, 3)
+})
+
+it('달리며 좌클릭 평타, 연계 밖 우클릭은 대시 스매시 2.5m와 퓨리 준비, 연계 중 우클릭은 강공 연계, 구르기 취소', () => {
+  function run(button: Input['pressed'][number], chain = 0) {
     const p = new Player(undefined, { strike: (s) => p.connect(s, true) })
-    p.step(dashing)
-    p.chain = 3
-    p.chainUntil = 100
-    p.step({ ...dashing, pressed: [button] })
+    p.step(walking)
+    p.chain = chain
+    p.chainUntil = chain ? 100 : 0
+    p.step({ ...walking, pressed: [button] })
     return p
   }
-  expect(dash('light').state).toBe('light1')
-  expect(dash('roll').state).toBe('roll')
+  expect(run('light').state).toBe('light1')
+  expect(run('light', 3).state).toBe('light4')
+  expect(run('roll').state).toBe('roll')
+  expect(run('heavy', 3).state).toBe('heavy3')
   const p = new Player(undefined, {
     strike: (s) => {
       p.connect(s, true)
     },
   })
-  p.step(dashing)
+  p.step(walking)
   const start = p.pos.z
-  p.chain = 3
-  p.chainUntil = 100
-  p.step({ ...dashing, pressed: ['heavy'] })
+  p.step({ ...walking, pressed: ['heavy'] })
   expect(p.state).toBe('dashSmash')
   expect(p.chain).toBe(0)
-  expect(p.stamina).toBeCloseTo(85.8)
+  expect(p.stamina).toBeCloseTo(p.maxStamina - tuning.moves.dashSmash.cost)
   for (let i = 0; i < tuning.moves.dashSmash.link - 1; i++) p.step(neutral())
   expect(p.furyWindowOpen).toBe(true)
   expect(p.pos.z - start).toBeCloseTo(2.5)
@@ -122,16 +135,20 @@ it('강2가 반경 3.6m의 네 방향에 명중', () => {
   expect(g.events.filter((e) => e.kind === 'hit')).toHaveLength(4)
 })
 
-it('퓨리 조준은 시야에 든 보스, 가까운 적, 이동, 보는 방향 순으로 선택', () => {
+it('퓨리 조준: 이동 입력이 있으면 그 방향, 없으면 시야에 든 보스, 가까운 적, 보는 방향 순', () => {
   const close = { pos: vec(1, 2), boss: false }
   const far = { pos: vec(-3, 8), boss: false }
   const boss = { pos: vec(1, 11), boss: true }
   const out = { pos: vec(-12, 0), boss: true }
   const distant = { pos: vec(0, 13), boss: true }
-  const pick = (targets: (typeof close)[]) => furyYaw(vec(), 0, vec(-1, 0), targets, 12, 120)
+  // 2026-12-10: the stick (or WASD) direction decides the rush outright.
+  const steered = (targets: (typeof close)[]) => furyYaw(vec(), 0, vec(-1, 0), targets, 12, 120)
+  expect(steered([out, distant, boss, close, far])).toBeCloseTo(-Math.PI / 2)
+  expect(steered([])).toBeCloseTo(-Math.PI / 2)
+  const pick = (targets: (typeof close)[]) => furyYaw(vec(), 0, vec(), targets, 12, 120)
   expect(pick([out, distant, boss, close, far])).toBeCloseTo(Math.atan2(1, 11))
   expect(pick([out, distant, far, close])).toBeCloseTo(Math.atan2(1, 2))
-  expect(pick([out, distant])).toBeCloseTo(-Math.PI / 2)
+  expect(pick([out, distant])).toBeCloseTo(0)
   expect(furyYaw(vec(), 1.8, vec(), [], 12, 120)).toBeCloseTo(1.8)
 })
 

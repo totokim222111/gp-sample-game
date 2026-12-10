@@ -58,8 +58,9 @@ test('창술사 전 동작 · 봇과 입력 · 실제 판정 틱', async ({page}
     for(let i=0;i<count;i++) await press('light',[18,19,22,18][i])
   }
   await step(16);await capture('idle','idle')
-  await step(18,{move});await capture('run','walk')
-  await step(12,{move,dash:true});await step(13,{move,dash:true,pressed:['heavy'],held:true})
+  // Moving always runs (run clip 'dash'); a smash pressed while running, outside a combo, is the dash smash.
+  await step(18,{move});await capture('run','dash')
+  await step(12,{move});await step(13,{move,pressed:['heavy'],held:true})
   await reset();await lights(3);await press('light',8)
   let elapsed=8
   while(elapsed<23 && await page.evaluate(()=>window.__game.getState().graphics.motionTick)<12) {
@@ -102,9 +103,9 @@ test('창술사 전 동작 · 봇과 입력 · 실제 판정 틱', async ({page}
   await reset();await page.evaluate(()=>window.reviewEncounter('prop'));await press('use',32)
   await press('light',18)
   await reset()
-  await page.evaluate(()=>window.__game.setTuning('player.dashDrain',1000))
-  await step(22,{move,dash:true})
-  await page.evaluate(()=>window.__game.setTuning('player.dashDrain',12))
+  // Exhausted walking (the run no longer drains stamina, so empty it directly).
+  await page.evaluate(()=>{const p=window.propReview.world().player;p.stamina=0;p.exhaustUntil=p.tick+40})
+  await step(22,{move})
   await step(9,{pressed:['light','heavy']})
   await reset();await page.evaluate(()=>{window.__game.setTuning('player.crit',1);window.reviewEncounter('target')})
   await press('heavy',moves.heavy1.wind + 7,true)

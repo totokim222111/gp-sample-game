@@ -31,7 +31,6 @@ it('고정 시드 봇 7200틱 전투와 동시 공격 제한', () => {
   expect(g.tick).toBe(7200)
   expect(g.kills).toBeGreaterThan(0)
   expect(peak).toBeLessThanOrEqual(6)
-  expect(attacks.has('dash')).toBe(true)
   expect(attacks.has('dashSmash')).toBe(true)
   expect(attacks.has('heavy4')).toBe(true)
   expect(attacks.has('fury')).toBe(true)

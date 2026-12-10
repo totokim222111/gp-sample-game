@@ -74,7 +74,7 @@ test('휴대폰 터치만으로 전투, 멀티터치, 설정, 회전 중 일시�
 
   const finger = await fingerInput(page)
   const before = (await state(page)).player.pos
-  // Only attack, smash and roll are fixed buttons; dash is the stick pushed to its rim.
+  // Only attack, smash and roll are fixed buttons. There is no dash: any stick push runs.
   await expect(action(page, 'dash')).toHaveCount(0)
   await expect(action(page, 'blood')).toBeHidden()
   await expect(action(page, 'awaken')).toBeHidden()
@@ -110,16 +110,23 @@ test('휴대폰 터치만으로 전투, 멀티터치, 설정, 회전 중 일시�
   await action(page, 'roll').tap()
   await expect.poll(async () => (await state(page)).player.state).toBe('roll')
   await expect.poll(async () => (await state(page)).player.state).toBe('idle')
-  await finger.start(origin)
-  await finger.move(forward)
-  await finger.move(rim)
-  await expect(page.locator('#touch-stick')).toHaveAttribute('data-dash', '')
-  await expect.poll(async () => (await state(page)).player.state).toBe('dash')
-  await finger.move(forward)
-  await expect.poll(async () => (await state(page)).player.state).toBe('walk')
-  await expect(page.locator('#touch-stick')).not.toHaveAttribute('data-dash', '')
-  await finger.end()
-  await expect.poll(async () => (await state(page)).player.state).toBe('idle')
+  // A small push and a push to the rim both run at the one pace and spend no stamina.
+  await page.evaluate(() => window.__game.setTimeScale(1))
+  const pace = async (point: typeof origin) => {
+    await finger.start(origin)
+    await finger.move(point)
+    await expect.poll(async () => (await state(page)).player.state).toBe('walk')
+    const a = await state(page)
+    await page.waitForTimeout(400)
+    const b = await state(page)
+    await finger.end()
+    await expect.poll(async () => (await state(page)).player.state).toBe('idle')
+    expect(b.player.stamina).toBeGreaterThanOrEqual(a.player.stamina)
+    return Math.hypot(b.player.pos.x - a.player.pos.x, b.player.pos.z - a.player.pos.z) / Math.max(1, b.tick - a.tick)
+  }
+  const small = await pace(forward), full = await pace(rim)
+  expect(Math.abs(small - full)).toBeLessThan(.002)
+  await page.evaluate(() => window.__game.setTimeScale(.6))
 
   const yaw = (await state(page)).cameraYaw
   await finger.start({ x: 550, y: 178, id: 5 })
@@ -209,8 +216,20 @@ test('스매시 크리 뒤 퓨리, 쓸 수 있을 때만 나타나는 혈기 해
   await smash.tap()
   await expect(smash).toHaveClass(/fury-ready/)
   await expect(smash).toHaveText('퓨리')
-  await smash.tap()
+  // Fury follows the stick: hold it to the side (the breaker is straight ahead) and the rush goes that way.
+  const finger = await fingerInput(page)
+  const before = await state(page)
+  const camera = before.cameraYaw
+  await finger.start({ x: 115, y: 270, id: 7 })
+  await finger.move({ x: 165, y: 270, id: 7 })
+  const box = (await smash.boundingBox())!
+  await finger.start({ x: 165, y: 270, id: 7 }, { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 8 })
   await page.waitForFunction(() => window.__game.getState().player.state === 'fury', undefined, { timeout: 5000 })
+  const rush = await state(page)
+  await finger.end()
+  // Stick to the right = camera-relative right: move = (-cos(yaw), sin(yaw)) in this game's axes.
+  const stickYaw = Math.atan2(-Math.cos(camera), Math.sin(camera))
+  expect(turnGap(rush.player.yaw, stickYaw)).toBeLessThan(.05)
   expect(errors).toEqual([])
 })
 

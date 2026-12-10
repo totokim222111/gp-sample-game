@@ -7,7 +7,7 @@ import type { Controls } from './controls'
 import { viewLabels, type CameraView } from '../render/camera-view'
 
 /**
- * Touch layout: the left thumb drags a floating stick (push to the rim to dash), the right thumb
+ * Touch layout: the left thumb drags a floating stick (any push runs), the right thumb
  * works an arc of three fixed buttons around the attack button. Lifting a prop and the two active
  * skills only appear while they can actually be used, so the screen stays clear the rest of the time.
  */
@@ -39,12 +39,8 @@ type Finger =
 /** How far the thumb knob travels from the stick centre, in CSS px. */
 const travel = 66
 const deadZone = 6
-/** Push needed for full walking speed: well inside the rim, so walking never dashes by accident. */
+/** Push that counts as fully pushed. Any push runs at the one running pace (2026-12-10: no walk/dash split). */
 const fullSpeed = 34
-/** Dash starts at the rim and only stops once the thumb comes back clearly inside it.
- *  2026-12-05: the rim moved 30% further out (46 → 60) so walking has more room. */
-const dashOn = 60
-const dashOff = 50
 /** Beyond this the stick centre follows the thumb (the ring's edge is 78 px out). */
 const follow = 76
 const sensitivityKey = 'courtyard.touch-sensitivity'
@@ -56,7 +52,6 @@ export class TouchControls {
   private fingers = new Map<number, Finger>()
   private pressed: Button[] = []
   private stick = vec()
-  private dashing = false
   private root = document.createElement('div')
   private rotate = document.createElement('div')
   private ring: HTMLElement
@@ -79,7 +74,7 @@ export class TouchControls {
     } catch {}
     this.root.id = 'touch-controls'
     const optional: Shown[] = ['use', 'blood', 'awaken']
-    this.root.innerHTML = `<div id="touch-stick" aria-hidden="true" hidden><i></i><span>대시</span></div>
+    this.root.innerHTML = `<div id="touch-stick" aria-hidden="true" hidden><i></i></div>
       <div id="touch-stick-rest" aria-hidden="true"><i></i></div>
       <button type="button" id="touch-view" aria-label="시점 거리 바꾸기"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16S8.5 8.5 16 8.5 28.5 16 28.5 16 23.5 23.5 16 23.5 3.5 16 3.5 16z"/><circle class="solid" cx="16" cy="16" r="4"/></svg><span>중간</span></button>
       <button type="button" id="touch-pause" aria-label="일시정지"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="solid" d="M10 8h4v16h-4zm8 0h4v16h-4z"/></svg></button>
@@ -263,14 +258,7 @@ export class TouchControls {
       const strength = clamp((distance - deadZone) / (fullSpeed - deadZone), 0, 1) / (distance || 1)
       this.stick = vec(-dx * strength, -dy * strength)
       this.thumb.style.transform = `translate(${dx * visual}px, ${dy * visual}px)`
-      this.setDash(distance >= (this.dashing ? dashOff : dashOn))
     }
-  }
-
-  private setDash(on: boolean) {
-    if (this.dashing === on) return
-    this.dashing = on
-    this.ring.toggleAttribute('data-dash', on)
   }
 
   private release = (event: PointerEvent) => {
@@ -280,7 +268,6 @@ export class TouchControls {
     if (finger.kind === 'move') {
       this.ring.hidden = true
       this.stick = vec()
-      this.setDash(false)
     } else if (finger.kind === 'action' && !this.holding(finger.action)) {
       delete finger.target.dataset.held
     }
@@ -300,7 +287,6 @@ export class TouchControls {
     this.fingers.clear()
     this.pressed.length = 0
     this.stick = vec()
-    this.setDash(false)
     this.ring.hidden = true
   }
 
@@ -311,7 +297,6 @@ export class TouchControls {
       move: vec(cos * x + sin * z, -sin * x + cos * z),
       pressed: this.pressed.splice(0),
       held: this.holding('heavy'),
-      dash: this.dashing,
     }
   }
 
@@ -326,7 +311,6 @@ export class TouchControls {
       this.buttons.heavy.classList.toggle('fury-ready', this.ready)
     }
     const tired = p.tick < p.exhaustUntil || p.stamina <= 0
-    this.ring.classList.toggle('tired', tired)
     // Prop lift: only next to a liftable prop, or to put down the one being carried.
     const use = this.buttons.use
     if (this.show('use', p.carrying || !!game.objects.nearest())) {

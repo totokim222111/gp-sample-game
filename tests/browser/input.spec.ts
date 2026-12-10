@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import type {} from '../../src/main'
 
-test('대시와 대시 스매시, Ctrl과 Space 구르기', async ({ page }) => {
+test('늘 달리기(스태미나 그대로), 달리며 우클릭 대시 스매시, Ctrl과 Space 구르기', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       'courtyard.tuning.v3',
@@ -12,12 +12,13 @@ test('대시와 대시 스매시, Ctrl과 Space 구르기', async ({ page }) => 
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
   await page.getByRole('button', { name: '출전' }).click()
   await page.keyboard.down('KeyW')
-  await page.keyboard.down('ShiftLeft')
-  await page.waitForFunction(() => window.__game.getState().player.state === 'dash')
+  await page.waitForFunction(() => window.__game.getState().player.state === 'walk')
+  await page.waitForTimeout(800)
+  const running = await page.evaluate(() => window.__game.getState().player)
+  expect(running.stamina).toBe(running.maxStamina)
   await page.mouse.down({ button: 'right' })
   await page.mouse.up({ button: 'right' })
   await page.waitForFunction(() => window.__game.getState().player.state === 'dashSmash')
-  await page.keyboard.up('ShiftLeft')
   await page.keyboard.up('KeyW')
   await page.waitForFunction(() => {
     const p = window.__game.getState().player
@@ -36,38 +37,35 @@ test('키 재지정 저장과 초기화, 설정은 준비와 일시정지에서 
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
   await page.getByRole('button', { name: '설정', exact: true }).click()
   await expect(page.getByText(/윈도우 고정 키 바로 가기 끄기/)).toBeVisible()
-  await page.getByRole('button', { name: '대시 키 바꾸기' }).click()
+  await page.getByRole('button', { name: '구르기 키 바꾸기', exact: true }).click()
   await page.keyboard.press('KeyQ')
-  await expect(page.getByRole('button', { name: '대시 키 바꾸기' })).toHaveText('Q')
+  await expect(page.getByRole('button', { name: '구르기 키 바꾸기', exact: true })).toHaveText('Q')
   page.once('dialog', (dialog) => dialog.accept())
   await page.reload()
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
   await page.getByRole('button', { name: '설정', exact: true }).click()
-  await expect(page.getByRole('button', { name: '대시 키 바꾸기' })).toHaveText('Q')
+  await expect(page.getByRole('button', { name: '구르기 키 바꾸기', exact: true })).toHaveText('Q')
   await page.getByRole('button', { name: '돌아가기' }).click()
   await page.getByRole('button', { name: '출전' }).click()
-  await page.keyboard.down('KeyW')
-  await page.keyboard.down('KeyQ')
-  await page.waitForFunction(() => window.__game.getState().player.state === 'dash')
-  await page.keyboard.up('KeyQ')
-  await page.keyboard.up('KeyW')
+  await page.keyboard.press('KeyQ')
+  await page.waitForFunction(() => window.__game.getState().player.state === 'roll')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: '일시정지' })).toBeVisible()
   await page.getByRole('button', { name: '설정', exact: true }).click()
   await page.getByRole('button', { name: '키 기본값 되돌리기' }).click()
-  await expect(page.getByRole('button', { name: '대시 키 바꾸기' })).toHaveText('왼쪽 Shift')
+  await expect(page.getByRole('button', { name: '구르기 키 바꾸기', exact: true })).toHaveText('왼쪽 Ctrl')
   await page.getByRole('button', { name: '돌아가기' }).click()
   await expect(page.getByRole('heading', { name: '일시정지' })).toBeVisible()
 })
 
-test('효과 세기는 저장되고 대시 중에도 블러 0%는 후처리를 건너뛴다', async ({ page }, info) => {
+test('효과 세기는 저장되고 크리 스매시 적중에도 블러 0%는 후처리를 건너뛴다', async ({ page }, info) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       'courtyard.tuning.v3',
-      JSON.stringify({ 'director.initial': 0, 'director.spawnRate': 0 }),
+      JSON.stringify({ 'director.initial': 0, 'director.spawnRate': 0, 'player.crit': 1 }),
     )
   })
-  await page.goto('/?nolock=1&seed=44')
+  await page.goto('/?nolock=1&seed=44&review=1')
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
   const settings = page.getByRole('button', { name: '설정', exact: true })
   const back = page.getByRole('button', { name: '돌아가기' })
@@ -91,19 +89,26 @@ test('효과 세기는 저장되고 대시 중에도 블러 0%는 후처리를 �
   await expect(blur).toHaveValue('0')
   await back.click()
   await page.getByRole('button', { name: '출전' }).click()
+  // A critical smash on a target in front sends the hit blur (there is no dash blur since running became the only pace).
   const drive = async (active: boolean) => {
-    await page.keyboard.down('KeyW')
-    await page.keyboard.down('ShiftLeft')
-    await page.waitForFunction(
-      (on) => {
-        const { player, effects } = window.__game.getState()
-        return player.state === 'dash' && player.age >= 2 && effects.blurActive === on
-      },
-      active,
-    )
-    if (active) await page.screenshot({ path: info.outputPath('대시 블러.png') })
-    await page.keyboard.up('ShiftLeft')
-    await page.keyboard.up('KeyW')
+    await page.waitForFunction(() => window.__game.getState().player.state === 'idle')
+    await page.evaluate(() => {
+      const w = window as unknown as { reviewEncounter(kind: string): void; sawBlur: boolean }
+      w.sawBlur = false
+      const watch = () => {
+        if (window.__game.getState().effects.blurActive) w.sawBlur = true
+        if (!window.__game.getState().player.furyWindowOpen || !w.sawBlur) requestAnimationFrame(watch)
+      }
+      requestAnimationFrame(watch)
+      w.reviewEncounter('target')
+    })
+    await page.mouse.down({ button: 'right' })
+    await page.mouse.up({ button: 'right' })
+    // The critical hit opens the fury window; by then the hit blur has run (or been skipped at 0%).
+    await page.waitForFunction(() => window.__game.getState().player.furyWindowOpen)
+    await page.waitForTimeout(250)
+    expect(await page.evaluate(() => (window as unknown as { sawBlur: boolean }).sawBlur)).toBe(active)
+    if (active) await page.screenshot({ path: info.outputPath('적중 블러.png') })
     await page.waitForFunction(() => !window.__game.getState().effects.blurActive)
   }
   await drive(false)

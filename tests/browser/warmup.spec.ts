@@ -61,9 +61,9 @@ test('예열한 프로그램이 첫 공격부터 보스까지 그대로다', asy
     await check('whirlwind', p.state === 'heavy4')
     step(70, {})
     const move = { x: 0, z: 1 }
-    step(5, { move, dash: true })
-    await check('dash', p.state === 'dash')
-    step(15, { move, dash: true, pressed: ['heavy'] })
+    step(5, { move })
+    await check('run', p.state === 'walk')
+    step(15, { move, pressed: ['heavy'] })
     await check('dash smash', p.state === 'dashSmash')
     step(60, {})
 

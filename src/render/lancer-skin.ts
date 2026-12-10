@@ -66,6 +66,8 @@ export class LancerSkin implements SpearSkin {
   private change = -100
   private blend = 0
   activeClip = ''
+  /** Clip sampled on the legs under another action (walking while drinking), for the review tools. */
+  lowerClip = ''
   sampledTick = 0
   private mixQ = new T.Quaternion()
   private mixP = new T.Vector3()
@@ -250,7 +252,7 @@ export class LancerSkin implements SpearSkin {
       else if(age<m.wind+m.active) age=original.wind+(age-m.wind)/Math.max(1,m.active)*original.active
       else age=original.wind+original.active+(age-m.wind-m.active)/Math.max(1,m.recovery)*original.recovery
     } else if(p.carrying && loops.has(name)) name=p.moving?'carry':'carryIdle'
-    else if(p.action==='walk' && p.exhausted) name='exhaust'
+    else if(p.action==='walk') name=p.exhausted?'exhaust':'dash' // moving always runs
     if(name==='roll' || name==='drink' || name==='lift' || name==='flinch') {
       const length=name==='roll'?tuning.player.rollTicks:name==='drink'?tuning.props.drinkTicks:name==='lift'?tuning.props.liftTicks:tuning.player.flinch
       age*=this.clips.get(name)!.ticks/Math.max(1,length)
@@ -279,7 +281,9 @@ export class LancerSkin implements SpearSkin {
       b.bone.scale.copy(b.bindScale)
     }
     this.sampledTick=this.sample(name,age)
-    if(name==='drink' && p.moving) this.sample('exhaust',((p.distance??0)*20)%this.clips.get('exhaust')!.ticks,this.lowerMask)
+    // Drinking on the move: the legs walk (walk clip, authored for 6 m/s) under the drinking upper body.
+    this.lowerClip=name==='drink' && p.moving ? 'walk' : ''
+    if(this.lowerClip) this.sample('walk',((p.distance??0)*10)%this.clips.get('walk')!.ticks,this.lowerMask)
     if(p.bloodAge!==undefined && name!=='blood' && p.deathAge===undefined) {
       const w=Math.min(1,(p.bloodAge+1)/4,(28-p.bloodAge)/5)
       this.sample('blood',p.bloodAge,this.bloodMask,w)

@@ -18,6 +18,7 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // 2026-12-02 review fixes: knockdown immunity and tech roll, flinch roll-out, figure-eight as a groggy finisher,
   // half-rate sustained upkeep, seeded breaker picks, armour-tally decay, behemoth/stalker cooldowns, crowd dismissal.
   // 2026-12-05: slower hero (walk 6 → 5.2, dash 10 → 9 m/s) for the closer camera.
-  expect(hash.digest('hex')).toBe('8cedbb89330923abd0f10020cbd9b55d55ae1b8b887ff7502a3ba8b11f77ccab')
+  // 2026-12-10: one running pace (9 m/s) with no stamina cost, no dash state, fury follows the move input.
+  expect(hash.digest('hex')).toBe('a7fa9886dc416df6159a2cd02eabaa72f007028903ddb032861963bdd00deee2')
 })
 

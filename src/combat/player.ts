@@ -538,16 +538,8 @@ export class Player {
     const held = this.controls(input)
     this.awaken()
     const moving = Boolean(input.move.x || input.move.z)
-    const wantsDash =
-      !this.netted && input.dash && moving && this.tick >= this.exhaustUntil && this.stamina > 0
-    const startingDash =
-      wantsDash && (this.state === 'idle' || this.state === 'walk') && this.canPay(p.dashStart)
-    if (
-      this.state !== 'dash' &&
-      !startingDash &&
-      this.tick >= this.exhaustUntil &&
-      this.tick - this.lastSpend >= p.regenDelay
-    )
+    // 2026-12-10: walking and running are one movement. Moving always runs and costs no stamina.
+    if (this.tick >= this.exhaustUntil && this.tick - this.lastSpend >= p.regenDelay)
       this.stamina = Math.min(
         this.maxStamina,
         this.stamina +
@@ -572,11 +564,6 @@ export class Player {
       this.queuedFury = false
       this.buffer.take('heavy', this.tick)
       this.startAttack('fury', input.move, look)
-    }
-    if (this.state === 'dash' && !wantsDash) this.set(moving ? 'walk' : 'idle')
-    if (startingDash && this.atRest() && this.state !== 'dash') {
-      this.spend(p.dashStart)
-      if (this.stamina > 0) this.set('dash')
     }
     let ready = this.interruptible()
     // 낙법: a roll pressed right after the knockdown gets up at once; a flinch can be rolled out of late.
@@ -619,11 +606,13 @@ export class Player {
       if (this.canPay(rules.sweepCost)) this.startAttack('heavy2', input.move, look, this.sweepStage + 1)
     } else if (ready) {
       const resume = this.state === 'fury' && p.keepChain && held && this.tick <= this.chainUntil
-      const chosen = resume ? this.resume : this.state === 'dash' ? 'dashSmash' : heavyFor(this.chain)
+      // A smash started while running, outside a combo, is the running (dash) smash.
+      const running = this.state === 'walk' && moving && this.chain === 0
+      const chosen = resume ? this.resume : running ? 'dashSmash' : heavyFor(this.chain)
       if (!inLight4Recovery && (this.buffer.take('light', this.tick) || this.queuedLight4)) {
         if (this.carrying) this.startAttack('toss', input.move, look)
         else {
-          this.chain = this.state === 'dash' ? 1 : (this.chain % 4) + 1
+          this.chain = (this.chain % 4) + 1
           this.startAttack(`light${this.chain}` as Attack, input.move, look)
         }
       } else if (
@@ -716,19 +705,18 @@ export class Player {
         if (a === 'down') this.immuneUntil = Math.max(this.immuneUntil, this.tick + p.wakeInv)
         this.set('idle')
       }
-    } else if (a === 'dash') {
-      this.turn(input.move)
-      this.travel(this.yaw, p.dashSpeed * speed * (this.carrying ? tuning.props.carrySpeed : 1))
-      this.spend(p.dashDrain / 60)
-      if (this.stamina === 0) this.set(moving ? 'walk' : 'idle')
     } else {
       if (a !== 'drink') this.state = moving ? 'walk' : 'idle'
       if (moving) {
         this.turn(input.move)
+        // Running is the normal pace. Drinking, exhaustion and carrying drop to the walking pace,
+        // which also matches the stride of the walk, exhausted and carry animations.
+        const exhausted = this.tick < this.exhaustUntil
+        const walking = exhausted || this.carrying || a === 'drink'
         this.travel(
           this.yaw,
-          p.speed * speed *
-            (this.tick < this.exhaustUntil || a === 'drink' ? 0.5 : 1) *
+          (walking ? p.walkSpeed : p.speed) * speed *
+            (exhausted ? 0.5 : 1) *
             (this.carrying ? tuning.props.carrySpeed : 1),
         )
       }

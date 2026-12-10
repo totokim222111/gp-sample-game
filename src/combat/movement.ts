@@ -18,6 +18,8 @@ export function furyYaw(
   range: number,
   angle: number,
 ) {
+  // A direction held on the stick or the keys decides the rush outright; auto-aim only helps a neutral stick.
+  if (move.x || move.z) return Math.atan2(move.x, move.z)
   let closest: AimTarget | undefined
   let best = Infinity
   for (const target of targets) {

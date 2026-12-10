@@ -9,7 +9,10 @@ export const tuning = {
     stamina: 100,
     attack: 100,
     attackSpeed: 0,
-    speed: 5.2,
+    /** Running pace (m/s). Moving always runs; there is no separate dash any more. */
+    speed: 9,
+    /** Walking pace while drinking, exhausted (×0.5) or carrying (×carrySpeed). */
+    walkSpeed: 5.2,
     dashSpeed: 9,
     dashStart: 4,
     dashDrain: 12,

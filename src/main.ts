@@ -594,7 +594,10 @@ if (options.get('review') === '1') Object.assign(window, {
       const input = command ? {...neutral(),...command,pressed:i===0?command.pressed??[]:[]} : undefined
       tick(input)
       pose(1)
-      if(stage.hero instanceof LancerSkin) seen.add(stage.hero.activeClip)
+      if(stage.hero instanceof LancerSkin) {
+        seen.add(stage.hero.activeClip)
+        if(stage.hero.lowerClip) seen.add(stage.hero.lowerClip)
+      }
     }
     return [...seen]
   },

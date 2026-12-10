@@ -224,7 +224,6 @@ export class Controls {
       ),
       pressed: this.buttons.splice(0),
       held: down('heavy'),
-      dash: down('dash'),
     }
   }
 }

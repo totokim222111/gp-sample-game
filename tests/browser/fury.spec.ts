@@ -45,9 +45,7 @@ async function approach(page: Page, lock: boolean) {
   else expect(await page.evaluate(() => document.pointerLockElement)).toBeNull()
   await page.waitForFunction(() => !!window.__game.getState().boss)
   await page.keyboard.down('KeyW')
-  await page.keyboard.down('ShiftLeft')
   await page.waitForFunction(() => window.__game.getState().player.pos.z > 9.35)
-  await page.keyboard.up('ShiftLeft')
   await page.keyboard.up('KeyW')
   await page.waitForFunction(() => window.__game.getState().player.state === 'idle')
   if (!lock) await page.mouse.move(840, 375)
@@ -90,16 +88,13 @@ for (const lock of [true, false]) {
       await approach(page, lock)
       await chain(page, stage)
       if (type === 'dashSmash') {
+        // Running outside a combo: the smash is the dash smash.
         await page.keyboard.down('KeyW')
-        await page.keyboard.down('ShiftLeft')
-        await page.waitForFunction(() => window.__game.getState().player.state === 'dash')
+        await page.waitForFunction(() => window.__game.getState().player.state === 'walk')
       }
       await page.mouse.down({ button: 'right' })
       await page.waitForFunction((type) => window.__game.getState().player.state === type, type)
-      if (type === 'dashSmash') {
-        await page.keyboard.up('ShiftLeft')
-        await page.keyboard.up('KeyW')
-      }
+      if (type === 'dashSmash') await page.keyboard.up('KeyW')
       if (timing === '선입력') {
         await page.mouse.up({ button: 'right' })
         await page.waitForFunction(() => {
