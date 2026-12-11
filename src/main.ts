@@ -9,6 +9,8 @@ import './ui/style.css'
 import './ui/preparation.css'
 import './ui/keys.css'
 import './ui/touch.css'
+import './ui/objective.css'
+import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
 import { FrameProfile } from './core/frame-profile'
@@ -108,7 +110,13 @@ const controls = new Controls(
   () => audio.unlock(),
   () => hud.warnKeyboardLock(),
   () => cycleView(),
+  focusTarget,
 )
+function focusTarget() {
+  if (game.phase !== 'play') return
+  const target = lookTarget(game)
+  if (target) controls.turnTo(facing(game.player.pos, target.pos))
+}
 // Sound is decoration: whatever goes wrong in it must never stop the frame loop or the simulation.
 let audioFault = false
 function guardAudio(run: () => void) {
@@ -132,6 +140,7 @@ const hud = new HUD(
   destination,
   (id) => {
     audio.unlock()
+    if (id === 'focus') focusTarget()
     if (id === 'start') {
       if (!touch.enabled) hud.acknowledgeIntro()
       api.start()
@@ -757,10 +766,11 @@ function tick(reviewInput?:Input) {
   }
   const timing = game.timing
   let section = timing && performance.now()
+  controls.stepFocus()
   const input = reviewInput ?? (autoplay ? bot(game) : touch.enabled ? touch.read() : controls.read())
   if (autoplay) {
     const p = game.player
-    const opponent = game.boss
+    const opponent = game.boss ?? game.progress.mini
     const heading = opponent ? facing(p.pos, opponent.pos) : p.yaw
     controls.yaw += angleDelta(controls.yaw, heading) * (opponent ? 0.14 : 0.045)
   }

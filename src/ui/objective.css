@@ -1,0 +1,68 @@
+#objective {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  display: grid;
+  grid-template-columns: 38px minmax(118px,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  color: #fff5dd;
+  background: linear-gradient(95deg,#201b1af5,#0e1418eb);
+  border-inline-start: 3px solid var(--signal);
+  --signal: #ffce77;
+  padding: 8px 16px 10px 11px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+#objective.danger { --signal: #ff8161 }
+#objective.arriving { animation: alert-in .34s ease-out both }
+#objective:active { background: #53341d }
+#objective .quarry, #objective .range { display: grid; gap: 3px }
+#objective .range { text-align: right }
+.quarry strong { font-size: 16px; letter-spacing: -.035em }
+.quarry span { font-size: 12px; color: var(--signal); white-space: nowrap }
+#objective .range b { font-size: 16px }
+#objective small { color: #e7d3b3; font-size: 11px }
+.quarry i { height: 3px; width: 100%; background: #e86947; transform-origin: left }
+.bearing { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #f1c58980; border-radius: 50% }
+.bearing i, #trail-mark i { display: block; width: 16px; height: 22px; background: var(--signal);
+  clip-path: polygon(50% 0,100% 100%,50% 73%,0 100%); }
+#trail-mark {
+  --signal: #ffca68;
+  position: absolute; transform: translate(-50%,-50%);
+  display: grid; gap: 3px; place-items: center;
+  filter: drop-shadow(0 1px 2px #130703) drop-shadow(0 0 3px #2c0d00);
+  font-size: 14px; font-weight: 800; color: #fff2d1;
+}
+#trail-mark:not(.edge-guide) i { width: 15px; height: 10px }
+#trail-mark span:empty { display: none }
+#combat-tally { position: absolute; right: 24px; top: 106px; font-size: 18px;
+  color: #ffe5a6; text-shadow: 0 1px 3px #000, 0 0 6px #2c1700; font-weight: bold;
+  background: linear-gradient(90deg,transparent,#180f0bbd); padding: 5px 10px 5px 38px }
+@keyframes alert-in { from { transform: translateX(15px); background-color:#ae541a } }
+@media (max-width: 880px) {
+  #objective { top: 68px; right: 12px }
+}
+.touch-mode #objective {
+  top: calc(var(--gutter-top) + 40px);
+  left: calc(50% - 108px);
+  right: auto;
+  min-height: 48px;
+  grid-template-columns: 29px 106px auto;
+  padding: 4px 9px;
+  gap: 8px;
+}
+.touch-mode #objective .bearing { width: 28px; height: 28px }
+.touch-mode #objective .range b, .touch-mode .quarry strong { font-size: 13px }
+.touch-mode .quarry span, .touch-mode #objective small { font-size: 11px }
+.touch-mode .has-boss #objective { top: calc(var(--gutter-top) + 98px); left: var(--gutter-left) }
+.touch-mode #combat-tally { top: calc(var(--gutter-top) + 71px); right: var(--gutter-right); font-size: 13px; padding: 4px 6px }
+.touch-mode #trail-mark { font-size: 12px }
+@media (max-width: 680px) {
+  .touch-mode #objective { left: calc(var(--gutter-left) + 169px) }
+  .touch-mode #combat-tally { top: calc(var(--gutter-top) + 99px) }
+}
+@media (prefers-reduced-motion: reduce) { #objective.arriving { animation: none } }

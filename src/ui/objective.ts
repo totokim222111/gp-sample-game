@@ -1,0 +1,113 @@
+import { priorityMini, bearing } from '../combat/objective'
+import type { Game } from '../core/game'
+import { distance, type Vec } from '../core/math'
+import { miniNames } from '../data/enemies'
+import type { Enemy } from '../entities/enemy'
+
+export const objectiveMarkup = `
+<button type="button" id="objective" hidden aria-label="중간보스 쪽으로 시점 돌리기">
+  <span class="bearing"><i></i></span>
+  <span class="quarry"><strong></strong><span></span><i></i></span>
+  <span class="range"><b></b><small></small></span>
+</button>
+<div id="trail-mark" hidden aria-hidden="true"><i></i><span></span></div>
+<div id="combat-tally" role="status" hidden></div>`
+
+function state(g: Game, e: Enemy, arriving: boolean) {
+  if (e.poise.groggy) return '무력화 · 집중 공격'
+  if (e.kind === 'gunner') {
+    const setup = g.minis.gunnerSetup(e)
+    if (setup) return setup.panic ? '포대 파괴 · 빈틈' : arriving ? '등장 · 포대 설치 중' : '포대 재설치 중'
+    if (g.minis.salvos.get(e)?.marks.length) return '포격 · 범위 이탈'
+    if (e.state === 'wind' && e.attackIndex === 1) return '화약통 · 옆으로'
+    return '포대부터 파괴'
+  }
+  if (arriving) return '중간보스 등장'
+  if (e.state === 'wind') return '공격 준비'
+  if (e.kind === 'tower' && e.shieldHp > 0) return '방패 뒤를 노려라'
+  if (e.kind === 'houndmaster') return '조련사 우선 처치'
+  if (e.kind === 'armored') return '강타로 갑옷 파괴'
+  return '집중 공격'
+}
+const write = (el: Element, value: string) => { if (el.textContent !== value) el.textContent = value }
+
+export class ObjectiveHUD {
+  private panel = document.getElementById('objective')!
+  private arrow = this.panel.querySelector<HTMLElement>('.bearing i')!
+  private name = this.panel.querySelector('.quarry strong')!
+  private label = this.panel.querySelector('.quarry span')!
+  private hp = this.panel.querySelector<HTMLElement>('.quarry i')!
+  private range = this.panel.querySelector('.range b')!
+  private shortcut = this.panel.querySelector('.range small')!
+  private marker = document.getElementById('trail-mark')!
+  private point = this.marker.querySelector<HTMLElement>('i')!
+  private gap = this.marker.querySelector('span')!
+  private tally = document.getElementById('combat-tally')!
+  private target?: Enemy
+  private arrival = 0
+  private tallyUntil = 0
+  private chain = 0
+
+  constructor(focus: () => void) {
+    this.panel.addEventListener('click', focus)
+  }
+  reset() {
+    this.target = undefined
+    this.chain = this.tallyUntil = 0
+    this.panel.hidden = this.marker.hidden = this.tally.hidden = true
+  }
+  private announce(text: string, until: number) {
+    this.tally.textContent = text
+    this.tallyUntil = until
+  }
+
+  update(g: Game, project: (p: Vec) => Vec & { y: number }, key: string) {
+    if (g.phase !== 'play') {
+      this.panel.hidden = this.marker.hidden = this.tally.hidden = true
+      return
+    }
+    const e = priorityMini(g)
+    if (this.target !== e) {
+      if (e) {
+        this.arrival = g.tick
+        this.name.textContent = miniNames[e.kind as keyof typeof miniNames]
+      } else if (this.target && !g.boss && this.target.hp <= 0) {
+        this.announce(this.name.textContent + ' 격파  ·  기력 회복', g.tick + 110)
+      }
+      this.target = e
+    }
+    if (g.tick >= this.tallyUntil && g.score.chain >= 10 && Math.floor(g.score.chain / 10) > Math.floor(this.chain / 10)) {
+      this.announce(Math.floor(g.score.chain / 10) * 10 + ' 연속 처치   ×' + g.score.chainFactor.toFixed(2), g.tick + 68)
+    }
+    this.chain = g.score.chain
+    this.tally.hidden = g.tick >= this.tallyUntil || !!g.boss
+    this.panel.hidden = !e
+    if (!e) { this.marker.hidden = true; return }
+
+    const yaw = bearing(g.player.pos, g.cameraYaw, e.pos)
+    const angle = 'rotate(' + yaw.toFixed(3) + 'rad)'
+    this.arrow.style.transform = angle
+    const arriving = g.tick - this.arrival < 156
+    const label = state(g, e, arriving)
+    this.panel.classList.toggle('arriving', arriving)
+    this.panel.classList.toggle('danger', !!g.minis.salvos.get(e)?.marks.length || e.state === 'wind')
+    this.hp.style.transform = 'scaleX(' + Math.max(0, e.hp / e.maxHp) + ')'
+    const meters = Math.round(distance(g.player.pos, e.pos)) + 'm'
+    write(this.label, label)
+    write(this.range, meters)
+    write(this.shortcut, key)
+    const p = project(e.pos)
+    const off = !(p.z >= -1 && p.z <= 1 && Math.abs(p.x) < .92 && Math.abs(p.y) < .91)
+    const far = distance(g.player.pos, e.pos) > 8
+    this.marker.hidden = !off && !far
+    if (this.marker.hidden) return
+    this.marker.classList.toggle('edge-guide', off)
+    // Keep the indicator above the thumb controls. Point at the actual actor when visible.
+    const x = off ? .82 * Math.sin(yaw) : p.x
+    const y = off ? .51 * Math.cos(yaw) : Math.min(.58, p.y + .21)
+    this.marker.style.left = 50 * (1 + x) + '%'
+    this.marker.style.top = 50 * (1 - y) + '%'
+    this.point.style.transform = off ? angle : 'rotate(180deg)'
+    write(this.gap, off ? meters : '')
+  }
+}

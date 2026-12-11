@@ -18,6 +18,7 @@ export const defaultBindings = {
   pause: 'Escape',
   mute: 'KeyM',
   view: 'KeyV',
+  focus: 'KeyQ',
 }
 export type Binding = keyof typeof defaultBindings
 export type Bindings = typeof defaultBindings
@@ -40,6 +41,7 @@ export const actionLabels: Record<Binding, string> = {
   pause: '일시정지',
   mute: '음소거',
   view: '시점 거리',
+  focus: '중간보스 · 목표 보기',
 }
 const buttonKeys = new Set<Binding>([
   'light',
@@ -80,7 +82,7 @@ export function loadBindings(): Bindings {
   try {
     const values = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as Bindings | null
     // Saves from before an action existed get its default key, or the first free letter.
-    for (const action of ['awaken', 'view'] as const) {
+    for (const action of ['awaken', 'view', 'focus'] as const) {
       if (!values || Object.hasOwn(values, action)) continue
       const used = new Set(Object.values(values))
       values[action] =

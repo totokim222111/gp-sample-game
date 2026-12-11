@@ -1,5 +1,5 @@
 import type { Button, Input } from '../core/input'
-import { clamp, vec } from '../core/math'
+import { angleDelta, clamp, vec } from '../core/math'
 import { tuning } from '../data/tuning'
 import {
   bindingKeys,
@@ -26,6 +26,7 @@ export class Controls {
   private keys = new Set<string>()
   private buttons: Button[] = []
   private drag = false
+  private look?: { yaw: number; ticks: number }
   private wasFullscreen = false
   private wantsFullscreen = false
   private protectingExit = false
@@ -38,6 +39,7 @@ export class Controls {
     private onGesture: () => void,
     private onLimited: () => void,
     private onView: () => void = () => {},
+    private onFocus: () => void = () => {},
   ) {
     window.addEventListener('keydown', (event) => {
       const editable = (event.target as HTMLElement | null)?.matches?.(
@@ -58,7 +60,7 @@ export class Controls {
       if (editable) return
       if (event.repeat) return
       this.onGesture()
-      if (action === 'pause' || action === 'mute' || action === 'view') {
+      if (action === 'pause' || action === 'mute' || action === 'view' || action === 'focus') {
         event.preventDefault()
         this.command(action)
       } else if (playing) this.press(event.code, action)
@@ -94,7 +96,7 @@ export class Controls {
       this.onGesture()
       const code = mouseCode(event.button)
       const action = this.action(code)
-      if (action === 'pause' || action === 'mute' || action === 'view') this.command(action)
+      if (action === 'pause' || action === 'mute' || action === 'view' || action === 'focus') this.command(action)
       else this.press(code, action)
     })
     window.addEventListener('mouseup', (event) => {
@@ -103,6 +105,7 @@ export class Controls {
     })
     window.addEventListener('mousemove', (event) => {
       if (!active() || (document.pointerLockElement !== canvas && (!this.drag || !event.buttons))) return
+      this.cancelFocus()
       this.yaw -= event.movementX * 0.005
       this.pitch = clamp(
         this.pitch + event.movementY * 0.16,
@@ -133,7 +136,19 @@ export class Controls {
   private action(code: string) {
     return bindingKeys.find((key) => this.bindings[key] === code)
   }
-  private command(action: 'pause' | 'mute' | 'view') {
+  turnTo(yaw: number) {
+    this.look = { yaw, ticks: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 12 }
+  }
+  cancelFocus() { this.look = undefined }
+  stepFocus() {
+    const turn = this.look
+    if (!turn) return
+    this.yaw += angleDelta(this.yaw, turn.yaw) * (2 / (turn.ticks + 1))
+    this.pitch += (24 - this.pitch) * (2 / (turn.ticks + 1))
+    if (--turn.ticks === 0) this.cancelFocus()
+  }
+  private command(action: 'pause' | 'mute' | 'view' | 'focus') {
+    if (action === 'focus') { if (this.active()) this.onFocus(); return }
     if (action === 'pause') this.onPause()
     else if (action === 'view') this.onView()
     else this.onMute()
@@ -208,6 +223,7 @@ export class Controls {
     else window.removeEventListener('beforeunload', this.beforeUnload)
   }
   clear() {
+    this.cancelFocus()
     this.keys.clear()
     this.buttons = []
     this.drag = false

@@ -19,6 +19,7 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // half-rate sustained upkeep, seeded breaker picks, armour-tally decay, behemoth/stalker cooldowns, crowd dismissal.
   // 2026-12-05: slower hero (walk 6 → 5.2, dash 10 → 9 m/s) for the closer camera.
   // 2026-12-10: one running pace (9 m/s) with no stamina cost, no dash state, fury follows the move input.
-  expect(hash.digest('hex')).toBe('a7fa9886dc416df6159a2cd02eabaa72f007028903ddb032861963bdd00deee2')
+  // 2026-12-12: visible gate approaches, objective priority, reduced reinforcements and stamina on takedown.
+  expect(hash.digest('hex')).toBe('a7beff3c36dcfce85fab0083fa4337e5261a877d289a00fc42ba94989396f36e')
 })
 

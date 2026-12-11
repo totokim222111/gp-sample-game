@@ -236,6 +236,7 @@ export class TouchControls {
     if (!finger || finger.kind === 'action') return
     let dx = event.clientX - finger.x, dy = event.clientY - finger.y
     if (finger.kind === 'look') {
+      this.camera.cancelFocus()
       this.camera.yaw -= dx * .005 * this.sensitivity / 100
       this.camera.pitch = clamp(this.camera.pitch + dy * .16 * this.sensitivity / 100,
         tuning.camera.minPitch, tuning.camera.maxPitch)

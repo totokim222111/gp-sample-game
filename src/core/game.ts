@@ -1,3 +1,4 @@
+import { approachPoint } from '../combat/objective'
 import { skillRules } from '../data/skills'
 import { EnemyCombat } from '../combat/enemy-combat'
 import { MiniCombat } from '../combat/mini-combat'
@@ -197,7 +198,8 @@ export class Game {
       if (progress.remaining > 0 || progress.mini || this.tick < progress.nextMiniAt) return
       const kind = this.director.chooseMini(this.act)
       const index = this.enemies.length
-      if (kind && this.spawn(kind)) {
+      const point = approachPoint(this.player.pos, this.cameraYaw, this.nextId % 2 ? 1 : -1, this.standing)
+      if (kind && this.spawn(kind, 1, true, undefined, Infinity, point)) {
         this.director.recordMini(kind)
         progress.miniSpawned(this.enemies[index], this.cleared, this.tick)
       }
@@ -641,6 +643,9 @@ export class Game {
     if (this.minis.onDeath(e)) return
     this.kills++
     if (e.countsForGate) this.progress.normalDeath(this.tick)
+    if (this.progress.mini === e) {
+      this.player.stamina = Math.min(this.player.maxStamina, this.player.stamina + this.player.maxStamina * .35)
+    }
     this.progress.miniDefeated(e, this.tick)
     if (e.kind !== 'boss') {
       const def = enemies[e.kind]
@@ -700,7 +705,9 @@ export class Game {
       }
     }
     if (this.progress.phase !== 'cleanup') {
-      const population = this.bossSpawns ?? false
+      // Once the next gate is paid for, keep a small guard instead of feeding an endless mob.
+      const waiting = this.progress.mini && (this.progress.defeated === 2 || this.progress.remaining <= 0)
+      const population = this.bossSpawns ?? (waiting ? { rate: .22, cap: 16, duel: false } : false)
       this.director.step(this.tick, this.counts(), population, this.act, (k, room, placement) => {
         const before = this.enemies.length
         this.spawn(k, 1, false, placement, room)
@@ -1066,6 +1073,10 @@ export function bot(g: Game): Input {
       overlaps(e instanceof Boss ? e.attackOrigin : e.target ?? e.pos, e instanceof Boss ? e.attackYaw : e.yaw, area, p.pos, 0.38)
     )
       threat = true
+  }
+  if (!g.boss && g.progress.mini && g.progress.mini.hp > 0) {
+    near = g.progress.mini
+    min = distance(p.pos, near.pos)
   }
   const boss = g.boss?.id
   if (boss !== botBoss.get(g)) {
