@@ -1,3 +1,5 @@
+import { gearIcon, relicDescription, compareWithEquipped, signature } from './armory'
+import { relicKeys, relics, describeRelic } from '../data/relics'
 import { skillKeys, skills, type Skill } from '../data/skills'
 import { keyLabel, type Bindings } from './bindings'
 import { potionSlots } from './potions'
@@ -48,7 +50,7 @@ import {
 const koreanNumber = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
 export const number = (value: number) => koreanNumber.format(value)
 const percent = (value: number) => number(value * 100) + '%'
-export const itemName = (item: Equipment) => rarities[item.rarity].name + ' ' + equipmentKinds[item.kind]
+export const itemName = (item: Equipment) => rarities[item.rarity].name + ' ' + signature(item)
 export const rarityText = (item: Equipment, label = itemName(item)) =>
   `<span style="color:${rarities[item.rarity].color}">${label}</span>`
 function optionEffect(key: GearOption, value: number) {
@@ -65,12 +67,15 @@ export function gearEffects(item: Equipment) {
     item.hp ? '최대 체력 +' + percent(item.hp) : '',
     item.reduction ? '받는 피해 −' + percent(item.reduction) : '',
   ].filter(Boolean)
-  return `<ul class="gear-effects"><li>아이템 레벨 ${itemLevel(item)}</li>${base.map((effect) => `<li>${effect}</li>`).join('')}${item.options.map(({ key, value }) => `<li><b>${options[key].name}</b><span>${optionEffect(key, value)}</span></li>`).join('')}</ul>`
+  return `${relicDescription(item)}<ul class="gear-effects"><li>아이템 레벨 ${itemLevel(item)} · 승천 ${item.ascension ?? 0}</li>${base.map((effect) => `<li>${effect}</li>`).join('')}${item.options.map(({ key, value }) => `<li><b>${options[key].name}</b><span>${optionEffect(key, value)}</span></li>`).join('')}</ul>`
 }
 
 export class Preparation {
   private selected: number | null = null
   private bulkArmed = false
+  private disarm = false
+  private sorted = true
+  private filter: keyof typeof equipmentKinds | 'all' = 'all'
   private message = ''
   constructor(
     private root: HTMLElement,
@@ -84,7 +89,12 @@ export class Preparation {
   action(action: string) {
     this.message = ''
     const [verb, arg] = action.split('/')
-    if (verb === 'stage') {
+    if (verb !== 'bulk-dismantle') this.bulkArmed = false
+    if (verb !== 'dismantle') this.disarm = false
+    if (verb === 'filter' && (arg === 'all' || Object.hasOwn(equipmentKinds, arg))) {
+      this.filter = arg as typeof this.filter
+    } else if (verb === 'sort') this.sorted = !this.sorted
+    else if (verb === 'stage') {
       const id = Number(arg)
       if (this.profile.openedStages.includes(id) && stages.find((s) => s.id === id)?.map) {
         this.destination.id = id
@@ -123,7 +133,15 @@ export class Preparation {
           }
         }
       } else this.bulkArmed = false
-      if (verb === 'dismantle' && this.selected !== null) {
+      const selection = [...this.profile.inventory, ...this.profile.overflow, ...slotKeys.flatMap(k => this.profile.equipped[k] ?? [])].find(item => item.id === this.selected)
+      if (verb === 'lock' && selection) {
+        selection.locked = !selection.locked
+        changed = true
+      }
+      if (verb === 'dismantle' && selection && !selection.locked && selection.rarity >= 2 && !this.disarm) {
+        this.disarm = true
+      } else if (verb === 'dismantle' && this.selected !== null) {
+        this.disarm = false
         const xp = dismantle(this.profile, this.selected)
         if (xp) {
           this.message = `분해로 경험치 ${number(xp)} 획득`
@@ -205,6 +223,9 @@ export class Preparation {
     const totals = optionKeys
       .filter((key) => key !== 'attackSpeed' && a.bonuses[key])
       .map((key) => `<li>${optionEffect(key, a.bonuses[key]!)}</li>`)
+    const items = p.inventory.filter(item => this.filter === 'all' || item.kind === this.filter)
+    if (this.sorted) items.sort((a,b) => b.rarity-a.rarity || itemLevel(b)-itemLevel(a) || b.id-a.id)
+    const active = relicKeys.filter(key => a.powers[key])
     const focused = (document.activeElement as HTMLElement | null)?.dataset.act
     const scroll = this.root.scrollTop
     this.root.innerHTML = `
@@ -226,7 +247,7 @@ export class Preparation {
         <div class="stage-stats"><label>승천 <select id="ascension" aria-label="승천 단계">${Array.from({ length: maxAscension + 1 }, (_, n) => `<option value="${n}" ${ascension === n ? 'selected' : ''} ${n > this.limit ? 'disabled' : ''}>${n}${n > this.limit ? ' · 잠김' : ''}</option>`).join('')}</select></label>
         <span>내 전투력 <b>${number(power)}</b></span><span>권장 <b>${number(recommended)}</b> · ${assessment}</span>
         <span>최고 점수 <b>${number(p.scores[stageKey(id, ascension)] ?? 0)}</b></span></div>
-        <p class="muted">${conditions.length ? conditions.join(' · ') : '기본 공세'} · 적 체력 ×${rules.hp.toFixed(2)} · 피해 ×${rules.damage.toFixed(2)} · 점수 ×${(rules.stageScore * rules.ascensionScore).toFixed(2)} · 경험치 ×${rules.xp.toFixed(2)} · 장비 ${rules.tier}단계${ascension ? ' · 희귀 이상 +' + 2 * ascension + '%p' : ''}</p></section>
+        <p class="muted">${conditions.length ? conditions.join(' · ') : '기본 공세'} · 적 체력 ×${rules.hp.toFixed(2)} · 피해 ×${rules.damage.toFixed(2)} · 점수 ×${(rules.stageScore * rules.ascensionScore).toFixed(2)} · 경험치 ×${rules.xp.toFixed(2)} · 드롭 Lv.${rules.tier+1}${ascension ? ' · 희귀 이상 +' + 2 * ascension + '%p' : ''}</p></section>
       <div class="prepare-columns">
         <section class="prepare-stats">
           <h3>스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>
@@ -236,6 +257,7 @@ export class Preparation {
           <dl class="attributes">${attrRows.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
           <h3>적용 중인 옵션</h3>
           ${totals.length ? `<ul class="total-options">${totals.join('')}</ul>` : '<p class="muted">장착한 옵션 없음</p>'}
+          ${active.length?`<h3>고유 효과</h3><ul class="relics">${active.map(key=>`<li><strong>${relics[key].name}</strong>${describeRelic(key,a.powers[key]!)}</li>`).join('')}</ul><p class="muted">중복 효과는 가장 높은 수치에 나머지의 절반을 더합니다.</p>`:''}
         </section>
         <section class="prepare-gear">
           <h3>장착 장비</h3>
@@ -245,17 +267,19 @@ export class Preparation {
               return `<div><span>${slots[slot]}</span>${item ? this.itemButton(item, false) : '<small>비어 있음</small>'}</div>`
             })
             .join('')}</div>
-          <h3>보관함 <small>${p.inventory.length} / ${inventoryLimit}</small></h3>${this.bulkButton()}
-          <div class="bag" aria-label="장비 보관함">${Array.from({ length: inventoryLimit }, (_, i) => (p.inventory[i] ? this.itemButton(p.inventory[i], true) : '<span aria-hidden="true"></span>')).join('')}</div>
+          <h3>보관함 <small>${p.inventory.length} / ${inventoryLimit}</small></h3>
+          <div class="gear-tools"><div class="gear-filters">${Object.entries({all:'전체', ...equipmentKinds}).map(([key,label])=>`<button class="secondary" data-act="filter/${key}" aria-pressed="${this.filter===key}">${label}</button>`).join('')}</div><button class="secondary" data-act="sort">${this.sorted?'등급순':'획득순'}</button></div>
+          <div class="bag" aria-label="장비 보관함">${Array.from({ length: inventoryLimit }, (_, i) => (items[i] ? this.itemButton(items[i], true) : '<span aria-hidden="true"></span>')).join('')}</div>
+          ${this.bulkButton()}
           ${p.overflow.length ? `<h3>수령 대기 <small>${p.overflow.length}개</small></h3><p class="muted">보관함에 자리가 나면 자동으로 들어갑니다.</p><div class="overflow-gear">${p.overflow.map((item) => this.itemButton(item, false)).join('')}</div>` : ''}
         </section>
         <section class="prepare-inspect" aria-label="장비 상세">
           ${
             selected
-              ? `<h3>${rarityText(selected)} <small>${equipped ? slots[equipped] + '에 장착 중' : waiting ? '수령 대기' : ''}</small></h3>
-              ${gearEffects(selected)}
-              <div class="gear-actions">${this.itemActions(selected, equipped, waiting)}</div>`
-              : `<h3>장비 상세</h3><p class="muted">${p.inventory.length || current.length ? '장비를 선택하면 옵션을 볼 수 있습니다.' : '전투에서 떨어진 장비를 주워 돌아오세요.'}</p>`
+              ? `<h3><span>${gearIcon(selected)}${rarityText(selected)} · Lv.${itemLevel(selected)}</span> <small>${equipped ? slots[equipped] + '에 장착 중' : waiting ? '수령 대기' : ''}</small></h3>
+              <div class="gear-actions">${this.itemActions(selected, equipped, waiting)}<button class="secondary" data-act="lock" aria-pressed="${!!selected.locked}">${selected.locked?'잠금 해제':'장비 잠금'}</button></div>
+              ${equipped ? '' : compareWithEquipped(p,selected)}${gearEffects(selected)}`
+              : `<h3>장비 상세</h3><p class="muted">${p.inventory.length || current.length ? '장비를 선택하면 옵션을 볼 수 있습니다.' : '첫 중간보스를 처치하면 희귀 이상 장비를 받습니다.'}</p><p class="gear-tip">고유 효과는 희귀 1개 · 영웅 2개 · 전설 4개입니다. 승천할수록 높은 레벨의 장비가 나옵니다.</p>`
           }
           <p class="gear-message" role="status">${this.message}</p>
         </section>
@@ -281,18 +305,18 @@ export class Preparation {
   /** "착용 레벨 이하 모두 분해": lists the count and the experience first, then asks once more. */
   private bulkButton() {
     const targets = outclassed(this.profile)
-    if (!targets.length) return '<p class="bulk-dismantle muted">착용 장비보다 레벨이 낮거나 같은 장비가 없습니다.</p>'
+    if (!targets.length) return '<p class="bulk-dismantle muted">일괄 분해할 장비가 없습니다.</p>'
     const xp = targets.reduce((sum, item) => sum + rarities[item.rarity].xp, 0)
     const label = this.bulkArmed
       ? `한 번 더 누르면 ${number(targets.length)}개 분해 · 경험치 +${number(xp)}`
       : `착용 레벨 이하 모두 분해 · ${number(targets.length)}개`
-    return `<p class="bulk-dismantle"><button class="secondary${this.bulkArmed ? ' armed' : ''}" data-act="bulk-dismantle">${label}</button><span class="muted">같은 부위에 착용한 장비보다 레벨과 등급이 높지 않은 것만 고릅니다.</span></p>`
+    return `<p class="bulk-dismantle"><button class="secondary${this.bulkArmed ? ' armed' : ''}" data-act="bulk-dismantle">${label}</button><span class="muted">모든 부위 · 장착한 것 이하의 레벨과 등급만 분해합니다. 전설과 잠긴 장비는 보존합니다.</span></p>`
   }
   private itemButton(item: Item, compact: boolean) {
     const label = compact
-      ? `<small>${equipmentKinds[item.kind]} · Lv ${itemLevel(item)}</small>${rarityText(item, rarities[item.rarity].name)}`
-      : rarityText(item)
-    return `<button class="gear-item" data-act="gear/${item.id}" aria-pressed="${this.selected === item.id}" aria-label="${itemName(item)} ${item.id}번">${label}</button>`
+      ? `<small>Lv.${itemLevel(item)}</small>`
+      : rarityText(item, rarities[item.rarity].name + ' Lv.' + itemLevel(item))
+    return `<button class="gear-item" data-grade="${item.rarity}" title="${signature(item)} · Lv.${itemLevel(item)}" data-act="gear/${item.id}" aria-pressed="${this.selected === item.id}" aria-label="${rarities[item.rarity].name} 레벨 ${itemLevel(item)} ${equipmentKinds[item.kind]} ${item.id}번">${gearIcon(item)}${item.locked ? '<span class="lock">◆</span>' : ''}${label}</button>`
   }
   private itemActions(item: Item, equipped: Slot | undefined, waiting: boolean) {
     if (equipped) {
@@ -309,7 +333,7 @@ export class Preparation {
           .join('')
     return (
       equipButtons +
-      `<button class="secondary" data-act="dismantle">분해 · 경험치 +${rarities[item.rarity].xp}</button>`
+      `<button class="secondary${this.disarm?' armed':''}" data-act="dismantle" ${item.locked?'disabled':''}>${this.disarm?'한 번 더 눌러 분해':'분해'} · 경험치 +${rarities[item.rarity].xp}</button>`
     )
   }
 }

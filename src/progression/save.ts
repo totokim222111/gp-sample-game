@@ -1,3 +1,4 @@
+import { rollRelics } from '../data/relics'
 import { skillKeys } from '../data/skills'
 import { equipmentKinds, options, rarities, statKeys } from '../data/upgrades'
 import { attackSpeedRange, slotKeys, slotKind, type Item, type Slot } from './equipment'
@@ -56,7 +57,7 @@ function repairItem(item: unknown): Item | null {
   const kept = i.options.filter((o) => o && Object.hasOwn(options, o.key) && Number.isFinite(o.value) &&
     (o.key !== 'attackSpeed' || i.rarity >= 2)).slice(0, 5)
   return {
-    ...i, tier, ascension, attack: base(i.attack), hp: base(i.hp), reduction: base(i.reduction),
+    ...i, tier, ascension, relics: rollRelics(i), ...(i.locked === true ? { locked: true } : {}), attack: base(i.attack), hp: base(i.hp), reduction: base(i.reduction),
     options: kept.map((o) => {
       const [min, max] = o.key === 'attackSpeed'
         ? attackSpeedRange(i.rarity, ascension) : [0, options[o.key].max * (1 + 0.12 * tier)]

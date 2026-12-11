@@ -1,3 +1,4 @@
+import { rollRelics } from '../data/relics'
 import { activeSkills, skills, type Skill } from '../data/skills'
 import { maxAscension, stageKey, stages } from '../data/stages'
 import { growth, rarities, statKeys, type Stat } from '../data/upgrades'
@@ -79,6 +80,7 @@ export function allocate(profile: Profile, key: Stat, amount: 1 | -1) {
 }
 export function storeEquipment(profile: Profile, gear: Equipment) {
   const item: Item = { ...gear, id: profile.nextId++ }
+  item.relics = rollRelics(item)
   const destination = profile.inventory.length < inventoryLimit ? profile.inventory : profile.overflow
   destination.push(item)
   return item
@@ -113,6 +115,7 @@ export function dismantle(profile: Profile, id: number) {
   for (const items of [profile.inventory, profile.overflow]) {
     const index = items.findIndex((item) => item.id === id)
     if (index < 0) continue
+    if (items[index].locked) return 0
     const [item] = items.splice(index, 1)
     const xp = rarities[item.rarity].xp
     addXp(profile, xp)
@@ -140,7 +143,7 @@ export function outclassed(profile: Profile): Item[] {
   }
   return [...profile.inventory, ...profile.overflow].filter((item) => {
     const worn = bar.get(item.kind)
-    return !!worn && !open.has(item.kind) && itemLevel(item) <= worn.level && item.rarity <= worn.rarity
+    return !item.locked && item.rarity !== 3 && !!worn && !open.has(item.kind) && itemLevel(item) <= worn.level && item.rarity <= worn.rarity
   })
 }
 /** Dismantles everything `outclassed` lists; returns how many and the experience gained. */

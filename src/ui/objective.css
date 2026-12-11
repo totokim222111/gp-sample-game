@@ -25,7 +25,7 @@
 .quarry strong { font-size: 16px; letter-spacing: -.035em }
 .quarry span { font-size: 12px; color: var(--signal); white-space: nowrap }
 #objective .range b { font-size: 16px }
-#objective small { color: #e7d3b3; font-size: 11px }
+#objective small { color: #e7d3b3; font-size: 12px }
 .quarry i { height: 3px; width: 100%; background: #e86947; transform-origin: left }
 .bearing { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #f1c58980; border-radius: 50% }
 .bearing i, #trail-mark i { display: block; width: 16px; height: 22px; background: var(--signal);
@@ -57,7 +57,7 @@
 }
 .touch-mode #objective .bearing { width: 28px; height: 28px }
 .touch-mode #objective .range b, .touch-mode .quarry strong { font-size: 13px }
-.touch-mode .quarry span, .touch-mode #objective small { font-size: 11px }
+.touch-mode .quarry span, .touch-mode #objective small { font-size: 12px }
 .touch-mode .has-boss #objective { top: calc(var(--gutter-top) + 98px); left: var(--gutter-left) }
 .touch-mode #combat-tally { top: calc(var(--gutter-top) + 71px); right: var(--gutter-right); font-size: 13px; padding: 4px 6px }
 .touch-mode #trail-mark { font-size: 12px }

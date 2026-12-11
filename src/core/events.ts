@@ -1,8 +1,10 @@
+import type { Relic } from '../data/relics'
 import type { Attack } from '../data/moves'
 import type { Vec } from './math'
 import type { EnemyKind } from '../data/enemies'
 import type { Equipment } from '../progression/equipment'
 export type GameEvent =
+  | { kind: 'relic'; key: Relic; pos: Vec; radius: number; arcs?: Vec[] }
   | { kind: 'sound'; name: string }
   | { kind: 'hit'; pos: Vec; value: number; crit: boolean; attack: Attack; id: number }
   | { kind: 'armorBreak'; pos: Vec; yaw: number; height: number; id: number }

@@ -10,6 +10,7 @@ import './ui/preparation.css'
 import './ui/keys.css'
 import './ui/touch.css'
 import './ui/objective.css'
+import './ui/relics.css'
 import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
@@ -27,6 +28,7 @@ import { Stage } from './render/stage'
 import { CrowdSkin } from './render/enemies'
 import { BossSkin } from './render/boss'
 import { ObjectSkin } from './render/objects'
+import { RelicFX } from './render/relic-fx'
 import { Effects } from './render/effects'
 import { AudioDirector } from './audio/director'
 import { Sound } from './audio/sound'
@@ -67,6 +69,7 @@ stage.view = loadView(touchDevice)
 const bossSkins = (['breaker','stalker','behemoth'] as const).map(type=>new BossSkin(stage,type))
 const destination: Destination = { id: 1, ascension: 0, debugUnlocked: false }
 const enemyEffects = new EnemyEffects(stage.scene)
+const relicFX = new RelicFX(stage.scene)
 const effects = new Effects(stage, touchDevice, options.get('review') === '1'),
   audio = new Sound(seed),
   audioDirector = new AudioDirector(audio),
@@ -281,6 +284,7 @@ function deploy() {
   deathStart = Infinity
   effects.reset()
   enemyEffects.reset()
+  relicFX.reset()
   combatFx?.reset()
   objects.reset()
   debris?.clear()
@@ -347,7 +351,8 @@ const api = {
         furyTicks: p.furyTicks,
         pos: { ...p.pos },
         attack: p.attributes.attack,
-        attackSpeed: p.attributes.attackSpeed,
+        attackSpeed: p.currentAttackSpeed,
+        powers: { ...p.attributes.powers },
         crit: p.attributes.crit,
         critMultiplier: p.attributes.critMultiplier,
         unlockedSkills:
@@ -460,7 +465,7 @@ const api = {
     const random = new Random(seed ^ profile.nextId ^ 0x442845a1)
     for (let i = 0; i < count; i++) {
       if (inRun) game.loot.push(game.rollLoot())
-      else storeEquipment(profile, generateEquipment(random, 0))
+      else storeEquipment(profile, generateEquipment(random, 0, 0, (destination.id - 1) * 4 + destination.ascension, destination.ascension))
     }
     if (!inRun) {
       persist()
@@ -711,6 +716,7 @@ function pose(alpha: number, title = false, trailSample = false) {
 }
 function finishRun() {
   if (game.scoreRecord) return
+  game.secureLoot()
   const claimed = new Set(game.clearReward?.rewards ?? [])
   settle(
     profile,
@@ -834,6 +840,10 @@ function tick(reviewInput?:Input) {
       persist()
     }
     if (event.kind === 'loot') hud.showLoot(event.item)
+    if (event.kind === 'relic') {
+      relicFX.play(event, game.tick)
+      hud.showRelic(event.key, game.tick)
+    }
   }
   if (!player.stop) effects.releaseShake()
   section = timing && performance.now()
@@ -884,6 +894,7 @@ function frame(now: number) {
     visibleCrowd = visibleCrowd.concat(game.enemyCombat.fuses.map((f) => f.enemy))
   crowd.update(visibleCrowd, alpha, game.tick, game.minis, fx)
   stage.miniLabels.update(game, alpha)
+  relicFX.update(game.tick, strength)
   if (enemyEffects.update(game,Boolean(crowd.field),stage.destruction,reviewStepping,alpha))
     stage.renderer.shadowMap.needsUpdate = true
   fx?.update(game, reviewStepping)

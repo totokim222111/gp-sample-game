@@ -1,3 +1,4 @@
+import { collectPowers, relicKeys, relics, rollRelics, type Relic } from '../data/relics'
 import type { Skill } from '../data/skills'
 import { clamp, type Random } from '../core/math'
 import {
@@ -14,6 +15,8 @@ import {
 
 export interface Equipment {
   tier: number
+  relics?: Relic[]
+  locked?: boolean
   ascension?: number
   kind: EquipmentKind
   rarity: Rarity
@@ -91,7 +94,7 @@ export function generateEquipment(
     return (Math.round((min + (max - min) * quality) * precision) / precision) * scale
   }
   const pool = optionKeys.filter((key) => rarity >= 2 || key !== 'attackSpeed')
-  return {
+  const gear: Equipment = {
     kind,
     tier,
     ascension,
@@ -109,6 +112,8 @@ export function generateEquipment(
       return { key, value: roll(min, max, min >= 1 ? 1 : 1000) }
     }),
   }
+  gear.relics = rollRelics(gear, random.seed)
+  return gear
 }
 
 export function attributes(
@@ -137,6 +142,8 @@ export function attributes(
       if (key !== 'attackSpeed' || item.rarity >= 2) bonuses[key] = (bonuses[key] ?? 0) + value
     }
   }
+  const powers = collectPowers(slotKeys.map(slot => equipped[slot]))
+  if (powers.tempo) bonuses.attackSpeed = (bonuses.attackSpeed ?? 0) + powers.tempo
   if (bonuses.attackSpeed !== undefined) bonuses.attackSpeed = Math.min(attackSpeedCap / 100, bonuses.attackSpeed)
   return {
     attack: base.attack * (1 + stats.strength * growth.strengthAttack + attack),
@@ -146,7 +153,8 @@ export function attributes(
     crit: Math.min(1, base.crit + stats.technique * growth.techniqueCrit + (bonuses.crit ?? 0)),
     critMultiplier:
       base.critMultiplier + stats.technique * growth.techniqueMultiplier + (bonuses.multiplier ?? 0),
-    reduction,
+    reduction: Math.min(.8, reduction),
+    powers,
     attackSpeed: clamp((base.attackSpeed ?? 0) + (bonuses.attackSpeed ?? 0) * 100, 0, attackSpeedCap),
     bonuses,
   }
@@ -155,6 +163,9 @@ export function attributes(
 export function combatPower(a: ReturnType<typeof attributes>) {
   // HP, stamina and critical options already contribute through derived attributes.
   let utility = a.reduction * 500
+  for (const key of relicKeys) {
+    if (key !== 'tempo' && a.powers[key]) utility += 68 * a.powers[key]! / relics[key].base
+  }
   for (const key of optionKeys) {
     if (['hp', 'stamina', 'crit', 'multiplier'].includes(key)) continue
     utility += (a.bonuses[key] ?? 0) * (key === 'breath' ? 5 : 100)

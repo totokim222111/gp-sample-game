@@ -1,4 +1,6 @@
 import { ObjectiveHUD, objectiveMarkup } from './objective'
+import { relics, type Relic } from '../data/relics'
+import { itemLevel } from '../progression/equipment'
 import { potionSlots } from './potions'
 import type { Bus, Volumes } from '../audio/sound'
 import { saveRejected } from '../progression/save'
@@ -81,6 +83,7 @@ export class HUD {
   private saveOk = true
   private lootTimer?: number
   private viewTimer?: number
+  private procUntil = 0
   private stock: {
     slot: HTMLElement
     key: HTMLElement
@@ -103,7 +106,7 @@ export class HUD {
     private act: (id: string) => void,
   ) {
     el('ui').innerHTML =
-      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div>${objectiveMarkup}<div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div><b id="act"></b><small id="next-boss"></small></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
+      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div>${objectiveMarkup}<div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div><b id="act"></b><small id="next-boss"></small></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
     <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span>스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
     <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
     <section id="bossbar" aria-label="보스 상태" hidden></section><div id="bossIntro" hidden></div><div id="edge"></div></div>
@@ -160,6 +163,8 @@ export class HUD {
   }
   reset() {
     this.objective.reset()
+    this.procUntil = 0
+    el('relic-toast').hidden = true
     this.phase = undefined
     el('breakthrough').hidden = true
     window.clearTimeout(this.lootTimer)
@@ -262,9 +267,18 @@ export class HUD {
     window.clearTimeout(this.viewTimer)
     this.viewTimer = window.setTimeout(() => { toast.hidden = true }, 1100)
   }
+  showRelic(key: Relic, tick: number) {
+    const toast = el('relic-toast')
+    if (tick < this.procUntil - 60 && !toast.hidden) {
+      if (!toast.textContent?.includes(relics[key].name) && (toast.textContent?.length ?? 0) < 14)
+        toast.textContent += ' · ' + relics[key].name
+    } else toast.textContent = relics[key].name
+    this.procUntil = tick + 86
+    toast.hidden = false
+  }
   showLoot(item: Equipment) {
     const toast = el('loot-toast')
-    toast.innerHTML = rarityText(item, itemName(item) + ' 획득')
+    toast.innerHTML = rarityText(item, 'Lv.' + itemLevel(item) + ' ' + itemName(item) + ' 획득')
     window.clearTimeout(this.lootTimer)
     this.lootTimer = window.setTimeout(() => toast.replaceChildren(), 2400)
   }
@@ -330,6 +344,7 @@ export class HUD {
     }
     if (g.phase === 'start' || g.phase === 'prepare' || g.phase === 'settings') return
     const p = g.player
+    el('relic-toast').hidden = g.tick >= this.procUntil
     const write = (id: string, v: string) => {
       const o = el(id)
       if (o.textContent !== v) o.textContent = v

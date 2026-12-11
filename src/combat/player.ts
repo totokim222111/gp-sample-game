@@ -5,6 +5,7 @@ import { angleDelta, clamp, constrain, offset, Random, travelLimit, vec, type Ve
 import { type Action, type Attack, continuous, isAttack, isSmash } from '../data/moves'
 import { skillRules as rules, type Skill } from '../data/skills'
 import { tuning } from '../data/tuning'
+import type { Relic } from '../data/relics'
 import type { GearOption } from '../data/upgrades'
 import { attributes, emptyEquipped, emptyStats, type Build } from '../progression/equipment'
 import type { Area } from './geometry'
@@ -27,6 +28,7 @@ export interface Swing {
   yaw: number
 }
 export interface PlayerHooks {
+  relic?: (key: Relic) => void
   hurt?: (grade: Grade) => void
   strike?: (s: Swing) => void
   sound?: (name: string) => void
@@ -81,6 +83,8 @@ export class Player {
   swingTick = -1
   serial = 0
   readonly unlockedSkills: readonly Skill[]
+  galeUntil = 0
+  revived = false
   bloodUntil = 0
   bloodFlashUntil = 0
   bloodHpBefore = 0
@@ -177,8 +181,12 @@ export class Player {
   timing(a: Attack) {
     return tuning.moves[a]
   }
+  get currentAttackSpeed() {
+    const gust = this.tick < this.galeUntil ? this.attributes.powers.gale ?? 0 : 0
+    return Math.min(150, this.attributes.attackSpeed + gust * 100)
+  }
   private get attackStep() {
-    return fixedRate((1 + this.attributes.attackSpeed / 100) * (this.awakened ? rules.awakenAttack : 1))
+    return fixedRate((1 + this.currentAttackSpeed / 100) * (this.awakened ? rules.awakenAttack : 1))
   }
   get attackRate() {
     return this.attackStep / tickUnit
@@ -279,6 +287,12 @@ export class Player {
       return false
     }
     if (!god) this.hp = Math.max(0, this.hp - value * (1 - this.attributes.reduction))
+    if (!this.hp && !this.revived && this.attributes.powers.ward) {
+      this.revived = true
+      this.hp = this.maxHp * Math.min(1, this.attributes.powers.ward)
+      this.immuneUntil = this.tick + 120
+      this.hooks.relic?.('ward')
+    }
     this.hooks.hurt?.(grade)
     if (!continuousDamage) this.hooks.sound?.('hurt')
     if (this.superArmor && grade !== 'strong' && !continuousDamage) {
@@ -340,6 +354,10 @@ export class Player {
     this.rollSlashInput = false
     this.turn(v)
     this.set('roll')
+    if (this.attributes.powers.gale) {
+      this.galeUntil = this.tick + 180
+      this.hooks.relic?.('gale')
+    }
     this.breakChain()
     this.hooks.sound?.('roll')
   }

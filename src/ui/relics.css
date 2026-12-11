@@ -1,0 +1,76 @@
+#relic-toast {
+  position: absolute;
+  left: 24px;
+  bottom: 191px;
+  margin: 0;
+  padding: 5px 20px 5px 10px;
+  color: #ffe5a5;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(90deg,#1b1312ea,#1d191688,transparent);
+  text-shadow: 0 1px 3px #101214;
+}
+.touch-mode #relic-toast {
+  top: calc(var(--gutter-top) + 106px);
+  left: var(--gutter-left);
+  bottom: auto;
+  max-width: 31%;
+  font-size: 12px;
+}
+.gear-icon {
+  display: inline-block;
+  background-image: url('/assets/ui/equipment.webp');
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  height: 40px;
+  width: 40px;
+  vertical-align: middle;
+}
+.gear-item {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--grade);
+  border-color: color-mix(in srgb, var(--grade) 32%, #181a1c);
+  background: radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--grade) 21%,#161a1e),#12151b 85%);
+  border-bottom: 2px solid var(--grade);
+}
+.gear-item[data-grade="0"] { --grade: #bac1c4 }
+.gear-item[data-grade="1"] { --grade: #80c9ff }
+.gear-item[data-grade="2"] { --grade: #d7a1ff }
+.gear-item[data-grade="3"] { --grade: #ffd277 }
+.gear-item[aria-pressed="true"] { outline: 2px solid #fff1c7; outline-offset: -3px; background-color: #51452d }
+.bag .gear-item { min-height: 63px; gap: 0 }
+.bag .gear-item small, .touch-mode .bag .gear-item small {
+  font-size: 12px; font-weight: 700; color: var(--grade); white-space: nowrap;
+}
+.gear-item .lock { position: absolute; top: 1px; right: 2px; color: #ffe4a1; font-size: 12px }
+.gear-slots .gear-item { padding: 3px 0; width: 100% }
+.gear-slots .gear-icon { height: 33px; width: 33px }
+.gear-slots > div { padding: 4px; border: 0; background: #10121475 }
+.gear-slots > div > span { margin: 1px 3px 5px }
+.potion-slot .gear-icon { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); width: 36px; height: 36px }
+.potion-slot.empty .gear-icon { filter: grayscale(1); opacity: .4 }
+.potion-slot :is(b,kbd) { z-index: 1; text-shadow: 0 1px 3px #090808, 0 0 3px #111 }
+.gear-tools, .gear-filters { display: flex; gap: 4px; align-items: center; flex-wrap: wrap }
+.gear-tools { margin-bottom: 10px; justify-content: space-between }
+.gear-tools button { font-size: 12px; padding: 4px 7px; min-height: 32px }
+.gear-tools button[aria-pressed="true"] { color: #ffe4a5; border-color: #c3a363 }
+.gear-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 }
+.gear-actions [data-act^="equip/"] { color: #fce6b6; border-color: #baa474; background: #50412c }
+.gear-actions .armed { background: #792f23; color: #fff }
+.gear-effects, .relics, .swap-summary { word-break: keep-all; overflow-wrap: anywhere }
+.relics { margin: 10px 0; padding: 0; list-style: none }
+.relics li { color: #e7ddc9; margin-bottom: 9px; font-size: 13px; line-height: 1.5 }
+.relics strong { color: #ffcf73; padding-right: 6px }
+.positive { color: #8ee9c7 }
+.negative { color: #ffa28b }
+.swap-summary { font-size: 13px; line-height: 1.6; margin-top: 6px; padding: 6px 0; border-block: 1px solid #94815e60 }
+.swap-summary small, .swap-summary span { display: block; font-size: 12px }
+.prepare-inspect .gear-effects li { padding-block: 4px }
+.prepare-inspect .gear-effects li span { display: inline; padding-left: 6px }
+.prepare-inspect h3 .gear-icon { margin-right: 6px }
+.gear-tip { font-size: 12px; line-height: 1.6; color: #d6d8d3 }
+.touch-mode .gear-tools button { min-width: 44px; min-height: 44px }
+@media(max-width: 600px) { .bag .gear-item { min-height: 57px } }

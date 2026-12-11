@@ -1,3 +1,4 @@
+import { RelicCombat } from '../combat/relics'
 import { approachPoint } from '../combat/objective'
 import { skillRules } from '../data/skills'
 import { EnemyCombat } from '../combat/enemy-combat'
@@ -255,6 +256,7 @@ export class Game {
   objects: Objects
   enemyCombat = new EnemyCombat(this)
   minis = new MiniCombat(this)
+  relics = new RelicCombat(this)
   private waveOrigin?: { tick: number; pos: Vec }
   get standing() {
     return this.columns.filter((c) => c.hp > 0)
@@ -278,6 +280,7 @@ export class Game {
     this.player = new Player(
       this.random,
       {
+        relic: key => this.relics.announce(key),
         hurt: (grade) => {
           this.score.hurt(grade, !!this.boss)
           for (const b of this.bosses) b.hitTaken = true
@@ -327,6 +330,10 @@ export class Game {
       pos: { ...pos },
       item: this.rollLoot(minimum),
     })
+  }
+  secureLoot() {
+    for (const drop of this.groundLoot) this.loot.push(drop.item)
+    this.groundLoot.length = 0
   }
   private collectLoot() {
     this.groundLoot = this.groundLoot.filter((drop) => {
@@ -503,6 +510,7 @@ export class Game {
       if (criticalCue) this.events.push({ kind: 'sound', name: 'crit' })
     }
     const firstFallen = this.fallen.length
+    let firstHit: Enemy | undefined, critical: Enemy | undefined, connected = 0
     for (const contact of contacts) {
       const { enemy: e, crit } = contact
       const wasGroggy = e.poise.groggy > 0
@@ -525,9 +533,12 @@ export class Game {
         s.power ?? m.power,
         crit ? p.attributes.critMultiplier : 1,
         this.random.next(),
-        bonus * reaction.factor,
+        bonus * reaction.factor * this.relics.multiplier(e),
       )
       if (this.enemyCombat.blockTower(e, s, source, n)) continue
+      firstHit ??= e
+      if (crit) critical ??= e
+      connected++
       this.maxHit = Math.max(n, this.maxHit)
       e.flash = f.flash
       this.events.push({
@@ -539,7 +550,7 @@ export class Game {
         id: e.id,
       })
       const cfg = e instanceof Boss ? e.stats : e.definition?.stats
-      const poise = impactPoise(m.poise, crit)
+      const poise = impactPoise(m.poise, crit) * (1 + (p.attributes.powers.shatter ?? 0))
       const yaw = distance(source, e.pos) < 1e-6 ? s.yaw : facing(source, e.pos)
       const target = e.impactTarget
       if (cfg && target !== 'normal') {
@@ -577,6 +588,7 @@ export class Game {
       e.hp -= n
       if (e.hp <= 0) this.kill(e, s, wasGroggy)
     }
+    if (firstHit) this.relics.connect(s, firstHit, critical, connected)
     if (contacts.length) this.swingImpact(s, contacts)
     for (let i = firstFallen; i < this.fallen.length; i++) {
       const fallen = this.fallen[i]
@@ -642,7 +654,9 @@ export class Game {
     e.hp = 0
     if (this.minis.onDeath(e)) return
     this.kills++
+    if (s) this.relics.takedown()
     if (e.countsForGate) this.progress.normalDeath(this.tick)
+    const firstKeeper = this.progress.mini === e && this.progress.defeated === 0
     if (this.progress.mini === e) {
       this.player.stamina = Math.min(this.player.maxStamina, this.player.stamina + this.player.maxStamina * .35)
     }
@@ -651,7 +665,8 @@ export class Game {
       const def = enemies[e.kind]
       if (def.stats.score) this.score.kill(def.stats.score, s, this.cleared, def.role === 'mini' && wasGroggy)
       this.gainXp(def.stats.xp)
-      if (def.drop) this.dropLoot(e.pos, tuning.growth[def.drop])
+      if (firstKeeper) this.dropLoot(e.pos, 1, 1)
+      else if (def.drop) this.dropLoot(e.pos, tuning.growth[def.drop])
       if (def.role === 'mini') this.objects.maybeDrop(e.pos)
     } else if (e instanceof Boss && this.bosses.includes(e)) {
       this.score.kill(5000, s, this.cleared, false, {
