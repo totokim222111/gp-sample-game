@@ -392,7 +392,7 @@ export class HUD {
     el('hp').closest('.vitals')!.classList.toggle('critical', p.hp <= p.maxHp * .28)
     const alert = g.phase === 'play' && notice && g.tick < notice.until ? notice.text : ''
     write('gate-notice', alert)
-    el('gate-notice').hidden = !alert
+    el('gate-notice').hidden = !alert || (!!this.touch?.enabled && !!mini && alert === '중간보스 문 돌파')
     write('kills', String(g.kills))
     write('hpText', Math.ceil(p.hp) + ' / ' + Math.round(p.maxHp))
     write('stText', Math.floor(p.stamina) + ' / ' + Math.round(p.maxStamina))

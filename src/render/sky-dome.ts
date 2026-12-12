@@ -7,8 +7,8 @@ export const duskHorizon = `
 vec3 duskHorizon(vec3 dir, vec3 sun) {
   vec2 level = normalize(dir.xz + vec2(1e-5));
   float toward = .5 + .5 * dot(level, normalize(sun.xz));
-  vec3 away = vec3(.45, .38, .45);
-  vec3 sunward = vec3(1.25, .60, .32);
+  vec3 away = vec3(.51, .321, .32);
+  vec3 sunward = vec3(1.52, .659, .292);
   return mix(away, sunward, toward * toward * toward) + vec3(.07, .035, .01);
 }`
 
@@ -68,10 +68,10 @@ void main() {
   vec3 glow = mix(vec3(.58, .46, .52), vec3(1.55, .74, .38), lit);
   float thick = smoothstep(.55, .95, lumps);
   vec3 cloud = mix(glow, shade, thick * .75) + vec3(1.4, .7, .3) * pow(sunDot, 12.) * (1. - thick) * .8;
-  color = mix(color, cloud, cover * .88);
+  color = mix(color, cloud, cover * .95);
   color = mix(color, glow * 1.05, cirrus);
   /* Depth haze hugging the horizon, and the sun itself. */
-  color = mix(color, horizon, 1. - smoothstep(-.03, .10, h));
+  color = mix(color, horizon, 1. - smoothstep(-.03, .062, h));
   color += vec3(1.6, .82, .42) * (pow(sunDot, 7.) * .22 + pow(sunDot, 90.) * 1.1 + pow(sunDot, 1800.) * 9.);
   gl_FragColor = vec4(color, 1.);
   #include <tonemapping_fragment>

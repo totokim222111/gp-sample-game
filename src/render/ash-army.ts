@@ -9,6 +9,7 @@ import { ArmyMotion, clipRow, type ArmyManifest, type ArmyModel } from './army-m
 import weaponFloor from './army-floor.glsl?raw'
 import { uploadUsed } from './buffers'
 import { SoldierShadows } from './soldier-shadows'
+import { FactionGear } from './faction-gear'
 import { sightline } from './hero-sightline'
 import { sunDirection } from './sun'
 
@@ -26,7 +27,7 @@ uniform vec3 rightGrip,leftGrip;
 varying float levySignal,levyAO,levyHeight;
 uniform sampler2D armyPalette;
 uniform vec2 texel;
-uniform float shieldJoint;
+uniform float shieldJoint,headIndex;
 uniform float firstCollar,secondCollar;
 varying vec4 levyTint;
 varying float levySeed;
@@ -46,11 +47,11 @@ mat4 skinJoint(float id) {
 }
 
 ${weaponFloor}`
-function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean,hero:T.Vector3) {
+function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean,hero:T.Vector3,dye:T.Color) {
   const mat=source.clone()
   mat.customProgramCacheKey=()=>trellis?'levy-trellis':hasNet?'levy-cutout':'levy-opaque'
   mat.onBeforeCompile=shader=>{
-    Object.assign(shader.uniforms,{armyHero:{value:hero},armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
+    Object.assign(shader.uniforms,{armyDye:{value:dye},headIndex:{value:meta.bones.indexOf('head')},armyHero:{value:hero},armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
       rightGrip:{value:new T.Vector3(...meta.grips[0])},leftGrip:{value:new T.Vector3(...meta.grips[1])},
       windGlow:{get value(){return tuning.feel.enemyWindGlow}},shieldJoint:{value:meta.bones.indexOf('tooll')},firstCollar:{value:meta.bones.indexOf('collarr')},
       secondCollar:{value:meta.bones.indexOf('collarl')},hitGlow:{get value(){return tuning.feel.hitGlow}},levySun:{value:sunDirection}})
@@ -66,10 +67,12 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
         }
         objectNormal=mat3(joint)*objectNormal;
         levySignal=armySignal.x; levyAO=1.-armySignal.y; levyHeight=position.y;
-        levyTint=armyTint; levySeed=armyPose.z;
+        levyTint=armyTint; levySeed=armyPose.z < 0. ? -1.-armyPose.z : armyPose.z;
         levyElite=mod(floor(armyTint.w/vec3(65536.,256.,1.)),256.)/255.;`)
-      .replace('#include <begin_vertex>','vec3 transformed=(joint*vec4(position,1.)).xyz;')
-    shader.fragmentShader='uniform vec3 armyHero,levySun; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
+      .replace('#include <begin_vertex>',`vec3 rest=position;
+        if(armyPose.z<0. && abs(armyJoints.x-headIndex)<.1)rest=mix(vec3(0.,1.56,.02),position,.48);
+        vec3 transformed=(joint*vec4(rest,1.)).xyz;`)
+    shader.fragmentShader='uniform vec3 armyHero,levySun,armyDye; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
       .replace('#include <map_fragment>',`${sightline}
         #include <map_fragment>
         ${trellis?'':`vec2 tile=floor(vec2(vMapUv.x,1.-vMapUv.y)*4.);
@@ -81,6 +84,9 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
           pick<.78?vec3(.86,.64,.55):pick<.91?vec3(.76,.75,.58):vec3(.56,.55,.54);
         diffuseColor.rgb*=mix(vec3(1.),dye,wool);
         diffuseColor.rgb*=1.+dyed*(fract(levySeed*3.7)-.5)*.22;
+        float luma=dot(diffuseColor.rgb,vec3(.32,.52,.16));
+        float livery=clamp(wool*.70+dyed*.83,0.,1.)*mix(.65,1.,pick);
+        diffuseColor.rgb=mix(diffuseColor.rgb,armyDye*(luma*2.85+.025),livery);
         /* Cavity and contact darkening baked per vertex in the rest pose. */
         diffuseColor.rgb*=mix(1.,levyAO,.30);
         /* Dust and mud climbing from the soles, broken up by the atlas position. */
@@ -101,7 +107,7 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
       .replace('#include <aomap_fragment>',`#include <aomap_fragment>
         reflectedLight.indirectDiffuse*=levyAO; reflectedLight.indirectSpecular*=levyAO*levyAO;`)
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-        float rim=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
+        float rim=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),2.);
         ${trellis?'':`{
           /* Separation from the paving at gameplay distance: a warm grazing rim from the sun
              and gate side, and a little warm bounce from the lit floor on downward faces. */
@@ -129,6 +135,7 @@ function soldierMesh(scene:T.Group,kind:string,lod:string) {
 }
 
 export class AshArmy {
+  gear!:FactionGear
   readonly hero=new T.Vector3(0,-500,0)
   atlas!:T.MeshStandardMaterial
   private motions=new WeakMap<Enemy,ArmyMotion>()
@@ -173,6 +180,7 @@ export class AshArmy {
     const palette=new T.DataTexture(new Uint16Array(buffer),meta.width,meta.rows,T.RGBAFormat,T.HalfFloatType)
     palette.magFilter=palette.minFilter=T.LinearFilter;palette.needsUpdate=true
     const army=new AshArmy(trellis!==undefined)
+    army.gear=new FactionGear(meta,buffer,army.group,army.hero)
     const materials=new Map<string,T.MeshStandardMaterial>()
     army.atlas=soldierMesh(model.scene,'grunt','near').material
     for(const kind of families) {
@@ -196,7 +204,7 @@ export class AshArmy {
         const cutout=kind==='net'
         const key=replacement?'trellis':cutout?'net':'classic'
         let material=materials.get(key)
-        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement,army.hero);materials.set(key,material)}
+        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement,army.hero,army.gear.dye);materials.set(key,material)}
         const geo=src.geometry.clone(),joint=geo.getAttribute('skinIndex'),weights=geo.getAttribute('skinWeight')
         const remap=src.skeleton.bones.map(b=>meta.bones.indexOf(b.name))
         if(remap.includes(-1)) throw Error('Unknown army joint')
@@ -240,6 +248,7 @@ export class AshArmy {
     return motion
   }
   begin(camera:T.PerspectiveCamera,bufferHeight:number,tier?:string) {
+    this.gear.begin(tier)
     this.shadows.begin();this.shadows.enabled=tier!=='low'
     this.beatTicks=tuning.enemies.drummer.traits.find(trait=>trait.kind==='aura')?.beat??36
     for(const b of this.batches)b.mesh.count=0
@@ -271,7 +280,10 @@ export class AshArmy {
       const dx=m.dropX-x,dz=m.dropZ-z,c=Math.cos(e.yaw),s=Math.sin(e.yaw),turn=m.dropYaw-e.yaw
       batch.drop.setXYZW(i,(c*dx-s*dz)/f.model.scale[0],(s*dx+c*dz)/f.model.scale[0],Math.cos(turn),Math.sin(turn))
     }
-    batch.pose.setXYZW(i,T.MathUtils.lerp(m.previous,m.row,alpha),alternate,(e.id*.618033989)%1,
+    const row=T.MathUtils.lerp(m.previous,m.row,alpha)
+    const fitted=this.gear.add(scratch.matrix,row,batch===f.near,e.kind,e.id,eliteRGB,critical||Number(e.flash>0))
+    const seed=(e.id*.618033989)%1
+    batch.pose.setXYZW(i,row,alternate,fitted?-1-seed:seed,
       drumming?1:m.shieldRow>=0?-e.height/f.model.scale[1]:0)
     const progress=e.state==='wind'?Math.min(1,e.age/Math.max(1,e.wind)):0
     const wind=progress*progress*(.18+.82*Math.min(1,progress*2))
@@ -297,12 +309,16 @@ export class AshArmy {
     const i=batch.mesh.count++
     batch.mesh.setMatrixAt(i,scratch.matrix)
     const row=clipRow(clip,groundAge<0?age:groundAge<9?groundAge:groundAge-9)
-    batch.pose.setXYZW(i,row+(clip.rigidRow??clip.row)-clip.row,-1,(seed*.618033989)%1,2)
+    const rigid=row+(clip.rigidRow??clip.row)-clip.row
+    const fitted=this.gear.add(scratch.matrix,rigid,false,kind,seed)
+    const tint=(seed*.618033989)%1
+    batch.pose.setXYZW(i,rigid,-1,fitted?-1-tint:tint,2)
     batch.tint.setXYZW(i,0,0,0,0)
     return true
   }
   finish() {
-    this.calls=this.count=0
+    this.calls=this.gear.finish()
+    this.count=0
     for(const b of this.batches){
       const n=b.mesh.count;b.mesh.visible=n>0
       if(!n)continue

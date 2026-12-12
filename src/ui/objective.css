@@ -71,4 +71,12 @@
   .touch-mode #objective { left: calc(var(--gutter-left) + 169px) }
   .touch-mode #combat-tally { top: calc(var(--gutter-top) + 99px) }
 }
+@media (min-width: 780px) {
+  .touch-mode #battle:not(.has-boss) #objective { top: var(--gutter-top); left: auto; right: calc(var(--gutter-right) + 128px) }
+  .touch-mode #battle:not(.has-boss):has(#objective:not([hidden])) .top { max-width:calc(var(--usable-width) - 374px) }
+}
+@media (max-width:779px) {
+  .touch-mode #battle:not(.has-boss) #objective { left:auto; right:var(--gutter-right); top:calc(var(--gutter-top) + 62px) }
+  .touch-mode #battle:has(#objective:not([hidden])) #combat-tally { top:calc(var(--gutter-top) + 118px) }
+}
 @media (prefers-reduced-motion: reduce) { #objective.arriving { animation: none } }

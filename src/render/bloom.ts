@@ -17,6 +17,8 @@ export class Bloom {
     fragmentShader: `uniform sampler2D source; uniform vec2 texel; uniform float threshold, knee; varying vec2 vUv;
       vec3 pick(vec2 o) {
         vec3 c = texture2D(source, vUv + o * texel).rgb;
+        // A degenerate normal on a single HDR texel must not propagate across the entire blur pyramid.
+        if (any(isnan(c)) || any(isinf(c))) return vec3(0.);
         float m = max(c.r, max(c.g, c.b));
         /* Soft knee, then Karis weighting so single hot pixels cannot flicker into blobs. */
         float soft = clamp(m - threshold + knee, 0., 2. * knee);

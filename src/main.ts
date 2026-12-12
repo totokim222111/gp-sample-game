@@ -185,6 +185,7 @@ const hud = new HUD(
   },
 )
 const touch = new TouchControls(canvas, controls, () => game.phase === 'play', pause, () => cycleView())
+if (touch.enabled) controls.pitch = 19.5
 hud.touch = touch
 touch.setView(stage.view)
 /** Hero outfit from the title / preparation toggle. The other model streams in; the current one stays until it is ready. */
@@ -273,6 +274,7 @@ function deploy() {
   )
     return false
   game = new Game(seed, snapshotBuild(profile), round++, selected, destination.ascension, profile)
+  void crowd.army?.gear.select(selected.id)
   game.objects.onVisual = cue => propCues.push(cue)
   game.visible = visible
   game.rangedVisible = rangedVisible
@@ -384,7 +386,7 @@ const api = {
       kills: game.kills,
       fps,
       graphics: { mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
-        armyVisible:crowd.army?.count??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
+        armyVisible:crowd.army?.count??0, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,
         motionTick: stage.hero instanceof LancerSkin ? stage.hero.sampledTick : p.age, quality: visuals.graphics.effective, draws: stage.renderer.info.render.calls,
         triangles: stage.renderer.info.render.triangles, warnings: enemyEffects.warningCount },
@@ -889,6 +891,8 @@ function frame(now: number) {
   }
   const title = game.phase === 'start'
   pose(alpha, title)
+  stage.act=game.act
+  stage.particles=visuals.get('particles')/100
   stage.yaw = controls.yaw
   stage.pitch = controls.pitch
   let visibleCrowd = game.fallen.length
@@ -1009,6 +1013,8 @@ void stage.load(options.get('gfx') === 'graybox',async (group,art)=>{
     void (async () => {
       await crowd.load(options.get('army')==='trellis',options.get('mini')==='classic')
         .catch(error => console.warn('군세 모델 로딩 실패', error))
+      await crowd.army?.gear.select(game.stage.id)
+      if(crowd.army) stage.warmScene([crowd.army.group])
       for(const skin of bossSkins) await skin.load(options.get('boss')==='classic')
       combatArtReady = true
     })()

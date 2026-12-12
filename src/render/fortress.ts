@@ -1,3 +1,4 @@
+import { inlay } from './fortress-inlay'
 import { fetchAsset } from './asset-fetch'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -70,12 +71,13 @@ export async function loadFortress(progress: HTMLProgressElement) {
     progress.value = [...loaded.values()].reduce((a,b) => a+b,0) / total_
   }
   try {
-    const [environment, props, irradiance, probe, sky, paving, flags, earth, groundLight, groundMask, sunDepth] = await Promise.race([timeout, Promise.all([
+    const [environment, props, irradiance, probe, sky, gateStone, paving, flags, earth, groundLight, groundMask, sunDepth] = await Promise.race([timeout, Promise.all([
       fetchAsset('court.glb', { stall: 25000, progress: courtProgress }).then((bytes) => gltf.parseAsync(bytes, base)),
       gltf.loadAsync(base+'props.glb', onProgress('props.glb')),
       new T.TextureLoader(manager).loadAsync(base+'irradiance.webp'),
       hdr.loadAsync(base+'courtyard-probe.hdr', onProgress('courtyard-probe.hdr')),
       hdr.loadAsync(base+'dusk.hdr', onProgress('dusk.hdr')),
+      new T.TextureLoader().loadAsync(base+'campaign/floor1.webp').catch(()=>undefined),
       ...['paving.webp','flags.webp','earth.webp','ground-light.webp','ground-mask.webp','sun-depth.png'].map(name => new T.TextureLoader(manager).loadAsync(base+name)),
     ])])
     for (const name of ['Curtain','Flagstones','Rainwater'])
@@ -96,6 +98,11 @@ export async function loadFortress(progress: HTMLProgressElement) {
       map.colorSpace = T.SRGBColorSpace
       map.wrapS = map.wrapT = T.RepeatWrapping
       map.anisotropy = 4
+    }
+    if(gateStone) {
+      gateStone.wrapS=gateStone.wrapT=T.MirroredRepeatWrapping
+      gateStone.colorSpace=T.SRGBColorSpace
+      gateStone.anisotropy=4
     }
     for (const map of [probe,sky]) map.mapping = T.EquirectangularReflectionMapping
     const softShadows = {value:false}
@@ -140,12 +147,13 @@ export async function loadFortress(progress: HTMLProgressElement) {
         shader.uniforms.westSun = {value:sunDirection}
         if (source.name === 'ground') {
           shader.uniforms.paving = {value:paving}
+          shader.uniforms.gateStone = {value:gateStone??flags}
           shader.uniforms.flagstones = {value:flags}
           shader.uniforms.earth = {value:earth}
           shader.uniforms.controlMap = {value:groundMask}
           shader.uniforms.soldierShade = soldierShade
           shader.uniforms.soldierShadeOn = soldierShadeOn
-          shader.fragmentShader = '#define SOLDIER_SHADE\nuniform sampler2D paving, flagstones, earth, controlMap, soldierShade;\nuniform float soldierShadeOn;\n'+shader.fragmentShader
+          shader.fragmentShader = '#define SOLDIER_SHADE\nuniform sampler2D gateStone, paving, flagstones, earth, controlMap, soldierShade;\nuniform float soldierShadeOn;\n'+shader.fragmentShader
             .replace('#include <map_fragment>', `
               vec2 uv=vec2(vMapUv.x,1.-vMapUv.y);
               vec2 p=(uv-.5)*104.;
@@ -156,6 +164,7 @@ export async function loadFortress(progress: HTMLProgressElement) {
               vec3 dust=pow(.60*pow(soil,vec3(1./2.2))+vec3(.349,.318,.275),vec3(2.2));
               diffuseColor.rgb *= mix(mix(sett,repair*vec3(.93,1.,1.09),mask.g),dust,mask.r)
                 *pow(1.15*mask.b,2.2);
+              ${inlay}
             `)
         }
         if (source.roughnessMap) {

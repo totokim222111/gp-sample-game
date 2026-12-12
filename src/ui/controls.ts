@@ -21,7 +21,7 @@ const mouseCode = (button: number) => 'Mouse' + button
 
 export class Controls {
   yaw = 0
-  pitch = 27
+  pitch = 22
   bindings = loadBindings()
   private keys = new Set<string>()
   private buttons: Button[] = []

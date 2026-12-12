@@ -107,9 +107,9 @@ export class ObjectiveHUD {
     write(this.shortcut, key)
     const p = project(e.pos)
     const off = !(p.z >= -1 && p.z <= 1 && Math.abs(p.x) < .92 && Math.abs(p.y) < .91)
-    const far = distance(g.player.pos, e.pos) > 8
+    const far = distance(g.player.pos, e.pos) > (innerHeight < 560 ? 17 : 8)
     this.marker.hidden = !off && !far
-    if (this.marker.hidden) return
+    if (this.marker.hidden) { this.marker.classList.remove('edge-guide'); return }
     this.marker.classList.toggle('edge-guide', off)
     // Keep the indicator above the thumb controls. Point at the actual actor when visible.
     const x = off ? .82 * Math.sin(yaw) : p.x

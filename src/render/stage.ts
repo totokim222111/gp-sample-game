@@ -14,6 +14,9 @@ import type { GraphicsQuality, Quality } from './quality'
 import { DestructionAssets } from './destruction-assets'
 import { DestructionEffects } from './destruction-fx'
 import { pillarStage } from '../world/objects'
+import { Weather } from './weather'
+import { Standards } from './standards'
+import { gateGuard } from './gate-guard'
 import { skyDome } from './sky-dome'
 import { SoldierShadows } from './soldier-shadows'
 import type { Vec } from '../core/math'
@@ -52,6 +55,12 @@ export class Stage {
   mode: 'loading' | 'graybox' | 'fortress' = 'loading'
   private gray = new T.Group()
   private air?: Atmosphere
+  private standards?: Standards
+  private weather?:Weather
+  act=1
+  particles=1
+  private frontier = new T.Group()
+  private region=1
   private ambient = new T.AmbientLight(0xd5e1e1,1.42)
   private quality?: Quality
   private shaderTier?: Quality
@@ -62,7 +71,7 @@ export class Stage {
   blur = new MotionBlur()
   miniLabels = new MiniLabels(this.scene)
   yaw = 0
-  pitch = 27
+  pitch = 22
   view: CameraView = 'mid'
   reviewCamera?: {pos:number[];quat:number[];fov:number}
   private target = new T.Vector3()
@@ -211,7 +220,11 @@ export class Stage {
         if (o instanceof T.Mesh) { o.geometry.dispose(); o.material.dispose(); if (o instanceof T.InstancedMesh) o.dispose() }
       })
       this.gray.clear()
-      this.scene.add(assets.court)
+      this.weather=new Weather(this.scene)
+      this.standards=new Standards(this.scene)
+      this.standards.update(0,1,this.court.columns)
+      this.scene.add(assets.court,this.frontier)
+      void gateGuard(this.frontier).catch(error=>console.warn('성문 수호상 로드 실패',error))
       // The dome draws the dusk sky; the equirect stays as the lighting probe's source only.
       this.scene.background = null
       this.scene.add(skyDome(assets.sky))
@@ -540,8 +553,8 @@ export class Stage {
       this.camera.fov = fov
       this.camera.updateProjectionMatrix()
     }
-    const ratio = title && this.graphics.effective === 'high' && this.viewWidth < 1800
-      ? Math.min(Math.max(devicePixelRatio,1.25),this.graphics.pixelRatioLimit)
+    const ratio = title && this.graphics.effective !== 'low' && this.viewWidth < 1800
+      ? Math.min(Math.max(devicePixelRatio,1.5),this.graphics.pixelRatioLimit)
       : Math.min(devicePixelRatio, this.graphics.pixelRatioLimit)
     if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio)
     if (this.shaderTier !== this.graphics.effective) this.warmScene([this.scene], this.shaderTier === undefined)
@@ -556,6 +569,8 @@ export class Stage {
         this.sun.shadow.map = null
         this.renderer.shadowMap.needsUpdate = true
       }
+      this.weather?.update(dt,this.camera,this.region,this.act,quality,this.particles)
+      this.standards?.update(dt,this.region,this.court.columns)
       this.air?.update(dt,p,quality)
       this.sun.position.copy(p).addScaledVector(sunDirection,38)
     } else this.sun.position.set(p.x + 12, 22, p.z - 8)

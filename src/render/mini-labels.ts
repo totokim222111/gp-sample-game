@@ -5,11 +5,11 @@ import { miniNames, miniRules } from '../data/enemies'
 type MiniKind = keyof typeof miniNames
 const vertexShader = `
   varying vec2 uvLabel;
-  uniform float lift;
+  uniform float lift, scaleLabel;
   void main() {
     uvLabel = uv;
     vec4 view = modelViewMatrix * vec4(0., 0., 0., 1.);
-    view.xy += position.xy;
+    view.xy += position.xy * scaleLabel;
     view.y += lift;
     gl_Position = projectionMatrix * view;
   }
@@ -75,13 +75,13 @@ export class MiniLabels {
       canvas.width = 512
       canvas.height = 176
       const ctx = canvas.getContext('2d')!
-      ctx.font = '600 44px sans-serif'
+      ctx.font = '700 48px Citadel, sans-serif'
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       ctx.lineJoin = 'round'
-      ctx.lineWidth = 7
+      ctx.lineWidth = 10
       ctx.strokeStyle = '#191713'
-      ctx.fillStyle = '#e9e3d0'
+      ctx.fillStyle = '#ffe3ae'
       ctx.strokeText(miniNames[kind], 256, 46)
       ctx.fillText(miniNames[kind], 256, 46)
       texture = new T.CanvasTexture(canvas)
@@ -96,7 +96,7 @@ export class MiniLabels {
     if (!label) {
       label = new T.Mesh(this.plane, new T.ShaderMaterial({
         vertexShader, fragmentShader, transparent: true, depthWrite: false,
-        uniforms: { title: { value: null }, meters: { value: new T.Vector3() }, lift: { value: 0 } },
+        uniforms: { title: { value: null }, meters: { value: new T.Vector3() }, lift: { value: 0 }, scaleLabel:{value:1} },
       }))
       this.labels.push(label)
       this.scene.add(label)
@@ -131,7 +131,7 @@ export class MiniLabels {
       label.material.uniforms.lift.value = 0
       count++
     }
-    if (count < 2) return
+    if (!count) return
     camera.updateMatrixWorld()
     const sx = camera.projectionMatrix.elements[0], sy = camera.projectionMatrix.elements[5]
     let visible = 0
@@ -141,7 +141,17 @@ export class MiniLabels {
       const depth = -p.z
       if (depth <= camera.near) continue
       const x = p.x * sx / depth, y = p.y * sy / depth
-      const w = 0.43 * labelWidth * sx / depth, h = 0.44 * labelHeight * sy / depth
+      const scale=T.MathUtils.clamp(2*depth*(innerHeight<560?108:134)/(innerHeight*sy*labelWidth),.78,2.6)
+      label.material.uniforms.scaleLabel.value=scale
+      if(count<2) {
+        // Keep distant nameplates below the top row of touch controls.
+        if(innerHeight<560 && y>0 && y<1) {
+          const cap=1-132/innerHeight-.43*labelHeight*sy*scale/depth
+          label.material.uniforms.lift.value=T.MathUtils.clamp((cap-y)*depth/sy,-.72,0)
+        }
+        return
+      }
+      const w = 0.43 * labelWidth * sx * scale / depth, h = 0.44 * labelHeight * sy * scale / depth
       if (Math.abs(x) > 1 + w || Math.abs(y) > 1 + h) continue
       const r = this.rects[visible]
       if (r) {
