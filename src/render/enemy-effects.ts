@@ -371,8 +371,8 @@ export class EnemyEffects {
         this.ground(this.rings, e.pos, r, r, 0.049, 0, colors.warn)
       }
     }
-    for (const { enemy, until, blast } of game.enemyCombat.fuses) {
-      if (until - game.tick <= 45)
+    for (const { enemy, until, blast, warning = 45 } of game.enemyCombat.fuses) {
+      if (until - game.tick <= warning)
         this.ground(this.rings, enemy.pos, blast.radius, blast.radius, 0.052, 0, colors.warn)
     }
     this.blasts = this.blasts.filter((b) => game.tick - b.tick < 20)

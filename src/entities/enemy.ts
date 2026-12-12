@@ -1,3 +1,4 @@
+import type { Mutation } from '../combat/mutations'
 import { vec, type Vec } from '../core/math'
 import { enemies, miniRules, type EnemyAttack, type EnemyKind } from '../data/enemies'
 import { Poise } from '../combat/poise'
@@ -6,6 +7,15 @@ import { armorThresholds, type ArmorThresholds, type ImpactTarget } from '../com
 import { ImpactClock, tickUnit } from '../core/tempo'
 export type EnemyState = 'chase' | 'wind' | 'active' | 'rest'
 export class Enemy {
+  readonly mutations: Mutation[] = []
+  hasMutation(key:Mutation) { return this.mutations.includes(key) }
+  get elite() { return this.mutations.length>0 }
+  get size() { return this.fragment ? .67 : this.elite && this.definition?.role==='normal' ? 1.12 : 1 }
+  get stride() { return this.hasMutation('swift') ? 1.4 : 1 }
+  get incoming() { return this.guarded ? .5 : 1 }
+  guarded=false
+  fragment=false
+  lastWound=0
   prev: Vec
   yaw = 0
   state: EnemyState = 'chase'
@@ -154,13 +164,13 @@ export class Enemy {
   }
   get canBePushedAside() {
     return (
-      this.kind !== 'boss' && this.kind !== 'mortar' &&
+      this.kind !== 'boss' && this.kind !== 'mortar' && !this.hasMutation('iron') &&
       enemies[this.kind].role === 'normal' &&
       enemies[this.kind].movement.kind === 'chase'
     )
   }
-  actionTicks() {
-    this.clockRemainder += Math.round(this.auraBoost * 10)
+  actionTicks(useAura=true) {
+    this.clockRemainder += (useAura ? Math.round(this.auraBoost * 10) : 0) + (this.hasMutation('swift') ? 4 : 0)
     const elapsed = 1 + Math.floor(this.clockRemainder / 10)
     this.clockRemainder %= 10
     return elapsed

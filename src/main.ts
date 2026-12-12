@@ -13,6 +13,8 @@ import './ui/objective.css'
 import './ui/relics.css'
 import './ui/chronicle.css'
 import './ui/expedition.css'
+import './ui/guide.css'
+import './ui/battle.css'
 import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
@@ -953,8 +955,8 @@ function frame(now: number) {
     fx,
   )
   hasCombatView = !title
-  hud.updateStragglers(game, (pos) => {
-    projection.set(pos.x, 1, pos.z).project(stage.camera)
+  hud.updateStragglers(game, (pos, height = 1) => {
+    projection.set(pos.x, height, pos.z).project(stage.camera)
     return projection
   })
   if (timing) {

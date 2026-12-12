@@ -38,6 +38,8 @@
 .camp-nav button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold);background:linear-gradient(0deg,#d6ac5621,transparent)}
 .camp-nav button:hover{color:#ffe1a2;background-color:#d6ac5613}
 .camp-nav b{color:#142029;background:#e7c890;line-height:18px;font-weight:800;font-size:12px;padding:0 5px}
+.touch-mode #screen .prepare-actions [data-act=deploy],
+.touch-mode #screen .prepare-actions [data-act=deploy] *{touch-action:none}
 #screen .prepare-actions .primary{width:clamp(100px,12vw,160px);padding:10px 16px;margin:0;white-space:nowrap;font-size:16px}
 #screen .prepare-actions .secondary{min-height:46px}
 #screen .commander{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:18px 0}
@@ -211,7 +213,7 @@
 @media(max-width:570px){
   #screen .preparation{width:100%;height:100dvh;max-height:var(--usable-height,100dvh);--head:112px;--frame:14px;--space:14px}
   #screen .prepare-head{display:grid;grid-template-columns:1fr auto;grid-template-rows:63px 49px;gap:0}
-  .camp-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr)}
+  .camp-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,1fr)}
   .camp-nav button{font-size:14px;padding-inline:4px;gap:3px}
   #screen .prepare-actions .primary{width:94px;font-size:15px}
   #screen .commander>div:first-child{display:block}

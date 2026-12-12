@@ -41,6 +41,8 @@ interface WaveUnit {
 export class Director {
   credit: number
   private waveCredit = 0
+  private waveName = ''
+  assault?: { name:string; angle:number; tick:number; surround:boolean }
   private waveSize = 0
   private waveStart = 0
   private waveQueue: WaveUnit[][] = []
@@ -69,6 +71,7 @@ export class Director {
 
   beginBossPhase() {
     this.waveQueue.length = 0
+    this.assault = undefined
     this.credit = 0
   }
 
@@ -107,6 +110,7 @@ export class Director {
         const perFront = Math.ceil(backs.length / fronts.length)
         this.waveQueue = fronts.map((front, i) => [front, ...backs.slice(i * perFront, (i + 1) * perFront)]).reverse()
       } else this.waveQueue = units.map((unit) => [unit]).reverse()
+      this.waveName = wave.name
       this.waveSize = this.waveQueue.length
       this.waveStart = tick
       this.waveCredit = 0
@@ -134,6 +138,8 @@ export class Director {
           const max = enemies[kind].maxAlive ?? Infinity
           const size = counts[kind] < max ? spawn(kind, d.cap - total, placement) : 0
           if (!size && counts[kind] < max) break
+          if (size && (this.assault?.tick ?? -1) < this.waveStart)
+            this.assault = { name:this.waveName, angle:placement.angle, tick, surround:placement.deployment==='surround' }
           counts[kind] += size
           total += size
           if (enemies[kind].ranged) ranged += size

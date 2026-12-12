@@ -1,3 +1,4 @@
+import { EliteTags } from './elite-tags'
 import { ObjectiveHUD, objectiveMarkup } from './objective'
 import { relics, type Relic } from '../data/relics'
 import { itemLevel } from '../progression/equipment'
@@ -78,6 +79,7 @@ function markSeen(key: string) {
 const emblem = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="m20 1 5 14-5 7-5-7zm-2 22h4v23l-2 3-2-3zM7 15l8 6v5l-8-6zm26 0-8 6v5l8-6z" fill="currentColor"/></svg>`
 export class HUD {
   private objective: ObjectiveHUD
+  private eliteTags: EliteTags
   private phase?: Phase
   private preparation?: Preparation
   private saveOk = true
@@ -106,11 +108,12 @@ export class HUD {
     private act: (id: string) => void,
   ) {
     el('ui').innerHTML =
-      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div>${objectiveMarkup}<div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div><b id="act"></b><small id="next-boss"></small></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
+      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div><div id="elite-tags" aria-hidden="true"></div>${objectiveMarkup}<div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div class="gate"><b id="act"></b><small id="next-boss"></small><span id="gate-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
     <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span>스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
     <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
     <section id="bossbar" aria-label="보스 상태" hidden></section><div id="bossIntro" hidden></div><div id="edge"></div></div>
     <div id="screen"></div><p id="shortcut-warning" role="status" hidden></p><p id="save-error" role="status" hidden>브라우저 저장 공간에 기록하지 못했습니다.</p><p id="save-rejected" role="status" hidden>이전 저장을 읽지 못해 새로 시작했습니다. 이전 기록은 지우지 않고 따로 보관했습니다.</p>`
+    this.eliteTags = new EliteTags()
     this.objective = new ObjectiveHUD(() => this.act('focus'))
     this.stock = Array.from(el('potions').querySelectorAll<HTMLElement>('.potion-slot')).map((slot) => ({
       slot,
@@ -174,7 +177,8 @@ export class HUD {
     window.clearTimeout(this.lootTimer)
     el('loot-toast').replaceChildren()
   }
-  updateStragglers(g: Game, project: (p: Vec) => { x: number; y: number; z: number }) {
+  updateStragglers(g: Game, project: (p: Vec, y?: number) => { x: number; y: number; z: number }) {
+    this.eliteTags.update(g, project)
     this.objective.update(g, project, this.touch?.enabled ? '터치로 보기' : keyLabel(this.bindings().focus) + ' 보기')
     const targets = g.phase === 'play' && g.progress.phase === 'cleanup' ? g.normalEnemies : []
     let count = 0
@@ -377,6 +381,15 @@ export class HUD {
     if (phase === 'cleanup') progressText = '남은 졸개 ' + g.normalEnemies.length + '마리'
     if (phase === 'boss') progressText = g.act === 3 ? '보스전 · 남은 졸개 ' + g.normalEnemies.length + '마리' : '보스전'
     write('next-boss', progressText)
+    const track = el('gate-track').children
+    for (let k=0;k<track.length;k++) {
+      const span = track[k] as HTMLElement
+      const filled = k < defeated || (k === defeated && mini) ? 1 : k === defeated ? g.progress.gateProgress : 0
+      const amount = filled.toFixed(3)
+      if (span.style.getPropertyValue('--fill') !== amount) span.style.setProperty('--fill', amount)
+      span.classList.toggle('keeper', k === defeated && !!mini)
+    }
+    el('hp').closest('.vitals')!.classList.toggle('critical', p.hp <= p.maxHp * .28)
     const alert = g.phase === 'play' && notice && g.tick < notice.until ? notice.text : ''
     write('gate-notice', alert)
     el('gate-notice').hidden = !alert

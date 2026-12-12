@@ -21,6 +21,7 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // 2026-12-10: one running pace (9 m/s) with no stamina cost, no dash state, fury follows the move input.
   // 2026-12-12: visible gate approaches, objective priority, reduced reinforcements and stamina on takedown.
   // Guaranteed first rare drop per act and seeded relics are included in loot events.
-  expect(hash.digest('hex')).toBe('9e213463829b3ce563823a7676bd8d1ecafc228a183b8938ecf64d3a0d83c61b')
+  // Front rank in sight on deployment. It may approach but cannot initiate attacks before tick 144.
+  expect(hash.digest('hex')).toBe('d85d31c5503e22456f1867f39e3a4ddc92059a532af859b5fc957b9cd3973de9')
 })
 

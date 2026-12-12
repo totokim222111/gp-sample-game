@@ -1,3 +1,4 @@
+import { mutations } from '../combat/mutations'
 import * as T from 'three'
 import type { CombatFx } from './combat-fx'
 import type { EnemyKind } from '../data/enemies'
@@ -285,6 +286,7 @@ export class CrowdSkin {
     scene.add(this.feet)
   }
   update(enemies: Enemy[], alpha: number, tick: number, minis: MiniCombat, fx?: CombatFx) {
+    this.army?.hero.copy(this.stage.hero.root.position)
     this.army?.begin(this.stage.camera,this.stage.renderer.domElement.height,this.stage.tier)
     this.field?.begin(tick)
     const beat=tuning.enemies.drummer.traits.find(t=>t.kind==='aura')?.beat??36
@@ -295,10 +297,10 @@ export class CrowdSkin {
       if (n >= 1024) break
       const critical = fx?.criticalRim(e) ?? 0
       const field=this.field?.live(e,alpha,minis,critical)
-      if(field || this.army?.actor(e,alpha,tick,this.stage.camera,0,critical)){
+      if(field || this.army?.actor(e,alpha,tick,this.stage.camera,e.elite ? mutations[e.mutations[0]].color : 0,critical)){
         dummy.position.set(T.MathUtils.lerp(e.prev.x,e.pos.x,alpha),.016,T.MathUtils.lerp(e.prev.z,e.pos.z,alpha))
         dummy.rotation.set(-Math.PI/2,0,0)
-        dummy.scale.set(field?e.radius*1.15:.43,field?e.radius*.86:.33,1)
+        dummy.scale.set(field?e.radius*1.15:.43*e.size,field?e.radius*.86:.33*e.size,1)
         dummy.updateMatrix()
         this.feet.setMatrixAt(n++,dummy.matrix)
         continue

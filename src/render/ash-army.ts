@@ -9,6 +9,7 @@ import { ArmyMotion, clipRow, type ArmyManifest, type ArmyModel } from './army-m
 import weaponFloor from './army-floor.glsl?raw'
 import { uploadUsed } from './buffers'
 import { SoldierShadows } from './soldier-shadows'
+import { sightline } from './hero-sightline'
 import { sunDirection } from './sun'
 
 const families=['grunt','thrower','shield','charger','powder','net','drummer','berserker','oil','pike']
@@ -45,11 +46,11 @@ mat4 skinJoint(float id) {
 }
 
 ${weaponFloor}`
-function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean) {
+function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean,hero:T.Vector3) {
   const mat=source.clone()
   mat.customProgramCacheKey=()=>trellis?'levy-trellis':hasNet?'levy-cutout':'levy-opaque'
   mat.onBeforeCompile=shader=>{
-    Object.assign(shader.uniforms,{armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
+    Object.assign(shader.uniforms,{armyHero:{value:hero},armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
       rightGrip:{value:new T.Vector3(...meta.grips[0])},leftGrip:{value:new T.Vector3(...meta.grips[1])},
       windGlow:{get value(){return tuning.feel.enemyWindGlow}},shieldJoint:{value:meta.bones.indexOf('tooll')},firstCollar:{value:meta.bones.indexOf('collarr')},
       secondCollar:{value:meta.bones.indexOf('collarl')},hitGlow:{get value(){return tuning.feel.hitGlow}},levySun:{value:sunDirection}})
@@ -68,8 +69,9 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
         levyTint=armyTint; levySeed=armyPose.z;
         levyElite=mod(floor(armyTint.w/vec3(65536.,256.,1.)),256.)/255.;`)
       .replace('#include <begin_vertex>','vec3 transformed=(joint*vec4(position,1.)).xyz;')
-    shader.fragmentShader='uniform vec3 levySun; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
-      .replace('#include <map_fragment>',`#include <map_fragment>
+    shader.fragmentShader='uniform vec3 armyHero,levySun; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
+      .replace('#include <map_fragment>',`${sightline}
+        #include <map_fragment>
         ${trellis?'':`vec2 tile=floor(vec2(vMapUv.x,1.-vMapUv.y)*4.);
         float wool=float(tile.y<.5 && tile.x<.5);
         float dyed=float(tile.y<.5 && tile.x>2.5)+float(tile.y>2.5 && tile.x>1.5 && tile.x<2.5);
@@ -93,7 +95,7 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
           vec2 cord=abs(fract(vec2(net.x*14.+net.y*5.,net.x*14.-net.y*5.)+.5)-.5);
           if(min(cord.x,cord.y)>.082)discard;
         }`:''}`}
-        diffuseColor.rgb=mix(diffuseColor.rgb,levyElite,step(.5,levyTint.w)*.48);`)
+        diffuseColor.rgb=mix(diffuseColor.rgb,levyElite*(.03+dot(diffuseColor.rgb,vec3(.6,.8,.3))),step(.5,levyTint.w)*.62);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         ${trellis?'':'roughnessFactor=min(1.,roughnessFactor+mud*.35);'}`)
       .replace('#include <aomap_fragment>',`#include <aomap_fragment>
@@ -110,6 +112,7 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
           totalEmissiveRadiance+=diffuseColor.rgb*graze*(vec3(1.25,.62,.30)*sunSide*sunSide+vec3(.65,.36,.16)*gate*gate)*.85;
           totalEmissiveRadiance+=diffuseColor.rgb*vec3(.17,.13,.095)*clamp(.45-worldN.y*.55,0.,1.)*levyAO;
         }`}
+        totalEmissiveRadiance+=levyElite*(.022+.72*rim*rim);
         totalEmissiveRadiance+=max(0.,levyTint.x)*hitGlow*vec3(.98,.83,.69)*(.05+.9*rim)
           + max(0.,-levyTint.x)*vec3(1.24,.93,.59)*smoothstep(.54,1.,rim)
           + levyTint.z*vec3(.34,.027,.012)*rim*rim
@@ -126,6 +129,7 @@ function soldierMesh(scene:T.Group,kind:string,lod:string) {
 }
 
 export class AshArmy {
+  readonly hero=new T.Vector3(0,-500,0)
   atlas!:T.MeshStandardMaterial
   private motions=new WeakMap<Enemy,ArmyMotion>()
   private families=new Map<string,Family>()
@@ -192,7 +196,7 @@ export class AshArmy {
         const cutout=kind==='net'
         const key=replacement?'trellis':cutout?'net':'classic'
         let material=materials.get(key)
-        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement);materials.set(key,material)}
+        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement,army.hero);materials.set(key,material)}
         const geo=src.geometry.clone(),joint=geo.getAttribute('skinIndex'),weights=geo.getAttribute('skinWeight')
         const remap=src.skeleton.bones.map(b=>meta.bones.indexOf(b.name))
         if(remap.includes(-1)) throw Error('Unknown army joint')
@@ -258,7 +262,7 @@ export class AshArmy {
     if(!batch)return true
     const m=this.advance(e,tick)!
     scratch.position.set(x,e.height,z);scratch.quaternion.setFromAxisAngle(axis,e.yaw)
-    scratch.scale.set(f.model.scale[0],f.model.scale[1],f.model.scale[0]);scratch.updateMatrix()
+    scratch.scale.set(f.model.scale[0]*e.size,f.model.scale[1]*e.size,f.model.scale[0]*e.size);scratch.updateMatrix()
     const i=batch.mesh.count++
     batch.mesh.setMatrixAt(i,scratch.matrix)
     const drumming=e.kind==='drummer' && (m.name==='walk'||m.name==='run') && e.auraUntil<=tick

@@ -374,8 +374,8 @@ export class CombatFx {
       if (e.state === 'active' && e.attack?.charge && (g.tick+e.id)%6 === 0)
         this.dust(e.pos, .81, e.yaw + Math.PI, 2, e)
     }
-    for (const { enemy, until } of g.enemyCombat.fuses)
-      if (until - g.tick <= 45 && (g.tick + enemy.id) % 6 === 0) this.fuse(enemy.pos, enemy.height + .31, enemy)
+    for (const { enemy, until, warning = 45 } of g.enemyCombat.fuses)
+      if (until - g.tick <= warning && (g.tick + enemy.id) % 6 === 0) this.fuse(enemy.pos, enemy.height + .31, enemy)
     const flight = Math.ceil(enemies.gunner.attacks[0].wind * .57)
     for (const [gunner, salvo] of g.minis.salvos) for (const mark of salvo.marks) {
       const remaining = mark.landsAt - g.tick

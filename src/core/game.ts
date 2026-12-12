@@ -25,6 +25,7 @@ import type { Rarity } from '../data/upgrades'
 import { Boss } from '../entities/boss/boss'
 import { bossPopulation, encounterRules, type BossId, type BossPopulation } from '../data/bosses'
 import { furyYaw } from '../combat/movement'
+import { MutationCombat } from '../combat/mutations'
 import { isSmash } from '../data/moves'
 import type { FrameProfile } from './frame-profile'
 export type Phase = 'start' | 'prepare' | 'play' | 'paused' | 'settings' | 'result'
@@ -257,6 +258,7 @@ export class Game {
   enemyCombat = new EnemyCombat(this)
   minis = new MiniCombat(this)
   relics = new RelicCombat(this)
+  readonly mutations: MutationCombat
   private waveOrigin?: { tick: number; pos: Vec }
   get standing() {
     return this.columns.filter((c) => c.hp > 0)
@@ -270,6 +272,7 @@ export class Game {
     private profile: Profile = createProfile(),
   ) {
     this.rules = modifiers(stage.id, ascension)
+    this.mutations = new MutationCombat(this,seed ^ Math.imul(round,0x51fab67))
     const rosterRandom = new Random(seed ^ Math.imul(round + 1, 0x85ebca6b))
     this.roster = formation(stage, rosterRandom)
     this.director = new Director(rosterRandom, this.roster, this.rules, ascension)
@@ -414,6 +417,7 @@ export class Game {
           stats.hp * this.rules.hp * this.overtimeStrength,
           stats.radius,
         )
+        this.mutations.roll(e)
         e.yaw = yaw
         e.cool = move.kind === 'formation' ? n * move.stagger : Math.floor(this.random.next() * 25)
         if (placement && definition.attacks[0]?.charge) e.attackNotBefore = this.tick + 30
@@ -467,7 +471,7 @@ export class Game {
     const origin = this.player.pos
     const standing = this.standing
     for (const e of this.grid.near(origin, skillRules.awakenPush)) {
-      if (e.hp <= 0 || distance(origin, e.pos) > skillRules.awakenPush) continue
+      if (e.hp <= 0 || e.hasMutation('iron') || distance(origin, e.pos) > skillRules.awakenPush) continue
       const yaw = distance(origin, e.pos) < 1e-6 ? this.player.yaw : facing(origin, e.pos)
       if (e.definition?.role === 'normal') {
         e.flinch(Math.max(e.stagger, 14))
@@ -533,7 +537,7 @@ export class Game {
         s.power ?? m.power,
         crit ? p.attributes.critMultiplier : 1,
         this.random.next(),
-        bonus * reaction.factor * this.relics.multiplier(e),
+        bonus * reaction.factor * this.relics.multiplier(e) * e.incoming,
       )
       if (this.enemyCombat.blockTower(e, s, source, n)) continue
       firstHit ??= e
@@ -576,7 +580,7 @@ export class Game {
         }
       } else if (cfg) {
         if (e.poise.add(poise, cfg.poise, cfg.groggy, this.tick)) e.set('rest')
-        if (e.kind !== 'mortar' && reaction.push) {
+        if (e.kind !== 'mortar' && reaction.push && !e.hasMutation('iron')) {
           if (reaction.flinch) e.flinch(impactStagger(s.attack, crit))
           const launch = reaction.launch && ['heavy2', 'fury', 'slam', 'toss'].includes(s.attack)
           const speed = launch ? f.launch : f.push
@@ -585,6 +589,7 @@ export class Game {
           if (launch) e.vy = f.lift
         }
       }
+      e.lastWound=this.tick
       e.hp -= n
       if (e.hp <= 0) this.kill(e, s, wasGroggy)
     }
@@ -663,10 +668,11 @@ export class Game {
     this.progress.miniDefeated(e, this.tick)
     if (e.kind !== 'boss') {
       const def = enemies[e.kind]
-      if (def.stats.score) this.score.kill(def.stats.score, s, this.cleared, def.role === 'mini' && wasGroggy)
+      if (def.stats.score) this.score.kill(def.stats.score * (e.elite ? 5 : 1), s, this.cleared, def.role === 'mini' && wasGroggy)
       this.gainXp(def.stats.xp)
       if (firstKeeper) this.dropLoot(e.pos, 1, 1)
-      else if (def.drop) this.dropLoot(e.pos, tuning.growth[def.drop])
+      else if (def.drop) this.dropLoot(e.pos, tuning.growth[def.drop] * (e.elite ? 10 : 1))
+      if (e.elite) this.mutations.split(e)
       if (def.role === 'mini') this.objects.maybeDrop(e.pos)
     } else if (e instanceof Boss && this.bosses.includes(e)) {
       this.score.kill(5000, s, this.cleared, false, {
@@ -723,9 +729,22 @@ export class Game {
       // Once the next gate is paid for, keep a small guard instead of feeding an endless mob.
       const waiting = this.progress.mini && (this.progress.defeated === 2 || this.progress.remaining <= 0)
       const population = this.bossSpawns ?? (waiting ? { rate: .22, cap: 16, duel: false } : false)
+      const opening = this.tick === 1 && !population && !this.enemies.length && this.director.credit >= 6
+      let vanguard = 0
       this.director.step(this.tick, this.counts(), population, this.act, (k, room, placement) => {
         const before = this.enemies.length
-        this.spawn(k, 1, false, placement, room)
+        // Place a front rank at deployment. All later arrivals stay off camera.
+        let at:Vec|undefined
+        if (opening && !placement && vanguard < 6 && k === 'grunt') {
+          const row = Math.floor(vanguard/2)
+          const gap = (vanguard%2 ? -1 : 1) * [.14,.32,.47][row]
+          const pos = offset(this.player.pos, this.cameraYaw + gap, 6.4 + row*1.35)
+          if (walkable(pos, .58, this.standing)) at = pos
+          vanguard++
+        }
+        this.spawn(k, 1, false, placement, room, at)
+        // Let a first-time player find the controls before the front rank can strike.
+        if (at && this.enemies[before]) this.enemies[before].attackNotBefore = 144
         return this.enemies.length - before
       }, population && population.rate ? this.normalEnemies.length : undefined)
     }
@@ -734,6 +753,7 @@ export class Game {
     this.grid.build(this.boss ? [...this.enemies, ...this.bosses] : this.enemies)
     if (timing) timing.measure('collision', collisionStart!)
     this.enemyCombat.prepare()
+    this.mutations.prepare()
     this.player.step(input, this.cameraYaw)
     const standing = this.standing
     collisionStart = timing && performance.now()
@@ -823,13 +843,14 @@ export class Game {
     if (!e.wholeMotionTick(rate)) return
     const ranged = e.usesRangedRules
     const recovering = ranged && e.rangedRecovery > 0
+    const rangedTicks = ranged && e.hasMutation('swift') ? e.actionTicks(false) : 1
     if (ranged) {
       e.cowering = distance(e.pos, this.player.pos) <= tuning.ranged.cowerRange
       e.retreatCooldown = Math.max(0, e.retreatCooldown - 1)
-      e.rangedMeleeCool = Math.max(0, e.rangedMeleeCool - 1)
-      e.cool = Math.max(0, e.cool - 1)
+      e.rangedMeleeCool = Math.max(0, e.rangedMeleeCool - rangedTicks)
+      e.cool = Math.max(0, e.cool - rangedTicks)
       if (recovering) {
-        e.rangedRecovery--
+        e.rangedRecovery=Math.max(0,e.rangedRecovery-rangedTicks)
         if (e.state === 'active') e.set('rest')
       }
     }
@@ -845,7 +866,8 @@ export class Game {
     }
     if (groggy || stagger || e.height > 0) return
     const advanced = e.kind === 'hound' || (cfg.role === 'mini' && e.kind !== 'armored')
-    const elapsed = advanced || e.rangedMelee ? 1 : e.actionTicks()
+    const elapsed = ranged && e.hasMutation('swift') ? rangedTicks :
+      advanced || e.rangedMelee ? e.actionTicks(false) : e.actionTicks()
     e.age += elapsed
     if (!ranged) e.cool = Math.max(0, e.cool - elapsed)
     const target = this.player.pos,
@@ -1000,7 +1022,7 @@ export class Game {
     }
   }
   walkEnemy(e: Enemy, a: number, speed: number) {
-    const rate = e instanceof Boss ? e.actionTempo : this.rules.speed * (1 + e.auraBoost)
+    const rate = e instanceof Boss ? e.actionTempo : this.rules.speed * (1 + e.auraBoost) * e.stride
     e.pos = offset(e.pos, a, (speed * rate) / 60)
     constrain(e.pos)
   }

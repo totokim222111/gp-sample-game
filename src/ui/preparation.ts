@@ -4,6 +4,7 @@ import { skillKeys, skills, type Skill } from '../data/skills'
 import { keyLabel, type Bindings } from './bindings'
 import { potionSlots } from './potions'
 import { modifiers, stages, maxAscension } from '../data/stages'
+import { fieldGuide, validPage, type Page } from './field-guide'
 import { campMenu, expedition, panels, type Panel } from './expedition'
 import { unlockedAscension } from '../progression/profile'
 import { combatPower, itemLevel, recommendedPower } from '../progression/equipment'
@@ -79,6 +80,7 @@ const benefits = {
   technique: '치명타 +' + percent(growth.techniqueCrit) + 'p · 위력 +' + percent(growth.techniqueMultiplier) + 'p',
 }
 export class Preparation {
+  private page: Page = 'keepers'
   private panel: Panel = 'campaign'
   private selected: number | null = null
   private bulkArmed = false
@@ -102,6 +104,9 @@ export class Preparation {
     if (verb !== 'dismantle') this.disarm = false
     if (verb === 'panel' && Object.hasOwn(panels, arg)) {
       this.panel = arg as Panel
+      this.root.scrollTop = 0
+    } else if (verb === 'page' && validPage(arg)) {
+      this.page = arg
       this.root.scrollTop = 0
     } else if (verb === 'filter' && (arg === 'all' || Object.hasOwn(equipmentKinds, arg))) {
       this.filter = arg as typeof this.filter
@@ -268,7 +273,10 @@ export class Preparation {
       <section id="pane-campaign" class="destination" aria-label="출전지 고르기" ${this.panel==='campaign'?'':'hidden'}>
         ${expedition(p, this.destination, this.limit, power, recommended)}
       </section>
-      <div class="prepare-columns" ${this.panel==='campaign'||this.panel==='skills'?'hidden':''}>
+      <section id="pane-guide" aria-label="도감" ${this.panel==='guide'?'':'hidden'}>
+        ${this.panel==='guide'?fieldGuide(this.page,this.destination,keyLabel(this.bindings.focus)):''}
+      </section>
+      <div class="prepare-columns" ${this.panel==='campaign'||this.panel==='skills'||this.panel==='guide'?'hidden':''}>
         <section id="pane-growth" class="prepare-stats" ${this.panel==='growth'?'':'hidden'}>
           <div>
           <h3>스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>

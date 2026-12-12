@@ -300,6 +300,14 @@ it('승천 15의 두 보스를 모두 죽여야 돌파하고 연장전마다 문
     expect(g.boss).toBeNull()
     ordinaryDeaths(g, 1)
     step(g)
+    if (i === 2 && g.progress.phase === 'cleanup') {
+      // A split keeper may leave fragments. A final duel must wait for the last one.
+      expect(g.normalEnemies.length).toBeGreaterThan(0)
+      expect(g.normalEnemies.every(e=>e.fragment)).toBe(true)
+      expect(g.bosses).toHaveLength(0)
+      for(const child of g.normalEnemies) g.kill(child)
+      step(g)
+    }
     expect(g.bosses).toHaveLength(i === 2 ? 2 : 1)
     expect(new Set(g.bosses.map((b) => b.type)).size).toBe(g.bosses.length)
     expect(miniCount(g.counts())).toBeGreaterThan(0)

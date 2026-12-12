@@ -1,7 +1,24 @@
 import { expect, it } from 'vitest'
+import { neutral } from '../src/core/input'
 import { Game, bot } from '../src/core/game'
 import { population, spawnPoint } from '../src/director/director'
 import { Random, vec, distance } from '../src/core/math'
+it('처음 여섯 선발대만 시야 안에 가깝게 배치하고 기존 총원과 충돌 반경을 지킨다', () => {
+  for (const seed of [817,83,32,257,1564]) {
+    const g = new Game(seed)
+    g.start()
+    g.step(neutral())
+    const vanguard=g.enemies.filter(e=>distance(e.pos,g.player.pos)<10)
+    expect(g.enemies).toHaveLength(population(0))
+    expect(vanguard).toHaveLength(6)
+    for (const e of vanguard) {
+      expect(e.kind).toBe('grunt')
+      expect(e.pos.z).toBeGreaterThan(5)
+      expect(e.attackNotBefore).toBe(144)
+      for(const c of g.standing) expect(distance(c.pos,e.pos)).toBeGreaterThan(c.radius+e.radius)
+    }
+  }
+})
 it('생성 해금, 상한, 화면 밖 거리', () => {
   expect(population(44)).toBe(47)
   expect(population(90, 4)).toBe(86)

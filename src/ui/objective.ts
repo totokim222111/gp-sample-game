@@ -47,12 +47,14 @@ export class ObjectiveHUD {
   private arrival = 0
   private tallyUntil = 0
   private chain = 0
+  private assaultTick = -1
 
   constructor(focus: () => void) {
     this.panel.addEventListener('click', focus)
   }
   reset() {
     this.target = undefined
+    this.assaultTick = -1
     this.chain = this.tallyUntil = 0
     this.panel.hidden = this.marker.hidden = this.tally.hidden = true
   }
@@ -75,6 +77,13 @@ export class ObjectiveHUD {
         this.announce(this.name.textContent + ' 격파  ·  기력 회복', g.tick + 110)
       }
       this.target = e
+    }
+    const wave = g.director.assault
+    if (wave && this.assaultTick !== wave.tick && g.tick-wave.tick < 120 && g.tick >= this.tallyUntil) {
+      this.assaultTick = wave.tick
+      const delta = g.cameraYaw-wave.angle
+      const side = wave.surround ? '사방' : Math.cos(delta) > .7 ? '정면' : Math.cos(delta) < -.7 ? '후방' : Math.sin(delta)>0 ? '오른쪽' : '왼쪽'
+      this.announce(side+' 공세  ·  '+wave.name, g.tick+122)
     }
     if (g.tick >= this.tallyUntil && g.score.chain >= 10 && Math.floor(g.score.chain / 10) > Math.floor(this.chain / 10)) {
       this.announce(Math.floor(g.score.chain / 10) * 10 + ' 연속 처치   ×' + g.score.chainFactor.toFixed(2), g.tick + 68)
@@ -104,7 +113,7 @@ export class ObjectiveHUD {
     this.marker.classList.toggle('edge-guide', off)
     // Keep the indicator above the thumb controls. Point at the actual actor when visible.
     const x = off ? .82 * Math.sin(yaw) : p.x
-    const y = off ? .51 * Math.cos(yaw) : Math.min(.58, p.y + .21)
+    const y = off ? .51 * Math.cos(yaw) : Math.min(innerHeight < 560 ? .39 : .58, p.y + .21)
     this.marker.style.left = 50 * (1 + x) + '%'
     this.marker.style.top = 50 * (1 - y) + '%'
     this.point.style.transform = off ? angle : 'rotate(180deg)'

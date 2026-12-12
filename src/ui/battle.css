@@ -1,0 +1,122 @@
+/* Ink panels anchored at the periphery. The centre stays unobstructed during combat. */
+#battle { --line: #ddc48b73; --plate: linear-gradient(110deg,#0a111af5,#131923e3 75%,#101620ce); font-variant-numeric:tabular-nums }
+#battle :is(.top,.vitals,#bossbar) {background:var(--plate);border:0}
+#battle .top { border-left:3px solid var(--gold);gap:18px;padding-inline:12px 20px }
+#battle :is(.top,.stat) b {font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:0}
+#battle :is(.top small,.stat span) {font-size:12px;font-weight:500;color:var(--frost)}
+#battle .time {color:var(--gold)}
+#battle .time svg {width:15px}
+#battle .top #chain-hud.expiring b {color:#ffab70}
+#battle .gate {position:relative;align-self:stretch;padding-inline-start:16px}
+#battle .gate::before {content:"";position:absolute;left:0;height:50%;width:1px;background:var(--line)}
+#battle .gate #act {color:var(--gold)}
+#battle #next-boss {color:var(--paper)}
+#battle #gate-track {
+  position:absolute;left:16px;right:0;bottom:0;height:3px;display:flex;
+  gap:4px;
+}
+#gate-track i {position:relative;flex:1;height:100%;background:#fae5b83b}
+#gate-track i::before {content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--fill,0));background:var(--gold)}
+#gate-track i.keeper::before {background:#ff8056}
+#battle #gate-notice {color:var(--gold);background:#111b27ec;padding:6px 12px}
+#battle .vitals { border-left:2px solid var(--line) }
+#battle .vitals .stat b {font-size:13px;font-weight:700}
+#battle .meter {background:#394151}
+#battle .meter i {transition:transform 90ms linear}
+#battle .vitals .meter {height:8px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+#battle .vitals .st {height:6px}
+#battle #hp {background:linear-gradient(to right,#ab3035,#ef644a 65%,#ff9871)}
+#battle .vitals.critical #hp {background:#ff3d33}
+#battle .vitals.critical {border-color:#fe5d4f;background:linear-gradient(105deg,#471919f5,#0c121de6)}
+#battle .vitals.critical #hpText {color:#ffac92}
+#battle #st {background:linear-gradient(90deg,#189a92,#65e1c8)}
+#battle #stText {color:#99f2e3}
+#battle #notch {background:var(--ink)}
+#battle #bossbar {border-top:1px solid #ab8552}
+#battle #bossbar .meter:not(.poise) i {background:linear-gradient(90deg,#b13430,#ed683f 75%,#feae5b)}
+#battle #bossIntro {background:linear-gradient(90deg,transparent,#101720ec 25%,#101720e3 75%,transparent);color:var(--paper);font-family:var(--display)}
+#battle :is(.combo span,.combo strong,#dots) {background:#101620da}
+#battle .combo #dots {gap:10px;padding:10px 17px}
+#battle #dots i {width:9px;height:9px;border-color:#e6ce9f91}
+#battle #dots i.on {background:#ffdf8e;border-color:#ffecbc;box-shadow:0 0 6px #ffb627a3}
+#battle #dots:not(:has(.on)) {opacity:.53}
+#battle #fury {font-size:14px;background:linear-gradient(90deg,#64311d,#46231c);color:#ffe5a5}
+#battle #potions .potion-slot {border:1px solid #99804f77;background:linear-gradient(#18212fe8,#0e1520fa)}
+#battle #potions .potion-slot.empty {border-color:#b1b9bd33;background:#10151ecc}
+#battle #potions kbd {color:#e4cf9f;font-family:inherit;font-size:12px;line-height:1.1;font-weight:600}
+#battle #potions b {font-family:inherit;font-size:14px}
+#battle .potion-slot .gear-icon {width:43px;height:43px}
+#battle #skill-hud {color:var(--gold)}
+#battle #loot-toast {background:var(--plate);font-size:14px;border-left:2px solid var(--gold)}
+@media(min-width:980px) {
+  html:not(.touch-mode) #battle .top {height:52px;gap:23px;padding-left:16px}
+  html:not(.touch-mode) #battle .time b {font-size:19px}
+  html:not(.touch-mode) #battle .top small {font-size:13px}
+  html:not(.touch-mode) #battle #gate-notice {top:calc(100% + 5px)}
+  html:not(.touch-mode) #battle .vitals {width:295px;padding:14px 17px 16px 15px}
+  html:not(.touch-mode) #battle .stat span {font-size:13px}
+  html:not(.touch-mode) #battle .meter {margin-bottom:9px}
+  html:not(.touch-mode) #bossbar .meter {margin-bottom:0}
+  html:not(.touch-mode) #battle #potions {margin-top:12px;gap:7px}
+  html:not(.touch-mode) #battle .potion-slot {height:56px}
+}
+html:not(.touch-mode) #battle #bossbar {width:min(650px,calc(100vw - 370px));left:max(340px,calc(50% - 325px));transform:none}
+html:not(.touch-mode) #battle #bossbar.multiple {width:min(860px,calc(100vw - 370px));left:max(340px,calc(50% - 430px))}
+@media (max-width:720px) {
+  html:not(.touch-mode) #battle :is(#bossbar,#bossbar.multiple){left:240px;right:8px;width:auto}
+}
+.touch-mode #battle .top {gap:2px 10px;padding:2px 10px 3px 6px;max-width:calc(var(--usable-width) - 122px)}
+.touch-mode #battle .top b {font-size:13px}
+.touch-mode #battle .gate {padding-inline-start:9px}
+.touch-mode #battle #gate-track {left:9px;bottom:-3px}
+.touch-mode #battle .vitals {padding:3px 8px 2px 7px}
+.touch-mode #battle .stat b {font-size:12px}
+.touch-mode #battle .vitals .meter {height:5px}
+.touch-mode #battle #potions .potion-slot {
+  --cut:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%);
+  border:0;background:#ddc294a6;
+}
+.touch-mode #battle #potions .potion-slot::before {inset:1px;background:linear-gradient(150deg,#232c3af0,#0c121be6)}
+.touch-mode #battle #potions .potion-slot[data-held] {background:#ffefc1}
+.touch-mode #battle #potions .empty {background:#c3ced263}
+.touch-mode #battle #potions b {right:5px;bottom:2px;font-size:13px}
+.touch-mode #battle .potion-slot .gear-icon {top:43%;width:41px;height:41px}
+.touch-mode #battle .combo #dots {padding:7px 12px}
+.touch-mode #battle .combo #dots i {height:7px;width:7px}
+.touch-mode #touch-controls button {
+  --cut:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+  font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;
+}
+#battle #touch-controls :is(#touch-view,#touch-pause) {--edge:#dcc6986e;--face:#0d1621ed;gap:3px}
+#battle #touch-controls .touch-actions button {
+  --edge:linear-gradient(120deg,#f1ce91,#86714b88);--face:linear-gradient(145deg,#24364afa,#0d1521ec);
+  color:#f6e9ce;gap:0;
+}
+#battle #touch-controls .touch-actions button:not([data-touch-action=use]) svg {display:none}
+#battle #touch-controls .touch-actions button:not([data-touch-action=use])::after {
+  content:"";order:-1;display:block;width:calc(var(--size)*var(--s)*.57);height:calc(var(--size)*var(--s)*.57);
+  background:url('/assets/ui/skills.webp') var(--icon) no-repeat;background-size:300% 300%;
+  mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 48%,#000c 60%,transparent 73%);
+}
+#battle #touch-controls .touch-actions button[data-touch-action=light] {
+  --icon:0 100%;--edge:linear-gradient(150deg,#ffebc6,#cf8f35);
+  --face:radial-gradient(ellipse at 65% 20%,#6e4926,#291b15dc);color:#ffeac0;
+}
+#battle #touch-controls .touch-actions button[data-touch-action=heavy] {--icon:50% 100%}
+#battle #touch-controls .touch-actions button[data-touch-action=roll] {--icon:0 0}
+#battle #touch-controls .touch-actions button[data-touch-action=blood] {--icon:100% 0;--edge:#e67767}
+#battle #touch-controls .touch-actions button[data-touch-action=awaken] {--icon:50% 50%;--edge:#fab975}
+#battle #touch-controls .touch-actions button.fury-ready {
+  --icon:100% 100%;--face:linear-gradient(#ba4125,#55140d);--edge:#fff2b5;color:#fff7c4;
+}
+#battle #touch-controls .touch-actions button[data-held] {--edge:#fff4cd;--face:#674a26}
+#battle #touch-stick-rest {border-color:#ffdf9b55;background:radial-gradient(circle,#1a212933 0 63%,#dcc08938 64%,transparent 66%)}
+#battle #touch-stick {border-color:#fae3aeaa;background:radial-gradient(circle,#10192853 0 60%,#d8b67a7a 64%,#0f171c8c 66%)}
+#battle :is(#touch-stick-rest,#touch-stick) i {background:radial-gradient(circle at 38% 25%,#ac9363,#433429);border-color:#f8dc9d}
+@media (max-width:700px) {
+ .touch-mode #battle .top {gap:5px;padding-left:4px}
+ .touch-mode #battle .time svg {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  #battle :is(.meter i,.potion-slot,.touch-actions button,#breakthrough,#trail-mark) {animation:none;transition:none}
+}

@@ -54,8 +54,8 @@ export function combatWarnings(g: Game, visit: (w: Warning) => void) {
     add(mark.pos, 0, shell.area, progress, progress > .85 ? 'locked' : 'oil')
   }
   for (const b of g.minis.barrels) add(b.pos, 0, circle(miniRules.gunner.blastRadius), 1 - b.left / enemies.gunner.attacks[1].area.reach)
-  for (const { enemy, until, blast } of g.enemyCombat.fuses) if (until - g.tick <= 45)
-    add(enemy.pos, 0, circle(blast.radius), 1 - (until - g.tick) / 45)
+  for (const { enemy, until, blast, warning = 45 } of g.enemyCombat.fuses) if (until - g.tick <= warning)
+    add(enemy.pos, 0, circle(blast.radius), 1 - (until - g.tick) / warning)
 }
 
 const vertex = `

@@ -6,6 +6,7 @@ export class RunProgress {
   phase: 'minis' | 'final' | 'cleanup' | 'boss' = 'minis'
   private ordinaryKills = 0
   private target = 0
+  private gateStart = 0
   defeated = 0
   mini?: Enemy
   nextMiniAt = 0
@@ -13,6 +14,10 @@ export class RunProgress {
 
   constructor(private random: Random, private ascension: number) {
     this.reset(false)
+  }
+
+  get gateProgress() {
+    return Math.min(1, Math.max(0, (this.ordinaryKills-this.gateStart) / Math.max(1,this.target-this.gateStart)))
   }
 
   get remaining() {
@@ -26,6 +31,7 @@ export class RunProgress {
 
   reset(overtime: boolean) {
     this.phase = 'minis'
+    this.gateStart = this.ordinaryKills
     this.target = this.ordinaryKills + this.gate(overtime)
     this.defeated = 0
     this.mini = undefined
@@ -42,6 +48,7 @@ export class RunProgress {
   miniSpawned(enemy: Enemy, overtime: boolean, tick: number) {
     this.mini = enemy
     if (this.defeated >= 2) return
+    this.gateStart = this.target
     this.target += this.gate(overtime)
     if (this.remaining <= 0) this.announce(tick)
   }
@@ -51,6 +58,7 @@ export class RunProgress {
     this.mini = undefined
     if (++this.defeated === 3) {
       this.phase = 'final'
+      this.gateStart = this.ordinaryKills
       this.target = this.ordinaryKills + 50
     } else this.nextMiniAt = tick + 3 * 60
   }

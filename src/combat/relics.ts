@@ -77,7 +77,8 @@ export class RelicCombat {
     let labels = 0
     for (const e of targets) {
       if (e.hp <= 0) continue
-      const value = g.player.attributes.attack * strength * this.multiplier(e)
+      const value = g.player.attributes.attack * strength * this.multiplier(e) * e.incoming
+      e.lastWound=g.tick
       e.hp -= value
       e.flash = 4
       g.maxHit = Math.max(g.maxHit, value)

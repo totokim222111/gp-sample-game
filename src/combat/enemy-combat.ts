@@ -1,3 +1,4 @@
+import { eliteBlast } from './mutations'
 import type { Game } from '../core/game'
 import {
   angleDelta,
@@ -17,7 +18,7 @@ import { slide } from '../world/obstacles'
 import type { Swing } from './player'
 
 type Ground = Zone & { pos: Vec; until: number }
-type Fuse = { enemy: Enemy; until: number; blast: Blast }
+type Fuse = { enemy: Enemy; until: number; blast: Blast; warning?: number }
 type Standing = Game['columns']
 type Formation = { center: Vec; yaw: number; members: Enemy[]; nextAttack: number }
 
@@ -167,6 +168,10 @@ export class EnemyCombat {
   }
 
   onDeath(e: Enemy) {
+    if (e.hasMutation('blast')) {
+      this.fuses.push({ enemy:e, until:this.game.tick+120, blast:eliteBlast, warning:120 })
+      return true
+    }
     for (const trait of e.definition?.traits ?? []) {
       if (trait.kind === 'aura') {
         for (const ally of this.game.grid.near(e.pos, trait.radius)) {
@@ -278,7 +283,7 @@ export class EnemyCombat {
     for (const actor of g.grid.near(pos, blast.radius + 1)) {
       if (actor.hp > 0 && inside(pos, actor.pos, blast.radius)) {
         this.interruptRangedAim(actor)
-        if (launch && actor.kind !== 'mortar' && actor.impactTarget === 'normal') {
+        if (launch && !actor.hasMutation('iron') && actor.kind !== 'mortar' && actor.impactTarget === 'normal') {
           const yaw = distance(pos, actor.pos) < 1e-6 ? actor.yaw : facing(pos, actor.pos)
           actor.vx = Math.sin(yaw) * tuning.feel.launch
           actor.vz = Math.cos(yaw) * tuning.feel.launch
@@ -294,14 +299,15 @@ export class EnemyCombat {
     const aura = e.definition?.traits.find((t) => t.kind === 'aura')
     if (aura) e.auraUntil = this.game.tick + aura.silence
     if (damage > 0) this.interruptRangedAim(e)
-    e.hp -= damage * this.rangedDamageFactor(e)
+    if (damage>0) e.lastWound=this.game.tick
+    e.hp -= damage * this.rangedDamageFactor(e) * e.incoming
     if (e.hp <= 0) this.game.kill(e)
   }
 
   charge(e: Enemy, attack: EnemyAttack, standing: Standing) {
     const g = this.game,
       charge = attack.charge!
-    const distance = Math.min(e.chargeLeft, (charge.speed * g.rules.speed * (1 + e.auraBoost)) / 60)
+    const distance = Math.min(e.chargeLeft, (charge.speed * g.rules.speed * (1 + e.auraBoost) * e.stride) / 60)
     let obstacle = travelLimit(e.pos, e.yaw, 45 - e.radius)
     const end = offset(e.pos, e.yaw, distance)
     for (const column of standing)

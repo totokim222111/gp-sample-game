@@ -2,12 +2,13 @@ import { stages, stageKey, changes, modifiers, maxAscension } from '../data/stag
 import type { Profile } from '../progression/profile'
 import type { Destination } from './preparation'
 
-export const panels = { campaign: '전장', growth: '성장', armory: '장비', skills: '기술' }
+export const panels = { campaign: '전장', growth: '성장', armory: '장비', skills: '기술', guide: '도감' }
 export type Panel = keyof typeof panels
 const paths: Record<Panel,string> = {
   campaign:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16',
   growth:'M4 20v-7m5 7V9m5 11V5m5 15V2M3 21h18',
   armory:'M12 2l4 3 5 1v7q-1 5-9 9-8-4-9-9V6l5-1zM12 7v10m-4-7h8',
+  guide:'M12 6C9 4 6 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2zm0 0v15',
   skills:'M14 2l-1 7 7-1-11 14 1-9-6 1z',
 }
 const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>'
