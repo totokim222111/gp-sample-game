@@ -1,5 +1,6 @@
 import { EliteTags } from './elite-tags'
 import { Threats } from './threats'
+import { bossName } from '../data/realms'
 import { ObjectiveHUD, objectiveMarkup } from './objective'
 import { relics, type Relic } from '../data/relics'
 import { itemLevel } from '../progression/equipment'
@@ -543,7 +544,7 @@ export class HUD {
       bossbar = el('bossbar')
     const entering = g.bosses.filter((b) => b.intro > 0)
     bossIntro.hidden = !entering.length
-    if (entering.length) write('bossIntro', entering.map((b) => b.stats.name).join(' · '))
+    if (entering.length) write('bossIntro', entering.map((b) => bossName(g.stage.id,b.type)).join(' · '))
     bossbar.hidden = !g.bosses.length
     el('battle').classList.toggle('has-boss', !!g.boss)
     if (bossbar.children.length !== g.bosses.length) {
@@ -557,13 +558,15 @@ export class HUD {
       const key = i || ''
       const press=el('bossbar').children[i].firstElementChild!
       const locked=g.focused===b
-      if(press.getAttribute('aria-pressed')!==String(locked)) {
+      const title=bossName(g.stage.id,b.type)
+      const accessible=title+' '+(locked?'조준 해제':'조준')
+      if(press.getAttribute('aria-label')!==accessible) {
         press.setAttribute('aria-pressed',String(locked))
-        press.setAttribute('aria-label',b.stats.name+' '+(locked?'조준 해제':'조준'))
+        press.setAttribute('aria-label',accessible)
         press.setAttribute('data-key',(this.touch?.enabled?'':keyLabel(this.bindings().focus)+' ')+(locked?'해제':'조준'))
       }
-      write('bossName' + key, b.stats.name)
-      write('bossState' + key, b.label())
+      write('bossName' + key,title)
+      write('bossState' + key,b.channel?g.regions.hint:b.label())
       bar('bossHp' + key, b.hp / b.maxHp)
       bar('bossPoise' + key, b.poise.groggy ? 1 : b.poise.value / b.stats.poise)
     })

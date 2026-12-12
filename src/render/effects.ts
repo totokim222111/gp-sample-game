@@ -543,6 +543,7 @@ export class Effects {
     if (timing) timing.measure('hud', hudStart!)
     const sceneStart = timing && performance.now()
     this.cursor = 0
+    if (!textured) for (const m of g.regions.marks) this.area(m.pos,m.yaw,m.area)
     if (!textured) for (const e of g.enemies)
       if ((e.state === 'wind' || e.state === 'active') && e.attack)
         this.area(e.target ?? e.pos, e.yaw, g.enemyArea(e))

@@ -1,3 +1,4 @@
+import { keeperName } from '../data/realms'
 import { spirits } from '../data/apparitions'
 import { priorityMini, bearing } from '../combat/objective'
 import type { Game } from '../core/game'
@@ -17,6 +18,7 @@ export const objectiveMarkup = `
 
 function state(g: Game, e: Enemy, arriving: boolean) {
   if (e.spirit===1) return '영웅 이상 장비 · '+Math.max(1,Math.ceil((g.spirits.leaveAt-g.tick)/60))+'초'
+  if(e.channel)return g.regions.hint
   if (e.poise.groggy) return '무력화 · 집중 공격'
   if (e.kind === 'gunner') {
     const setup = g.minis.gunnerSetup(e)
@@ -84,7 +86,7 @@ export class ObjectiveHUD {
     if (this.target !== e) {
       if (e) {
         this.arrival = g.tick
-        this.name.textContent = e.spirit===1?spirits[1].name:miniNames[e.kind as keyof typeof miniNames]
+        this.name.textContent = e.spirit===1?spirits[1].name:keeperName(g.stage.id,e.kind as keyof typeof miniNames)
         this.panel.setAttribute('aria-label',e.spirit===1?'금빛 풍뎅이 추적':'중간보스 조준 전환')
       } else if (this.target && !g.boss && this.target.hp <= 0) {
         if(this.target.spirit===1)this.announce(g.spirits.caught?'풍뎅이 포획  ·  영웅 이상 장비':'풍뎅이가 달아났다',g.tick+90)
@@ -92,6 +94,8 @@ export class ObjectiveHUD {
       }
       this.target = e
     }
+    if(g.tick-g.regions.interruptedAt<4 && this.tallyUntil<g.tick+68)
+      this.announce('시전 차단  ·  기력 +12',g.tick+85)
     const wave = g.director.assault
     if (wave && this.assaultTick !== wave.tick && g.tick-wave.tick < 120 && g.tick >= this.tallyUntil) {
       this.assaultTick = wave.tick
@@ -103,7 +107,7 @@ export class ObjectiveHUD {
       this.announce(Math.floor(g.score.chain / 10) * 10 + ' 연속 처치   ×' + g.score.chainFactor.toFixed(2), g.tick + 68)
     }
     this.chain = g.score.chain
-    this.tally.hidden = g.tick >= this.tallyUntil || !!g.boss
+    this.tally.hidden = g.tick >= this.tallyUntil || (!!g.boss && g.tick-g.regions.interruptedAt>=82)
     this.panel.hidden = !e
     if (!e) { this.marker.hidden = true; return }
 
@@ -113,7 +117,7 @@ export class ObjectiveHUD {
     const arriving = g.tick - this.arrival < 156
     const label = state(g, e, arriving)
     this.panel.classList.toggle('arriving', arriving)
-    this.panel.classList.toggle('danger', !!g.minis.salvos.get(e)?.marks.length || e.state === 'wind')
+    this.panel.classList.toggle('danger', !!e.channel || !!g.minis.salvos.get(e)?.marks.length || e.state === 'wind')
     this.hp.style.transform = 'scaleX(' + Math.max(0, e.hp / e.maxHp) + ')'
     const meters = Math.round(distance(g.player.pos, e.pos)) + 'm'
     write(this.label, label)

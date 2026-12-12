@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Game } from '../core/game'
+import { keeperName } from '../data/realms'
 import { miniNames, miniRules } from '../data/enemies'
 
 type MiniKind = keyof typeof miniNames
@@ -59,7 +60,7 @@ export class MiniLabels {
   private labels: Label[] = []
   private rects: LabelRect[] = []
   private view = new T.Vector3()
-  private textures = new Map<MiniKind, T.CanvasTexture>()
+  private textures = new Map<string, T.CanvasTexture>()
   constructor(private scene: T.Scene) {}
   warm(renderer: T.WebGLRenderer) {
     const label = this.label(0)
@@ -67,8 +68,9 @@ export class MiniLabels {
     for (const kind of Object.keys(miniNames) as MiniKind[]) renderer.initTexture(this.title(kind))
   }
 
-  private title(kind: MiniKind) {
-    let texture = this.textures.get(kind)
+  private title(kind: MiniKind,region=1) {
+    const title=keeperName(region,kind)
+    let texture = this.textures.get(title)
     if (!texture) {
       const canvas = document.createElement('canvas')
       // Twice the texels on a smaller plate: the old 256px title was blown up until it pixelated.
@@ -82,11 +84,11 @@ export class MiniLabels {
       ctx.lineWidth = 10
       ctx.strokeStyle = '#191713'
       ctx.fillStyle = '#ffe3ae'
-      ctx.strokeText(miniNames[kind], 256, 46)
-      ctx.fillText(miniNames[kind], 256, 46)
+      ctx.strokeText(title, 256, 46,476)
+      ctx.fillText(title, 256, 46,476)
       texture = new T.CanvasTexture(canvas)
       texture.colorSpace = T.SRGBColorSpace
-      this.textures.set(kind, texture)
+      this.textures.set(title, texture)
     }
     return texture
   }
@@ -116,7 +118,7 @@ export class MiniLabels {
         e.height + headHeight[kind] * (e.poise.groggy ? 0.76 : 1) + 0.42,
         T.MathUtils.lerp(e.prev.z, e.pos.z, alpha),
       )
-      label.material.uniforms.title.value = this.title(kind)
+      label.material.uniforms.title.value = this.title(kind,game.stage.id)
       label.material.uniforms.meters.value.set(
         e.hp / e.maxHp, e.poise.groggy ? 1 : e.poise.value / stats.poise, e.shieldHp / miniRules.tower.shieldHp,
       )

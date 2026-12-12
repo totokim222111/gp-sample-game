@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { surge } from '../data/realms'
 import { spirits } from '../data/apparitions'
 import type { Game } from '../core/game'
 import type { GameEvent } from '../core/events'
@@ -332,6 +333,38 @@ export class CombatFx {
     if (playerStep) {
       this.playerClock += playerStep
       this.heroStep(p, hero)
+    }
+    for(const m of g.regions.marks){
+      const t=g.regions.progressOf(m)
+      if(t<.21 || g.tick%3!==0 || !this.countScale)continue
+      const a=g.tick*2.39996,r=m.area.reach
+      const pos=m.area.shape==='box'?offset(m.pos,m.yaw,r*this.rng.next()):
+        offset(m.pos,a,m.area.shape==='ring'?r-m.area.width*.5:r*.85)
+      this.particle(pos,.1,{tint:surge[m.realm].tint,tile:tile.glow,mode:1,size:.26+t*.25,opacity:.5,
+        life:18,vy:.9+t*1.98,growth:-.37})
+    }
+    for(const effect of g.regions.after){
+      if(effect.born!==g.tick)continue
+      const {pos,area,yaw,realm}=effect,r=area.reach
+      const jet=area.shape==='box',hoop=area.shape==='ring'
+      const tint=surge[realm].tint
+      if(!jet&&!hoop){
+        this.ripple(pos,.3,r,18,realm===4)
+        this.ground(pos,r*1.87,tile.crack,realm===3?0x3c5991:0x5d2320,110,.84)
+      }
+      const n=jet?Math.ceil(r):hoop?22:10
+      for(let j=0;j<n;j++){
+        const a=j*2.39996
+        const v=jet?offset(pos,yaw,r*j/n):offset(pos,a,hoop?r-area.width*.5:r*this.rng.next()*.75)
+        if(!jet&&j%2===0)this.ground(v,jet?area.width:1.28,tile.dustRing,tint,19,jet?.38:.58,1.11)
+        if(j%8===0)this.flash(v,.24,.91,tint)
+        if(!this.countScale)continue
+        this.particle(v,.22,{tile:realm===4?tile.flame:tile.smoke,tint:realm===2?0xe5faff:tint,opacity:realm===2?.37:.23,
+          mode:realm===4?1:0,life:29,turn:a,size:realm===4?.71:.72,vy:1.87+this.rng.next()*1.7,growth:.91,
+          vx:Math.sin(jet?yaw:a)*2.61,vz:Math.cos(jet?yaw:a)*2.61})
+        this.particle(v,.41,{tile:tile.spark,mode:2,aspect:.26,size:.32,tint,vy:5+4*this.rng.next(),
+          gravity:21,turn:a,life:28,opacity:.78})
+      }
     }
     for (const [e, hp] of this.shields) if (e.shieldHp < hp)
       this.spray(offset(e.pos, e.yaw, .79), 1.04, 7, 4.1, 'metal', e)

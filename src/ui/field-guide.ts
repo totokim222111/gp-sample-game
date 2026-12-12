@@ -1,3 +1,4 @@
+import { keeperName,surge,type Realm } from '../data/realms'
 import { spirits } from '../data/apparitions'
 import { mutationKeys, mutations } from '../combat/mutations'
 import { powerText } from './blade-guide'
@@ -22,15 +23,16 @@ function article(name:string, detail:string, icon:string, color='var(--gold)') {
 }
 export function fieldGuide(page:Page, dest:Destination, key:string) {
   const {tier}=modifiers(dest.id,dest.ascension)
+  const court=surge[dest.id as Realm]
   const lead = page==='keepers'
-    ? `목표나 보스 체력 막대 터치 · ${key} 키로 조준. 다시 누르거나 시점을 돌리면 해제. 격파 시 스태미나 35% 회복 · 매 막 첫 격파는 희귀 이상 확정`
+    ? court?court.hint+' 강타로 시전을 끊으면 스태미나 12를 회복합니다.':`목표나 보스 체력 막대 터치 · ${key} 키로 조준. 다시 누르거나 시점을 돌리면 해제. 격파 시 스태미나 35% 회복 · 매 막 첫 격파는 희귀 이상 확정`
     : page==='beasts'
       ? '전장마다 다른 정령이 출몰합니다. 금빛 풍뎅이는 '+key+' 키나 목표 터치로 추적할 수 있습니다.'
     : page==='elites'
       ? '승천 3부터 일반병, 7부터 중간보스도 변이합니다. 승천 12부터 두 종류가 함께 나타납니다. 처치 점수 5배 · 기본 드롭 확률 10배'
       : `현재 전장 기준 Lv.${tier+1} · 희귀 1개, 영웅 2개, 전설 4개. 같은 효과의 가장 높은 수치를 전부 적용하고 나머지는 절반씩 더합니다.`
   const content = page==='keepers'
-    ? entries.map(([id,tip,path])=>article(miniNames[id], tip, `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`))
+    ? entries.map(([id,tip,path])=>article(keeperName(dest.id,id), tip, `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`))
     : page==='beasts'
       ? Object.values(spirits).map(({name,tint,hint},i)=>article(
           ['요새','수로','고갯길','왕도'][i]+' · '+name,hint,

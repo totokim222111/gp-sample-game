@@ -116,6 +116,7 @@ class FieldActor {
     const ordered=this.kind==='hound' && minis.ordered(e)
     const wind=e.state==='wind'?Math.min(1,e.poseAge/Math.max(1,e.wind)):0
     this.light(e.flash>0,wind*wind,e.enrage,ordered)
+    if(e.channel && !e.flash)this.signal.emissiveIntensity=.55+e.channel*1.86
     this.critical.value=critical
     this.armorRim.value=e.armorRim(tick)
     if(e.poise.groggy>this.previousGroggy)this.groggyStart=e.poise.groggy

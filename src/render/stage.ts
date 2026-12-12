@@ -18,6 +18,7 @@ import { Weather } from './weather'
 import { Standards } from './standards'
 import { gateGuard } from './gate-guard'
 import { Garden } from './garden'
+import { RealmFx } from './realm-fx'
 import { SpiritSkin } from './spirit-skin'
 import { Revetment } from './revetment'
 import { Landscape, atmospheres } from './landscape'
@@ -85,6 +86,7 @@ export class Stage {
   blur = new MotionBlur()
   miniLabels = new MiniLabels(this.scene)
   spirits = new SpiritSkin(this.scene)
+  realmFx = new RealmFx(this.scene)
   yaw = 0
   pitch = 12
   readonly chase = new ChaseCamera()

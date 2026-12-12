@@ -153,6 +153,9 @@ export class ArmoredBoss {
       time=this.timing[name].ticks*(1-b.poise.groggy/Math.max(1,this.groggyLength))
     } else if(b.stagger && b.staggerDuration) {
       name='breath';time=this.timing.breath.ticks*(1-b.stagger/b.staggerDuration)
+    } else if(b.channel) {
+      name='phase'
+      time=this.timing.phase.ticks*Math.min(.96,b.channel)
     } else if(b.roar || (b.second && b.state==='chase' && (b.motionClock-this.phaseAt)*b.tempo<this.timing.phase.ticks)){
       name='phase';time=b.roar?this.timing.phase.ticks-b.roar:(b.motionClock-this.phaseAt)*b.tempo
     } else if(b.breath){

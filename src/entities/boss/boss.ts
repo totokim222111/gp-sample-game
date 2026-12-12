@@ -142,6 +142,7 @@ export abstract class Boss extends Enemy {
     const groggy = this.poise.groggy > 0
     this.poise.step(g.tick, rate)
     if (this.stepStagger(g.tick, rate) || this.height > 0 || groggy) return
+    if (this.channel) return
     if (this.state === 'chase' && !this.second && this.hp <= this.maxHp * tuning.boss.second.threshold) this.enterSecond(g)
     if (this.roar) {
       this.roar = Math.max(0, Math.round(this.roar * tickUnit - step) / tickUnit)

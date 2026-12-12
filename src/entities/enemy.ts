@@ -8,6 +8,8 @@ import { armorThresholds, type ArmorThresholds, type ImpactTarget } from '../com
 import { ImpactClock, tickUnit } from '../core/tempo'
 export type EnemyState = 'chase' | 'wind' | 'active' | 'rest'
 export class Enemy {
+  /** Progress of a cancellable regional attack. Zero outside a cast. */
+  channel=0
   spirit?: Spirit
   readonly mutations: Mutation[] = []
   hasMutation(key:Mutation) { return this.mutations.includes(key) }

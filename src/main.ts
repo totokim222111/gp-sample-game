@@ -959,6 +959,7 @@ function frame(now: number) {
     visibleCrowd = visibleCrowd.concat(game.enemyCombat.fuses.map((f) => f.enemy))
   crowd.update(visibleCrowd, alpha, game.tick, game.minis, fx)
   stage.miniLabels.update(game, alpha)
+  stage.realmFx.update(game,alpha,strength,stage.tier==='low')
   relicFX.update(game.tick, strength)
   astralFX.update(game.player,strength)
   contactShadows.update(game,alpha)

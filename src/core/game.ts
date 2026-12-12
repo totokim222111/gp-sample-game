@@ -1,3 +1,4 @@
+import { RegionCombat } from '../combat/region-combat'
 import { SpiritCombat } from '../combat/spirits'
 import { RelicCombat } from '../combat/relics'
 import { approachPoint } from '../combat/objective'
@@ -277,6 +278,7 @@ export class Game {
   minis = new MiniCombat(this)
   relics = new RelicCombat(this)
   spirits = new SpiritCombat(this)
+  regions = new RegionCombat(this)
   readonly mutations: MutationCombat
   private waveOrigin?: { tick: number; pos: Vec }
   get standing() {
@@ -607,6 +609,7 @@ export class Game {
             e.stagger = 0
           } else e.staggerAttack(stagger)
         }
+        if(e.channel)this.regions.hit(e,poise)
       } else if (cfg) {
         if (e.poise.add(poise, cfg.poise, cfg.groggy, this.tick)) e.set('rest')
         if (e.kind !== 'mortar' && reaction.push && !e.hasMutation('iron')) {
@@ -688,6 +691,7 @@ export class Game {
     if (this.dead.has(e)) return
     this.dead.add(e)
     e.hp = 0
+    if(this.regions.owner===e)this.regions.interrupt()
     if (this.minis.onDeath(e)) return
     this.kills++
     if (s) this.relics.takedown()
@@ -848,6 +852,7 @@ export class Game {
       slide(b.pos, b.radius, standing)
       if (!this.player.furyRushing && b.blocksPlayer) slide(this.player.pos, 0.34, b.bodies())
     }
+    this.regions.step()
     this.releaseImpactShakes()
     if (this.player.hp <= 0) this.phase = 'result'
     else {
@@ -909,7 +914,7 @@ export class Game {
       e.vx = e.vz = 0
       if (!recovering && e.state === 'chase') slide(e.pos, e.radius, standing)
     }
-    if (groggy || stagger || e.height > 0) return
+    if (groggy || stagger || e.height > 0 || e.channel) return
     const advanced = e.kind === 'hound' || (cfg.role === 'mini' && e.kind !== 'armored')
     const elapsed = ranged && e.hasMutation('swift') ? rangedTicks :
       advanced || e.rangedMelee ? e.actionTicks(false) : e.actionTicks()
@@ -1179,7 +1184,7 @@ export function bot(g: Game): Input {
     return out
   }
   if (!near) return out
-  if (g.minis.threatensPlayer()) threat = true
+  if (g.minis.threatensPlayer() || g.regions.threatens()) threat = true
   for (const s of g.shots)
     if (Number.isFinite(contactDistance(s.pos, offset(s.pos, s.yaw, s.speed * 0.13), p.pos, 0.42)))
       threat = true

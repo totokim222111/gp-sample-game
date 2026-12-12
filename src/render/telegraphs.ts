@@ -7,6 +7,7 @@ import { offset, type Vec } from '../core/math'
 import { uploadUsed } from './buffers'
 
 export const warningColors = {
+  tide:new T.Color(0x37f3e3), frost:new T.Color(0x664cff), flame:new T.Color(0xff9233),
   danger: new T.Color(0xd44b2c), locked: new T.Color(0xec5133), net: new T.Color(0xb7a98d),
   oil: new T.Color(0xdc8539), pike: new T.Color(0xd9a76c), rock: new T.Color(0xd44b2c),
 }
@@ -47,6 +48,10 @@ export function combatWarnings(g: Game, visit: (w: Warning) => void) {
     }
     for (const w of b.waves) if (w.wait === 0)
       add(w.pos, 0, { shape: 'ring', reach: w.radius, width: tuning.boss.slam.ringWidth, angle: 360 }, 1, 'danger', true)
+  }
+  for(const mark of g.regions.marks){
+    const t=g.regions.progressOf(mark)
+    add(mark.pos,mark.yaw,mark.area,t,t>.83?'locked':mark.realm===2?'tide':mark.realm===3?'frost':'flame')
   }
   const shell = enemies.gunner.attacks[0]
   for (const salvo of g.minis.salvos.values()) for (const mark of salvo.marks) {
