@@ -39,7 +39,18 @@ export class Objects {
   constructor(private g: Game) {
     const kinds: ObjectKind[] = ['crate', 'barrel', 'jar', 'rock']
     for (let i = 0; i < 20; i++) {
-      const pos = offset({ x: 0, z: 0 }, i * 2.399 + 0.54, 4 + (i % 6) * 4.9)
+      const id=this.g.stage.id
+      let angle=i*2.399+.54+(id-1)*1.24
+      const near=id===1?4:6
+      const radius=near+(i%6)*(id===1?4.9:5.57)
+      let pos=offset({x:0,z:0},angle,radius)
+      for(let attempt=0;attempt<24;attempt++){
+        const blocked=this.g.columns.some(c=>Math.hypot(c.pos.x-pos.x,c.pos.z-pos.z)<2.1)||
+          this.slots.some(c=>Math.hypot(c.pos.x-pos.x,c.pos.z-pos.z)<1.7)
+        if(!blocked&&(id===1||pos.z<0||pos.z>12||Math.abs(pos.x)>5))break
+        angle+=.28
+        pos=offset({x:0,z:0},angle,radius)
+      }
       this.slots.push({ pos, kind: kinds[i % 4] })
       this.restore(i)
     }

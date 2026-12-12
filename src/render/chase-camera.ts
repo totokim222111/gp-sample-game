@@ -113,7 +113,7 @@ export class ChaseCamera {
     const stepLift=.014*Math.sin(this.phase)*this.run
     this.height=(touch ? 1.04 : 1.19)+this.high*.4+this.pressure*.09+(.05*this.run-.14*this.slip+stepLift)*motion
     this.spin=motion*(this.side*.009+this.polarity*this.spring*.016)
-    this.angle=follow(this.angle,(wide?6:0)+this.crowd*13.5+this.pressure*3.2-this.high*5.2+this.strike*3.8-
+    this.angle=follow(this.angle,(wide?6:touch?-1.5:-3.8)+this.crowd*(wide?13.5:16.9)+this.pressure*3.2-this.high*5.2+this.strike*3.8-
       this.run*1.65*motion+this.slip*1.9*motion,9)
     this.ready=true
   }

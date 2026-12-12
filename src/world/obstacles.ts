@@ -1,10 +1,10 @@
-import { pillars } from './layout'
+import { stagePillars } from './layout'
 import { courtRadius, pillarRadius } from './scenery'
 import { tuning } from '../data/tuning'
 import { constrain, distance, offset, type Vec } from '../core/math'
 import { contactDistance } from '../entities/projectiles'
-export const makeColumns = () =>
-  pillars.map((pos) => ({ pos: { ...pos }, radius: pillarRadius, hp: tuning.props.pillarHp }))
+export const makeColumns = (id=1) =>
+  stagePillars(id).map((pos) => ({ pos: { ...pos }, radius: pillarRadius, hp: tuning.props.pillarHp }))
 export function slide(p: Vec, r: number, obstacles: { pos: Vec; radius: number }[]) {
   for (const o of obstacles) {
     const x = p.x - o.pos.x,

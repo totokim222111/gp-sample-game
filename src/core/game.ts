@@ -152,6 +152,11 @@ export class Game {
     this.progress.phase = 'boss'
     this.cleanupSamples.clear()
     this.director.beginBossPhase()
+    // A forced cut to the boss must not strand the player in a stun from the last gate.
+    if(this.player.hp>0&&(this.player.state==='flinch'||this.player.state==='down')){
+      this.player.impactClock.clear()
+      this.player.set('idle')
+    }
     if (this.bossSpawns) this.dismissCrowd(this.bossSpawns.cap)
     this.createBoss(first, 0, strength)
     if (this.act === 3 && this.ascension >= (rules.twinFinalFrom ?? Infinity)) {
@@ -165,6 +170,16 @@ export class Game {
     const crowd = this.normalEnemies
       .map((e) => ({ e, d: distance(e.pos, this.player.pos) }))
       .sort((a, b) => a.d - b.d || a.e.id - b.e.id)
+    for(const {e,d} of crowd.slice(0,keep)){
+      if(d>7.5)break
+      // Clear simultaneous windups around the hero when the camera cuts away.
+      e.staggerAttack(27)
+      if(d<3.4){
+        const dir=d<.001?this.player.yaw:facing(this.player.pos,e.pos)
+        e.vx+=.27*Math.sin(dir)
+        e.vz+=.27*Math.cos(dir)
+      }
+    }
     for (const { e } of crowd.slice(keep)) {
       e.cancelAttack()
       e.fleeing = 300
@@ -252,7 +267,7 @@ export class Game {
       this.cleanupSamples.set(e, { pos: { ...pos }, since: this.tick })
     }
   }
-  columns = makeColumns()
+  columns: ReturnType<typeof makeColumns>
   shots: Shot[] = []
   fallen: { enemy: Enemy; wait: number; yaw: number }[] = []
   private flying: { pos: Vec; yaw: number; speed: number; age: number; hit: Set<number> }[] = []
@@ -273,6 +288,7 @@ export class Game {
     readonly ascension = 0,
     private profile: Profile = createProfile(),
   ) {
+    this.columns = makeColumns(stage.id)
     this.rules = modifiers(stage.id, ascension)
     this.mutations = new MutationCombat(this,seed ^ Math.imul(round,0x51fab67))
     const rosterRandom = new Random(seed ^ Math.imul(round + 1, 0x85ebca6b))
@@ -693,7 +709,7 @@ export class Game {
       this.bossKills++
       this.events.push({ kind: 'bossDeath' })
       this.objects.maybeDrop(e.pos, true)
-      this.columns = makeColumns()
+      this.columns = makeColumns(this.stage.id)
       this.objects.repair()
       this.gainXp(tuning.growth.bossXp)
       this.dropLoot(offset(e.pos, 0, 0.45), 1, 1)
@@ -723,6 +739,9 @@ export class Game {
     this.tick++
     this.stepFallen()
     this.advanceProgress()
+    // Only protect ticks that actually show the entrance camera. A skipped introduction
+    // does not grant a free invulnerability window against the first real attack.
+    if(this.bosses.some(b=>b.intro>0))this.player.immuneUntil=Math.max(this.player.immuneUntil,this.player.tick+2)
     this.score.step(!!this.boss)
     if (this.clearedAt !== null) {
       const strength = 1 + 0.05 * Math.floor((this.tick - this.clearedAt) / 3600)

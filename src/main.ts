@@ -2,6 +2,7 @@ import { LancerSkin } from './render/lancer-skin'
 import { activeSkills, skillRules } from './data/skills'
 import { EnemyEffects } from './render/enemy-effects'
 import { fortress, stages, maxAscension } from './data/stages'
+import { ContactShadows } from './render/contact-shadows'
 import { canDeploy, recordScore } from './progression/profile'
 import type { Destination } from './ui/preparation'
 import * as T from 'three'
@@ -77,6 +78,7 @@ const destination: Destination = { id: 1, ascension: 0, debugUnlocked: false }
 const enemyEffects = new EnemyEffects(stage.scene)
 const relicFX = new RelicFX(stage.scene)
 const astralFX = new AstralFX(stage.scene)
+const contactShadows = new ContactShadows(stage.scene)
 const effects = new Effects(stage, touchDevice, options.get('review') === '1'),
   audio = new Sound(seed),
   audioDirector = new AudioDirector(audio),
@@ -301,6 +303,7 @@ function deploy() {
   )
     return false
   game = new Game(seed, {...snapshotBuild(profile),greatsword:stage.outfit==='gem'}, round++, selected, destination.ascension, profile)
+  stage.enterRegion(selected.id)
   void crowd.army?.gear.select(selected.id)
   game.objects.onVisual = cue => propCues.push(cue)
   game.visible = visible
@@ -423,7 +426,7 @@ const api = {
         : null,
       kills: game.kills,
       fps,
-      graphics: { mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
+      graphics: { region:stage.regionId,regionReady:stage.regionReady,mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
         armyVisible:crowd.army?.count??0, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,
         motionTick: stage.hero instanceof LancerSkin ? stage.hero.sampledTick : p.age, quality: visuals.graphics.effective, draws: stage.renderer.info.render.calls,
@@ -921,7 +924,7 @@ function frame(now: number) {
     frames = 0
     period = now
   }
-  const alpha = reviewStepping ? 1 : loop.advance(dt, tick, scale * tuning.feel.gameSpeed * (slow > 0 ? tuning.feel.slowRate : 1))
+  const alpha = reviewStepping || !stage.regionReady ? 1 : loop.advance(dt, tick, scale * tuning.feel.gameSpeed * (slow > 0 ? tuning.feel.slowRate : 1))
   if (!reviewStepping) maxFrameTicks = Math.max(maxFrameTicks, loop.steps)
   let section = timing && performance.now()
   if (game.phase === 'play' && slow > 0) {
@@ -943,6 +946,7 @@ function frame(now: number) {
   stage.miniLabels.update(game, alpha)
   relicFX.update(game.tick, strength)
   astralFX.update(game.player,strength)
+  contactShadows.update(game,alpha)
   if (enemyEffects.update(game,Boolean(crowd.field),stage.destruction,reviewStepping,alpha))
     stage.renderer.shadowMap.needsUpdate = true
   fx?.update(game, reviewStepping)

@@ -23,6 +23,10 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // Guaranteed first rare drop per act and seeded relics are included in loot events.
   // Front rank in sight on deployment. It may approach but cannot initiate attacks before tick 144.
   // Front-loaded roll travel, timed counters and an earlier restart after a confirmed fourth hit.
-  expect(hash.digest('hex')).toBe('e434f523a1bfe7c9bc2c9bb8bd84c1cde2fff835998f850684f973f62e92ddda')
+  // The old prop slot 14 spawned inside a standing pillar. Resolving occupied slots changes the debris hits.
+  // Boss introductions now interrupt nearby soldiers and protect the player while the camera is forced.
+  expect(game.kills).toBe(352)
+  expect(game.progress.defeated).toBe(3)
+  expect(hash.digest('hex')).toBe('78701d6cf6a5c0e85492d63f952eaf92fc8cdcba960058314835cd966607cd51')
 })
 

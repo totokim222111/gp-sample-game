@@ -9,6 +9,7 @@ export const atlasScale = light.atlasScale
 /** The same orthographic projection as Blender's sun-depth pass. Dynamic objects
  * compare against the static fortress without redrawing it into the live shadow map. */
 export function installSunDepth(scene: T.Scene, map: T.Texture) {
+  const enabled = {value:1}
   const right = new T.Vector3(sunDirection.z, 0, -sunDirection.x).normalize()
   const up = right.clone().cross(sunDirection).normalize()
   const installed = new WeakSet<T.Material>()
@@ -22,7 +23,7 @@ export function installSunDepth(scene: T.Scene, map: T.Texture) {
     material.customProgramCacheKey = () => previousKey + '/fortress-sun'
     material.onBeforeCompile = (s,r) => {
       before(s,r)
-      Object.assign(s.uniforms,{fortDepth:{value:map},sunAxis:{value:sunDirection},sunRight:{value:right},sunUp:{value:up}})
+      Object.assign(s.uniforms,{fortressEnabled:enabled,fortDepth:{value:map},sunAxis:{value:sunDirection},sunRight:{value:right},sunUp:{value:up}})
       s.vertexShader = 'varying vec3 sunCoord; uniform vec3 sunAxis,sunRight,sunUp;\n'+s.vertexShader
         .replace('#include <project_vertex>',`#include <project_vertex>
           vec4 point = vec4(transformed,1.);
@@ -38,12 +39,13 @@ export function installSunDepth(scene: T.Scene, map: T.Texture) {
         `getDirectionalLightInfo( directionalLight, directLight );
         vec2 packedDepth=texture2D(fortDepth,sunCoord.xy).rg;
         float blocker=dot(packedDepth,vec2(65280.,255.))/65535.*320.-160.;
-        directLight.color*=smoothstep(-.44,.20,sunCoord.z-blocker+.22);`)
-      s.fragmentShader = 'varying vec3 sunCoord; uniform sampler2D fortDepth;\n'+s.fragmentShader
+        directLight.color*=mix(1.,smoothstep(-.44,.20,sunCoord.z-blocker+.22),fortressEnabled);`)
+      s.fragmentShader = 'varying vec3 sunCoord; uniform float fortressEnabled; uniform sampler2D fortDepth;\n'+s.fragmentShader
         .replace('#include <lights_fragment_begin>',lights)
     }
     material.needsUpdate = true
   })
   apply(scene)
   scene.addEventListener('childadded', e=>apply(e.child))
+  return enabled
 }

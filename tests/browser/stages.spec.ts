@@ -127,6 +127,8 @@ test('출전지 선택, 세 막 돌파, 연장전 귀환과 승천 해금 저장
   expect(final.meta.inventoryCount + final.meta.overflowCount).toBe(final.run.lootCount)
   await page.getByRole('button', { name: '준비 화면으로' }).click()
   await expect(ascension.locator('[value="1"]')).toBeEnabled()
+  await expect(page.getByRole('button', { name: /가라앉은 수로/ })).toBeEnabled()
+  await expect(page.getByRole('button', { name: /얼어붙은 고갯길/ })).toBeDisabled()
   page.once('dialog', (dialog) => dialog.accept())
   await page.reload()
   await page.getByRole('button', { name: '클릭해서 시작' }).click()

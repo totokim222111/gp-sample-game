@@ -17,6 +17,10 @@ import { pillarStage } from '../world/objects'
 import { Weather } from './weather'
 import { Standards } from './standards'
 import { gateGuard } from './gate-guard'
+import { Garden } from './garden'
+import { Landscape, atmospheres } from './landscape'
+import { Skyline } from './skyline'
+import { stagePillars } from '../world/layout'
 import { skyDome } from './sky-dome'
 import { SoldierShadows } from './soldier-shadows'
 import type { Vec } from '../core/math'
@@ -63,6 +67,11 @@ export class Stage {
   particles=1
   private frontier = new T.Group()
   private region=1
+  private garden?:Garden
+  private land?:Landscape
+  private skies=new Skyline()
+  private fortShadow?:{value:number}
+  private travel=false
   private ambient = new T.AmbientLight(0xd5e1e1,1.42)
   private quality?: Quality
   private shaderTier?: Quality
@@ -228,6 +237,8 @@ export class Stage {
         if (o instanceof T.Mesh) { o.geometry.dispose(); o.material.dispose(); if (o instanceof T.InstancedMesh) o.dispose() }
       })
       this.gray.clear()
+      this.garden=new Garden(this.scene)
+      this.garden.select(1)
       this.weather=new Weather(this.scene)
       this.standards=new Standards(this.scene)
       this.standards.update(0,1,this.court.columns)
@@ -235,7 +246,8 @@ export class Stage {
       void gateGuard(this.frontier).catch(error=>console.warn('성문 수호상 로드 실패',error))
       // The dome draws the dusk sky; the equirect stays as the lighting probe's source only.
       this.scene.background = null
-      this.scene.add(skyDome(assets.sky))
+      this.scene.add(skyDome(assets.sky,this.skies))
+      void this.skies.select(1).catch(err=>console.warn('요새 원경 로딩 실패',err))
       this.scene.environment = assets.probe
       this.scene.environmentIntensity = .47
       this.scene.fog = new T.FogExp2(0x929eaf,.0068)
@@ -243,7 +255,7 @@ export class Stage {
       this.ambient.intensity = .86
       this.sun.color.copy(sunColor)
       this.sun.intensity = sunStrength
-      installSunDepth(this.scene,assets.sunDepth)
+      this.fortShadow=installSunDepth(this.scene,assets.sunDepth)
       this.batchColumnShadows()
       this.renderer.toneMapping = T.ACESFilmicToneMapping
       this.air = new Atmosphere(this.scene)
@@ -338,6 +350,63 @@ export class Stage {
       if (all) this.warmModels?.removeFromParent()
       r.shadowMap.needsUpdate = true
     }
+  }
+  get regionId() {return this.region}
+  get regionReady() {return !this.travel}
+  private swapLight(id:number){
+    const base=id===1,climate=atmospheres[id]
+    this.scene.fog=new T.FogExp2(base?0x929eaf:climate.fog,base?.0068:climate.density)
+    this.scene.environmentIntensity=base?.47:climate.env
+    if(base)this.ambient.color.setRGB(.30,.44,.68)
+    else this.ambient.color.setHex(climate.ambient)
+    this.ambient.intensity=base?.86:climate.fill
+    if(base)this.sun.color.copy(sunColor)
+    else this.sun.color.setHex(climate.sun)
+    this.sun.intensity=base?sunStrength:climate.strength
+    if(this.fortShadow)this.fortShadow.value=Number(base)
+    this.frontier.visible=base
+    this.air?.setActive(base)
+    if(this.assets)this.assets.court.visible=base
+    this.renderer.shadowMap.needsUpdate=true
+  }
+  enterRegion(id:number) {
+    if(id===this.region)return
+    this.region=id
+    for(const [i,pos] of stagePillars(id).entries()){
+      const root=this.court.columns[i]
+      root.position.set(pos.x,0,pos.z)
+      root.updateMatrix()
+      const stump=this.columnArt[i]?.stump
+      if(stump)stump.position.copy(root.position)
+    }
+    if(!this.assets)return
+    const overlay=document.querySelector<HTMLElement>('#art-loading')!
+    const bar=overlay.querySelector('progress')!
+    this.land?.dispose()
+    this.land=undefined
+    this.garden?.select(id)
+    this.swapLight(id)
+    const sky=this.skies.select(id).catch(err=>console.warn('전장 원경을 불러오지 못했습니다.',err))
+    this.travel=id!==1
+    overlay.hidden=!this.travel
+    if(!this.travel)return
+    bar.value=.04
+    overlay.style.backgroundPosition='center,center,'+((id-1)%2*100)+'% '+(Math.floor((id-1)/2)*100)+'%'
+    const territory=this.land=new Landscape(id,this.skies,n=>{if(this.region===id)bar.value=n})
+    void Promise.all([sky,territory.ready]).then(()=>{
+      if(territory!==this.land)return
+      this.scene.add(territory.root)
+      territory.root.updateMatrixWorld(true)
+      this.renderer.shadowMap.needsUpdate=true
+    }).catch(error=>{
+      if(territory!==this.land)return
+      this.swapLight(1)
+      console.warn('전장 로드 실패',error)
+    }).finally(()=>{
+      if(territory!==this.land)return
+      this.travel=false
+      overlay.hidden=true
+    })
   }
   resetColumns() {
     for (const [i,art] of this.columnArt.entries()) {
@@ -591,7 +660,9 @@ export class Stage {
       }
       this.weather?.update(dt,this.camera,this.region,this.act,quality,this.particles)
       this.standards?.update(dt,this.region,this.court.columns)
-      this.air?.update(dt,p,quality)
+      if(this.region===1)this.air?.update(dt,p,quality)
+      this.garden?.step(dt,p)
+      this.land?.update(dt,p,this.act)
       this.sun.position.copy(p).addScaledVector(sunDirection,38)
     } else this.sun.position.set(p.x + 12, 22, p.z - 8)
     this.sun.target.position.copy(p)

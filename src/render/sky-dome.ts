@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { panorama, type Skyline } from './skyline'
 import { sunDirection } from './sun'
 
 /** Dusk horizon colour for a view direction. Shared by the sky dome and the distant marches,
@@ -25,6 +26,7 @@ uniform sampler2D sky;
 uniform vec3 sun;
 varying vec3 vDir;
 ${duskHorizon}
+${panorama}
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * .1031);
   p3 += dot(p3, p3.yzx + 33.33);
@@ -73,7 +75,7 @@ void main() {
   /* Depth haze hugging the horizon, and the sun itself. */
   color = mix(color, horizon, 1. - smoothstep(-.03, .062, h));
   color += vec3(1.6, .82, .42) * (pow(sunDot, 7.) * .22 + pow(sunDot, 90.) * 1.1 + pow(sunDot, 1800.) * 9.);
-  gl_FragColor = vec4(color, 1.);
+  gl_FragColor = vec4(skyline(dir,color), 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`
@@ -81,9 +83,9 @@ void main() {
 /** Replaces the flat lavender background: dusk gradient from every direction, warm horizon
  * towards the sun, layered clouds and horizon haze. Drawn last among opaques at the far plane,
  * so it only shades pixels nothing else covered. Lighting probes are untouched. */
-export function skyDome(sky: T.Texture) {
+export function skyDome(sky: T.Texture, skyline: Skyline) {
   const material = new T.ShaderMaterial({
-    uniforms: { sky: { value: sky }, sun: { value: sunDirection } },
+    uniforms: { ...skyline.uniforms, sky: { value: sky }, sun: { value: sunDirection } },
     vertexShader, fragmentShader, depthWrite: false, side: T.BackSide,
   })
   const mesh = new T.Mesh(new T.SphereGeometry(1, 48, 24), material)

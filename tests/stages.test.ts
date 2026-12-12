@@ -10,6 +10,7 @@ import {
   attributes,
   combatPower,
   generateEquipment,
+  itemLevel,
   recommendedPower,
   rollRarity,
 } from '../src/progression/equipment'
@@ -53,7 +54,7 @@ it('등록된 후보만 추첨하고 첫 막에 졸개와 원거리가 들어간
       expect(act.assaults.map((w) => w.name)).toEqual(['포위'])
     }
   }
-  expect(formation(stages[1], new Random(3)).acts[0].normals).toEqual([])
+  expect(formation({ ...fortress, normals: [] }, new Random(3)).acts[0].normals).toEqual([])
 })
 it('승천과 스테이지의 배율·경계', () => {
   expect(modifiers(2, 0)).toMatchObject({ hp: 1.72, damage: 1.4, stageScore: 2, xp: 1.6, tier: 4 })
@@ -110,6 +111,63 @@ function finishMiniGates(g: Game) {
     g.kill(mini)
   }
 }
+it('보스 등장 연출은 경직을 해제하고 시점을 돌려줄 때까지만 보호한다',()=>{
+  const g=new Game(14)
+  g.start()
+  g.player.hurt(10,'medium')
+  expect(g.player.state).toBe('flinch')
+  g.spawnBoss('stalker')
+  expect(g.player.state).toBe('idle')
+  step(g,6)
+  expect(g.player.hurt(100,'strong')).toBe(false)
+  g.boss!.intro=0
+  step(g,2)
+  expect(g.player.hurt(100,'strong')).toBe(true)
+})
+it('네 전장은 각자 열 개의 배치 지점과 여섯 공세를 쓰고, 세 막 돌파와 승천이 차례로 열린다',()=>{
+  const p=createProfile(),layouts=new Set<string>()
+  expect(stages.map(s=>s.map)).toEqual(['courtyard','sluice','pass','caldera'])
+  const assaults=new Set<string>()
+  for(const stage of stages){
+    expect(canDeploy(p,stage.id,0)).toBe(true)
+    expect(canDeploy(p,stage.id,1)).toBe(false)
+    const g=new Game(567,undefined,0,stage,0,p)
+    const layout=g.columns.map(c=>c.pos)
+    expect(layout).toHaveLength(10)
+    layouts.add(JSON.stringify(layout))
+    for(const o of g.objects.items){
+      for(const c of g.columns)expect(Math.hypot(c.pos.x-o.pos.x,c.pos.z-o.pos.z)).toBeGreaterThan(1.7)
+    }
+    expect(g.roster.acts.map(a=>a.normals.length)).toEqual([3,6,8,10])
+    expect(g.roster.acts.every(a=>a.assaults.length&&a.minis.length===2)).toBe(true)
+    for(const wave of g.roster.acts[3].assaults)assaults.add(wave.name)
+    expect(g.roster.acts[3].assaults).toHaveLength(6)
+    g.director.step=()=>{}
+    g.god=true
+    g.start()
+    const fought=new Set()
+    for(let act=1;act<=3;act++){
+      expect(g.act).toBe(act)
+      finishMiniGates(g)
+      ordinaryDeaths(g,50)
+      step(g)
+      expect(g.bosses).toHaveLength(1)
+      fought.add(g.boss!.type)
+      g.columns[0].hp=0
+      g.kill(g.boss!,swing())
+      expect(g.columns.map(c=>c.pos)).toEqual(layout)
+      expect(g.columns.every(c=>c.hp===tuning.props.pillarHp)).toBe(true)
+    }
+    expect(fought.size).toBe(3)
+    expect(g.cleared).toBe(true)
+    expect(g.clearReward?.newStage).toBe(stages[stage.id]?.name)
+    expect(g.clearReward?.rewards.every(r=>itemLevel(r)===1+(stage.id-1)*4)).toBe(true)
+    expect(canDeploy(p,stage.id,1)).toBe(true)
+    expect(p.openedStages).toEqual(stages.slice(0,stage.id+1).map(s=>s.id))
+  }
+  expect(layouts.size).toBe(4)
+  expect(assaults.size).toBe(24)
+})
 it.each([[0, 50, 100], [3, 40, 80]])('승천 %i 중간보스 문은 %i~%i, 같은 시드와 입력이면 문과 편성이 같다', (n, min, max) => {
   const seen = new Set<number>()
   const sample = (seed: number) => {
@@ -390,7 +448,10 @@ it('스테이지·승천별 보상과 점수 기록은 독립이며 첫 영웅 �
   expect(first.newAscension).toBe(1)
   expect(first.newStage).toBe(stages[1].name)
   expect(p.openedStages).toEqual([1, 2])
-  expect(canDeploy(p, 2, 0)).toBe(false)
+  expect(first.newStageReady).toBe(true)
+  expect(canDeploy(p, 2, 0)).toBe(true)
+  expect(canDeploy(p, 2, 1)).toBe(false)
+  expect(canDeploy(p, 3, 0)).toBe(false)
   expect(claimClear(p, 1, 0, roll)).toMatchObject({ newAscension: null, newStage: undefined })
   expect(p.inventory).toHaveLength(7)
   expect(claimClear(p, 1, 1, roll).rewards).toHaveLength(4)

@@ -106,6 +106,11 @@ export class Atmosphere {
     this.gate.position.set(0,2.6,45.5)
     scene.add(this.particles,this.gate,this.torch)
   }
+  setActive(active:boolean) {
+    // Keep the same light count so switching maps does not recompile every actor material.
+    this.particles.visible=active
+    if(!active)this.torch.intensity=this.gate.intensity=0
+  }
   update(dt:number,player:T.Vector3,quality:string) {
     this.time.value+=dt
     this.gate.intensity=82+9*Math.sin(this.time.value*7.1)+5*Math.sin(this.time.value*13.7)

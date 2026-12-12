@@ -147,7 +147,7 @@ export class MiniLabels {
         // Keep distant nameplates below the top row of touch controls.
         if(innerHeight<560 && y>0 && y<1) {
           const cap=1-132/innerHeight-.43*labelHeight*sy*scale/depth
-          label.material.uniforms.lift.value=T.MathUtils.clamp((cap-y)*depth/sy,-.72,0)
+          label.material.uniforms.lift.value=T.MathUtils.clamp((cap-y)*depth/sy,-1.35,0)
         }
         return
       }
