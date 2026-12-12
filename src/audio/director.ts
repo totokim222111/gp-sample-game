@@ -47,6 +47,8 @@ export class AudioDirector {
         case 'furyWind': s.cue('hero-fury', { gap: 0.5, rate: 0.03 }); break
         case 'roll': s.cue('hero-roll', { gap: 0.5, chance: 0.5 }); break
         case 'hurt': s.cue(p.state === 'down' ? 'hero-down' : 'hero-hurt', { gap: 0.25 }); break
+        case 'sunder': case 'parry': case 'perfect': s.duck(.19,.49); break
+        case 'cleave': case 'bodyCheck': case 'riposte': s.duck(.13,.65); break
         case 'awaken': s.cue('hero-awaken'); s.duck(2.2); break
         case 'blood': s.cue('hero-blood'); break
         case 'beastRoar': s.cue('boss-behemoth-roar', { gap: 1 }); s.duck(1.8, 0.5); break
@@ -105,6 +107,7 @@ export class AudioDirector {
       }
       const seen = this.known.get(e.id)
       if (!seen) {
+        s.duck(e.kind==='gunner'?1.68:1.12,.43)
         s.cue(`mini-${e.kind}-entrance`)
         s.preload(`mini-${e.kind}-attack`, `mini-${e.kind}-hurt`, `mini-${e.kind}-death`)
       } else if (e.state === 'wind' && seen.state !== 'wind') s.cue(`mini-${e.kind}-attack`, { gap: 1.8 })
@@ -147,20 +150,29 @@ export class AudioDirector {
     }
   }
 
-  private music(g: Game) {
-    const s = this.sound
-    const pick = (...ids: string[]) => ids.find((id) => s.has(id))
-    if (g.phase === 'play' || g.phase === 'paused') {
-      const mini = g.enemies.some((e) => e.hp > 0 && e.definition?.role === 'mini')
-      const track = g.bosses.length
-        ? (g.act === 3 && !g.cleared ? pick('music-duel', 'music-boss', 'music-battle') : pick('music-boss', 'music-battle'))
-        : mini ? pick('music-mini', 'music-battle') : pick('music-battle')
-      if (track) s.music(track)
-    } else if (g.phase === 'settings') {
-      // Settings opens over both the menu and a paused fight; keep whatever was playing.
-    } else {
-      const track = pick('music-prepare')
-      if (track) s.music(track, g.phase === 'result' ? 3 : 1.6)
+  private music(g:Game) {
+    const s=this.sound
+    const battle=g.phase==='play'||g.phase==='paused'
+    // Settings can be opened both in camp and in battle. Keep its parent
+    // even when changing scores without leaving the settings screen.
+    if(g.phase!=='settings')this.battleMusic=battle
+    if(!this.battleMusic){
+      s.music(!s.originalMusic&&s.has('score-embers')?'score-embers':'music-prepare',g.phase==='result'?2.6:1.35)
+      return
     }
+    const mini=g.enemies.some(e=>e.hp>0&&e.definition?.role==='mini')
+    const boss=g.bosses.length>0
+    const duel=boss&&g.act===3&&!g.cleared
+    const stage=['keep','sluice','rime','crown'][g.stage.id-1]??'keep'
+    const cue='score-'+(duel?'heart':boss?'iron':stage)
+    if(!s.originalMusic&&s.has(cue)){
+      const pressure=boss?(g.bosses.some(b=>b.second)?.93:.46):
+        mini?1:g.progress.phase==='cleanup'?.6:g.progress.gateProgress>.8?.36:g.act>=3?.18:0
+      s.music(cue,boss?.75:1.27,pressure)
+      return
+    }
+    const legacy=duel?'music-duel':boss?'music-boss':mini?'music-mini':'music-battle'
+    s.music(s.has(legacy)?legacy:'music-battle')
   }
+  private battleMusic=false
 }

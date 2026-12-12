@@ -426,6 +426,7 @@ const api = {
         : null,
       kills: game.kills,
       fps,
+      music: audio.nowPlaying,
       graphics: { region:stage.regionId,regionReady:stage.regionReady,mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
         armyVisible:crowd.army?.count??0, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,

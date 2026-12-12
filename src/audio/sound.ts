@@ -1,3 +1,4 @@
+import { ScorePlayer, type MusicCue } from './score'
 import { Synth } from './synth'
 import { tuning } from '../data/tuning'
 
@@ -10,13 +11,7 @@ import { tuning } from '../data/tuning'
  */
 export type Bus = 'master' | 'effects' | 'voice' | 'music'
 export interface Volumes { master: number; effects: number; voice: number; music: number; muted: boolean }
-interface Cue {
-  category: string
-  files: string[]
-  gain?: number
-  loopStart?: number
-  loopEnd?: number
-}
+interface Cue extends MusicCue { category: string }
 interface Manifest { version: number; cues: Record<string, Cue> }
 
 const storeKey = 'courtyard.audio.v1'
@@ -36,11 +31,18 @@ export class Sound {
   private effects = new Map<string, AudioBuffer[]>()
   private active = new Map<string, number>()
   private last = new Map<string, number>()
-  private track?: { id: string; source: AudioBufferSourceNode; gain: GainNode; started: boolean }
-  private wantedTrack?: string
+  private score?:ScorePlayer
+  private classic=false
+  get originalMusic(){return this.classic}
+  set originalMusic(value:boolean){
+    this.classic=value
+    try{localStorage.setItem('courtyard.music.v1',value?'original':'campaign')}catch{}
+  }
+  get nowPlaying(){return {title:this.score?.current,pressure:this.score?.pressure??0}}
 
   constructor(seed: number) {
     this.synth = new Synth(seed)
+    try{this.classic=localStorage.getItem('courtyard.music.v1')==='original'}catch{}
   }
   get muted() { return this.volumes.muted }
   set muted(value: boolean) {
@@ -62,6 +64,7 @@ export class Sound {
       master.connect(ctx.destination)
       this.gains = { master, effects: ctx.createGain(), voice: ctx.createGain(), music: ctx.createGain() }
       for (const bus of ['effects', 'voice', 'music'] as const) this.gains[bus].connect(master)
+      this.score=new ScorePlayer(ctx,this.gains.music,id=>this.manifest?.cues[id],base)
       this.synth.output = this.gains.effects
       this.synth.muted = this.volumes.muted
       this.apply()
@@ -72,7 +75,6 @@ export class Sound {
             this.manifest = m
             void this.loadEffects(m)
           }
-          if (this.wantedTrack) this.music(this.wantedTrack)
         })
         .catch(() => {})
     }
@@ -180,56 +182,11 @@ export class Sound {
     return true
   }
 
-  /** Cross-fade to a looping track; `undefined` fades the music out. Safe to call every frame. */
-  music(id?: string, fade = 1.6) {
-    this.wantedTrack = id
-    const ctx = this.ctx
-    if (!ctx || this.track?.id === id) return
-    const cue = id ? this.manifest?.cues[id] : undefined
-    if (id && !cue?.files.length) {
-      // Unknown or not shipped yet: keep whatever is playing rather than cutting to silence.
-      if (this.manifest) this.wantedTrack = this.track?.id
-      return
-    }
-    const old = this.track
-    this.track = undefined
-    if (old) {
-      old.gain.gain.cancelScheduledValues(ctx.currentTime)
-      old.gain.gain.setTargetAtTime(0, ctx.currentTime, fade / 3)
-      // A track still downloading has never started; stop() on it throws. It is simply abandoned:
-      // its loader sees it is no longer current and never starts it.
-      if (old.started) old.source.stop(ctx.currentTime + fade * 1.5)
-      else old.gain.disconnect()
-    }
-    if (!id || !cue) return
-    const source = ctx.createBufferSource(), gain = ctx.createGain()
-    gain.gain.value = 0
-    gain.connect(this.gains.music)
-    source.connect(gain)
-    const track = { id, source, gain, started: false }
-    this.track = track
-    void this.buffer(cue.files[0]).then((buffer) => {
-      if (!buffer || this.track?.source !== source) return
-      source.buffer = buffer
-      source.loop = true
-      if (cue.loopEnd && cue.loopEnd > (cue.loopStart ?? 0)) {
-        source.loopStart = cue.loopStart ?? 0
-        source.loopEnd = cue.loopEnd
-      }
-      gain.gain.setTargetAtTime(cue.gain ?? 1, ctx.currentTime, fade / 3)
-      source.start()
-      track.started = true
-    })
+  music(id?:string,fade=1.4,pressure=0){
+    if(this.muted||!this.volumes.master||!this.volumes.music)return
+    this.score?.select(id,fade,pressure)
   }
-  /** Duck the music under a stinger or a big voice line for a moment. */
-  duck(seconds = 2.5, depth = 0.35) {
-    const ctx = this.ctx, track = this.track
-    if (!ctx || !track) return
-    const level = this.manifest?.cues[track.id]?.gain ?? 1
-    track.gain.gain.cancelScheduledValues(ctx.currentTime)
-    track.gain.gain.setTargetAtTime(level * depth, ctx.currentTime, 0.08)
-    track.gain.gain.setTargetAtTime(level, ctx.currentTime + seconds, 0.6)
-  }
+  duck(seconds=2.5,depth=.35){this.score?.duck(seconds,depth)}
 }
 
 function load(): Volumes {

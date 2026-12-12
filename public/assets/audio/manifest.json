@@ -2070,6 +2070,174 @@
         -4.75,
         -4.23
       ]
+    },
+    "score-embers": {
+      "category": "music",
+      "title": "서약의 불씨",
+      "files": [
+        "music/score-embers.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        133.953479
+      ],
+      "lufs": [
+        -18.34
+      ],
+      "truePeak": [
+        -3.22
+      ],
+      "loopStart": 0,
+      "loopEnd": 133.95347916666665,
+      "tempo": 86
+    },
+    "score-keep": {
+      "category": "music",
+      "title": "붉은 맹세",
+      "files": [
+        "music/score-keep.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        80.0
+      ],
+      "lufs": [
+        -17.1
+      ],
+      "truePeak": [
+        -2.6
+      ],
+      "loopStart": 0,
+      "loopEnd": 80.0,
+      "tempo": 144,
+      "layer": "score-hunt"
+    },
+    "score-sluice": {
+      "category": "music",
+      "title": "물 아래의 종",
+      "files": [
+        "music/score-sluice.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        87.272729
+      ],
+      "lufs": [
+        -17.07
+      ],
+      "truePeak": [
+        -2.65
+      ],
+      "loopStart": 0,
+      "loopEnd": 87.27272916666666,
+      "tempo": 132,
+      "layer": "score-hunt"
+    },
+    "score-rime": {
+      "category": "music",
+      "title": "흰 산의 순례",
+      "files": [
+        "music/score-rime.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        96.0
+      ],
+      "lufs": [
+        -17.04
+      ],
+      "truePeak": [
+        -3.53
+      ],
+      "loopStart": 0,
+      "loopEnd": 96.0,
+      "tempo": 120,
+      "layer": "score-hunt"
+    },
+    "score-crown": {
+      "category": "music",
+      "title": "왕관을 녹이는 밤",
+      "files": [
+        "music/score-crown.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        73.846146
+      ],
+      "lufs": [
+        -17.06
+      ],
+      "truePeak": [
+        -2.98
+      ],
+      "loopStart": 0,
+      "loopEnd": 73.84614583333334,
+      "tempo": 156,
+      "layer": "score-hunt"
+    },
+    "score-iron": {
+      "category": "music",
+      "title": "검은 성흔",
+      "files": [
+        "music/score-iron.mp3"
+      ],
+      "gain": 0.415,
+      "duration": [
+        72.0
+      ],
+      "lufs": [
+        -17.06
+      ],
+      "truePeak": [
+        -2.64
+      ],
+      "loopStart": 0,
+      "loopEnd": 72.0,
+      "tempo": 160,
+      "layer": "score-hunt"
+    },
+    "score-heart": {
+      "category": "music",
+      "title": "두 번째 심장",
+      "files": [
+        "music/score-heart.mp3"
+      ],
+      "gain": 0.415,
+      "duration": [
+        68.571438
+      ],
+      "lufs": [
+        -17.05
+      ],
+      "truePeak": [
+        -2.31
+      ],
+      "loopStart": 0,
+      "loopEnd": 68.5714375,
+      "tempo": 168,
+      "layer": "score-hunt"
+    },
+    "score-hunt": {
+      "category": "music",
+      "title": "추격의 북",
+      "files": [
+        "music/score-hunt.mp3"
+      ],
+      "gain": 0.37,
+      "duration": [
+        26.666667
+      ],
+      "lufs": [
+        -22.28
+      ],
+      "truePeak": [
+        -4.19
+      ],
+      "loopStart": 0,
+      "loopEnd": 26.666666666666668,
+      "tempo": 144
     }
-  }
+  },
+  "musicEngine": "ACID310 1.6",
+  "musicUpdated": "2026-12-12"
 }

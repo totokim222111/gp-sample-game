@@ -115,7 +115,7 @@ export class HUD {
   private stragglers: HTMLElement[] = []
   private warned = seen('shortcuts')
   /** Set by main once the mixer exists; the settings sheet shows volume sliders when present. */
-  sound?: { volumes: Volumes; setVolume(bus: Bus, value: number): void }
+  sound?: { originalMusic:boolean; volumes: Volumes; setVolume(bus: Bus, value: number): void }
   touch?: TouchControls
   constructor(
     private profile: () => Profile,
@@ -164,6 +164,8 @@ export class HUD {
     })
     el('screen').addEventListener('change', (e) => {
       const graphics = this.visuals.graphics
+      if(e.target instanceof HTMLSelectElement && e.target.id==='music-style' && this.sound)
+        this.sound.originalMusic=e.target.value==='original'
       if (e.target instanceof HTMLSelectElement && e.target.id === 'gfx-quality')
         graphics.set(e.target.value as typeof graphics.selected, graphics.auto)
       if (e.target instanceof HTMLInputElement && e.target.id === 'gfx-auto')
@@ -260,7 +262,12 @@ export class HUD {
           <output id="value-${effect}" for="effect-${effect}">${value}%</output></div>`
         })
         .join('')}</div>
-      ${this.sound ? `<h3 class="settings-group">소리</h3><div class="effect-settings">${([['master', '전체'], ['music', '배경음악'], ['voice', '음성'], ['effects', '효과음']] as const)
+      ${this.sound ? `<h3 class="settings-group">소리</h3>
+        <div class="graphics-settings"><label>음악 <select id="music-style">
+          <option value="campaign" ${this.sound.originalMusic?'':'selected'}>전장별 연주</option>
+          <option value="original" ${this.sound.originalMusic?'selected':''}>기존 음악</option>
+        </select></label></div>
+        <div class="effect-settings">${([['master', '전체'], ['music', '배경음악'], ['voice', '음성'], ['effects', '효과음']] as const)
         .map(([bus, label]) => {
           const value = Math.round(this.sound!.volumes[bus] * 100)
           return `<div><label for="vol-${bus}">${label}</label>
