@@ -1,3 +1,6 @@
+import type { Enemy } from '../entities/enemy'
+import type { Game } from '../core/game'
+import { distance, facing } from '../core/math'
 import type { Button, Input } from '../core/input'
 import { angleDelta, clamp, vec } from '../core/math'
 import { tuning } from '../data/tuning'
@@ -21,12 +24,12 @@ const mouseCode = (button: number) => 'Mouse' + button
 
 export class Controls {
   yaw = 0
-  pitch = 22
+  pitch = 12
   bindings = loadBindings()
   private keys = new Set<string>()
   private buttons: Button[] = []
   private drag = false
-  private look?: { yaw: number; ticks: number }
+  private look?: { target: Enemy; ticks: number }
   private wasFullscreen = false
   private wantsFullscreen = false
   private protectingExit = false
@@ -105,7 +108,7 @@ export class Controls {
     })
     window.addEventListener('mousemove', (event) => {
       if (!active() || (document.pointerLockElement !== canvas && (!this.drag || !event.buttons))) return
-      this.cancelFocus()
+      if(Math.abs(event.movementX)+Math.abs(event.movementY)>1) this.cancelFocus()
       this.yaw -= event.movementX * 0.005
       this.pitch = clamp(
         this.pitch + event.movementY * 0.16,
@@ -136,16 +139,26 @@ export class Controls {
   private action(code: string) {
     return bindingKeys.find((key) => this.bindings[key] === code)
   }
-  turnTo(yaw: number) {
-    this.look = { yaw, ticks: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 12 }
+  turnTo(target: Enemy) {
+    if (this.look?.target === target) return this.cancelFocus()
+    this.look = { target, ticks: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 12 }
   }
   cancelFocus() { this.look = undefined }
-  stepFocus() {
-    const turn = this.look
-    if (!turn) return
-    this.yaw += angleDelta(this.yaw, turn.yaw) * (2 / (turn.ticks + 1))
-    this.pitch += (24 - this.pitch) * (2 / (turn.ticks + 1))
-    if (--turn.ticks === 0) this.cancelFocus()
+  stepFocus(g:Game) {
+    const turn=this.look, foe=turn?.target
+    if (!turn || !foe || foe.hp<=0 || foe.fleeing || (!g.enemies.includes(foe) && !g.bosses.some(b=>b===foe))) {
+      this.cancelFocus()
+      g.focused=undefined
+      return
+    }
+    g.focused=foe
+    const gap=distance(g.player.pos,foe.pos)
+    if(gap<.18)return
+    const delta=angleDelta(this.yaw,facing(g.player.pos,foe.pos))
+    const weight=turn.ticks>0?2/(turn.ticks+1):.25
+    this.yaw+=turn.ticks>0?delta*weight:clamp(delta*weight,-.102,.102)
+    this.pitch+=(clamp(16-gap*.52,8,15)-this.pitch)*(turn.ticks>0?weight:.09)
+    if(turn.ticks>0)turn.ticks--
   }
   private command(action: 'pause' | 'mute' | 'view' | 'focus') {
     if (action === 'focus') { if (this.active()) this.onFocus(); return }

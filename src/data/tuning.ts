@@ -91,7 +91,7 @@ export const tuning = {
   },
   feel: {
     /** Real-time pace of the whole fight: the fixed 60-tick simulation advances this fast. */
-    gameSpeed: 0.85,
+    gameSpeed: 1.04,
     flash: 3,
     push: 0.18,
     launch: 0.24,
@@ -135,5 +135,5 @@ export const tuning = {
     slowRate: 0.2,
   },
   visuals: { shake: 100, blur: 100, effects: 100, particles: 100 },
-  camera: { distance: 7.5, fov: 60, minPitch: 20, maxPitch: 55 },
+  camera: { distance: 7.5, fov: 60, minPitch: -6, maxPitch: 55 },
 }

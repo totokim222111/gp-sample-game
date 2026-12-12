@@ -39,6 +39,7 @@ export interface PlayerHooks {
   potion?: (kind: number) => void
   awaken?: () => void
   advance?: (from: Vec, yaw: number, length: number, fury: boolean) => number
+  aimStrike?: () => number | undefined
   aimFury?: (look: number, move: Vec) => number
 }
 const p = tuning.player
@@ -97,6 +98,10 @@ export class Player {
   private rollEndedAt = -Infinity
   private rollSlashInput = false
   private readThisRoll = false
+  counterUntil = 0
+  counterFlashUntil = 0
+  private countering = false
+  get counterReady() { return this.counterUntil>this.tick && (this.state==='roll' || this.atRest()) }
   private assuredSmash = false
   private pending?: AttackEdge
   private resumeSweep = 1
@@ -233,6 +238,7 @@ export class Player {
     this.state = a
     this.sweepStage = 1
     this.assuredSmash = false
+    this.countering = false
     this.queuedLight4 = false
     this.age = 0
     this.advanceBlocked = false
@@ -312,7 +318,6 @@ export class Player {
   }
   readEvade() {
     if (
-      !this.has('insight') ||
       this.readThisRoll ||
       this.state !== 'roll' ||
       this.age < p.invStart ||
@@ -320,13 +325,22 @@ export class Player {
     )
       return
     this.readThisRoll = true
+    // Only the leading edge of the roll rewards an active counter. A damage-over-time tick never qualifies.
+    if (this.age<=10) {
+      this.counterUntil=this.tick+48
+      this.counterFlashUntil=this.tick+15
+      this.stamina=Math.min(this.maxStamina,this.stamina+12)
+      this.exhaustUntil=0
+      this.hooks.sound?.('perfect')
+    }
+    if(!this.has('insight'))return
     this.insightUntil = this.tick + rules.insightWindow
     this.insightFlashUntil = this.tick + 22
     this.hooks.sound?.('insight')
   }
-  private startAttack(a: Attack, v: Vec, look: number, step = 1) {
+  private startAttack(a: Attack, v: Vec, look: number, step = 1, counter=false) {
     const heading = v.x || v.z ? Math.atan2(v.x, v.z) : look
-    this.yaw = a === 'fury' ? (this.hooks.aimFury?.(look, v) ?? heading) : heading
+    this.yaw = a === 'fury' ? (this.hooks.aimFury?.(look, v) ?? heading) : (this.hooks.aimStrike?.() ?? heading)
     this.set(a)
     this.sweepStage = step
     if (isSmash(a)) {
@@ -335,7 +349,8 @@ export class Player {
       this.buffer.take('heavy', this.tick)
       this.resume = a === 'spinFinish' ? 'heavy4' : a
       this.resumeSweep = step
-      this.spend(step > 1 ? rules.sweepCost : tuning.moves[a].cost)
+      this.countering=counter
+      if(!counter) this.spend(step > 1 ? rules.sweepCost : tuning.moves[a].cost)
       if (a === 'dashSmash') this.chain = 0
     }
     if (a === 'fury') {
@@ -350,6 +365,7 @@ export class Player {
     this.carrying = false
     this.spend(this.baseRollCost)
     this.readThisRoll = false
+    this.counterUntil = 0
     this.rollEndedAt = -Infinity
     this.rollSlashInput = false
     this.turn(v)
@@ -409,7 +425,7 @@ export class Player {
       id: ++this.serial,
       attack: a,
       guaranteedCrit: this.assuredSmash,
-      power: variant?.power,
+      power: this.countering ? m.power * 1.45 : variant?.power,
       hit: new Set(),
       connected: false,
       area,
@@ -607,13 +623,20 @@ export class Player {
     const inLight4Recovery =
       this.state === 'light4' && this.age >= light4.wind + light4.active && !this.atRest()
     // A light press during this recovery survives beyond the normal short input buffer.
+    const canRestart=inLight4Recovery && this.swing?.connected && this.age>=light4.link+13
     if (inLight4Recovery && this.buffer.take('light', this.tick)) this.queuedLight4 = true
     const sweepLink =
       this.state === 'heavy2' &&
       this.has('sweepChain') &&
       this.sweepStage < 3 &&
       this.age >= this.timing('heavy2').wind + this.timing('heavy2').active
-    if (
+    if (this.counterReady && (this.state!=='roll' || this.age>=14) && this.buffer.take('heavy',this.tick)) {
+      this.counterUntil=0
+      this.rollSlashInput=false
+      this.startAttack('heavy2',input.move,look,1,true)
+      this.age=9
+      this.hooks.sound?.('riposte')
+    } else if (
       (this.state === 'roll' || ready) &&
       this.rollSlashInput &&
       this.buffer.take('heavy', this.tick)
@@ -627,7 +650,7 @@ export class Player {
       // A smash started while running, outside a combo, is the running (dash) smash.
       const running = this.state === 'walk' && moving && this.chain === 0
       const chosen = resume ? this.resume : running ? 'dashSmash' : heavyFor(this.chain)
-      if (!inLight4Recovery && (this.buffer.take('light', this.tick) || this.queuedLight4)) {
+      if ((!inLight4Recovery || canRestart) && (this.buffer.take('light', this.tick) || this.queuedLight4)) {
         if (this.carrying) this.startAttack('toss', input.move, look)
         else {
           this.chain = (this.chain % 4) + 1
@@ -708,7 +731,9 @@ export class Player {
         }
       }
     } else if (a === 'roll') {
-      this.travel(this.yaw, (p.rollDistance * 60 * speed) / p.rollTicks)
+      // Carry the weight forward during the tuck, brake as the foot plants. Integrated length is unchanged.
+      const fraction=(this.age+.5*speed)/p.rollTicks
+      this.travel(this.yaw, (p.rollDistance * 60 * speed) / p.rollTicks * (1.55-1.1*fraction))
       if (this.age + 1 >= p.rollTicks) {
         this.rollEndedAt = this.tick
         this.set('idle')

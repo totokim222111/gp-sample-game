@@ -306,7 +306,7 @@ export class TouchControls {
     if (this.root.hidden || !this.enabled) return
     const p = game.player
     this.label('light', p.carrying ? '던지기' : actions.light)
-    this.label('heavy', p.furyWindowOpen ? '퓨리' : p.carrying ? '내려치기' : actions.heavy)
+    this.label('heavy', p.furyWindowOpen ? '퓨리' : p.counterReady ? '반격' : p.carrying ? '내려치기' : actions.heavy)
     if (this.ready !== p.furyWindowOpen) {
       this.ready = p.furyWindowOpen
       this.buttons.heavy.classList.toggle('fury-ready', this.ready)

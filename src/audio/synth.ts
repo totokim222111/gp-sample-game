@@ -27,6 +27,8 @@ const palette: Record<string, [number, number, number, number]> = {
   houndWhistle: [1880, 2620, 0.26, 0.22],
   houndLeap: [390, 116, 0.16, 0.25],
   blood: [87, 42, 0.32, 0.4],
+  perfect: [468, 1680, .28, .24],
+  riposte: [271, 41, .27, .47],
   insight: [920, 1760, 0.19, 0.28],
   awaken: [177, 36, 0.56, 0.45],
   loot: [640, 1260, 0.19, 0.16],

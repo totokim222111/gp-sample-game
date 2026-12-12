@@ -119,10 +119,10 @@ const controls = new Controls(
   () => cycleView(),
   focusTarget,
 )
-function focusTarget() {
+function focusTarget(boss?:number) {
   if (game.phase !== 'play') return
-  const target = lookTarget(game)
-  if (target) controls.turnTo(facing(game.player.pos, target.pos))
+  const target = boss===undefined ? lookTarget(game) : game.bosses[boss]
+  if (target) controls.turnTo(target)
 }
 // Sound is decoration: whatever goes wrong in it must never stop the frame loop or the simulation.
 let audioFault = false
@@ -148,6 +148,7 @@ const hud = new HUD(
   (id) => {
     audio.unlock()
     if (id === 'focus') focusTarget()
+    if (id.startsWith('focus/')) focusTarget(Number(id.slice(6)))
     if (id === 'start') {
       if (!touch.enabled) hud.acknowledgeIntro()
       api.start()
@@ -185,7 +186,8 @@ const hud = new HUD(
   },
 )
 const touch = new TouchControls(canvas, controls, () => game.phase === 'play', pause, () => cycleView())
-if (touch.enabled) controls.pitch = 19.5
+if (touch.enabled) controls.pitch = 14
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 hud.touch = touch
 touch.setView(stage.view)
 /** Hero outfit from the title / preparation toggle. The other model streams in; the current one stays until it is ready. */
@@ -301,6 +303,8 @@ function deploy() {
   audio.reset()
   audioDirector.reset()
   hud.reset()
+  stage.chase.reset()
+  controls.pitch = touch.enabled ? 14 : 12
   stage.focus.set(0, 1, 0)
   lastHUD = -1
   lastPhase = ''
@@ -338,6 +342,10 @@ const api = {
       phase: game.phase,
       cameraYaw: game.cameraYaw,
       cameraView: stage.view,
+      lockId: game.focused?.id ?? null,
+      cameraFov: stage.camera.fov,
+      cameraPitch: stage.pitch,
+      cameraDistance: stage.chase.range,
       cameraAspect: stage.camera.aspect,
       canvasAspect: stage.renderer.domElement.clientWidth / stage.renderer.domElement.clientHeight,
       // Which way the hero model actually faces (atan2 of its world +Z), and any stray tilt about X/Z.
@@ -778,7 +786,7 @@ function tick(reviewInput?:Input) {
   }
   const timing = game.timing
   let section = timing && performance.now()
-  controls.stepFocus()
+  controls.stepFocus(game)
   const input = reviewInput ?? (autoplay ? bot(game) : touch.enabled ? touch.read() : controls.read())
   if (autoplay) {
     const p = game.player
@@ -942,18 +950,18 @@ function frame(now: number) {
         ? feel.blurFury
         : blurMode === 'hit'
           ? feel.blurHit
-          : player.state === 'dash'
-            ? feel.blurDash
-            : 0
+          : player.state === 'roll' ? feel.blurDash*1.5
+            : player.state==='walk' ? feel.blurDash*stage.chase.speed*.82 : 0
       : 0
+  stage.chase.sample(game,dt,stage.view,stage.camera.aspect,reducedMotion.matches?0:visuals.get('shake')/100,touch.enabled)
   stage.frame(
     Math.min(dt, 0.1),
     title,
-    (effects.shake * feel.shakeDistance * visuals.get('shake')) / 100,
-    effects.zoom,
+    reducedMotion.matches ? 0 : (effects.shake * feel.shakeDistance * visuals.get('shake')) / 100,
+    reducedMotion.matches ? 0 : effects.zoom,
     subject,
     game.bosses,
-    (blur * visuals.get('blur')) / 100,
+    reducedMotion.matches ? 0 : (blur * visuals.get('blur')) / 100,
     blurMode,
     player.yaw,
     fx,

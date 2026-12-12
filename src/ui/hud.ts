@@ -1,4 +1,5 @@
 import { EliteTags } from './elite-tags'
+import { Threats } from './threats'
 import { ObjectiveHUD, objectiveMarkup } from './objective'
 import { relics, type Relic } from '../data/relics'
 import { itemLevel } from '../progression/equipment'
@@ -42,8 +43,8 @@ const guide = (keys: Bindings) => {
     [label('light'), '평타 · 4타 연계'],
     [label('heavy'), '스매시 · 4타 뒤 길게 눌러 선풍'],
     ['스매시 크리', label('heavy') + ' 다시 눌러 퓨리'],
-    [label('roll') + ' / ' + label('rollAlt'), '구르기'],
-    [label('focus'), '중간보스 · 목표 보기'],
+    [label('roll') + ' / ' + label('rollAlt'), '구르기 · 정밀 회피 직후 스매시로 반격'],
+    [label('focus'), '중간보스 · 보스 조준 / 해제'],
     [label('use'), '기물 들기 · 놓기'],
     [['p1', 'p2', 'p3', 'p4'].map((key) => label(key as Binding)).join(' '), '물약 사용'],
     [label('light') + ' + ' + label('heavy'), '혈기 해방 · 레벨 8'],
@@ -56,8 +57,9 @@ const guide = (keys: Bindings) => {
     ['평타', '연달아 탭하면 4타 연계'],
     ['스매시', '4타 뒤 길게 누르면 선풍'],
     ['퓨리', '스매시 버튼이 빛날 때 다시 탭'],
+    ['정밀 회피', '공격 직전 구른 뒤 반격 버튼'],
     ['구르기', '굴러서 공격 피하기'],
-    ['목표 터치', '중간보스 쪽으로 시점 전환'],
+    ['목표 터치', '중간보스 · 보스 조준 / 해제'],
     ['들기 · 기술', '쓸 수 있을 때만 버튼이 나타남'],
   ]
   const list = (mode: string, items: string[][]) =>
@@ -78,6 +80,7 @@ function markSeen(key: string) {
 }
 const emblem = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="m20 1 5 14-5 7-5-7zm-2 22h4v23l-2 3-2-3zM7 15l8 6v5l-8-6zm26 0-8 6v5l8-6z" fill="currentColor"/></svg>`
 export class HUD {
+  private threats: Threats
   private objective: ObjectiveHUD
   private eliteTags: EliteTags
   private phase?: Phase
@@ -108,13 +111,18 @@ export class HUD {
     private act: (id: string) => void,
   ) {
     el('ui').innerHTML =
-      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div><div id="elite-tags" aria-hidden="true"></div>${objectiveMarkup}<div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div class="gate"><b id="act"></b><small id="next-boss"></small><span id="gate-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
+      `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div><div id="elite-tags" aria-hidden="true"></div>${objectiveMarkup}<div id="flanks" hidden aria-hidden="true"></div><div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div class="gate"><b id="act"></b><small id="next-boss"></small><span id="gate-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
     <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span>스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
     <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
     <section id="bossbar" aria-label="보스 상태" hidden></section><div id="bossIntro" hidden></div><div id="edge"></div></div>
     <div id="screen"></div><p id="shortcut-warning" role="status" hidden></p><p id="save-error" role="status" hidden>브라우저 저장 공간에 기록하지 못했습니다.</p><p id="save-rejected" role="status" hidden>이전 저장을 읽지 못해 새로 시작했습니다. 이전 기록은 지우지 않고 따로 보관했습니다.</p>`
     this.eliteTags = new EliteTags()
+    this.threats = new Threats()
     this.objective = new ObjectiveHUD(() => this.act('focus'))
+    el('bossbar').addEventListener('click',event=>{
+      const button=(event.target as Element).closest<HTMLElement>('[data-boss-focus]')
+      if(button)this.act('focus/'+button.dataset.bossFocus)
+    })
     this.stock = Array.from(el('potions').querySelectorAll<HTMLElement>('.potion-slot')).map((slot) => ({
       slot,
       key: slot.querySelector('kbd')!,
@@ -179,7 +187,8 @@ export class HUD {
   }
   updateStragglers(g: Game, project: (p: Vec, y?: number) => { x: number; y: number; z: number }) {
     this.eliteTags.update(g, project)
-    this.objective.update(g, project, this.touch?.enabled ? '터치로 보기' : keyLabel(this.bindings().focus) + ' 보기')
+    this.threats.update(g,project)
+    this.objective.update(g, project, this.touch?.enabled ? '터치' : keyLabel(this.bindings().focus))
     const targets = g.phase === 'play' && g.progress.phase === 'cleanup' ? g.normalEnemies : []
     let count = 0
     if (targets.length <= 10) for (const e of targets) {
@@ -426,7 +435,8 @@ export class HUD {
     const blood = p.has('blood')
     const awakened = p.awakened
     el('blood-pulse').hidden = p.tick >= p.bloodFlashUntil
-    el('insight-flash').hidden = p.tick >= p.insightFlashUntil
+    el('insight-flash').hidden = p.tick >= Math.max(p.insightFlashUntil,p.counterFlashUntil)
+    el('battle').classList.toggle('has-counter',p.counterReady)
     el('awaken-veil').hidden = !awakened
     bar('blood-loss', p.tick < p.bloodFlashUntil ? p.bloodHpBefore / p.maxHp : 0)
     write(
@@ -460,7 +470,7 @@ export class HUD {
     el('edge').classList.toggle('lit', p.furyWindowOpen)
     write(
       'prompt',
-      p.carrying
+      p.counterReady ? (touch?'정밀 회피  ·  반격':'정밀 회피  ·  '+keyLabel(this.bindings().heavy)+' 반격') : p.carrying
         ? touch ? '' : keyLabel(this.bindings().light) +
             ' 던지기  /  ' +
             keyLabel(this.bindings().heavy) +
@@ -473,6 +483,8 @@ export class HUD {
               ? '탈진'
               : g.objects.nearest()
                 ? touch ? '기물 들기 가능' : keyLabel(this.bindings().use) + '  ·  기물 들기'
+                : p.chain && !p.furyWindowOpen && !p.state.startsWith('heavy') && p.state!=='fury'
+                  ? (touch?'스매시':keyLabel(this.bindings().heavy))+' · '+['','찌르기','회전 베기','연속 베기','선풍'][p.chain]
                 : quiet
                   ? '음소거'
                   : '',
@@ -488,11 +500,18 @@ export class HUD {
       bossbar.classList.toggle('multiple', g.bosses.length > 1)
       bossbar.innerHTML = g.bosses.map((_, i) => {
         const key = i || ''
-        return `<div class="boss-row"><div class="boss-caption"><b id="bossName${key}"></b><span id="bossState${key}"></span></div><div class="meter"><i id="bossHp${key}"></i></div><div class="meter poise"><i id="bossPoise${key}"></i></div></div>`
+        return `<div class="boss-row"><button class="focus-plate" type="button" data-boss-focus="${i}"></button><div class="boss-caption"><b id="bossName${key}"></b><span id="bossState${key}"></span></div><div class="meter"><i id="bossHp${key}"></i></div><div class="meter poise"><i id="bossPoise${key}"></i></div></div>`
       }).join('')
     }
     g.bosses.forEach((b, i) => {
       const key = i || ''
+      const press=el('bossbar').children[i].firstElementChild!
+      const locked=g.focused===b
+      if(press.getAttribute('aria-pressed')!==String(locked)) {
+        press.setAttribute('aria-pressed',String(locked))
+        press.setAttribute('aria-label',b.stats.name+' '+(locked?'조준 해제':'조준'))
+        press.setAttribute('data-key',(this.touch?.enabled?'':keyLabel(this.bindings().focus)+' ')+(locked?'해제':'조준'))
+      }
       write('bossName' + key, b.stats.name)
       write('bossState' + key, b.label())
       bar('bossHp' + key, b.hp / b.maxHp)

@@ -5,11 +5,12 @@ import { miniNames } from '../data/enemies'
 import type { Enemy } from '../entities/enemy'
 
 export const objectiveMarkup = `
-<button type="button" id="objective" hidden aria-label="중간보스 쪽으로 시점 돌리기">
+<button type="button" id="objective" hidden aria-label="중간보스 조준 전환">
   <span class="bearing"><i></i></span>
   <span class="quarry"><strong></strong><span></span><i></i></span>
   <span class="range"><b></b><small></small></span>
 </button>
+<div id="focus-ring" hidden aria-hidden="true"></div>
 <div id="trail-mark" hidden aria-hidden="true"><i></i><span></span></div>
 <div id="combat-tally" role="status" hidden></div>`
 
@@ -43,6 +44,7 @@ export class ObjectiveHUD {
   private point = this.marker.querySelector<HTMLElement>('i')!
   private gap = this.marker.querySelector('span')!
   private tally = document.getElementById('combat-tally')!
+  private ring = document.getElementById('focus-ring')!
   private target?: Enemy
   private arrival = 0
   private tallyUntil = 0
@@ -56,18 +58,26 @@ export class ObjectiveHUD {
     this.target = undefined
     this.assaultTick = -1
     this.chain = this.tallyUntil = 0
-    this.panel.hidden = this.marker.hidden = this.tally.hidden = true
+    this.panel.hidden = this.marker.hidden = this.ring.hidden = this.tally.hidden = true
   }
   private announce(text: string, until: number) {
     this.tally.textContent = text
     this.tallyUntil = until
   }
 
-  update(g: Game, project: (p: Vec) => Vec & { y: number }, key: string) {
+  update(g: Game, project: (p: Vec, y?:number) => Vec & { y: number }, key: string) {
     if (g.phase !== 'play') {
-      this.panel.hidden = this.marker.hidden = this.tally.hidden = true
+      this.panel.hidden = this.marker.hidden = this.ring.hidden = this.tally.hidden = true
       return
     }
+    const locked=g.focused
+    if(locked && locked.hp>0) {
+      const boss=g.bosses.find(b=>b===locked)
+      const point=project(locked.pos,locked.height+(boss?boss.stats.height*.55:locked.definition?.role==='mini'?1.5:1))
+      this.ring.hidden=point.z>1 || point.z < -1 || Math.abs(point.x)>.96 || Math.abs(point.y)>.93
+      this.ring.style.left=50*(1+point.x)+'%'
+      this.ring.style.top=50*(1-point.y)+'%'
+    } else this.ring.hidden=true
     const e = priorityMini(g)
     if (this.target !== e) {
       if (e) {
@@ -104,11 +114,12 @@ export class ObjectiveHUD {
     const meters = Math.round(distance(g.player.pos, e.pos)) + 'm'
     write(this.label, label)
     write(this.range, meters)
-    write(this.shortcut, key)
+    this.panel.setAttribute('aria-pressed',String(e===locked))
+    write(this.shortcut, key+' '+(e===locked?'해제':'조준'))
     const p = project(e.pos)
     const off = !(p.z >= -1 && p.z <= 1 && Math.abs(p.x) < .92 && Math.abs(p.y) < .91)
     const far = distance(g.player.pos, e.pos) > (innerHeight < 560 ? 17 : 8)
-    this.marker.hidden = !off && !far
+    this.marker.hidden = !off && (!far || e===locked)
     if (this.marker.hidden) { this.marker.classList.remove('edge-guide'); return }
     this.marker.classList.toggle('edge-guide', off)
     // Keep the indicator above the thumb controls. Point at the actual actor when visible.

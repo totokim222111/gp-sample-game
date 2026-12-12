@@ -22,7 +22,8 @@ import { SoldierShadows } from './soldier-shadows'
 import type { Vec } from '../core/math'
 import type { Game } from '../core/game'
 import { uploadUsed } from './buffers'
-import { viewDistance, type CameraView } from './camera-view'
+import type { CameraView } from './camera-view'
+import { ChaseCamera } from './chase-camera'
 
 const columnShadowLayer = 2
 const outfitKey = 'ccta.outfit'
@@ -71,7 +72,8 @@ export class Stage {
   blur = new MotionBlur()
   miniLabels = new MiniLabels(this.scene)
   yaw = 0
-  pitch = 22
+  pitch = 12
+  readonly chase = new ChaseCamera()
   view: CameraView = 'mid'
   reviewCamera?: {pos:number[];quat:number[];fov:number}
   private target = new T.Vector3()
@@ -503,20 +505,30 @@ export class Stage {
       this.camera.lookAt(offset, portrait ? 1.1 : 1.16, .05)
     } else {
       this.target.copy(subject ?? p)
-      this.target.y += 1.08
-      if (this.intro !== Boolean(subject)) this.focus.copy(this.target)
-      else this.focus.lerp(this.target, 1 - Math.exp(-13 * dt))
+      this.target.y += subject ? 1.08 : this.chase.lift
+      // Shift the entire rig along camera-right. Moving the eye alone would recenter the player.
+      if (!subject) {
+        this.target.x -= Math.cos(this.yaw)*this.chase.offset
+        this.target.z += Math.sin(this.yaw)*this.chase.offset
+      }
+      if (this.intro !== Boolean(subject) || this.focus.distanceToSquared(this.target)>3.24) this.focus.copy(this.target)
+      else this.focus.lerp(this.target, 1 - Math.exp(-(subject?13:this.chase.follow)*dt))
       this.intro = Boolean(subject)
       const beastIntro=subject && bosses.some(b=>b.intro && b.type==='behemoth')
-      const pitch = ((subject?9:this.pitch) * Math.PI) / 180,
-        d = subject ? (bosses.length>1?12:beastIntro?7.6:bosses[0]?.type==='breaker'?8.7:5.4) : viewDistance[this.view],
-        // Over-the-shoulder offset shrinks with the distance so the close view keeps the hero centred.
-        shoulder = subject ? 0.52 : 0.52 * d / viewDistance.far
+      const pitch = ((subject?9:this.pitch+this.chase.pitchOffset) * Math.PI) / 180,
+        d = subject ? (bosses.length>1?12:beastIntro?7.6:bosses[0]?.type==='breaker'?8.7:5.4) : this.chase.range,
+        shoulder = subject ? 0.52 : 0
       const yaw = subject ? Math.atan2(subject.x - p.x, subject.z - p.z) + (beastIntro ? .87 : .46) : this.yaw
       this.camera.position.copy(this.focus)
       this.camera.position.x += -Math.sin(yaw) * Math.cos(pitch) * d - shoulder * Math.cos(yaw)
       this.camera.position.z += -Math.cos(yaw) * Math.cos(pitch) * d + shoulder * Math.sin(yaw)
       this.camera.position.y += Math.sin(pitch) * d
+      if (!subject) {
+        const recoil=this.chase.kick
+        this.camera.position.y=Math.max(.44,this.camera.position.y-.06*recoil)
+        this.camera.position.x-=Math.sin(yaw)*.14*recoil
+        this.camera.position.z-=Math.cos(yaw)*.14*recoil
+      }
       this.camera.position.x += Math.sin(performance.now() * 0.089) * shake
       this.camera.position.y += Math.cos(performance.now() * 0.073) * shake * 0.6
       this.sight.subVectors(this.camera.position, this.focus)
@@ -540,6 +552,7 @@ export class Stage {
           avoid(body.pos.x, bottom + boss.stats.height * 0.8, body.pos.z, body.radius)
         }
       }
+      if(!subject) clearance=this.chase.clearance(clearance,dt)
       this.camera.position.copy(this.focus).addScaledVector(this.sight, clearance)
       const edge = Math.hypot(this.camera.position.x, this.camera.position.z)
       if (edge > 43.4) {
@@ -547,8 +560,9 @@ export class Stage {
         this.camera.position.z *= 43.4 / edge
       }
       this.camera.lookAt(this.focus)
+      if(!subject) this.camera.rotateZ(this.chase.lean)
     }
-    const fov = title ? 35 : tuning.camera.fov - zoom
+    const fov = title ? 35 : subject ? 54 : this.chase.fov - zoom*.36
     if (this.camera.fov !== fov) {
       this.camera.fov = fov
       this.camera.updateProjectionMatrix()

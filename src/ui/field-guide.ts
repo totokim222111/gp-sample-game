@@ -21,7 +21,7 @@ function article(name:string, detail:string, icon:string, color='var(--gold)') {
 export function fieldGuide(page:Page, dest:Destination, key:string) {
   const {tier}=modifiers(dest.id,dest.ascension)
   const lead = page==='keepers'
-    ? `목표를 터치하거나 ${key} 키를 눌러 중간보스를 보세요. 격파 시 스태미나 35% 회복 · 매 막 첫 격파는 희귀 이상 확정`
+    ? `목표나 보스 체력 막대 터치 · ${key} 키로 조준. 다시 누르거나 시점을 돌리면 해제. 격파 시 스태미나 35% 회복 · 매 막 첫 격파는 희귀 이상 확정`
     : page==='elites'
       ? '승천 3부터 일반병, 7부터 중간보스도 변이합니다. 승천 12부터 두 종류가 함께 나타납니다. 처치 점수 5배 · 기본 드롭 확률 10배'
       : `현재 전장 기준 Lv.${tier+1} · 희귀 1개, 영웅 2개, 전설 4개. 같은 효과의 가장 높은 수치를 전부 적용하고 나머지는 절반씩 더합니다.`

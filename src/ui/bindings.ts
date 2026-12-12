@@ -41,7 +41,7 @@ export const actionLabels: Record<Binding, string> = {
   pause: '일시정지',
   mute: '음소거',
   view: '시점 거리',
-  focus: '중간보스 · 목표 보기',
+  focus: '중간보스 · 보스 조준 / 해제',
 }
 const buttonKeys = new Set<Binding>([
   'light',

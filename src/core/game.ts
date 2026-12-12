@@ -57,6 +57,8 @@ export class Game {
   overtimeStrength = 1
   private xpFraction = 0
   god = false
+  /** The optional lock is input, independent from the render pose. */
+  focused?: Enemy
   cameraYaw = 0
   visible?: (p: Vec) => boolean
   rangedVisible?: (p: Vec) => boolean
@@ -301,6 +303,10 @@ export class Game {
           const result = this.advancePlayer(from, yaw, length, fury)
           if (timing) timing.measure('collision', start!)
           return result
+        },
+        aimStrike: () => {
+          const target = this.focused
+          if (target && target.hp>0) return facing(this.player.pos, target.pos)
         },
         aimFury: (look, move) => {
           const targets = Array.from(this.grid.near(this.player.pos, tuning.player.furyAimRange))

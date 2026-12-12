@@ -22,6 +22,7 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // 2026-12-12: visible gate approaches, objective priority, reduced reinforcements and stamina on takedown.
   // Guaranteed first rare drop per act and seeded relics are included in loot events.
   // Front rank in sight on deployment. It may approach but cannot initiate attacks before tick 144.
-  expect(hash.digest('hex')).toBe('d85d31c5503e22456f1867f39e3a4ddc92059a532af859b5fc957b9cd3973de9')
+  // Front-loaded roll travel, timed counters and an earlier restart after a confirmed fourth hit.
+  expect(hash.digest('hex')).toBe('e434f523a1bfe7c9bc2c9bb8bd84c1cde2fff835998f850684f973f62e92ddda')
 })
 

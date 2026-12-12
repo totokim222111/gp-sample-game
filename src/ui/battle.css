@@ -110,6 +110,16 @@ html:not(.touch-mode) #battle #bossbar.multiple {width:min(860px,calc(100vw - 37
   --icon:100% 100%;--face:linear-gradient(#ba4125,#55140d);--edge:#fff2b5;color:#fff7c4;
 }
 #battle #touch-controls .touch-actions button[data-held] {--edge:#fff4cd;--face:#674a26}
+#flanks{pointer-events:none;position:absolute;z-index:2;--radius:clamp(65px,16vh,155px)}
+#flanks i{position:absolute;margin:-13px 0 0 -24px;fill:#ffb15a;filter:drop-shadow(0 1px 3px #1a0101)}
+#flanks path {stroke:#87251b;stroke-width:1.5px}
+#flanks i:not(.press) .urgent{display:none}
+#flanks .press{fill:#ff4b23}
+#flanks .press path{stroke:#fff5d4}
+.touch-mode #flanks{--radius:clamp(52px,14vh,116px)}
+.touch-mode #flanks svg{width:36px;margin-left:6px}
+#battle.has-counter #prompt {color:#99ffef;font-weight:bold}
+#battle.has-counter #touch-controls button[data-touch-action="heavy"] {--edge:#a7ffef;--face:#10565a}
 #battle #touch-stick-rest {border-color:#ffdf9b55;background:radial-gradient(circle,#1a212933 0 63%,#dcc08938 64%,transparent 66%)}
 #battle #touch-stick {border-color:#fae3aeaa;background:radial-gradient(circle,#10192853 0 60%,#d8b67a7a 64%,#0f171c8c 66%)}
 #battle :is(#touch-stick-rest,#touch-stick) i {background:radial-gradient(circle at 38% 25%,#ac9363,#433429);border-color:#f8dc9d}

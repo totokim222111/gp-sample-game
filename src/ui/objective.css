@@ -1,3 +1,19 @@
+#focus-ring {
+  position:absolute;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;
+  width:15px;height:15px;border:2px solid #fff5cc;box-shadow:0 0 0 1px #27130d,inset 0 0 0 1px #27130d;
+}
+#focus-ring::after{content:'';position:absolute;inset:32%;background:#fff;box-shadow:0 0 2px 1px #4b2209}
+#battle #objective[aria-pressed="true"] { --signal:#91f0ea }
+#battle .boss-row{position:relative; padding-inline-end:56px}
+#battle .focus-plate {
+  position:absolute;inset:-5px -3px;display:flex;align-items:center;justify-content:flex-end;z-index:1;
+  background:transparent;border:0;padding:0 2px;pointer-events:auto;color:#ffc875;font-size:12px;
+  min-height:42px;touch-action:manipulation;
+}
+#battle .focus-plate::after{content:attr(data-key)}
+#battle .focus-plate[aria-pressed="true"]{color:#91f0ea}
+.touch-mode #battle .boss-row{padding-inline-end:32px}
+.touch-mode #battle .focus-plate {min-height:42px}
 #elite-tags { position:absolute; inset:0; overflow:hidden; pointer-events:none }
 #elite-tags span {
   position:absolute; top:0; left:0; white-space:nowrap; background:#090e15e8; padding:2px 7px;
