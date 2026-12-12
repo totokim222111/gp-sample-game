@@ -1,3 +1,4 @@
+import { spirits, type Spirit } from '../data/apparitions'
 import type { Mutation } from '../combat/mutations'
 import { vec, type Vec } from '../core/math'
 import { enemies, miniRules, type EnemyAttack, type EnemyKind } from '../data/enemies'
@@ -7,6 +8,7 @@ import { armorThresholds, type ArmorThresholds, type ImpactTarget } from '../com
 import { ImpactClock, tickUnit } from '../core/tempo'
 export type EnemyState = 'chase' | 'wind' | 'active' | 'rest'
 export class Enemy {
+  spirit?: Spirit
   readonly mutations: Mutation[] = []
   hasMutation(key:Mutation) { return this.mutations.includes(key) }
   get elite() { return this.mutations.length>0 }
@@ -74,7 +76,7 @@ export class Enemy {
   owner?: Enemy
   bossSummon = false
   get countsForGate() {
-    return this.definition?.role === 'normal' && this.kind !== 'mortar' && !this.bossSummon
+    return this.spirit !== 1 && this.definition?.role === 'normal' && this.kind !== 'mortar' && !this.bossSummon
   }
   radius: number
   maxHp: number
@@ -92,6 +94,7 @@ export class Enemy {
     this.shieldHp = kind === 'tower' ? miniRules.tower.shieldHp : 0
   }
   get definition() {
+    if (this.spirit) return spirits[this.spirit].def
     return this.kind === 'boss' ? undefined : enemies[this.kind]
   }
   get impactTarget(): ImpactTarget { return this.kind === 'boss' ? 'boss' : this.definition?.role ?? 'normal' }

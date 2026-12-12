@@ -1,3 +1,4 @@
+import { SpiritCombat } from '../combat/spirits'
 import { RelicCombat } from '../combat/relics'
 import { approachPoint } from '../combat/objective'
 import { skillRules } from '../data/skills'
@@ -275,6 +276,7 @@ export class Game {
   enemyCombat = new EnemyCombat(this)
   minis = new MiniCombat(this)
   relics = new RelicCombat(this)
+  spirits = new SpiritCombat(this)
   readonly mutations: MutationCombat
   private waveOrigin?: { tick: number; pos: Vec }
   get standing() {
@@ -696,10 +698,13 @@ export class Game {
     }
     this.progress.miniDefeated(e, this.tick)
     if (e.kind !== 'boss') {
-      const def = enemies[e.kind]
+      const def = e.definition!
       if (def.stats.score) this.score.kill(def.stats.score * (e.elite ? 5 : 1), s, this.cleared, def.role === 'mini' && wasGroggy)
       this.gainXp(def.stats.xp)
-      if (firstKeeper) this.dropLoot(e.pos, 1, 1)
+      if (e.spirit===1) {
+        this.spirits.caught=true
+        this.dropLoot(e.pos,1,2)
+      } else if (firstKeeper) this.dropLoot(e.pos, 1, 1)
       else if (def.drop) this.dropLoot(e.pos, tuning.growth[def.drop] * (e.elite ? 10 : 1))
       if (e.elite) this.mutations.split(e)
       if (def.role === 'mini') this.objects.maybeDrop(e.pos)
@@ -729,7 +734,12 @@ export class Game {
           this.events.push({ kind: 'breakthrough' })
         }
         this.resetProgress()
+        this.spirits.prize()
       }
+    }
+    if (e.spirit) {
+      this.events.push({kind:'spirit',id:e.spirit,pos:{...e.pos},radius:.92})
+      return
     }
     if (!ignited && !this.enemyCombat.onDeath(e)) {
       const yaw = s ? facing(s.origin, e.pos) : e.yaw
@@ -742,6 +752,7 @@ export class Game {
     this.tick++
     this.stepFallen()
     this.advanceProgress()
+    this.spirits.expire()
     // Only protect ticks that actually show the entrance camera. A skipped introduction
     // does not grant a free invulnerability window against the first real attack.
     if(this.bosses.some(b=>b.intro>0))this.player.immuneUntil=Math.max(this.player.immuneUntil,this.player.tick+2)
@@ -776,7 +787,9 @@ export class Game {
         }
         this.spawn(k, 1, false, placement, room, at)
         // Let a first-time player find the controls before the front rank can strike.
-        if (at && this.enemies[before]) this.enemies[before].attackNotBefore = 144
+        const fresh=this.enemies[before]
+        if (at && fresh) fresh.attackNotBefore = 144
+        if (fresh && !placement) this.spirits.enlist(fresh,at?vanguard:0)
         return this.enemies.length - before
       }, population && population.rate ? this.normalEnemies.length : undefined)
     }
@@ -905,6 +918,10 @@ export class Game {
     const target = this.player.pos,
       d = distance(e.pos, target),
       a = facing(e.pos, target)
+    if(e.spirit) {
+      this.spirits.step(e,a,d,slot,standing)
+      return
+    }
     if (ranged) {
       e.cowering = d <= tuning.ranged.cowerRange
       if (recovering || e.pos.x !== e.prev.x || e.pos.z !== e.prev.z) return
@@ -1142,6 +1159,10 @@ export function bot(g: Game): Input {
       overlaps(e instanceof Boss ? e.attackOrigin : e.target ?? e.pos, e instanceof Boss ? e.attackYaw : e.yaw, area, p.pos, 0.38)
     )
       threat = true
+  }
+  if (!g.boss && g.spirits.treasure?.hp) {
+    near=g.spirits.treasure
+    min=distance(p.pos,near.pos)
   }
   if (!g.boss && g.progress.mini && g.progress.mini.hp > 0) {
     near = g.progress.mini

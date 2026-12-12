@@ -25,7 +25,7 @@ export function priorityMini(g: Game) {
   return g.enemies.find(e => e.hp > 0 && e.definition?.role === 'mini')
 }
 export function lookTarget(g: Game): Enemy | undefined {
-  const primary = priorityMini(g) ?? g.boss
+  const primary = priorityMini(g) ?? g.boss ?? (g.spirits.treasure?.hp ? g.spirits.treasure : undefined)
   if (primary) return primary
   if (g.progress.phase !== 'cleanup') return
   let nearest: Enemy | undefined, best = Infinity

@@ -314,6 +314,7 @@ function deploy() {
   game = new Game(seed, {...snapshotBuild(profile),greatsword:stage.outfit==='gem'}, round++, selected, destination.ascension, profile)
   stage.enterRegion(selected.id)
   void crowd.army?.gear.select(selected.id)
+  if (selected.id===1 && stage.mode==='fortress' && stage.spirits.requested!==1)void stage.spirits.select(1)
   game.objects.onVisual = cue => propCues.push(cue)
   game.visible = visible
   game.rangedVisible = rangedVisible
@@ -438,7 +439,7 @@ const api = {
       music: audio.nowPlaying,
       voice: audio.spoken,
       graphics: { region:stage.regionId,regionReady:stage.regionReady,mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
-        armyVisible:crowd.army?.count??0, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
+        armyVisible:crowd.army?.count??0, spirit:stage.spirits.ready, beasts:stage.spirits.drawn, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,
         motionTick: stage.hero instanceof LancerSkin ? stage.hero.sampledTick : p.age, quality: visuals.graphics.effective, draws: stage.renderer.info.render.calls,
         triangles: stage.renderer.info.render.triangles, warnings: enemyEffects.warningCount },
@@ -857,7 +858,7 @@ function tick(reviewInput?:Input) {
   for(const f of game.fallen)if(f.enemy instanceof Boss && !fallen.includes(f))
     bossSkins.find(s=>s.type===(f.enemy as Boss).type)?.fallen(f.enemy,game.tick+f.wait)
   if(crowd.army) {
-    for(const e of game.enemies)crowd.army.advance(e,game.tick)
+    for(const e of game.enemies)if(!e.spirit)crowd.army.advance(e,game.tick)
     for(const f of game.enemyCombat.fuses)crowd.army.advance(f.enemy,game.tick)
   }
   astralFX.step(player)

@@ -1,4 +1,9 @@
-#pane-guide nav {display:flex;gap:6px}
+#pane-guide nav {display:flex;gap:6px;flex-wrap:wrap}
+#pane-guide li>i.spirit-icon {background:url('/assets/ui/spirits.webp') 0 0/400% 100% no-repeat;width:clamp(54px,6vw,82px);height:auto;aspect-ratio:1}
+@media(max-width:470px){
+  #pane-guide nav {gap:3px}
+  #pane-guide nav button {padding-inline:5px;flex:1 0 auto}
+}
 #pane-guide nav button {
   color:var(--frost);background:#192532;min-height:44px;font:inherit;font-weight:700;
   padding:5px clamp(12px,2.4vw,30px);border:1px solid var(--edge);

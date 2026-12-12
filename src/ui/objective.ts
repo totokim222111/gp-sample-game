@@ -1,3 +1,4 @@
+import { spirits } from '../data/apparitions'
 import { priorityMini, bearing } from '../combat/objective'
 import type { Game } from '../core/game'
 import { distance, type Vec } from '../core/math'
@@ -15,6 +16,7 @@ export const objectiveMarkup = `
 <div id="combat-tally" role="status" hidden></div>`
 
 function state(g: Game, e: Enemy, arriving: boolean) {
+  if (e.spirit===1) return '영웅 이상 장비 · '+Math.max(1,Math.ceil((g.spirits.leaveAt-g.tick)/60))+'초'
   if (e.poise.groggy) return '무력화 · 집중 공격'
   if (e.kind === 'gunner') {
     const setup = g.minis.gunnerSetup(e)
@@ -78,13 +80,15 @@ export class ObjectiveHUD {
       this.ring.style.left=50*(1+point.x)+'%'
       this.ring.style.top=50*(1-point.y)+'%'
     } else this.ring.hidden=true
-    const e = priorityMini(g)
+    const e = priorityMini(g) ?? (!g.boss && g.spirits.treasure?.hp ? g.spirits.treasure : undefined)
     if (this.target !== e) {
       if (e) {
         this.arrival = g.tick
-        this.name.textContent = miniNames[e.kind as keyof typeof miniNames]
+        this.name.textContent = e.spirit===1?spirits[1].name:miniNames[e.kind as keyof typeof miniNames]
+        this.panel.setAttribute('aria-label',e.spirit===1?'금빛 풍뎅이 추적':'중간보스 조준 전환')
       } else if (this.target && !g.boss && this.target.hp <= 0) {
-        this.announce(this.name.textContent + ' 격파  ·  기력 회복', g.tick + 110)
+        if(this.target.spirit===1)this.announce(g.spirits.caught?'풍뎅이 포획  ·  영웅 이상 장비':'풍뎅이가 달아났다',g.tick+90)
+        else this.announce(this.name.textContent + ' 격파  ·  기력 회복', g.tick + 110)
       }
       this.target = e
     }

@@ -18,6 +18,7 @@ import { Weather } from './weather'
 import { Standards } from './standards'
 import { gateGuard } from './gate-guard'
 import { Garden } from './garden'
+import { SpiritSkin } from './spirit-skin'
 import { Revetment } from './revetment'
 import { Landscape, atmospheres } from './landscape'
 import { Skyline } from './skyline'
@@ -83,6 +84,7 @@ export class Stage {
   focus = new T.Vector3()
   blur = new MotionBlur()
   miniLabels = new MiniLabels(this.scene)
+  spirits = new SpiritSkin(this.scene)
   yaw = 0
   pitch = 12
   readonly chase = new ChaseCamera()
@@ -390,6 +392,7 @@ export class Stage {
     this.land=undefined
     this.garden?.select(id)
     void this.revetment?.select(id)
+    const beasts=this.spirits.select(id)
     this.swapLight(id)
     const sky=this.skies.select(id).catch(err=>console.warn('전장 원경을 불러오지 못했습니다.',err))
     this.travel=id!==1
@@ -398,7 +401,7 @@ export class Stage {
     bar.value=.04
     overlay.style.backgroundPosition='center,center,'+((id-1)%2*100)+'% '+(Math.floor((id-1)/2)*100)+'%'
     const territory=this.land=new Landscape(id,this.skies,n=>{if(this.region===id)bar.value=n})
-    void Promise.all([sky,territory.ready]).then(()=>{
+    void Promise.all([sky,territory.ready,beasts]).then(()=>{
       if(territory!==this.land)return
       this.scene.add(territory.root)
       territory.root.updateMatrixWorld(true)

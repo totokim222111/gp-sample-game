@@ -289,6 +289,7 @@ export class CrowdSkin {
     this.army?.hero.copy(this.stage.hero.root.position)
     this.army?.begin(this.stage.camera,this.stage.renderer.domElement.height,this.stage.tier)
     this.field?.begin(tick)
+    this.stage.spirits.begin()
     const beat=tuning.enemies.drummer.traits.find(t=>t.kind==='aura')?.beat??36
     this.drumPulse.value=.4+.60*(.5+.5*Math.cos(tick*Math.PI*2/beat))**2
     const ordinary = [0, 0, 0, 0], elite = [0, 0, 0, 0]
@@ -296,7 +297,8 @@ export class CrowdSkin {
     for (const e of enemies) {
       if (n >= 1024) break
       const critical = fx?.criticalRim(e) ?? 0
-      const field=this.field?.live(e,alpha,minis,critical)
+      const field=(e.spirit && this.stage.spirits.actor(e,alpha,this.stage.camera,this.stage.tier==='low',critical))
+        || this.field?.live(e,alpha,minis,critical)
       if(field || this.army?.actor(e,alpha,tick,this.stage.camera,e.elite ? mutations[e.mutations[0]].color : 0,critical)){
         dummy.position.set(T.MathUtils.lerp(e.prev.x,e.pos.x,alpha),.016,T.MathUtils.lerp(e.prev.z,e.pos.z,alpha))
         dummy.rotation.set(-Math.PI/2,0,0)
@@ -455,6 +457,7 @@ export class CrowdSkin {
         writeTint(m,idx,gearColors.get(color)!,Boolean(e.flash),e.empowered,warning)
       }
     }
+    this.stage.spirits.upload()
     this.feet.count = n
     uploadUsed(this.feet.instanceMatrix, n)
     if (elite.some(Boolean) || this.minis.some(m => m.visible)) this.stage.renderer.shadowMap.needsUpdate = true

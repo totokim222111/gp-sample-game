@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { spirits } from '../data/apparitions'
 import type { Game } from '../core/game'
 import type { GameEvent } from '../core/events'
 import { Random, distance, offset, type Vec } from '../core/math'
@@ -222,7 +223,22 @@ export class CombatFx {
   }
   event(event: GameEvent, next: GameEvent | undefined, g: Game) {
     if (!this.enabled) return
-    if (event.kind === 'hit') {
+    if(event.kind==='spirit'){
+      const {id,pos,radius}=event,tint=spirits[id].tint
+      const burst=radius>1
+      this.flash(pos,burst?.28:1,burst?1.4:.76,tint)
+      if(burst){
+        this.ripple(pos,.32,radius,17,id===4)
+        this.ground(pos,radius*.96,tile.dustRing,tint,21,.78,1.18)
+        if(id===4)this.ground(pos,radius*1.37,tile.crack,0x8d3925,103,.73)
+      }
+      for(let j=0;j<(burst?22:11)*this.countScale*effectQuality[this.quality].density;j++){
+        const a=j*2.4,s=(.53+this.rng.next()*.82)*(burst?radius*2.9:3.1)
+        this.particle(pos,burst?.23:1,{vx:Math.sin(a)*s,vz:Math.cos(a)*s,vy:2+this.rng.next()*5,
+          gravity:14,size:id===3?.23:.37,aspect:id===3?.55:.24,opacity:.9,
+          tile:id===3?tile.chip:tile.spark,mode:id===3?0:2,tint,life:17+this.rng.next()*19,turn:a,growth:-.58})
+      }
+    } else if (event.kind === 'hit') {
       const owner = this.actors.get(event.id)
       if (event.attack === 'fury' && g.player.furyRushing) this.furyHits.push({ event, owner })
       else this.hit(event, g.player, owner)
@@ -365,6 +381,19 @@ export class CombatFx {
     }
     for (const e of g.enemies) {
       if (!e.impactClock.rate || e.stagger) continue
+      if(e.spirit){
+        const id=e.spirit, tint=spirits[id].tint
+        const casting=e.state==='wind'
+        const flash=casting?e.poseAge/e.wind:0
+        if((g.tick+e.id)%(casting||e.state==='active'||id===1?2:6)===0){
+          const a=g.tick*.35+e.id
+          const pos=offset(e.pos,a,.4+.22*flash)
+          this.particle(pos,e.height+.65+.32*Math.sin(a),{tile:id===4?tile.flame:tile.glow,
+            size:id===4?.74:.36, mode:1,tint,opacity:.56,life:23,vy:1.3,growth:-.68})
+        }
+        if((casting || id===1) && g.tick%5===0)
+          this.particle(e.pos,1.16+e.height,{tile:tile.glow,size:1.4+flash,mode:1,tint,opacity:.32+.2*flash,life:9})
+      }
       if (e.state === 'wind' && e.attack?.ignite && e.poseAge % 6 === 0) this.fuse(e.pos, e.height + 1.25, e)
       if (e.state === 'active' && e.poseAge === 0 && (e.kind === 'mace' || (e.kind === 'tower' && e.attackIndex === 1))) {
         const a = g.enemyArea(e)

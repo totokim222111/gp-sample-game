@@ -33,7 +33,7 @@ export function combatWarnings(g: Game, visit: (w: Warning) => void) {
       (e.definition?.role === 'mini' || e.kind === 'hound') && e.kind !== 'armored' && progress > .85
     const tint = attack.zone ? (attack.zone.type === 'net' ? 'net' : 'oil')
       : locked ? 'locked' : e.kind === 'pike' || e.formation !== undefined ? 'pike' : 'danger'
-    const base = g.enemyArea(e)
+    const base = e.spirit===2 && active ? {...g.enemyArea(e),reach:Math.max(0,e.chargeLeft)} : g.enemyArea(e)
     const radius = attack.zone && e.target ? attack.zone.radius : attack.ignite?.radius
     const area = radius === undefined || radius === base.reach ? base : { ...base, shape: 'circle' as const, reach: radius }
     add(e.target ?? e.pos, e.yaw, area, progress, tint, active)

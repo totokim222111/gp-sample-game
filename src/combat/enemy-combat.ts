@@ -295,7 +295,7 @@ export class EnemyCombat {
     }
   }
 
-  private friendlyDamage(e: Enemy, damage: number) {
+  friendlyDamage(e: Enemy, damage: number) {
     const aura = e.definition?.traits.find((t) => t.kind === 'aura')
     if (aura) e.auraUntil = this.game.tick + aura.silence
     if (damage > 0) this.interruptRangedAim(e)
