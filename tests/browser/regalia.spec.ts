@@ -26,7 +26,6 @@ test('장식은 수문장의 동작과 쓰러지는 몸체를 따라가고, 퇴�
     await page.waitForFunction(id=>window.__game.getState().graphics.regionReady &&
       window.__game.getState().graphics.region===id,id)
     await expect.poll(count).toBe(0)
-    if(id!==1)continue
     await page.waitForFunction(id=>window.__game.getState().graphics.regalia===id,id)
     await page.evaluate(()=>{
       window.__game.spawnBoss('breaker')

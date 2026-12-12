@@ -53,6 +53,7 @@ export class ObjectiveHUD {
   private arrival = 0
   private tallyUntil = 0
   private chain = 0
+  private bonusTick = -1
   private assaultTick = -1
 
   constructor(focus: () => void) {
@@ -60,6 +61,7 @@ export class ObjectiveHUD {
   }
   reset() {
     this.target = undefined
+    this.bonusTick = -1
     this.assaultTick = -1
     this.chain = this.tallyUntil = 0
     this.panel.hidden = this.marker.hidden = this.ring.hidden = this.tally.hidden = true
@@ -90,12 +92,18 @@ export class ObjectiveHUD {
         this.panel.setAttribute('aria-label',e.spirit===1?'금빛 풍뎅이 추적':'중간보스 조준 전환')
       } else if (this.target && !g.boss && this.target.hp <= 0) {
         if(this.target.spirit===1)this.announce(g.spirits.caught?'풍뎅이 포획  ·  영웅 이상 장비':'풍뎅이가 달아났다',g.tick+90)
-        else this.announce(this.name.textContent + ' 격파  ·  기력 회복', g.tick + 110)
+        else this.announce(this.name.textContent + (g.cleared?' 격파  ·  기력 회복':' 격파  ·  체력과 기력 회복'),g.tick+110)
       }
       this.target = e
     }
     if(g.tick-g.regions.interruptedAt<4 && this.tallyUntil<g.tick+68)
       this.announce('시전 차단  ·  기력 +12',g.tick+85)
+    const bonus=g.progress.momentum
+    if (bonus && this.bonusTick!==bonus.tick && g.tick-bonus.tick<9){
+      this.bonusTick=bonus.tick
+      if(!g.boss&&!e && this.tallyUntil<=g.tick+56)
+        this.announce((bonus.kind==='counter'?'반격':'동시 처치')+'  ·  돌파 +'+bonus.value,g.tick+55)
+    }
     const wave = g.director.assault
     if (wave && this.assaultTick !== wave.tick && g.tick-wave.tick < 120 && g.tick >= this.tallyUntil) {
       this.assaultTick = wave.tick

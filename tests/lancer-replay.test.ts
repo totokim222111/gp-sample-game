@@ -7,8 +7,10 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   game.god=true
   game.start()
   const hash=createHash('sha256')
+  let firstActKeepers=0
   for(let tick=0;tick<12660;tick++){
     game.step(bot(game))
+    if(game.act===1)firstActKeepers=Math.max(firstActKeepers,game.progress.defeated)
     const p=game.player
     hash.update(JSON.stringify([game.tick,p.pos,p.age,p.state,p.stamina,p.stop,p.impactClock.slow,game.kills,
       [...game.enemies,...game.bosses].map(e=>[e.id,e.hp,e.pos,e.age,e.state,e.stop,e.impactClock.slow,
@@ -26,8 +28,13 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // The old prop slot 14 spawned inside a standing pillar. Resolving occupied slots changes the debris hits.
   // Boss introductions now interrupt nearby soldiers and protect the player while the camera is forced.
   // Move the breakable jar in slot 18 beside the initial line of sight. Its blast changes the fight.
-  expect(game.kills).toBe(350)
-  expect(game.progress.defeated).toBe(3)
-  expect(hash.digest('hex')).toBe('41ab17ced826e694dce45c24ea79e47ad6a0c5903abef853c99698e3509a23ec')
+  // Pair kills and returning counters advance gates faster. A lighter escort
+  // leaves a route to defeat the first boss and enter act two by this tick.
+  expect(firstActKeepers).toBe(3)
+  expect(game.kills).toBe(219)
+  expect(game.bossKills).toBe(1)
+  expect(game.act).toBe(2)
+  expect(game.progress.defeated).toBe(0)
+  expect(hash.digest('hex')).toBe('f17e2095889f558fcaee4f9e907e4bc2ef6c51b15a89d75f322d9869e28ccd73')
 })
 

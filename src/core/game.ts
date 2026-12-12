@@ -42,6 +42,7 @@ export class Game {
   readonly score: Score
   readonly progress: RunProgress
   events: GameEvent[] = []
+  private rewarded = new WeakSet<Swing>()
   private pendingShakes = new Map<Swing, Extract<GameEvent, { kind: 'shake' }>>()
   phase: Phase = 'start'
   tick = 0
@@ -324,6 +325,23 @@ export class Game {
           if (timing) timing.measure('collision', start!)
           return result
         },
+        aimReply: heading => {
+          let target:Enemy|undefined, best=Infinity
+          const pos=this.player.pos
+          for(const actor of this.grid.near(pos,7.2)){
+            if(actor.hp<=0)continue
+            const d=distance(pos,actor.pos)
+            if(d>7.2)continue
+            const yaw=facing(pos,actor.pos), delta=Math.abs(angleDelta(heading,yaw))
+            const locked=actor===this.focused
+            if(!locked && delta>1.32)continue
+            const keeper=actor.kind==='boss' || actor.definition?.role==='mini'
+            const rank=d+delta*3-(locked?20:keeper?6:0)
+            if(rank<best){best=rank;target=actor}
+          }
+          if(!target)return
+          return {yaw:facing(pos,target.pos),travel:Math.min(3.9,Math.max(0,distance(pos,target.pos)-1.64))}
+        },
         aimStrike: () => {
           const target = this.focused
           if (target && target.hp>0) return facing(this.player.pos, target.pos)
@@ -570,6 +588,10 @@ export class Game {
         bonus * reaction.factor * this.relics.multiplier(e) * e.incoming,
       )
       if (this.enemyCombat.blockTower(e, s, source, n)) continue
+      if(s.counter && !firstHit && !this.rewarded.has(s)){
+        this.rewarded.add(s)
+        this.progress.reward(this.tick,'counter')
+      }
       if(p.blade)p.connect(s,crit)
       firstHit ??= e
       if (crit) critical ??= e
@@ -585,7 +607,7 @@ export class Game {
         id: e.id,
       })
       const cfg = e instanceof Boss ? e.stats : e.definition?.stats
-      const poise = impactPoise(m.poise, crit) * (1 + (p.attributes.powers.shatter ?? 0))
+      const poise = impactPoise(m.poise, crit)*(s.counter?2:1) * (1 + (p.attributes.powers.shatter ?? 0))
       const yaw = distance(source, e.pos) < 1e-6 ? s.yaw : facing(source, e.pos)
       const target = e.impactTarget
       if (cfg && target !== 'normal') {
@@ -681,6 +703,11 @@ export class Game {
       this.events.push(event)
     }
   }
+  private rally(fraction: number) {
+    const p=this.player
+    if(p.hp<=0||this.cleared)return
+    p.hp=Math.min(p.maxHp,p.hp+p.maxHp*fraction*Math.max(.25,1-this.ascension*.05))
+  }
   private gainXp(base: number) {
     this.xpFraction += base * this.rules.xp
     const whole = Math.floor(this.xpFraction + 1e-9)
@@ -695,10 +722,11 @@ export class Game {
     if (this.minis.onDeath(e)) return
     this.kills++
     if (s) this.relics.takedown()
-    if (e.countsForGate) this.progress.normalDeath(this.tick)
+    if (e.countsForGate) this.progress.normalDeath(this.tick,s)
     const firstKeeper = this.progress.mini === e && this.progress.defeated === 0
     if (this.progress.mini === e) {
       this.player.restoreBreath(this.player.maxStamina*.35)
+      this.rally(.2)
     }
     this.progress.miniDefeated(e, this.tick)
     if (e.kind !== 'boss') {
@@ -728,6 +756,7 @@ export class Game {
       this.dropLoot(offset(e.pos, Math.PI, 0.45), 1, 1)
       if (!this.boss) {
         this.dismissBossAdds()
+        this.rally(.35)
         if (!this.cleared && ++this.act === 4) {
           this.clearedAt = this.tick
           this.score.breakthrough(this.tick)
@@ -819,13 +848,17 @@ export class Game {
       0,
     )
     let rangedAttackers = this.enemies.reduce((n, e) => n + Number(e.hp > 0 && e.aimingRanged), 0)
+    // Leave the foreground to the keeper. The escort can encircle and reposition
+    // while it waits for a free attack slot. Never interrupt a tell in progress.
+    const pace=this.boss ? 1+Math.min(2,this.act-1) : this.progress.mini ? 3 : Infinity
+    const slots=Math.min(tuning.director.attackers,pace+Math.floor(this.ascension/3))+this.rules.extraAttackers
     const r = tuning.ranged
     const rangedSlots = Math.floor(r.attackSlots + (this.ascension >= r.extraSlotAscension ? r.extraAttackSlots : 0))
     for (const e of this.enemies) {
       if (e.hp <= 0) continue
       const previous = e.state
       const wasAiming = e.aimingRanged
-      this.stepEnemy(e, attackers < tuning.director.attackers + this.rules.extraAttackers, standing, rangedAttackers < rangedSlots)
+      this.stepEnemy(e, attackers < slots, standing, rangedAttackers < rangedSlots)
       rangedAttackers += Number(e.aimingRanged) - Number(wasAiming)
       collisionStart = timing && performance.now()
       if (e.kind !== 'mortar' && !e.usesRangedRules) slide(e.pos, e.radius, standing)
@@ -1206,6 +1239,12 @@ export function bot(g: Game): Input {
       else if (p.state==='walk'||p.state==='idle') pressed.push(p.hp>p.maxHp*.25&&min>1.35?'roll':'light')
       else if(p.state.startsWith('light'))pressed.push(p.chain>=2?'heavy':'light')
     }
+    return out
+  }
+  if (p.counterReady && min<7.2) {
+    if(!botHeld.get(g))pressed.push('heavy')
+    botHeld.set(g,!botHeld.get(g))
+    out.held=!!pressed.length
     return out
   }
   if ((threat || p.netted) && p.stamina >= p.rollCost && p.state !== 'roll') {

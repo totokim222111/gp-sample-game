@@ -18,6 +18,7 @@ export type Grade = 'weak' | 'medium' | 'strong'
 export interface Swing {
   id: number
   attack: Attack
+  counter?: boolean
   guaranteedCrit?: boolean
   critical?: boolean
   power?: number
@@ -29,6 +30,7 @@ export interface Swing {
   yaw: number
 }
 export interface PlayerHooks {
+  aimReply?: (heading:number) => {yaw:number,travel:number}|undefined
   relic?: (key: Relic) => void
   hurt?: (grade: Grade) => void
   strike?: (s: Swing) => void
@@ -118,6 +120,7 @@ export class Player {
   counterUntil = 0
   counterFlashUntil = 0
   private countering = false
+  private replyDistance = 0
   get counterReady() { return this.counterUntil>this.tick && (this.state==='roll' || this.atRest()) }
   private assuredSmash = false
   private pending?: AttackEdge
@@ -243,6 +246,7 @@ export class Player {
       this.tick < this.immuneUntil ||
       // Knocked down: follow-up hits of a boss string must not be guaranteed (DESIGN 3.8).
       this.state === 'down' ||
+      (this.countering && this.state==='heavy2' && this.age < this.timing('heavy2').wind+2) ||
       (this.state === 'fury' && this.age < this.timing('fury').wind + this.timing('fury').active) ||
       (!this.blade && this.state === 'roll' && this.age >= p.invStart && this.age <= p.invEnd)
     )
@@ -390,6 +394,11 @@ export class Player {
       this.resume = a === 'spinFinish' ? 'heavy4' : a
       this.resumeSweep = step
       this.countering=counter
+      if(counter) {
+        const aim=this.hooks.aimReply?.(heading)
+        this.replyDistance=aim?.travel??0
+        if(aim)this.yaw=aim.yaw
+      }
       if(!counter) {
         if(this.blade) {
           const fast=this.blade.linked && this.has('rollSlash')
@@ -472,6 +481,7 @@ export class Player {
       id: ++this.serial,
       attack: a,
       guaranteedCrit: this.assuredSmash,
+      counter: this.countering || (this.blade?.empowered && (a==='heavy1'||a==='heavy2'||a==='spinFinish')),
       power: this.blade ? m.power*(this.blade.empowered ? 1.42 : 1)*
         (a==='heavy2' && this.has('sweepChain') ? 1.15:1) : this.countering ? m.power * 1.45 : variant?.power,
       hit: new Set(),
@@ -606,6 +616,14 @@ export class Player {
         this.hooks.strike?.(this.swing)
       }
     } else {
+      if (this.countering && this.replyDistance && this.travelAge < m.wind) {
+        // The riposte starts at tick 9. Travel through the remaining wind-up
+        // with a short deceleration, using the same collision sweep as thrusts.
+        const after=Math.min(m.wind,until)
+        const arc=(t:number)=>1-((m.wind-Math.max(9,t))/(m.wind-9))**2
+        this.advance(this.replyDistance*(arc(after)-arc(this.travelAge)),false)
+        this.travelAge=after
+      }
       if (m.distance) {
         let length = 0
         for (let from = this.travelAge; from < until;) {

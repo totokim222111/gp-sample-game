@@ -101,7 +101,7 @@ export class Regalia{
     for(const m of Object.values(this.pieces))disposeBranch(m.root)
     this.pieces={}
     this.ready=0
-    const shipped:Part[]=id===1?['crown','mantle']:[]
+    const shipped:Part[]=id<=2?['crown','mantle']:[]
     await Promise.all(shipped.map(async part=>{
       try{
         const m=await campaignModel(part,id,48)

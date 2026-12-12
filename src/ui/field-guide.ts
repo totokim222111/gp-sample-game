@@ -25,7 +25,7 @@ export function fieldGuide(page:Page, dest:Destination, key:string) {
   const {tier}=modifiers(dest.id,dest.ascension)
   const court=surge[dest.id as Realm]
   const lead = page==='keepers'
-    ? court?court.hint+' 강타로 시전을 끊으면 스태미나 12를 회복합니다.':`목표나 보스 체력 막대 터치 · ${key} 키로 조준. 다시 누르거나 시점을 돌리면 해제. 격파 시 스태미나 35% 회복 · 매 막 첫 격파는 희귀 이상 확정`
+    ? court?court.hint+' 강타로 시전을 끊으면 스태미나 12를 회복합니다.':`목표 터치 또는 ${key} 키로 조준. 한 번에 둘 처치 시 돌파 +4, 반격 적중 시 +6. 중간보스 격파 시 체력·기력 회복. 매 막 첫 격파는 희귀 이상 확정`
     : page==='beasts'
       ? '전장마다 다른 정령이 출몰합니다. 금빛 풍뎅이는 '+key+' 키나 목표 터치로 추적할 수 있습니다.'
     : page==='elites'

@@ -1,10 +1,13 @@
+import type { Swing } from '../combat/player'
 import type { Game } from '../core/game'
 import type { Enemy } from '../entities/enemy'
 import type { Random } from '../core/math'
 
 export class RunProgress {
   phase: 'minis' | 'final' | 'cleanup' | 'boss' = 'minis'
-  private ordinaryKills = 0
+  private advanced = 0
+  private takedowns = new WeakMap<Swing,number>()
+  momentum?: {kind:'counter'|'sweep', value:number, tick:number}
   private target = 0
   private gateStart = 0
   defeated = 0
@@ -17,11 +20,11 @@ export class RunProgress {
   }
 
   get gateProgress() {
-    return Math.min(1, Math.max(0, (this.ordinaryKills-this.gateStart) / Math.max(1,this.target-this.gateStart)))
+    return Math.min(1, Math.max(0, (this.advanced-this.gateStart) / Math.max(1,this.target-this.gateStart)))
   }
 
   get remaining() {
-    return this.target - this.ordinaryKills
+    return this.target - this.advanced
   }
 
   private gate(overtime: boolean) {
@@ -31,18 +34,42 @@ export class RunProgress {
 
   reset(overtime: boolean) {
     this.phase = 'minis'
-    this.gateStart = this.ordinaryKills
-    this.target = this.ordinaryKills + this.gate(overtime)
+    this.momentum=undefined
+    this.takedowns=new WeakMap()
+    this.gateStart = this.advanced
+    this.target = this.advanced + this.gate(overtime)
     this.defeated = 0
     this.mini = undefined
     this.nextMiniAt = 0
     this.notice = undefined
   }
 
-  normalDeath(tick: number) {
-    this.ordinaryKills++
-    if (this.phase !== 'minis' && this.phase !== 'final') return
+  private get advancing() {
+    return (this.phase === 'minis' && (!this.mini||this.defeated<2)) || this.phase === 'final'
+  }
+
+  // Count a counter once on contact and each pair of kills by one swing.
+  // Real kills carry over. Bonuses never bank past the current gate.
+  reward(tick:number,kind:'counter'|'sweep') {
+    if (!this.advancing || this.remaining<=0) return
+    const value=Math.min(this.remaining,kind==='counter'?6:4)
+    this.advanced+=value
+    const last=this.momentum
+    const stack=last && tick-last.tick<=8
+    this.momentum={kind:stack && last.kind==='counter'?'counter':kind,
+      value:value+(stack?last.value:0),tick}
+    if(this.remaining===0)this.announce(tick)
+  }
+
+  normalDeath(tick: number, swing?:Swing) {
+    this.advanced++
+    if (!this.advancing) return
     if (this.remaining === 0) this.announce(tick)
+    if (swing && this.remaining>0) {
+      const n=(this.takedowns.get(swing)??0)+1
+      this.takedowns.set(swing,n)
+      if (n%2===0)this.reward(tick,'sweep')
+    }
   }
 
   miniSpawned(enemy: Enemy, overtime: boolean, tick: number) {
@@ -58,8 +85,8 @@ export class RunProgress {
     this.mini = undefined
     if (++this.defeated === 3) {
       this.phase = 'final'
-      this.gateStart = this.ordinaryKills
-      this.target = this.ordinaryKills + 50
+      this.gateStart = this.advanced
+      this.target = this.advanced + 50
     } else this.nextMiniAt = tick + 3 * 60
   }
 
