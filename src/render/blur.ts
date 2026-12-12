@@ -28,6 +28,7 @@ export class MotionBlur {
       edgeOnly: { value: false },
       rush: { value: false },
       grade: { value: 0 },
+      lens: {value:0},
       pixel: { value: new T.Vector2() },
       depthImage: { value: null },
       awaken: { value: 0 },
@@ -53,6 +54,7 @@ export class MotionBlur {
       uniform bool edgeOnly;
       uniform bool rush;
       uniform float grade;
+      uniform float lens;
       uniform vec2 pixel;
       uniform sampler2D depthImage;
       uniform sampler2D effectAtlas, bloomImage;
@@ -86,6 +88,27 @@ export class MotionBlur {
           }
         }
         gl_FragColor = texture2D(image, warped);
+        if(lens>0.){
+          // Sharp character plane. Gather only background samples in a disk to
+          // keep bright hair from bleeding onto the arcades in the distance.
+          float z=texture2D(depthImage,screenUV).r;
+          float farField=smoothstep(.972,.994,z);
+          if(farField>.02){
+            vec2 radius=vec2(1./aspect,1.)*lens*farField;
+            vec3 sum=gl_FragColor.rgb;float weight=1.;
+            vec2 axis=vec2(.866,.5);
+            int count=grade<2.?6:12;
+            for(int j=0;j<12;j++){
+              if(j>=count)break;
+              vec2 uv=screenUV+radius*axis*sqrt((float(j)+.5)/float(count));
+              float w=smoothstep(.971,.981,texture2D(depthImage,uv).r);
+              sum+=texture2D(image,uv).rgb*w;
+              weight+=w;
+              axis=mat2(-.737369,.67549,-.67549,-.737369)*axis;
+            }
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,sum/weight,farField);
+          }
+        }
         if (amount > 0.0) {
           vec2 offsetUV = delta * amount;
           if (rush) {
@@ -170,7 +193,7 @@ export class MotionBlur {
   }
   render(
     renderer: T.WebGLRenderer, scene: T.Scene, camera: T.PerspectiveCamera,
-    strength: number, mode: BlurMode, yaw: number, quality?: Quality, fx?: CombatFx,
+    strength: number, mode: BlurMode, yaw: number, quality?: Quality, fx?: CombatFx, title=false,
   ) {
     this.active = strength > 0
     if (!this.active && !quality && !fx) {
@@ -178,7 +201,7 @@ export class MotionBlur {
       return
     }
     const f = tuning.feel
-    const scale = (this.active ? T.MathUtils.clamp(f.blurRenderScale, 0.25, 1) : 1) * (quality === 'low' ? .76 : 1)
+    const scale = (this.active ? T.MathUtils.clamp(f.blurRenderScale, 0.25, 1) : 1) * (quality === 'low' && !title ? .76 : 1)
     renderer.getDrawingBufferSize(this.size)
     const width = Math.max(1, Math.round(this.size.x * scale)),
       height = Math.max(1, Math.round(this.size.y * scale))
@@ -194,6 +217,7 @@ export class MotionBlur {
     this.material.uniforms.grade.value = quality === 'high' ? 3 : quality === 'medium' ? 2 : quality === 'low' ? 1 : 0
     this.material.uniforms.pixel.value.set(1/width,1/height)
     const u = this.material.uniforms
+    u.lens.value=title?(quality==='low' ? .0038 : .0052):0
     u.awaken.value = fx?.awakeEdge ?? 0
     u.fxClock.value = fx?.clock ?? 0
     u.effectAtlas.value = fx?.atlas ?? null

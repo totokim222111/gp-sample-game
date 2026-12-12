@@ -581,8 +581,8 @@ export class Stage {
       // Frame the eyes on the right third without stretching the silhouette on wide screens.
       const aspect = this.camera.aspect, portrait = aspect <= 1
       const offset = portrait ? 0 : Math.min(1.8, .417 * aspect)
-      this.camera.position.set(.24 + offset, 1.09, portrait ? -3.6 : -2.63)
-      this.camera.lookAt(offset, portrait ? 1.1 : 1.16, .05)
+      this.camera.position.set(.24 + offset, 1.09, portrait ? -2.56 : -2.63)
+      this.camera.lookAt(offset, portrait ? .99 : 1.16, .05)
     } else {
       this.target.copy(subject ?? p)
       this.target.y += subject ? 1.08 : this.chase.lift
@@ -683,6 +683,6 @@ export class Stage {
     this.renderer.info.reset()
     this.renderer.info.autoReset = false
     if (this.assets) SoldierShadows.active?.render(this.renderer)
-    this.blur.render(this.renderer, this.scene, this.camera, blur, blurMode, blurYaw, this.quality, fx)
+    this.blur.render(this.renderer, this.scene, this.camera, blur, blurMode, blurYaw, this.quality, fx, title&&!this.reviewCamera)
   }
 }

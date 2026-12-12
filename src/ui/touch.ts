@@ -55,6 +55,8 @@ export class TouchControls {
   private stick = vec()
   private root = document.createElement('div')
   private rotate = document.createElement('div')
+  private waitingForLandscape?:()=>void
+  private rotatedDuringBattle=false
   private ring: HTMLElement
   private thumb: HTMLElement
   private potions: HTMLElement[]
@@ -94,7 +96,15 @@ export class TouchControls {
     this.root.querySelector('#touch-view')!.addEventListener('click', () => this.cycleView())
     this.rotate.id = 'rotate-device'
     this.rotate.setAttribute('role', 'alert')
-    this.rotate.innerHTML = '<p>가로로 돌려 주세요</p>'
+    this.rotate.innerHTML = `<div>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="10" width="24" height="43" rx="3" transform="rotate(-51 32 32)"/>
+        <path d="M7 27A25 25 0 0 1 39 7m-7 4 8-4-4-6M57 37a25 25 0 0 1-32 20m7-4-8 4 4 6"/></svg>
+      <p>가로로 돌려 주세요</p><button type="button">출전 취소</button></div>`
+    this.rotate.querySelector('button')!.onclick=()=>{
+      this.waitingForLandscape=undefined
+      this.updateOrientation()
+      document.querySelector<HTMLElement>('[data-act=deploy]')?.focus()
+    }
     document.body.append(this.rotate)
     this.updateMode()
 
@@ -107,6 +117,10 @@ export class TouchControls {
     this.orientation.addEventListener('change', this.updateOrientation)
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) return
+      if(this.waitingForLandscape){
+        this.waitingForLandscape=undefined
+        this.updateOrientation()
+      }
       this.clear()
       if (this.enabled && this.active()) this.pause()
     })
@@ -149,10 +163,32 @@ export class TouchControls {
 
   get portrait() { return this.enabled && this.orientation.matches }
 
+  enterArena(id:number,deploy:()=>void){
+    if(!this.portrait){deploy();return}
+    this.rotate.dataset.region=String(id)
+    this.waitingForLandscape=deploy
+    this.updateOrientation()
+    void this.fullscreen()
+  }
+
   private updateOrientation = () => {
-    this.rotate.hidden = !this.portrait
-    document.getElementById('ui')!.inert = this.portrait
-    if (this.portrait && this.active()) this.pause()
+    const portrait=this.portrait
+    if(portrait&&this.active()){
+      this.rotatedDuringBattle=true
+      this.pause()
+    }
+    if(!portrait)this.rotatedDuringBattle=false
+    const blocked=portrait&&(!!this.waitingForLandscape||this.rotatedDuringBattle)
+    this.rotate.hidden=!blocked
+    document.getElementById('ui')!.inert=blocked
+    const cancel=this.rotate.querySelector('button')!
+    cancel.hidden=!this.waitingForLandscape
+    if(blocked&&!cancel.hidden)cancel.focus({preventScroll:true})
+    if(!portrait&&this.waitingForLandscape){
+      const deploy=this.waitingForLandscape
+      this.waitingForLandscape=undefined
+      if(!document.hidden)deploy()
+    }
   }
 
   private updateMode() {
@@ -303,6 +339,7 @@ export class TouchControls {
   }
 
   update(game: Game) {
+    if(game.phase==='play'&&this.rotate.dataset.region!==String(game.stage.id))this.rotate.dataset.region=String(game.stage.id)
     this.root.hidden = game.phase !== 'play'
     if (this.root.hidden || !this.enabled) return
     const p = game.player

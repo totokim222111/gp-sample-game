@@ -17,6 +17,7 @@ import './ui/expedition.css'
 import './ui/guide.css'
 import './ui/battle.css'
 import './ui/fighter.css'
+import './ui/portrait.css'
 import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
@@ -157,11 +158,13 @@ const hud = new HUD(
     if (id === 'start') {
       if (!touch.enabled) hud.acknowledgeIntro()
       api.start()
-      if (touch.enabled) void touch.fullscreen()
+      if(touch.enabled&&!touch.portrait)void touch.fullscreen()
     }
     if (id === 'prepare') api.restart()
     if (id === 'deploy') {
-      if (api.deploy() && !touch.enabled) void controls.enter()
+      touch.enterArena(destination.id,()=>{
+        if (api.deploy() && !touch.enabled) void controls.enter()
+      })
     }
     if (id === 'return' && game.phase === 'paused') {
       game.phase = 'result'
@@ -751,6 +754,8 @@ function pose(alpha: number, title = false, trailSample = false) {
   const age = release?.age ?? (isAttack(action) ? p.poseAge(action, frameAge) : frameAge)
   const clock = poseClock - (interpolate ? (1-alpha)*poseSpeed : 0)
   stage.hero.pose({
+    showcase:title&&!reducedMotion.matches,
+    speech:game.phase==='start'||game.phase==='play'?audio.mouth:undefined,
     action,
     age: action === 'idle' ? Math.max(0,clock-idleStart) : age,
     clock, rate: actionRate, frozen: !!p.stop || frozen, moving: lastDistance > .00001,

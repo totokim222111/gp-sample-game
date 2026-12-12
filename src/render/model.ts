@@ -3,6 +3,8 @@ import { type Action, isAttack } from '../data/moves'
 import { tuning } from '../data/tuning'
 import { clamp } from '../core/math'
 export interface Pose {
+  showcase?:boolean
+  speech?:import('../audio/articulation').Mouth
   action: Action
   age: number
   stride: number

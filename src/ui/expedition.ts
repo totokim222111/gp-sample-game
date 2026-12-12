@@ -62,7 +62,9 @@ export function expedition(p:Profile, dest:Destination, limit:number, power:numb
           <p>${n===0 && id<4 && !p.openedStages.includes(id+1)? stages[id].name+' 개방 · ':''}${n>=limit && n<maxAscension?'승천 '+(n+1)+' 해금':'돌파 후 연장전'}</p>
         </div>
         <div class="prize">
-          <i class="gear-icon" aria-hidden="true" style="background-position:${first?200/3:100/3}% 0"></i>
+          ${p.fighter==='gem'
+            ? '<i class="gear-icon astral-icon" aria-hidden="true" style="background-position:'+(first?'0 100%':'100% 0')+'"></i>'
+            : '<i class="gear-icon" aria-hidden="true" style="background-position:'+(first?200/3:100/3)+'% 0"></i>'}
           <div><h3>장비 Lv.${rules.tier+1}</h3><p>희귀 이상 3개${first?' · <strong>첫 돌파 영웅 이상 1개 추가</strong>':''}</p></div>
         </div>
         <div>

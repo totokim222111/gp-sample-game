@@ -1,0 +1,61 @@
+/* Keep the entire camp available upright. Only the arena needs both thumbs. */
+#rotate-device{
+  --x:88.84dvh;--y:0%;
+  background:linear-gradient(0deg,#090f1afa 12%,#0a1421dc 53%,#12151a45),url('/assets/ui/chapters.webp') calc(50% + var(--x)) var(--y)/auto 200%;
+  color:var(--paper);text-align:center;font:850 clamp(21px,6.2vw,32px)/1.5 var(--display);
+}
+#rotate-device:is([data-region="2"],[data-region="4"]){--x:-88.84dvh}
+#rotate-device:is([data-region="3"],[data-region="4"]){--y:100%}
+#rotate-device svg{width:70px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#rotate-device p{margin:.7em 0}
+#rotate-device button{display:block;margin:24px auto 0;min-height:46px;padding:.45em 2em;color:var(--paper);background:#0b1825df;border:1px solid #d2b3826e;font:500 15px/1.5 Citadel,sans-serif}
+@media(orientation:portrait) {
+  .touch-mode #screen.start{padding-right:0}
+  #screen.start{background:linear-gradient(0deg,#070d16f7 6%,#060c17cd 34%,transparent 71%)}
+  #screen .intro{margin-bottom:max(4vh,var(--gutter-bottom))}
+  #screen .intro h1{font-size:min(22vw,11.6vh);margin-bottom:.24em}
+  #ui #screen .intro :is(.start-actions,.outfit-pick){width:min(94%,335px)}
+  #ui #screen .intro .outfit-pick{margin-top:clamp(15px,3vh,28px)}
+  #screen #field-manual{padding:20px 15px}
+  #field-manual .keys{font-size:13px}
+  #field-manual .keys div{padding-block:7px}
+  #field-manual .touch-only dt{flex-basis:5.5em}
+  #screen .preparation .commander{gap:8px;align-items:center;flex-wrap:wrap}
+  #screen .commander>div:first-child{display:none}
+  #screen .commander .outfit-pick{width:100%;justify-content:center}
+  #ui #screen .commander .portrait{flex:1;min-width:0;justify-content:center;padding:0 5px}
+  #ui #screen .commander .portrait img{width:39px;height:42px}
+  #ui #screen .commander .portrait em{font-size:11px}
+  #ui #screen .commander .garment{width:44px;height:44px}
+  #screen .preparation{--frame:clamp(10px,3vw,19px)}
+  #screen .prepare-head .camp-nav button{min-height:44px}
+  #screen .prepare-head .camp-nav svg{display:none}
+  #screen .prepare-actions{flex-direction:row;align-items:center}
+  #screen .prepare-actions .secondary{width:auto;white-space:nowrap}
+  #screen .ascent button{min-width:44px;height:44px}
+  #screen .ascent label{white-space:nowrap}
+  #screen .stage-stats{grid-template-columns:auto minmax(0,1fr)}
+  #screen .stage-stats>span{white-space:nowrap}
+  #screen .stage-stats>span:nth-child(2){grid-row:2;grid-column:1}
+  #screen .stage-stats>span:nth-child(3){grid-column:1/-1;grid-row:2;justify-self:end}
+  #screen .stage-stats>span:last-child{margin-left:0}
+  #screen .stage-stats .ascent{width:max-content}
+  #screen .intro .portrait b{font-size:15px}
+  #screen .chapter-info strong{font-size:clamp(14px,3.75vw,18px)}
+  #ui #screen .chapter[aria-pressed=true]{box-shadow:inset 0 0 0 2px #eac682;border-color:#fad895}
+  #screen .chapter[aria-pressed=true]::after{box-shadow:inset 0 0 0 2px #edc981}
+  #pane-skills .skill-list, #pane-armory,#pane-growth{grid-template-columns:minmax(0,1fr)}
+  #screen .commander .choice-status{bottom:-14px;top:auto}
+  #pane-armory .prepare-inspect{scroll-margin-top:var(--head)}
+  #pane-armory .gear-filters{flex-wrap:wrap}
+  #pane-armory .gear-tools{gap:3px}
+}
+@media(orientation:portrait) and (max-width:360px){
+  #ui #screen .commander .portrait img{width:32px;height:36px}
+  #screen .prepare-actions button[data-act=deploy]{width:72px}
+  #screen .camp-nav button{font-size:13px}
+  #screen .stage-stats>span:last-child{white-space:normal;text-align:right}
+  #screen .stage-stats>span:last-child b{display:block}
+  #screen .stage-stats>span{font-size:12px}
+  #screen .stage-stats>span b{font-size:13px}
+}

@@ -1,4 +1,5 @@
 import { ScorePlayer, type MusicCue } from './score'
+import { Articulation } from './articulation'
 import { Synth } from './synth'
 import { tuning } from '../data/tuning'
 
@@ -34,6 +35,13 @@ export class Sound {
   private score?:ScorePlayer
   private variant=new Map<string,number>()
   private speaker=0
+  private lips?:{source:AudioBufferSourceNode;start:number;curve:Articulation}
+  private tracks=new WeakMap<AudioBuffer,Articulation>()
+  get mouth(){
+    if(!this.lips||!this.ctx||this.muted)return
+    const {start,source,curve}=this.lips
+    return curve.at((this.ctx.currentTime-start)*source.playbackRate.value)
+  }
   private spokenSerial=0
   private speaking=new Map<AudioBufferSourceNode,GainNode>()
   /** Captions follow the actual sample, or its duration when audio is muted. */
@@ -46,6 +54,7 @@ export class Sound {
   }
   changeSpeaker(){
     this.speaker++
+    this.lips=undefined
     this.spoken=undefined
     const t=this.ctx?.currentTime??0
     for(const [node,volume] of this.speaking){
@@ -223,11 +232,24 @@ export class Sound {
       level.gain.value = (cue.gain ?? 1) * gain
       source.connect(level)
       level.connect(cue.category === 'stinger' ? this.gains.music : this.gains.voice)
-      source.onended = () => { if(hero)this.speaking.delete(source); release(); source.disconnect(); level.disconnect() }
+      source.onended = () => {
+        if(hero)this.speaking.delete(source)
+        if(this.lips?.source===source)this.lips=undefined
+        release();source.disconnect();level.disconnect()
+      }
       source.start()
       if(hero){
         this.speaking.set(source,level)
         show(buffer.duration)
+        if(cue.text?.[choice]&&buffer.getChannelData){
+          const start=ctx.currentTime
+          let curve=this.tracks.get(buffer)
+          if(!curve){
+            curve=new Articulation(buffer.getChannelData(0),buffer.sampleRate,cue.text[choice])
+            this.tracks.set(buffer,curve)
+          }
+          this.lips={start,source,curve}
+        }
       }
     })
     return true

@@ -56,6 +56,7 @@ export class LancerSkin implements SpearSkin {
   private hurtRim = { value: 0 }
   private gem?: GemMotion
   private face?: T.Mesh
+  private head?: T.Object3D
   private blade?: T.MeshStandardMaterial
   private fire?: T.Points
   texturedFire = false
@@ -97,6 +98,7 @@ export class LancerSkin implements SpearSkin {
       if(o.userData.moveTiming) this.authored=JSON.parse(o.userData.moveTiming)
       if(o.userData.auraSurface) surface=JSON.parse(o.userData.auraSurface)
       if(o.userData.heroRig) rig=o.userData.heroRig
+      if(o.name==='J_Bip_C_Head')this.head=o
       if(o instanceof T.Bone) {
         this.bones.push({bone:o,bindPosition:o.position.clone(),bindRotation:o.quaternion.clone(),bindScale:o.scale.clone(),rotation:o.quaternion.clone(),position:o.position.clone()})
         if (/^(scarf|braid)\d$/.test(o.name)) this.fabric.push({bone:o,weight:o.name.endsWith('0')?.47:.14})
@@ -318,6 +320,13 @@ export class LancerSkin implements SpearSkin {
       bone.rotateZ(this.spring*.27)
     }
     this.gem?.pose(p,clock,this.spring)
+    // Add a small listening tilt to the sampled rest pose, never to the root
+    // or weapon sockets. The next sample resets the bone to its authored pose.
+    if(this.head&&p.showcase){
+      this.head.rotateY(.068+.035*Math.sin(clock*.016))
+      this.head.rotateZ((this.gem ? .055 : -.025)+Math.sin(clock*.029)*.017)
+      this.head.rotateX(.018*Math.cos(clock*.044)+(p.speech?.aa??0)*.07)
+    }
     this.lastPose=p
     this.present(p,clock)
   }
@@ -336,6 +345,16 @@ export class LancerSkin implements SpearSkin {
     weights[channels.sorrow]=shock?.62:fatigue?.4:0
     weights[channels.aa]=shock?.28:effort*(p.action.startsWith('heavy')?.42:.18)
     weights[channels.ou]=this.activeClip==='drink'?.44:fatigue?.17+.1*Math.sin(t*.25):0
+    const talking=p.speech&&!shock&&!dead&&this.activeClip!=='drink'?p.speech:undefined
+    weights[channels.joy]=p.showcase&&this.gem?(.14+.06*Math.sin(t*.027)+(talking ? .19 : 0))*(1-blink):0
+    weights[channels.fun]=p.showcase?(this.gem ? .18 : .06):0
+    weights[channels.ih]=talking?.ih??0
+    weights[channels.ee]=talking?.ee??0
+    weights[channels.oh]=talking?.oh??0
+    if(talking){
+      weights[channels.aa]=Math.max(weights[channels.aa]*.4,talking.aa)
+      weights[channels.ou]=talking.ou
+    }
   }
   private present(p:Pose,clock:number) {
     if(this.flask)this.flask.visible=this.activeClip==='drink'

@@ -1,11 +1,11 @@
 # 출전 캐릭터
 
-모델은 [Dots 검수표](https://github.com/totokim222111/ai-character-sheets/blob/38f5a77223a99da9b2a0465f021cbdbee6e68081/3d-models/polish-review/DOTS-POLISHED.md)의 고해상도 수정본에서 변환했다. 같은 저장소의 기존 게임용 파일은 이 수정 사항을 포함하지 않는다.
+모델은 [Dots 검수표](https://github.com/totokim222111/ai-character-sheets/blob/d8a27271b4235bd74cca4f71c7cea89ca4ea554a/3d-models/polish-review/DOTS-POLISHED.md)의 고해상도 수정본에서 변환했다. 같은 저장소의 기존 게임용 파일은 이 수정 사항을 포함하지 않는다.
 
 | 인물 | 원본 | 게임 파일 | 삼각형 수 |
 |---|---|---|---:|
 | 지피 · 재킷 | `chatjip-jacket_dots_polished.glb` | `hero.glb` | 36,821 |
-| 지피 · 경장 | `chatjip-no-jacket_dots_polished.glb` | `hero-light.glb` | 41,392 |
+| 지피 · 경장 | `chatjip-no-jacket_dots_polished.glb` | `hero-light.glb` | 41,414 |
 | 젬 · 대검사 | `gemhwang-pbr_dots_polished.glb` (v4) | `hero-gem.glb` | 36,117 |
 
 ## 젬으로 싸우기
@@ -29,6 +29,12 @@
 ## 대사
 
 지피와 젬은 각자 다른 음성을 사용한다. 젬의 대사 33개는 캐릭터의 기존 참조 음성으로 새로 녹음했다. 포격수가 등장하면 젬이 먼저 위치를 알리고, 살아 있는 포격수가 잠시 뒤 응답한다. 설정에서 캐릭터 대사 자막을 켜면 음소거 상태에서도 대사를 읽을 수 있다.
+
+## 화면과 조작
+
+휴대폰 세로 화면에서 캐릭터를 선택하고 출전지를 바꾸거나 장비와 기술을 정비할 수 있다. 출전을 누른 뒤 가로로 돌려 전투를 시작한다. 세로 상태에서는 출전 취소로 돌아갈 수 있다. 전투 중 세로로 돌리면 자동으로 일시정지한다.
+
+표정은 원본 3D 얼굴에 있는 모프를 사용한다. 대사를 재생할 때 녹음의 음량으로 입을 여닫고, 한국어 모음 순서로 입 모양을 근사한다.
 
 ## 변환과 검증
 

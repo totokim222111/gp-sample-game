@@ -446,7 +446,7 @@ export class HUD {
     el('battle').classList.toggle('absorbed',!!parry)
     write('stText',Math.floor(p.stamina)+' / '+Math.round(p.maxStamina))
     el('battle').classList.toggle('overdraw',!!guard&&p.stamina<p.rollCost)
-    write('oath-feedback',!guard?'':parry?Math.round(guard.blocked)+' 흡수  ·  피해 +42%':
+    write('oath-feedback',!guard?'':parry?(guard.perfect?'완전 흡수  ':'흡수  ')+Math.round(guard.blocked)+'  ·  피해 +42%':
       p.tick<guard.recoveredUntil&&guard.recoveredUntil>=guard.paidUntil-6?'체력 +'+Math.ceil(guard.recovered):
       p.tick<guard.paidUntil?'체력 −'+Math.ceil(guard.paid):
       p.bladeCharged?'스매시 +42%':p.stamina<=0?'체력으로 연계':'')
@@ -516,7 +516,7 @@ export class HUD {
     el('edge').classList.toggle('lit', p.furyWindowOpen)
     write(
       'prompt',
-      guard && p.bladeLink ? (parry?(guard.perfect?'완전 흡수':'충격 흡수')+'  ·  ':'')+(touch?'스매시 2연타':keyLabel(this.bindings().heavy)+'  2연타')
+      guard && p.bladeLink ? (touch?'스매시 2연타':keyLabel(this.bindings().heavy)+'  2연타')
       : guard && p.state==='heavy2' && !p.furyWindowOpen ? (touch?'재돌진':keyLabel(this.bindings().roll)+'  어깨치기')
       : guard && p.state==='heavy1' ? (guard.linked?'올려베기  →  내려찍기':touch?'스매시 한 번 더':keyLabel(this.bindings().heavy)+'  내려찍기')
       : guard && !p.chain && p.tick<330 && p.state!=='drink'&&!p.carrying&&!p.furyWindowOpen ? (touch?'어깨치기 → 스매시':keyLabel(this.bindings().roll)+' 어깨치기  →  '+keyLabel(this.bindings().heavy)+' 스매시')
