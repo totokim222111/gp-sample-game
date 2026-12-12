@@ -313,6 +313,7 @@ function deploy() {
     return false
   game = new Game(seed, {...snapshotBuild(profile),greatsword:stage.outfit==='gem'}, round++, selected, destination.ascension, profile)
   stage.enterRegion(selected.id)
+  if(stage.mode==='fortress')void stage.regalia.select(selected.id)
   void crowd.army?.gear.select(selected.id)
   if (selected.id===1 && stage.mode==='fortress' && stage.spirits.requested!==1)void stage.spirits.select(1)
   game.objects.onVisual = cue => propCues.push(cue)
@@ -439,7 +440,7 @@ const api = {
       music: audio.nowPlaying,
       voice: audio.spoken,
       graphics: { region:stage.regionId,regionReady:stage.regionReady,mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
-        armyVisible:crowd.army?.count??0, spirit:stage.spirits.ready, beasts:stage.spirits.drawn, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
+        armyVisible:crowd.army?.count??0, regalia:stage.regalia.ready, fittings:stage.regalia.visible, spirit:stage.spirits.ready, beasts:stage.spirits.drawn, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,
         motionTick: stage.hero instanceof LancerSkin ? stage.hero.sampledTick : p.age, quality: visuals.graphics.effective, draws: stage.renderer.info.render.calls,
         triangles: stage.renderer.info.render.triangles, warnings: enemyEffects.warningCount },
@@ -957,6 +958,7 @@ function frame(now: number) {
     : game.enemies
   if (game.enemyCombat.fuses.length)
     visibleCrowd = visibleCrowd.concat(game.enemyCombat.fuses.map((f) => f.enemy))
+  stage.regalia.begin()
   crowd.update(visibleCrowd, alpha, game.tick, game.minis, fx)
   stage.miniLabels.update(game, alpha)
   stage.realmFx.update(game,alpha,strength,stage.tier==='low')
@@ -977,6 +979,7 @@ function frame(now: number) {
   effects.update(game, game.phase === 'play' ? dt : 0, !!fx, timing)
   section = timing && performance.now()
   if (debris?.draw(crowd,stage.camera)) stage.renderer.shadowMap.needsUpdate = true
+  stage.regalia.upload()
   crowd.field?.finish(game.minis)
   crowd.army?.finish()
   if (timing) {

@@ -7,6 +7,7 @@ import type { Enemy } from '../entities/enemy'
 import type { MiniCombat } from '../combat/mini-combat'
 import { enemies, miniRules } from '../data/enemies'
 import { tuning } from '../data/tuning'
+import { fitRegalia } from './regalia'
 import { TickActions } from './boss-motion'
 import type { Stage } from './stage'
 import { uploadUsed } from './buffers'
@@ -26,6 +27,7 @@ const facing=new T.Quaternion()
 
 class FieldActor {
   readonly root=new T.Group()
+  readonly pins:ReturnType<typeof fitRegalia>
   readonly rig:T.Object3D
   readonly player:TickActions
   readonly shields:(T.Object3D|undefined)[]
@@ -65,6 +67,7 @@ class FieldActor {
     const castsShadow=kind!=='hound'
     addCriticalRim(this.material, this.critical, this.armorRim)
     addCriticalRim(this.signal, this.critical, this.armorRim)
+    if(kind!=='mortar'&&kind!=='hound')stage.regalia.finishArmor(this.material)
     this.rig.traverse(o=>{
       if(/^contact(?:_\d+)?$/.test(o.name))this.contact=o
       if(!(o instanceof T.Mesh))return
@@ -81,6 +84,7 @@ class FieldActor {
       if(mesh.name.startsWith('shard-mortar-'))this.shards.push({mesh,origin:mesh.position.clone(),rotation:mesh.quaternion.clone()})
     })
     this.powder=this.rig.getObjectByName('gunner-powder')
+    this.pins=fitRegalia(this.root,kind)
     stage.scene.add(this.root)
     if(castsShadow)stage.trackShadowCaster(this.root)
   }
@@ -293,6 +297,7 @@ export class MiniSkins {
     const actor=this.actor(e.kind,e.id,'live'+e.id)
     if(!actor)return false
     actor.live(e,this.tick,alpha,minis,critical)
+    this.stage.regalia.wear(actor.pins,this.stage.camera,this.stage.tier==='low',e)
     if(e.kind==='mortar')this.knownMortars.set(e.id,{x:e.pos.x,z:e.pos.z,yaw:e.yaw,seen:this.tick})
     return true
   }
@@ -315,6 +320,7 @@ export class MiniSkins {
     if(actor.powder)actor.powder.visible=false
     actor.light(false,0)
     actor.sample(groundAge<0?'flight':'death',groundAge<0?Math.min(age,26):groundAge)
+    this.stage.regalia.wear(actor.pins,this.stage.camera,true,undefined,actor.corpseShield===-1)
     return true
   }
   finish(minis:MiniCombat){

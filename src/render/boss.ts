@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Boss } from '../entities/boss/boss'
+import { fitRegalia } from './regalia'
 import { ArmoredBoss } from './boss-motion'
 import type { BossId } from '../data/bosses'
 import type { Stage } from './stage'
@@ -64,6 +65,7 @@ interface Skin {
 }
 export class BossSkin {
   private armor?: ArmoredBoss
+  private pins:ReturnType<typeof fitRegalia>=[]
   private gray?: {skin:Skin;materials:T.MeshStandardMaterial[];rim:{value:number};recoil:HitPose}
   private actor?:Boss
   private deathAt?:number
@@ -72,6 +74,8 @@ export class BossSkin {
   async load(classic=false){
     try {
       this.armor=await ArmoredBoss.load(this.type,classic)
+      this.armor.dress(this.stage.regalia)
+      this.pins=fitRegalia(this.armor.root,this.type)
       this.stage.scene.add(this.armor.root)
       this.stage.trackShadowCaster(this.armor.root)
       this.stage.warmScene([this.armor.root])
@@ -107,6 +111,7 @@ export class BossSkin {
       ? b.yaw : b.prevYaw+angleDelta(b.prevYaw,b.yaw)*alpha
     if(this.armor){
       this.armor.pose(b,tick,ascension,death,fx?.criticalRim(b) ?? 0,!!fx)
+      this.stage.regalia.wear(this.pins,this.stage.camera,this.stage.tier==='low',b)
       if(fx && live && this.armor.hammerTip && b.state==='wind' && !b.poise.groggy && !b.intro)
         fx.hammerWarning(this.armor.hammerTip.getWorldPosition(this.hammer), b.age, b.wind)
     }

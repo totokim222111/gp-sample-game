@@ -18,6 +18,7 @@ import { Weather } from './weather'
 import { Standards } from './standards'
 import { gateGuard } from './gate-guard'
 import { Garden } from './garden'
+import { Regalia } from './regalia'
 import { RealmFx } from './realm-fx'
 import { SpiritSkin } from './spirit-skin'
 import { Revetment } from './revetment'
@@ -87,6 +88,7 @@ export class Stage {
   miniLabels = new MiniLabels(this.scene)
   spirits = new SpiritSkin(this.scene)
   realmFx = new RealmFx(this.scene)
+  regalia = new Regalia(this.scene)
   yaw = 0
   pitch = 12
   readonly chase = new ChaseCamera()

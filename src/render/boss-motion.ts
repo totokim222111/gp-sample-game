@@ -6,6 +6,7 @@ import type { BossId } from '../data/bosses'
 import type { Boss } from '../entities/boss/boss'
 import { behemoth } from '../data/bosses'
 import { tuning } from '../data/tuning'
+import type { Regalia } from './regalia'
 import { addCriticalRim } from './critical-rim'
 import { HitPose } from './hit-pose'
 
@@ -68,6 +69,9 @@ export class ArmoredBoss {
     return joint?.getWorldPosition(new T.Vector3())
   }
   get clip(){return this.player.name}
+  dress(regalia:Regalia){
+    for(const material of this.materials)if(material!==this.signal)regalia.finishArmor(material)
+  }
   get sampledTick(){return this.player.time}
 
   static async load(id:BossId,classic=false){
