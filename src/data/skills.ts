@@ -2,7 +2,7 @@ export const skills = {
   rollSlash: {
     level: 3,
     name: '구르기 베기',
-    description: '구르기 마지막 12틱부터 끝난 뒤 12틱까지 회전 베기.',
+    description: '구르기가 끝나기 0.2초 전부터 끝난 뒤 0.2초까지 회전 베기를 쓸 수 있다.',
   },
   sweepChain: {
     level: 5,

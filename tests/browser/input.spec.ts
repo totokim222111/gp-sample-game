@@ -33,7 +33,9 @@ test('늘 달리기(스태미나 그대로), 달리며 우클릭 대시 스매�
 
 test('키 재지정 저장과 초기화, 설정은 준비와 일시정지에서 열림', async ({ page }) => {
   await page.goto('/?nolock=1')
+  await page.getByRole('button', { name: '조작법' }).click()
   await expect(page.getByText(/윈도우 고정 키 바로 가기 끄기/)).toBeVisible()
+  await page.getByRole('button', { name: '닫기' }).click()
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
   await page.getByRole('button', { name: '설정', exact: true }).click()
   await expect(page.getByText(/윈도우 고정 키 바로 가기 끄기/)).toBeVisible()

@@ -483,9 +483,11 @@ export class Stage {
     this.fitView()
     const p = this.hero.root.position
     if (title) {
-      // Close enough for the outfit choice on the title screen to read at phone size.
-      this.camera.position.set(1.26, 1.34, -2.74)
-      this.camera.lookAt(1.47, 1.02, 0.12)
+      // Frame the eyes on the right third without stretching the silhouette on wide screens.
+      const aspect = this.camera.aspect, portrait = aspect <= 1
+      const offset = portrait ? 0 : Math.min(1.8, .417 * aspect)
+      this.camera.position.set(.24 + offset, 1.09, portrait ? -3.6 : -2.63)
+      this.camera.lookAt(offset, portrait ? 1.1 : 1.16, .05)
     } else {
       this.target.copy(subject ?? p)
       this.target.y += 1.08
@@ -533,12 +535,14 @@ export class Stage {
       }
       this.camera.lookAt(this.focus)
     }
-    const fov = tuning.camera.fov - zoom
+    const fov = title ? 35 : tuning.camera.fov - zoom
     if (this.camera.fov !== fov) {
       this.camera.fov = fov
       this.camera.updateProjectionMatrix()
     }
-    const ratio = Math.min(devicePixelRatio, this.graphics.pixelRatioLimit)
+    const ratio = title && this.graphics.effective === 'high' && this.viewWidth < 1800
+      ? Math.min(Math.max(devicePixelRatio,1.25),this.graphics.pixelRatioLimit)
+      : Math.min(devicePixelRatio, this.graphics.pixelRatioLimit)
     if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio)
     if (this.shaderTier !== this.graphics.effective) this.warmScene([this.scene], this.shaderTier === undefined)
     if (this.assets) {

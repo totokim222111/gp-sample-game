@@ -330,6 +330,14 @@ for (const viewport of [{ width: 844, height: 390 }, { width: 915, height: 412 }
     expect(await layout(page), '시작').toEqual([])
     await start(page)
     expect(await layout(page), '준비').toEqual([])
+    // Keep the swipe test on real overflow. All six skills fit on a landscape tablet.
+    await page.locator('[data-act="panel/skills"]').tap()
+    expect(await layout(page), '기술').toEqual([])
+    if (viewport.width >= 1100) {
+      await page.evaluate(() => window.__game.grantLoot(62))
+      await page.locator('[data-act="panel/armory"]').tap()
+      await expect(page.locator('.overflow-gear .gear-item')).toHaveCount(22)
+    }
     const prep = page.locator('.preparation')
     const finger = await fingerInput(page)
     await finger.start({ x: viewport.width * .47, y: viewport.height - 65, id: 1 })
@@ -343,7 +351,9 @@ for (const viewport of [{ width: 844, height: 390 }, { width: 915, height: 412 }
         window.__game.grantXp(410)
         window.__game.grantLoot(11)
       })
+      await page.locator('[data-act="panel/growth"]').tap()
       await page.getByRole('button', { name: '힘 점수 더하기' }).tap()
+      await page.locator('[data-act="panel/armory"]').tap()
       await prep.locator('.bag').getByRole('button', { name: /창 \d+번$/ }).first().tap()
       await page.getByRole('button', { name: '창 장착' }).tap()
       const { meta } = await state(page)

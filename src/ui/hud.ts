@@ -127,6 +127,10 @@ export class HUD {
     el('screen').addEventListener('click', (e) => {
       const id = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act
       if (!id) return
+      if (id === 'guide') {
+        el<HTMLDialogElement>('field-manual').showModal()
+        return
+      }
       if (this.phase === 'prepare' && id !== 'deploy' && id !== 'settings' && !id.startsWith('outfit/'))
         this.preparation?.action(id)
       else this.act(id)
@@ -292,11 +296,22 @@ export class HUD {
       el('battle').hidden = g.phase === 'start' || g.phase === 'prepare' || g.phase === 'settings'
       screen.hidden = g.phase === 'play'
       if (g.phase === 'start')
-        screen.innerHTML = `<main class="intro"><div class="seal">${emblem}</div><h1>창술사 키우기 <small>(가제)</small></h1><p class="place">무너진 국경 요새의 안뜰</p>${guide(this.bindings())}
+        screen.innerHTML = `<main class="intro">
+          <div class="seal"><img src="/assets/ui/crest.svg" alt="" width="96" height="108"></div>
+          <h1><strong>창술사</strong> <span>키우기</span></h1>
+          <div class="start-actions">
+            <button class="primary" data-act="start"><span class="start-label desktop-only">클릭해서 시작</span><span class="start-label touch-only">시작</span><span aria-hidden="true">→</span></button>
+            <button class="secondary" data-act="guide" aria-haspopup="dialog">조작법</button>
+          </div>
           ${outfitPicker(savedOutfit())}
-          <button class="primary" data-act="start"><span class="start-label desktop-only">클릭해서 시작</span><span class="start-label touch-only">시작</span><span aria-hidden="true">↗</span></button>
-          ${!seen('sticky-keys') ? `<p class="shortcut-note desktop-only">${stickyKeysNote}</p>` : ''}
-          ${!supportsKeyboardLock() && !this.warned ? `<p class="shortcut-note desktop-only">${shortcutWarning}</p>` : ''}</main>`
+          <dialog id="field-manual" aria-labelledby="manual-title">
+            <h2 id="manual-title">조작법</h2>
+            ${guide(this.bindings())}
+            <p class="shortcut-note desktop-only">${stickyKeysNote}</p>
+            ${!supportsKeyboardLock() ? `<p class="shortcut-note desktop-only">${shortcutWarning}</p>` : ''}
+            <form method="dialog"><button class="primary">닫기</button></form>
+          </dialog>
+        </main>`
       if (g.phase === 'paused')
         screen.innerHTML = `<main class="sheet"><h2>일시정지</h2>${guide(this.bindings())}<button class="primary" data-act="resume">계속하기 <span aria-hidden="true">↗</span></button><button class="secondary pause-settings" data-act="settings">설정</button> <button class="secondary" data-act="return">귀환</button></main>`
       if (g.phase === 'settings') this.settings()

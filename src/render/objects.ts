@@ -174,7 +174,7 @@ export class ObjectSkin {
       m.visible = true
       return m
     }
-    for (const o of g.objects.items) {
+    if (g.phase !== 'start') for (const o of g.objects.items) {
       if (!o.alive && o !== g.objects.carried) continue
       const m = get(o.id, () => this.prop(o.kind,o.id,o.slot))
       const skin=this.stage.hero
