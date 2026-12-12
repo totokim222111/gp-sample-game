@@ -1,3 +1,4 @@
+import { rivalArt } from './practice'
 import { keeperName } from '../data/realms'
 import { spirits } from '../data/apparitions'
 import { priorityMini, bearing } from '../combat/objective'
@@ -9,6 +10,7 @@ import type { Enemy } from '../entities/enemy'
 export const objectiveMarkup = `
 <button type="button" id="objective" hidden aria-label="중간보스 조준 전환">
   <span class="bearing"><i></i></span>
+  <span class="duel-portrait quarry-art" aria-hidden="true"></span>
   <span class="quarry"><strong></strong><span></span><i></i></span>
   <span class="range"><b></b><small></small></span>
 </button>
@@ -38,6 +40,7 @@ const write = (el: Element, value: string) => { if (el.textContent !== value) el
 
 export class ObjectiveHUD {
   private panel = document.getElementById('objective')!
+  private portrait=this.panel.querySelector<HTMLElement>('.quarry-art')!
   private arrow = this.panel.querySelector<HTMLElement>('.bearing i')!
   private name = this.panel.querySelector('.quarry strong')!
   private label = this.panel.querySelector('.quarry span')!
@@ -88,6 +91,9 @@ export class ObjectiveHUD {
     if (this.target !== e) {
       if (e) {
         this.arrival = g.tick
+        this.portrait.style.cssText=e.spirit===1
+          ? 'background-image:url(/assets/ui/spirits.webp);background-size:200% 200%;background-position:0 0'
+          :rivalArt(e.kind as keyof typeof miniNames)
         this.name.textContent = e.spirit===1?spirits[1].name:keeperName(g.stage.id,e.kind as keyof typeof miniNames)
         this.panel.setAttribute('aria-label',e.spirit===1?'금빛 풍뎅이 추적':'중간보스 조준 전환')
       } else if (this.target && !g.boss && this.target.hp <= 0) {

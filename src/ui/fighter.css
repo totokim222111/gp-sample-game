@@ -26,7 +26,7 @@
 #ui #screen .outfit-pick .portrait img {display:block;object-fit:cover;align-self:stretch;width:49px;height:49px;filter:saturate(.64) brightness(.77)}
 #ui #screen .portrait:is(:hover,[aria-pressed=true]) img {filter:none}
 #ui #screen .portrait b{font:700 15px Citadel,sans-serif;text-align:left}
-#ui #screen .portrait em{font:600 11px Citadel,sans-serif;color:#f3cb8f;letter-spacing:0;margin-left:5px;white-space:nowrap}
+#ui #screen .portrait em{font:600 12px Citadel,sans-serif;color:#f3cb8f;letter-spacing:0;margin-left:5px;white-space:nowrap}
 #ui #screen .portrait b{white-space:nowrap}
 #ui #screen .portrait small{display:block;font:500 12px Citadel,sans-serif;color:#bbcad9;margin-top:1px}
 #ui #screen .portrait[aria-pressed=true] small{color:#dfc087}

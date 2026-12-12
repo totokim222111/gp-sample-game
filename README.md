@@ -1,38 +1,39 @@
-# 창술사 키우기 · gp-sample-game
+# AGI키우기
 
-[지피짱 3D 모델](https://github.com/totokim222111/ai-character-sheets/tree/main/3d-models/chatjip)을 시험하려고 만든 브라우저 3D 액션 로그라이트입니다. 양날창을 든 지피짱이 무너진 국경 요새 안뜰에서 잿빛 군세 140명, 중간보스, 보스와 싸웁니다.
+**[지금 플레이](https://testlancegame.pages.dev)** · PC와 모바일 브라우저에서 즐기는 3인칭 액션 로그라이트입니다. 모바일에서는 세로로 정비하고 가로로 싸웁니다.
 
-**▶ 플레이: <https://testlancegame.pages.dev>** (PC, 휴대폰 가로 화면)
-
-| 시작 화면 (옷 고르기) | 휴대폰 전투 |
+| 지피와 젬 | 휴대폰 전투 |
 |---|---|
 | ![시작 화면](docs/images/title.png) | ![휴대폰 전투](docs/images/battle-mobile.png) |
 
-## 특징
+## 첫 전투
 
-- three.js · TypeScript · Vite. 전투는 60틱 고정 시뮬레이션이고, 같은 시드면 같은 결과가 나오는지 재현 해시로 시험합니다.
-- 지피짱: 자켓 입음 / 자켓 벗음을 시작 화면과 준비 화면에서 고릅니다. 시점은 가까이 · 중간 · 멀리 3단계.
-- 평타 4연타, 누르고 있으면 이어지는 스매시, 크리 뒤 퓨리(이동 입력 방향으로 돌진), 구르기, 달리며 쓰는 대시 스매시, 기물 들어 던지기, 물약(달리다 쓰면 걸으며 마심), 레벨로 열리는 기술(혈기 해방, 흑염 각성 등), 장비와 승천.
-- 움직이면 늘 달리고(걷기·대시 구분 없음), 달리기는 스태미나를 쓰지 않습니다.
-- 처치 수로 중간보스와 보스가 나옵니다(스테이지마다 50~100마리 → 중간보스 셋 → 마지막 50마리 → 보스).
-- 휴대폰 가로 지원: 왼쪽은 떠다니는 이동 스틱(어느 만큼 밀어도 달리기), 오른쪽은 평타·스매시·구르기. 기물 들기와 기술 버튼은 쓸 수 있을 때만 나타납니다.
-- 목소리·효과음·음악은 로컬에서 생성했습니다.
+준비 화면의 **연습장**에서는 잠긴 전장도 둘러보고 32가지 상대를 바로 만날 수 있습니다. 약화 또는 실전을 고르면 일반병 공세 없이 싸웁니다. 연습에서는 성장, 전리품, 해금 기록이 바뀌지 않습니다.
 
-## 조작 (PC)
+- **지피**는 창을 휘두릅니다. 적의 공격에 맞춰 구른 뒤 스매시로 추격 반격합니다. 스매시가 치명타로 적중하면 퓨리를 쓸 수 있습니다.
+- **젬**은 대검을 씁니다. 어깨치기로 충격을 흡수하고 스매시를 한 번 누르면 올려베기와 내려찍기가 이어집니다. 다음 어깨치기로 다시 파고들 수 있습니다. 스태미나가 부족하면 부족분만 체력으로 내고, 4초 안에 적을 맞혀 회수합니다.
+- 레벨, 성장, 기술, 장비와 첫 돌파 보상은 캐릭터별로 저장합니다. 전장 및 승천 해금과 최고 기록은 두 캐릭터가 공유합니다.
+- 요새, 수로, 고갯길, 왕도에서 세 막의 보스를 모두 쓰러뜨리면 연장전에 들어갑니다. 적 둘을 한 번에 쓰러뜨릴 때마다 돌파 +4, 강화 반격의 첫 유효타에는 돌파 +6을 얻습니다.
+- 장비 레벨은 전장과 승천 단계에 따라 오릅니다. 희귀에는 고유 효과 하나가, 영웅에는 두 개가, 전설에는 네 개가 붙습니다.
+
+[캐릭터와 모델](docs/HEROES.md) · [전장과 승천](docs/STAGES.md) · [음악](docs/OST.md) · [편집용 악보](art/score)
+
+## PC 조작
 
 | 입력 | 동작 |
 |---|---|
-| WASD · 마우스 | 달리기 · 시점 |
-| 좌클릭 / 우클릭 | 평타 / 스매시(누르고 있으면 지속, 달리는 중이면 대시 스매시), 크리 뒤 우클릭은 퓨리(WASD 방향으로) |
-| 왼쪽 Ctrl 또는 Space | 구르기 |
+| WASD · 마우스 | 이동 · 시점 |
+| 좌클릭 · 우클릭 | 평타 · 스매시 |
+| 왼쪽 Ctrl 또는 Space | 구르기 또는 어깨치기 |
+| Q | 중간보스와 보스 조준 · 해제 |
 | E | 기물 들기 · 놓기 |
 | 1~4 | 물약 |
 | R | 흑염 각성 (레벨 15) |
 | 좌클릭 + 우클릭 | 혈기 해방 (레벨 8) |
 | V | 시점 거리 |
-| Esc / M | 일시정지 / 음소거 |
+| Esc · M | 일시정지 · 음소거 |
 
-키는 설정에서 바꿀 수 있습니다. 자세한 규칙은 [`docs/DESIGN.md`](docs/DESIGN.md)에 있습니다.
+키는 설정에서 바꿀 수 있습니다. 모바일에서는 왼쪽을 끌어 이동하고 오른쪽을 끌어 시점을 돌립니다. 목표 이름이나 보스 체력 막대를 누르면 그 적을 추적합니다.
 
 ## 실행
 
@@ -76,6 +77,6 @@ art/            에셋 제작 스크립트와 기록 (Blender, TRELLIS, 소리)
 
 ## English
 
-**Lancer Rising (gp-sample-game)** is a browser 3D action roguelite made to test the [Chatjip 3D model](https://github.com/totokim222111/ai-character-sheets/tree/main/3d-models/chatjip). Play at <https://testlancegame.pages.dev> (desktop and mobile landscape). Built with three.js, TypeScript and Vite on a deterministic 60-tick simulation. Run `npm install`, then `npm run dev`; `npm test` runs the unit tests.
+**AGI키우기** is a third-person action roguelite for [desktop and mobile browsers](https://testlancegame.pages.dev). Choose between GP and Gem, build their equipment separately, and fight through four regions. Practice matches let you explore all four at any time. Built with three.js, TypeScript and Vite on a deterministic 60-tick simulation. Run `npm install`, then `npm run dev`. Use `npm test` for unit tests.
 
 Released under the [Unlicense](LICENSE). The original character author is unknown; we will follow any request from the original author. Unofficial fan game, not affiliated with or endorsed by any company; logos and trademarks belong to their owners. Third-party CC0 materials and the tools used are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

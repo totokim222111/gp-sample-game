@@ -15,7 +15,7 @@ test('장식은 수문장의 동작과 쓰러지는 몸체를 따라가고, 퇴�
   })
   await page.waitForFunction(()=>window.bossReview.pose().every(s=>s.model==='armored'))
   const count=()=>page.evaluate(()=>window.__game.getState().graphics.fittings)
-  for(const id of [1,2,3,1]){
+  for(const id of [1,2,3,4,1]){
     await page.evaluate(id=>{
       const a=window.__game
       a.restart()

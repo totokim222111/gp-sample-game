@@ -1,6 +1,6 @@
 # 출전 캐릭터
 
-모델은 [Dots 검수표](https://github.com/totokim222111/ai-character-sheets/blob/d8a27271b4235bd74cca4f71c7cea89ca4ea554a/3d-models/polish-review/DOTS-POLISHED.md)의 고해상도 수정본에서 변환했다. 같은 저장소의 기존 게임용 파일은 이 수정 사항을 포함하지 않는다.
+모델은 [Dots 검수표](https://github.com/totokim222111/ai-character-sheets/blob/9c5a8958b021b19885985aa3115f17f3c111f6e1/3d-models/polish-review/DOTS-POLISHED.md)의 고해상도 수정본에서 변환했다. 젬은 9c5a8958b의 수정본을 사용했고, 두 지피 모델은 같은 커밋에서 원본 파일의 해시가 일치하는 것을 확인했다. 같은 저장소의 기존 게임용 파일은 이 수정 사항을 포함하지 않는다.
 
 | 인물 | 원본 | 게임 파일 | 삼각형 수 |
 |---|---|---|---:|

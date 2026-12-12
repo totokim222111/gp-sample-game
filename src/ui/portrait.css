@@ -25,7 +25,7 @@
   #screen .commander .outfit-pick{width:100%;justify-content:center}
   #ui #screen .commander .portrait{flex:1;min-width:0;justify-content:center;padding:0 5px}
   #ui #screen .commander .portrait img{width:39px;height:42px}
-  #ui #screen .commander .portrait em{font-size:11px}
+  #ui #screen .commander .portrait em{font-size:12px}
   #ui #screen .commander .garment{width:44px;height:44px}
   #screen .preparation{--frame:clamp(10px,3vw,19px)}
   #screen .prepare-head .camp-nav button{min-height:44px}

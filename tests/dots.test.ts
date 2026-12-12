@@ -5,7 +5,7 @@ import { requiredLancerClips } from '../src/render/lancer-skin'
 const models = [
   ['jacket','hero','Chatjip','3c642926d8755555e25c6da46fcbfe444c7215d7'],
   ['light','hero-light','Chatjip','2a11c4f2b582908e7377a0aa16ca44be914824f3'],
-  ['gem','hero-gem','Gemhwang','8b23bf4e49ff1bd14aec69b1d7027030dd3ce023'],
+  ['gem','hero-gem','Gemhwang','3ad13eee0ae77d5aa9e56296a45dad4ca7759997'],
 ] as const
 
 for (const [style,file,hero,hash] of models) it(`${file}.glb uses the reviewed Dots geometry and only the visible costume`,()=>{

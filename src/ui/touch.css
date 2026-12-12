@@ -295,7 +295,7 @@ html {
   background: #1a201eb3;
   border-color: #b2baaa40;
 }
-.touch-mode .top div:has(#score) {
+.touch-mode .top .run-totals>div:has(#score) {
   display: none;
 }
 .touch-mode #potions .potion-slot b {

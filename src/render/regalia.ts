@@ -101,8 +101,8 @@ export class Regalia{
     for(const m of Object.values(this.pieces))disposeBranch(m.root)
     this.pieces={}
     this.ready=0
-    const shipped:Part[]=id<=3?['crown','mantle']:[]
-    await Promise.all(shipped.map(async part=>{
+    const parts:Part[]=['crown','mantle']
+    await Promise.all(parts.map(async part=>{
       try{
         const m=await campaignModel(part,id,48)
         if(generation!==this.generation){disposeBranch(m.root);return}

@@ -14,7 +14,7 @@ const notes:Record<Opponent,string>={
   houndmaster:'명령이 떨어지면 사냥개들이 뛰어듭니다. 거리를 좁혀 조련사부터 쓰러뜨리세요.',
 }
 const shortNames=['요새','수로','고갯길','왕도']
-const art=(kind:Opponent)=>{
+export const rivalArt=(kind:Opponent)=>{
   const i=opponents.indexOf(kind)
   return 'background-position:'+(i%3*50)+'% '+(Math.floor(i/3)*50)+'%'
 }
@@ -36,7 +36,7 @@ export function showPractice(stage:number,start:(match:Match)=>void){
       <nav aria-label="연습 전장">${stages.map(({id,name})=>
         `<button type="button" data-place="${id}" title="${name}">${shortNames[id-1]}</button>`).join('')}</nav>
       <div class="duel-picks" role="group" aria-label="상대 선택">${opponents.map(o=>
-        `<button type="button" data-match="${o}"><i class="duel-portrait" style="${art(o)}"></i><span></span></button>`).join('')}</div>
+        `<button type="button" data-match="${o}"><i class="duel-portrait" style="${rivalArt(o)}"></i><span></span></button>`).join('')}</div>
       <div class="duel-settings">
         <div role="group" aria-label="연습 난이도">
           <button type="button" data-ease="1">약화</button><button type="button" data-ease="0">실전</button>
@@ -50,7 +50,7 @@ export function showPractice(stage:number,start:(match:Match)=>void){
   function update(){
     const {id,opponent,eased}=choice
     const realm=surge[id as Realm]
-    find('.duel-art .duel-portrait').style.cssText=art(opponent)
+    find('.duel-art .duel-portrait').style.cssText=rivalArt(opponent)
     find('small').textContent=stages[id-1].name+'  ·  '+(major(opponent)?'보스':'중간보스')
     find('h3').textContent=opponentName(choice)
     find('.duel-art p').textContent=notes[opponent]
@@ -88,7 +88,7 @@ export function practiceResult(g:Game,time:string) {
   const m=g.practice!
   const health=Math.ceil(Math.max(0,m.target.hp)/m.target.maxHp*100)
   return `<main class="drill-end sheet">
-    <div class="duel-portrait" style="${art(m.opponent)}"></div>
+    <div class="duel-portrait" style="${rivalArt(m.opponent)}"></div>
     <div>
       <small>${g.stage.name} · ${m.eased?'약화':'실전'} 연습</small>
       <h2>${m.won!==undefined?'격파 성공':g.player.hp<=0?'재도전':'연습 종료'}</h2>
