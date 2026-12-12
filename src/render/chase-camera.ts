@@ -73,9 +73,9 @@ export class ChaseCamera {
     const swing=p.swing
     if(swing?.connected && swing.id!==this.contact) {
       this.contact=swing.id
-      const power=hard||a==='fury' ? (a==='heavy4'?.44:1) : .24
+      const power=p.blade && a==='roll'?.92:hard||a==='fury' ? (a==='heavy4'?.44:1) : .24
       this.impulse=Math.min(1.35,Math.max(this.impulse,power*(swing.critical?1.27:1)))
-      this.polarity=a==='light2'||a==='heavy3'||a==='light4'?-1:1
+      this.polarity=a==='light2'||a==='heavy3'||a==='light4'||(p.blade&&a==='heavy2')?-1:1
     }
     this.impulse*=Math.exp(-dt*15)
     let nearby=0

@@ -178,10 +178,10 @@ export class Effects {
       side: T.DoubleSide, transparent: true, depthWrite: false,
       // Premultiplied: the HDR core adds light, the soft body only slightly veils what is behind.
       blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
-      uniforms: { awakened: { value: 0 }, gain: { value: 1 } },
+      uniforms: { awakened: { value: 0 }, blade: { value: 0 }, gain: { value: 1 } },
       vertexShader: `attribute vec4 color; varying vec2 ribbon; varying float fade;
         void main(){ ribbon=uv; fade=color.a; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-      fragmentShader: `uniform float awakened,gain; varying vec2 ribbon; varying float fade;
+      fragmentShader: `uniform float awakened,gain,blade; varying vec2 ribbon; varying float fade;
         void main(){
           /* Tapering band: wide and hot at the blade, a thin cool wisp at the tail. */
           float width = mix(.10,.42,fade);
@@ -191,10 +191,16 @@ export class Effects {
           vec3 cool = vec3(.10,.20,.52), warm = vec3(1.10,.50,.14);
           vec3 steel = mix(cool,warm,fade*exp(-d*d*.9))*body*.55 + vec3(4.2,3.4,2.4)*core;
           vec3 ash = mix(vec3(.05,.01,.02),vec3(.95,.07,.09),fade)*body + vec3(2.2,.35,.18)*core;
-          gl_FragColor = vec4(mix(steel,ash,awakened),1.);
+          float trace = smoothstep(.1,.84,fade);
+          float arc1 = exp(-1200.*pow(abs(ribbon.y-.91+.04*fade),2.));
+          float arc2 = exp(-900.*pow(abs(ribbon.y-.40-.13*fade),2.));
+          vec3 sky=mix(vec3(.02,.12,.68),vec3(.07,.87,1.4),fade)*body*.86
+            +vec3(2.9,4.1,5.1)*core+vec3(4.6,2.65,.7)*arc1+vec3(.32,.87,1.1)*arc2;
+          vec3 edge=mix(steel+vec3(2.2,1.3,.42)*arc1*fade,sky,blade);
+          gl_FragColor = vec4(mix(edge,ash,awakened),1.);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
-          float a = clamp(body*(.18+.42*fade)+core,0.,1.)*gain;
+          float a = clamp(body*(.18+.42*fade)+core+(.65*arc1+.32*arc2)*trace,0.,1.)*gain;
           gl_FragColor = vec4(gl_FragColor.rgb*a, a*.32);
         }`,
     })
@@ -305,7 +311,8 @@ export class Effects {
     const spin = p.state === 'heavy2' || p.state === 'heavy3' || p.state === 'heavy4' || p.state === 'spinFinish'
     const light = p.state.startsWith('light')
     const carryWhirlwind = textured && p.state === 'fury' && this.trailAttack === 'heavy4' && this.history.length > 1
-    if (isAttack(p.state) && !propAttack && !carryWhirlwind && p.age >= Math.max(0, p.timing(p.state).wind - (textured && spin ? 8 : 3))) {
+    const cutting=!p.blade || !isAttack(p.state) || p.age<=p.timing(p.state).wind+p.timing(p.state).active+1
+    if (cutting && isAttack(p.state) && !propAttack && !carryWhirlwind && p.age >= Math.max(0, p.timing(p.state).wind - (textured && spin ? 8 : 3))) {
       if (this.lastAttack !== p.state || p.age < this.lastAge) this.history = []
       if (p.age !== this.lastAge || this.lastAttack !== p.state) {
         const samples = this.history.length
@@ -321,7 +328,7 @@ export class Effects {
               tip.x = p.pos.x + (tip.x - p.pos.x) * 1.7
               tip.z = p.pos.z + (tip.z - p.pos.z) * 1.7
             }
-            base.lerp(tip, textured ? light ? .78 : .18 : .68)
+            base.lerp(tip, p.blade ? light?.51:.06 : textured ? light ? .66 : .14 : .68)
             return { tip, base }
           })
           this.history.push({ ends, tick: clock - (1 - alpha) * rate })
@@ -342,12 +349,15 @@ export class Effects {
       this.history.shift()
     this.written = 0
     const rounded = this.trailAttack === 'heavy2' || this.trailAttack === 'heavy3' || this.trailAttack === 'heavy4' || this.trailAttack === 'spinFinish'
-    if (this.modern) this.modern.uniforms.awakened.value = Number(p.awakened)
+    if (this.modern) {
+      this.modern.uniforms.awakened.value = Number(p.awakened)
+      this.modern.uniforms.blade.value = Number(!!p.blade)
+    }
     for (let i = 1; i < this.history.length; i++) {
       const a = this.history[i - 1], b = this.history[i]
       const prev = this.history[i - 2] ?? a, next = this.history[i + 1] ?? b
       const segments = textured && rounded ? (this.trailAttack === 'heavy2' ? 2 : subdivisions) : 1
-      for (let end = 0; end < 2; end++) {
+      for (let end = 0; end < (p.blade?1:2); end++) {
         for (let s = 0; s < segments; s++) {
           const first = s / segments, last = (s + 1) / segments
           const at = T.MathUtils.lerp(a.tick, b.tick, first), bt = T.MathUtils.lerp(a.tick, b.tick, last)
@@ -372,7 +382,7 @@ export class Effects {
               finish.tip.y += (1 - bp) * .65; finish.base.y += (1 - bp) * .65
             }
           }
-          const exponent = rounded ? 1.7 : 2.4
+          const exponent = p.blade?1.16:rounded ? 1.7 : 2.4
           const af = textured ? ap ** exponent : ap
           const bf = textured ? bp ** exponent : bp
           this.vertex(start.tip, at, af, true, textured, p.awakened)

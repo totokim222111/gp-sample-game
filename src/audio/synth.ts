@@ -1,6 +1,12 @@
 import { tuning } from '../data/tuning'
 import { Random } from '../core/math'
 const palette: Record<string, [number, number, number, number]> = {
+  drive: [178,54,.23,.24],
+  bladeWind: [392,74,.23,.21],
+  guard: [282,56,.29,.34],
+  bodyCheck: [124,37,.21,.42],
+  cleave: [226,52,.32,.34],
+  sunder: [132,29,.46,.52],
   swing: [1700, 420, 0.13, 0.11],
   hit: [165, 45, 0.105, 0.36],
   crit: [1610, 740, 0.16, 0.19],
@@ -85,6 +91,36 @@ export class Synth {
     src.frequency.setValueAtTime(start * pitch, now)
     src.frequency.exponentialRampToValueAtTime(end * pitch, now + duration)
     src.connect(env)
+    // A short crack, swept air and inharmonic partials sit over a single shared impact voice.
+    if(['sunder','cleave','bladeWind','guard','drive','bodyCheck','riposte'].includes(name)){
+      const wind=name==='bladeWind'||name==='drive'
+      const ring=name==='sunder'||name==='cleave'||name==='guard'
+      const t=now+(wind?.015:0)
+      const noise=ctx.createBufferSource()
+      noise.buffer=this.noise!
+      const rush=ctx.createBiquadFilter(),level=ctx.createGain()
+      rush.type='bandpass'
+      rush.Q.setValueAtTime(wind?.66:1.45,t)
+      rush.frequency.setValueAtTime((wind?475:3020)*pitch,t)
+      rush.frequency.exponentialRampToValueAtTime((wind?2020:198)*pitch,t+(wind?.094:.14))
+      rush.frequency.exponentialRampToValueAtTime(118,t+.26)
+      level.gain.setValueAtTime(.0001,t)
+      level.gain.exponentialRampToValueAtTime((wind?.34:.55)*Math.max(.001,tuning.feel.soundGain),t+(wind?.073:.003))
+      level.gain.exponentialRampToValueAtTime(.0001,t+.27)
+      noise.connect(rush).connect(level).connect(this.output??ctx.destination)
+      noise.onended=()=>{noise.disconnect();rush.disconnect();level.disconnect()}
+      noise.start(t)
+      if(ring)for(const frequency of [574,1231,2208]){
+        const tone=ctx.createOscillator(),chime=ctx.createGain()
+        tone.frequency.setValueAtTime(frequency*pitch*(name==='sunder'?.79:1),t)
+        chime.gain.setValueAtTime(.001,t)
+        chime.gain.exponentialRampToValueAtTime(Math.max(.001,31/frequency*tuning.feel.soundGain),t+.006)
+        chime.gain.exponentialRampToValueAtTime(.0001,t+duration)
+        tone.connect(chime).connect(this.output??ctx.destination)
+        tone.onended=()=>{tone.disconnect();chime.disconnect()}
+        tone.start(t);tone.stop(t+duration)
+      }
+    }
     const grit = ctx.createBufferSource()
     grit.buffer = this.noise!
     grit.loop = name === 'fuse' || name === 'explode'

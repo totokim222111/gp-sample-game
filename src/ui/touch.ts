@@ -16,6 +16,7 @@ const svg = (body: string) =>
 const icons = {
   light: svg('<path d="M5 27 21 11"/><path class="solid" d="M18.5 8.5 27 5l-3.5 8.5z"/><path class="trail" d="M4 19l5-5m3 14 5-5"/>'),
   heavy: svg('<path class="solid" d="M4.5 25.5C7 13 14.5 6.5 27.5 6 18 9.5 12 15.5 9.5 26.5z"/><path class="trail" d="M14 27c3-7 8-11 15-13"/>'),
+  drive: svg('<path d="m3 10 8 6-8 6m9-14 9 8-9 8m7-20 9 12-9 12"/>'),
   roll: svg('<path d="M24.5 11.5a10 10 0 1 0 1.5 8"/><path d="M26 5v7h-7"/>'),
   lift: svg('<path d="M16 22V7m-6 6 6-6 6 6"/><path d="M8 26.5h16"/>'),
   drop: svg('<path d="M16 6v15m-6-6 6 6 6-6"/><path d="M8 26.5h16"/>'),
@@ -305,8 +306,16 @@ export class TouchControls {
     this.root.hidden = game.phase !== 'play'
     if (this.root.hidden || !this.enabled) return
     const p = game.player
+    const drive=p.blade?'drive':'roll'
+    if(this.buttons.roll.dataset.icon!==drive){
+      this.buttons.roll.dataset.icon=drive
+      this.buttons.roll.querySelector('svg')!.outerHTML=icons[drive]
+      this.label('roll',p.blade?'어깨치기':actions.roll)
+    }
+    this.buttons.roll.classList.toggle('fury-ready',!!p.blade && p.state==='heavy2')
+    this.buttons.heavy.classList.toggle('blade-ready',p.bladeLink||p.bladeCharged)
     this.label('light', p.carrying ? '던지기' : actions.light)
-    this.label('heavy', p.furyWindowOpen ? '퓨리' : p.counterReady ? '반격' : p.carrying ? '내려치기' : actions.heavy)
+    this.label('heavy', p.furyWindowOpen ? '퓨리' : p.bladeLink ? '2연타' : p.counterReady ? '반격' : p.carrying ? '내려치기' : actions.heavy)
     if (this.ready !== p.furyWindowOpen) {
       this.ready = p.furyWindowOpen
       this.buttons.heavy.classList.toggle('fury-ready', this.ready)
@@ -324,7 +333,7 @@ export class TouchControls {
     }
     // Blood release refills stamina for 10% health: offer it when stamina is running out.
     const bloodReady = p.has('blood') && p.tick >= p.bloodUntil && p.hp > p.maxHp * skillRules.bloodCost
-    this.show('blood', bloodReady && (tired || p.stamina < p.maxStamina * .45))
+    this.show('blood', bloodReady && (p.blade ? !p.bladeCharged&&!p.blade.empowered : tired || p.stamina < p.maxStamina * .45))
     this.show('awaken', p.has('awaken') && !p.awakened && p.awakenCooldownSec <= 0)
   }
 

@@ -1,5 +1,6 @@
 import { gearIcon, relicDescription, compareWithEquipped, signature } from './armory'
-import { relicKeys, relics, describeRelic } from '../data/relics'
+import { bladeOptions, bladeSkills, powerText, weaponName } from './blade-guide'
+import { relicKeys, relics } from '../data/relics'
 import { skillKeys, skills, type Skill } from '../data/skills'
 import { keyLabel, type Bindings } from './bindings'
 import { potionSlots } from './potions'
@@ -14,7 +15,7 @@ export interface Destination {
   debugUnlocked: boolean
 }
 import { tuning } from '../data/tuning'
-import { outfitPicker, savedOutfit } from './outfit-pick'
+import { outfitPicker, savedOutfit, usesBlade } from './outfit-pick'
 import {
   growth,
   equipmentKinds,
@@ -61,7 +62,7 @@ function optionEffect(key: GearOption, value: number) {
   const raw = 'unit' in option && option.unit === ''
   const unit = 'unit' in option ? option.unit : '%'
   return (
-    option.effect + ' ' + ('decrease' in option ? '−' : '+') + number(raw ? value : value * 100) + unit
+    (usesBlade()?bladeOptions[key]?.[1]??option.effect:option.effect) + ' ' + ('decrease' in option ? '−' : '+') + number(raw ? value : value * 100) + unit
   )
 }
 export function gearEffects(item: Equipment, comparison = '') {
@@ -70,7 +71,7 @@ export function gearEffects(item: Equipment, comparison = '') {
     item.hp ? '최대 체력 +' + percent(item.hp) : '',
     item.reduction ? '받는 피해 −' + percent(item.reduction) : '',
   ].filter(Boolean)
-  return `${relicDescription(item)}${comparison}<ul class="gear-effects"><li>아이템 레벨 ${itemLevel(item)} · 승천 ${item.ascension ?? 0}</li>${base.map((effect) => `<li>${effect}</li>`).join('')}${item.options.map(({ key, value }) => `<li><b>${options[key].name}</b><span>${optionEffect(key, value)}</span></li>`).join('')}</ul>`
+  return `${relicDescription(item)}${comparison}<ul class="gear-effects"><li>아이템 레벨 ${itemLevel(item)} · 승천 ${item.ascension ?? 0}</li>${base.map((effect) => `<li>${effect}</li>`).join('')}${item.options.map(({ key, value }) => `<li><b>${usesBlade()?bladeOptions[key]?.[0]??options[key].name:options[key].name}</b><span>${optionEffect(key, value)}</span></li>`).join('')}</ul>`
 }
 
 const benefits = {
@@ -193,7 +194,8 @@ export class Preparation {
       : unlockedAscension(this.profile, this.destination.id)
   }
   private skillRow(key: Skill) {
-    const skill = skills[key]
+    const gem=usesBlade()
+    const skill = gem?{...skills[key],...bladeSkills[key]}:skills[key]
     const left = keyLabel(this.bindings.light),
       right = keyLabel(this.bindings.heavy)
     const inputs: Record<Skill, string> = {
@@ -211,6 +213,16 @@ export class Preparation {
       insight: '자동',
       awaken: '준비되면 각성 버튼',
       spinFinish: '선풍 3바퀴 뒤 · 스매시 놓기',
+    }
+    if(gem){
+      inputs.rollSlash=keyLabel(this.bindings.roll)+' → '+right
+      inputs.sweepChain=touchInputs.sweepChain='자동'
+      inputs.spinFinish='스매시 2타 뒤 · '+right
+      inputs.blood=left+' + '+right+' · 동시 입력'
+      touchInputs.rollSlash='어깨치기 → 스매시'
+      touchInputs.insight='자동'
+      touchInputs.blood='해방 버튼'
+      touchInputs.spinFinish='스매시 2타 뒤 · 스매시'
     }
     const locked = this.profile.level < skill.level
     const enabled = !this.profile.disabledSkills.includes(key)
@@ -235,14 +247,15 @@ export class Preparation {
     const equipped = selected ? slotOf(p, selected.id) : undefined
     const waiting = !!selected && p.overflow.includes(selected)
     const next = threshold(p.level)
+    const gem=usesBlade()
     const attrRows = [
       ['공격력', number(Math.round(a.attack))],
       ['공격속도', '+' + percent(a.attackSpeed / 100)],
       ['최대 체력', number(a.maxHp)],
-      ['최대 스태미나', number(a.maxStamina)],
+      gem?['체력 소모 배율',percent(Math.max(.52,100/a.maxStamina))]:['최대 스태미나', number(a.maxStamina)],
       ['크리 확률', percent(a.crit)],
       ['크리 피해', percent(a.critMultiplier)],
-      ['스태미나 재생', number(a.regen) + ' / 초'],
+      gem?['체력 회수 배율',percent(a.regen/25)]:['스태미나 재생', number(a.regen) + ' / 초'],
       ...(a.reduction ? [['받는 피해', '−' + percent(a.reduction)]] : []),
     ]
     const totals = optionKeys
@@ -280,13 +293,13 @@ export class Preparation {
         <section id="pane-growth" class="prepare-stats" ${this.panel==='growth'?'':'hidden'}>
           <div>
           <h3>스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>
-          <div class="allocation">${statKeys.map((key) => `<div><span>${statNames[key]}<small>${benefits[key]}</small></span><button data-act="minus/${key}" aria-label="${statNames[key]} 점수 빼기" ${p.stats[key] ? '' : 'disabled'}>−</button><b>${number(p.stats[key])}</b><button data-act="add/${key}" aria-label="${statNames[key]} 점수 더하기" ${available ? '' : 'disabled'}>+</button></div>`).join('')}</div>
+          <div class="allocation">${statKeys.map((key) => `<div><span>${statNames[key]}<small>${gem&&key==='endurance'?'행동 소모 감소 · 체력 회수 증가':benefits[key]}</small></span><button data-act="minus/${key}" aria-label="${statNames[key]} 점수 빼기" ${p.stats[key] ? '' : 'disabled'}>−</button><b>${number(p.stats[key])}</b><button data-act="add/${key}" aria-label="${statNames[key]} 점수 더하기" ${available ? '' : 'disabled'}>+</button></div>`).join('')}</div>
           <button class="secondary reset-stats" data-act="reset-stats" ${available === p.points ? 'disabled' : ''}>전부 되돌리기</button>
           </div><div><h3>전투력 <b>${number(power)}</b></h3>
           <dl class="attributes">${attrRows.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
           </div><div><h3>장비 옵션</h3>
           ${totals.length ? `<ul class="total-options">${totals.join('')}</ul>` : '<p class="muted">장착한 옵션 없음</p>'}
-          ${active.length?`<h3>고유 효과</h3><ul class="relics">${active.map(key=>`<li><strong>${relics[key].name}</strong>${describeRelic(key,a.powers[key]!)}</li>`).join('')}</ul><p class="muted">중복 효과는 가장 높은 수치에 나머지의 절반을 더합니다.</p>`:''}
+          ${active.length?`<h3>고유 효과</h3><ul class="relics">${active.map(key=>`<li><strong>${relics[key].name}</strong>${powerText(key,a.powers[key]!)}</li>`).join('')}</ul><p class="muted">중복 효과는 가장 높은 수치에 나머지의 절반을 더합니다.</p>`:''}
           </div>
         </section>
         <div id="pane-armory" ${this.panel==='armory'?'':'hidden'}>
@@ -295,11 +308,11 @@ export class Preparation {
           <div class="gear-slots">${slotKeys
             .map((slot) => {
               const item = p.equipped[slot]
-              return `<div><span>${slots[slot]}</span>${item ? this.itemButton(item, false) : '<small>비어 있음</small>'}</div>`
+              return `<div><span>${weaponName(slots[slot])}</span>${item ? this.itemButton(item, false) : '<small>비어 있음</small>'}</div>`
             })
             .join('')}</div>
           <h3>보관함 <small>${p.inventory.length} / ${inventoryLimit}</small></h3>
-          <div class="gear-tools"><div class="gear-filters">${Object.entries({all:'전체', ...equipmentKinds}).map(([key,label])=>`<button class="secondary" data-act="filter/${key}" aria-pressed="${this.filter===key}">${label}</button>`).join('')}</div><button class="secondary" data-act="sort">${this.sorted?'등급순':'획득순'}</button></div>
+          <div class="gear-tools"><div class="gear-filters">${Object.entries({all:'전체', ...equipmentKinds}).map(([key,label])=>`<button class="secondary" data-act="filter/${key}" aria-pressed="${this.filter===key}">${weaponName(label)}</button>`).join('')}</div><button class="secondary" data-act="sort">${this.sorted?'등급순':'획득순'}</button></div>
           <div class="bag" aria-label="장비 보관함">${Array.from({ length: inventoryLimit }, (_, i) => (items[i] ? this.itemButton(items[i], true) : '<span aria-hidden="true"></span>')).join('')}</div>
           ${this.bulkButton()}
           ${p.overflow.length ? `<h3>수령 대기 <small>${p.overflow.length}개</small></h3><p class="muted">보관함에 자리가 나면 자동으로 들어갑니다.</p><div class="overflow-gear">${p.overflow.map((item) => this.itemButton(item, false)).join('')}</div>` : ''}
@@ -307,7 +320,7 @@ export class Preparation {
         <section class="prepare-inspect" aria-label="장비 상세">
           ${
             selected
-              ? `<div class="gear-heading"><h3><span>${gearIcon(selected)}${rarityText(selected)} · Lv.${itemLevel(selected)}</span> <small>${equipped ? slots[equipped] + '에 장착 중' : waiting ? '수령 대기' : ''}</small></h3>
+              ? `<div class="gear-heading"><h3><span>${gearIcon(selected)}${rarityText(selected)} · Lv.${itemLevel(selected)}</span> <small>${equipped ? weaponName(slots[equipped]) + '에 장착 중' : waiting ? '수령 대기' : ''}</small></h3>
               <button class="secondary" data-act="lock" title="${selected.locked?'잠금 해제':'장비 잠금'}" aria-label="${selected.locked?'잠금 해제':'장비 잠금'}" aria-pressed="${!!selected.locked}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0${selected.locked?'v3':''}m-4 4v3"/></svg>
                 <span>${selected.locked?'잠금 해제':'장비 잠금'}</span>
@@ -352,7 +365,7 @@ export class Preparation {
     const label = compact
       ? `<small>Lv.${itemLevel(item)}</small>`
       : rarityText(item, rarities[item.rarity].name + ' Lv.' + itemLevel(item))
-    return `<button class="gear-item" data-grade="${item.rarity}" title="${signature(item)} · Lv.${itemLevel(item)}" data-act="gear/${item.id}" aria-pressed="${this.selected === item.id}" aria-label="${rarities[item.rarity].name} 레벨 ${itemLevel(item)} ${equipmentKinds[item.kind]} ${item.id}번">${gearIcon(item)}${item.locked ? '<span class="lock">◆</span>' : ''}${label}</button>`
+    return `<button class="gear-item" data-grade="${item.rarity}" title="${signature(item)} · Lv.${itemLevel(item)}" data-act="gear/${item.id}" aria-pressed="${this.selected === item.id}" aria-label="${rarities[item.rarity].name} 레벨 ${itemLevel(item)} ${weaponName(equipmentKinds[item.kind])} ${item.id}번">${gearIcon(item)}${item.locked ? '<span class="lock">◆</span>' : ''}${label}</button>`
   }
   private itemActions(item: Item, equipped: Slot | undefined, waiting: boolean) {
     if (equipped) {
@@ -364,7 +377,7 @@ export class Preparation {
       : slotKeys
           .filter((slot) => slotKind[slot] === item.kind)
           .map(
-            (slot) => `<button class="secondary" data-act="equip/${slot}">${slots[slot]} 장착</button>`,
+            (slot) => `<button class="secondary" data-act="equip/${slot}">${weaponName(slots[slot])} 장착</button>`,
           )
           .join('')
     return (

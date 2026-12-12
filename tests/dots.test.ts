@@ -3,8 +3,9 @@ import { expect, it } from 'vitest'
 import { requiredLancerClips } from '../src/render/lancer-skin'
 
 const models = [
-  ['jacket','hero','Chatjip','483fc0471b9d452baf7b2895de7eb5815099bb7b'],
-  ['light','hero-light','Chatjip','8138f7ba3dba8ff96e417683e6da2828d71a9238'],
+  ['jacket','hero','Chatjip','4f33b5ce26e7bcc71451b0260a760ff562bfe401'],
+  ['light','hero-light','Chatjip','b8d29e6abcc655108c4812b6e272004e6a31e25f'],
+  ['gem','hero-gem','Gemhwang','47e59b01f091eee2bc7a108416702688b7bfc999'],
 ] as const
 
 for (const [style,file,hero,hash] of models) it(`${file}.glb uses the reviewed Dots geometry and only the visible costume`,()=>{

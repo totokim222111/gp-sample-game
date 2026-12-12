@@ -496,7 +496,7 @@ export class Game {
     this.objects.hit(s)
     const p = this.player,
       f = tuning.feel,
-      m = tuning.moves[s.attack]
+      m = p.timing(s.attack)
     const contacts: { enemy: Enemy; crit: boolean; broken?: boolean }[] = []
     for (const e of this.grid.near(s.origin, Math.max(s.area.reach, s.area.width) + (this.boss ? 3.2 : 2))) {
       if (e.hp <= 0 || s.hit.has(e.id)) continue
@@ -510,6 +510,8 @@ export class Game {
       const criticalCue = crit && !s.critical
       const first = !s.connected
       p.connect(s, crit)
+      if (first && p.blade && isSmash(s.attack))
+        this.events.push({ kind:'sound', name:s.attack==='dashSmash'?'bodyCheck':s.attack==='heavy1'?'cleave':'sunder' })
       if (first) {
         if (s.attack === 'fury' || !crit)
           this.events.push({ kind: 'sound', name: s.attack === 'fury' ? 'fury' : 'hit' })
@@ -621,7 +623,9 @@ export class Game {
       if (broken) breakStop = Math.max(breakStop, impactStop('fury', false, this.player.attackRate, enemy.impactTarget))
     }
     impact.broken ||= contacts.some(hit => hit.broken && hit.enemy.impactTarget === impact.target)
-    const stop = Math.max(breakStop, impactStop(impact.broken ? 'fury' : s.attack,
+    const weight = this.player.blade ? (s.attack==='heavy2'||s.attack==='spinFinish'?5:
+      s.attack==='heavy1'?3:s.attack==='dashSmash'?2:0) : 0
+    const stop = Math.max(breakStop, Math.round(weight/Math.sqrt(this.player.attackRate)), impactStop(impact.broken ? 'fury' : s.attack,
       !impact.broken && !!s.critical, this.player.attackRate, impact.target))
     const shake = Math.max(impactShake(s.attack, !!s.critical), breakStop ? tuning.feel.shakeCrit : 0)
     if (!impact.shook && (shake || s.attack === 'fury')) {
@@ -669,7 +673,7 @@ export class Game {
     if (e.countsForGate) this.progress.normalDeath(this.tick)
     const firstKeeper = this.progress.mini === e && this.progress.defeated === 0
     if (this.progress.mini === e) {
-      this.player.stamina = Math.min(this.player.maxStamina, this.player.stamina + this.player.maxStamina * .35)
+      this.player.restoreBreath(this.player.maxStamina*.35)
     }
     this.progress.miniDefeated(e, this.tick)
     if (e.kind !== 'boss') {
@@ -1024,7 +1028,7 @@ export class Game {
     this.timing?.measure('collision', start!)
     if (contact) {
       e.dealt = this.player.hurt(damage, attack.grade, this.god)
-      if (e.dealt && attack.push) this.player.pos = offset(this.player.pos, e.yaw, attack.push)
+      if (e.dealt && !this.player.absorbing && attack.push) this.player.pos = offset(this.player.pos, e.yaw, attack.push)
     }
   }
   walkEnemy(e: Enemy, a: number, speed: number) {
@@ -1145,6 +1149,17 @@ export function bot(g: Game): Input {
     threat = true
   const a = facing(p.pos, near.pos)
   out.move = vec(Math.sin(a), Math.cos(a))
+  if (p.blade) {
+    if ((threat || p.netted) && !p.bladePair && p.state!=='roll') pressed.push('roll')
+    else if (p.hp<p.maxHp*.52 && p.potions[0] && (p.state==='walk'||p.state==='idle')) pressed.push('p1')
+    else if(p.bladeLink || p.furyWindowOpen) pressed.push('heavy')
+    else if(!p.bladePair && min<5.3) {
+      if(p.state==='heavy1') out.held=true
+      else if (p.state==='walk'||p.state==='idle') pressed.push(p.hp>p.maxHp*.25&&min>1.35?'roll':'light')
+      else if(p.state.startsWith('light'))pressed.push(p.chain>=2?'heavy':'light')
+    }
+    return out
+  }
   if ((threat || p.netted) && p.stamina >= p.rollCost && p.state !== 'roll') {
     pressed.push('roll')
     out.move = vec(Math.cos(a), -Math.sin(a))

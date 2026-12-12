@@ -1,0 +1,51 @@
+#oath-reserve{position:absolute;inset:0;background:#f8ba73;transform:scaleX(0)}
+#battle.blade-mode #st{background:linear-gradient(90deg,#2678c8,#a2edff)}
+#battle.blade-mode :is(#resource-name,#stText){color:#a4e6ff}
+#battle.blade-mode #notch{display:none}
+#battle.absorbed .vitals {border-color:#9ee8ff;background:linear-gradient(105deg,#154b66e8,#0b141ce6)}
+.touch-mode #battle [data-touch-action].blade-ready{color:#e2fcff;border-color:#8fecff;background:radial-gradient(circle at 50% 100%,#1e88baca,#0e273be8)}
+.touch-mode #battle [data-touch-action=roll][data-icon=drive] span{font-size:12px}
+#manual-keys {display:contents}
+#ui #screen.start .outfit-pick{width:max(78%,278px)}
+#ui #screen.start .outfit-pick .portrait{flex:1;padding-right:5px}
+#ui #screen.start .outfit-pick .garment{margin-right:5px}
+@media (max-width:760px),(max-height:610px) {
+ #ui #screen.start .outfit-pick{width:100%;max-width:330px}
+}
+/* Roster • both portraits are captured from the playable models. */
+#ui #screen .outfit-pick {display:flex;position:relative;align-items:stretch;gap:5px}
+#ui #screen .outfit-pick .secondary {display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:0;min-height:44px;padding:0 13px 0 0;color:#e1eaf5;border:1px solid #c5d5f040;background:#121b27e6;line-height:1.15}
+#ui #screen .outfit-pick .secondary::before {content:none}
+#ui #screen .outfit-pick .secondary:is(:hover,[aria-pressed=true]){border-color:#cfaa6f;background:linear-gradient(105deg,#4b3c2c,#201e1b);color:#ffe0a2}
+#ui #screen .outfit-pick .portrait img {display:block;object-fit:cover;align-self:stretch;width:49px;height:49px;filter:saturate(.64) brightness(.77)}
+#ui #screen .portrait:is(:hover,[aria-pressed=true]) img {filter:none}
+#ui #screen .portrait b{font:700 15px Citadel,sans-serif;text-align:left}
+#ui #screen .portrait small{display:block;font:500 12px Citadel,sans-serif;color:#bbcad9;margin-top:1px}
+#ui #screen .portrait[aria-pressed=true] small{color:#dfc087}
+#ui #screen .outfit-pick .garment {padding:0;justify-content:center;min-width:46px}
+#ui #screen .outfit-pick .garment[aria-pressed=true]::after{content:"";position:absolute;inset:50% 14% auto;border-top:1px solid #ffe5a6;transform:rotate(-44deg);box-shadow:0 2px #241d1f}
+#ui #screen .outfit-pick [aria-busy]{animation:selection-pulse 750ms ease-in-out infinite alternate}
+#ui #screen .outfit-pick .choice-status {position:absolute;z-index:3;top:100%;right:0;background:#171b23;color:#ffdfa7;border:1px solid #bf9658;padding:6px 11px;font-size:13px;white-space:nowrap}
+#ui #screen .commander .outfit-pick img {width:42px;height:42px}
+#ui #screen .commander .outfit-pick .portrait {padding-right:12px}
+@keyframes selection-pulse {to{opacity:.58}}
+@media(max-height:560px),(max-width:760px){
+ #ui #screen .outfit-pick .secondary{padding-right:9px;gap:6px}
+ #ui #screen .outfit-pick .secondary.garment{padding:0;min-width:44px}
+ #ui #screen .outfit-pick .portrait img{width:42px;height:42px}
+ #ui #screen .portrait b{font-size:13px}
+ #ui #screen .portrait small{font-size:12px}
+}
+@media(max-width:630px){
+ #ui #screen .commander .outfit-pick .portrait img{width:30px}
+ #ui #screen .commander .outfit-pick .portrait{padding-right:5px;gap:3px}
+}
+@media (max-height:610px) and (min-width:571px){
+ #ui #screen .commander{order:0;margin:0;border:0;min-height:50px}
+ #ui #screen .preparation :is(.destination,.prepare-columns,.prepare-loadout){margin-top:0}
+}
+@media (max-height:445px) and (min-width:650px){
+ #ui #screen .preparation .stage-list{--chapter-height:clamp(94px,29vh,124px)}
+ #ui #screen .contract-info{padding-block:6px}
+ #ui #screen .preparation .prize{padding-block:6px}
+}

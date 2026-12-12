@@ -15,6 +15,7 @@ import './ui/chronicle.css'
 import './ui/expedition.css'
 import './ui/guide.css'
 import './ui/battle.css'
+import './ui/fighter.css'
 import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
@@ -32,6 +33,7 @@ import { Stage } from './render/stage'
 import { CrowdSkin } from './render/enemies'
 import { BossSkin } from './render/boss'
 import { ObjectSkin } from './render/objects'
+import { AstralFX } from './render/astral-fx'
 import { RelicFX } from './render/relic-fx'
 import { Effects } from './render/effects'
 import { AudioDirector } from './audio/director'
@@ -74,6 +76,7 @@ const bossSkins = (['breaker','stalker','behemoth'] as const).map(type=>new Boss
 const destination: Destination = { id: 1, ascension: 0, debugUnlocked: false }
 const enemyEffects = new EnemyEffects(stage.scene)
 const relicFX = new RelicFX(stage.scene)
+const astralFX = new AstralFX(stage.scene)
 const effects = new Effects(stage, touchDevice, options.get('review') === '1'),
   audio = new Sound(seed),
   audioDirector = new AudioDirector(audio),
@@ -191,12 +194,34 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 hud.touch = touch
 touch.setView(stage.view)
 /** Hero outfit from the title / preparation toggle. The other model streams in; the current one stays until it is ready. */
+let switching: Outfit | undefined
+let switchSerial=0
+async function selectFighter(outfit: Outfit) {
+  if((stage.outfit==='gem')!==(outfit==='gem') && game.phase!=='start' && game.phase!=='prepare')return
+  const serial=++switchSerial
+  switching=outfit
+  markOutfit(stage.outfit, outfit === stage.outfit ? undefined : outfit)
+  let error=false
+  try {
+    await stage.setOutfit(outfit)
+    if(serial===switchSerial) {
+      markOutfit(stage.outfit)
+      if(game.phase==='prepare')hud.refreshPreparation()
+    }
+  } catch(e) {
+    error=true
+    throw e
+  } finally {
+    if(serial===switchSerial) {
+      switching=undefined
+      markOutfit(stage.outfit,undefined,error)
+    }
+  }
+}
 function chooseOutfit(outfit: Outfit) {
   if (!outfits.includes(outfit)) return
-  markOutfit(stage.outfit, outfit === stage.outfit ? undefined : outfit)
-  stage.setOutfit(outfit)
-    .catch(() => {})
-    .finally(() => markOutfit(stage.outfit))
+  if(outfit==='light' && stage.outfit==='light')outfit='jacket'
+  void selectFighter(outfit).catch(() => { /* The picker keeps the previous actor and offers a retry. */ })
 }
 /** Near / middle / far follow camera (V key, the touch view button). View only. */
 function cycleView() {
@@ -268,14 +293,14 @@ let poseClock = 0, idleStart = 0, walked = 0, lastDistance = 0, frozen = false
 let poseSpeed = 1
 let bloodStart = -Infinity, awakenStart = -Infinity, hurtUntil = -Infinity, deathStart = Infinity
 function deploy() {
-  if (game.phase !== 'prepare' || touch.portrait) return false
+  if (game.phase !== 'prepare' || touch.portrait || switching) return false
   const selected = stages.find((s) => s.id === destination.id)
   if (
     !selected?.map ||
     (!destination.debugUnlocked && !canDeploy(profile, selected.id, destination.ascension))
   )
     return false
-  game = new Game(seed, snapshotBuild(profile), round++, selected, destination.ascension, profile)
+  game = new Game(seed, {...snapshotBuild(profile),greatsword:stage.outfit==='gem'}, round++, selected, destination.ascension, profile)
   void crowd.army?.gear.select(selected.id)
   game.objects.onVisual = cue => propCues.push(cue)
   game.visible = visible
@@ -293,6 +318,7 @@ function deploy() {
   effects.reset()
   enemyEffects.reset()
   relicFX.reset()
+  astralFX.reset()
   combatFx?.reset()
   objects.reset()
   debris?.clear()
@@ -317,7 +343,7 @@ const api = {
   frameStats: () => ({
     tick: game.tick, armyDraws: crowd.army?.calls ?? 0, armyVisible: crowd.army?.count ?? 0,
   }),
-  setOutfit: (outfit: Stage['outfit']) => stage.setOutfit(outfit),
+  setOutfit: (outfit: Stage['outfit']) => selectFighter(outfit),
   getState: () => {
     const p = game.player,
       b = game.boss,
@@ -355,6 +381,10 @@ const api = {
         hp: p.hp,
         maxHp: p.maxHp,
         stamina: p.stamina,
+        greatsword: !!p.blade,
+        absorbing: p.absorbing,
+        charged: p.bladeCharged,
+        reclaimable: p.blade?.reserve??0,
         maxStamina: p.maxStamina,
         state: p.state,
         age: p.age,
@@ -813,13 +843,14 @@ function tick(reviewInput?:Input) {
     for(const e of game.enemies)crowd.army.advance(e,game.tick)
     for(const f of game.enemyCombat.fuses)crowd.army.advance(f.enemy,game.tick)
   }
+  astralFX.step(player)
   poseClock+=poseSpeed
   if(player.state!==priorState) idleStart=poseClock
   lastDistance=Math.hypot(player.pos.x-player.prev.x,player.pos.z-player.prev.z)
   walked+=lastDistance
   if (player.bloodFlashUntil===player.tick+28) bloodStart=poseClock
   if (player.awakenUntil===player.tick+skillRules.awakenDuration) awakenStart=poseClock
-  if (game.events.some(e=>e.kind==='sound' && e.name==='hurt') || (player.hp<hp && bloodStart!==poseClock)) hurtUntil=poseClock+3
+  if (game.events.some(e=>e.kind==='sound' && e.name==='hurt') || (player.hp<hp && !player.blade && bloodStart!==poseClock)) hurtUntil=poseClock+3
   if (player.hp<=0 && deathStart===Infinity) deathStart=poseClock
   if (timing) timing.measure('combat', section!)
   if ((game.phase as Game['phase']) === 'result') {
@@ -911,6 +942,7 @@ function frame(now: number) {
   crowd.update(visibleCrowd, alpha, game.tick, game.minis, fx)
   stage.miniLabels.update(game, alpha)
   relicFX.update(game.tick, strength)
+  astralFX.update(game.player,strength)
   if (enemyEffects.update(game,Boolean(crowd.field),stage.destruction,reviewStepping,alpha))
     stage.renderer.shadowMap.needsUpdate = true
   fx?.update(game, reviewStepping)

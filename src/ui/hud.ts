@@ -24,7 +24,7 @@ import {
 } from './bindings'
 import { supportsKeyboardLock } from './controls'
 import type { TouchControls } from './touch'
-import { outfitPicker, savedOutfit } from './outfit-pick'
+import { outfitPicker, savedOutfit, usesBlade } from './outfit-pick'
 import { isVisualEffect, visualEffects, visualLabels, type VisualSettings } from './visual-settings'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 export const clock = (s: number) =>
@@ -62,6 +62,21 @@ const guide = (keys: Bindings) => {
     ['목표 터치', '중간보스 · 보스 조준 / 해제'],
     ['들기 · 기술', '쓸 수 있을 때만 버튼이 나타남'],
   ]
+  if (usesBlade()) {
+    rows.splice(3,3,
+      [label('roll')+' / '+label('rollAlt'),'어깨치기 · 첫 8틱 완전 흡수, 이후 피해 76% 흡수'],
+      [label('roll')+' → '+label('heavy'),'스매시 2연타 · 내려찍은 뒤 다시 어깨치기'],
+      [label('heavy'),'올려베기 · 한 번 더 눌러 내려찍기'],
+      ['체력 회수','행동에 쓴 체력을 4초 안에 적을 맞혀 회수'],
+      ['충격 흡수','다음 스매시 피해 42% 증가'],
+      ['마무리 크리',label('heavy')+' 다시 눌러 퓨리'])
+    rows[rows.findIndex(([k])=>k===label('use'))+1][1]='회복 · 재생 · 스매시 강화 · 체력 소모 감소'
+    touchRows.splice(3,4,['어깨치기','돌진하며 충격 흡수 · 다음 스매시 강화'],
+      ['스매시','어깨치기 뒤 한 번 탭하면 2연타'],
+      ['재돌진','내려찍은 직후 다시 어깨치기'],
+      ['체력 회수','행동에 쓴 체력을 4초 안에 적중시켜 회수'],
+      ['퓨리','마무리 치명타 뒤 스매시 버튼'])
+  }
   const list = (mode: string, items: string[][]) =>
     `<dl class="keys ${mode}">${items.map(([key, desc]) => `<div><dt>${key}</dt><dd>${desc}</dd></div>`).join('')}</dl>`
   return list('desktop-only', rows) + list('touch-only', touchRows)
@@ -112,7 +127,7 @@ export class HUD {
   ) {
     el('ui').innerHTML =
       `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div><div id="elite-tags" aria-hidden="true"></div>${objectiveMarkup}<div id="flanks" hidden aria-hidden="true"></div><div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div class="gate"><b id="act"></b><small id="next-boss"></small><span id="gate-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
-    <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span>스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
+    <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="oath-reserve"></i><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span id="resource-name">스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
     <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
     <section id="bossbar" aria-label="보스 상태" hidden></section><div id="bossIntro" hidden></div><div id="edge"></div></div>
     <div id="screen"></div><p id="shortcut-warning" role="status" hidden></p><p id="save-error" role="status" hidden>브라우저 저장 공간에 기록하지 못했습니다.</p><p id="save-rejected" role="status" hidden>이전 저장을 읽지 못해 새로 시작했습니다. 이전 기록은 지우지 않고 따로 보관했습니다.</p>`
@@ -139,6 +154,7 @@ export class HUD {
       const id = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act
       if (!id) return
       if (id === 'guide') {
+        el('manual-keys').innerHTML=guide(this.bindings())
         el<HTMLDialogElement>('field-manual').showModal()
         return
       }
@@ -319,7 +335,7 @@ export class HUD {
           ${outfitPicker(savedOutfit())}
           <dialog id="field-manual" aria-labelledby="manual-title">
             <h2 id="manual-title">조작법</h2>
-            ${guide(this.bindings())}
+            <div id="manual-keys">${guide(this.bindings())}</div>
             <p class="shortcut-note desktop-only">${stickyKeysNote}</p>
             ${!supportsKeyboardLock() ? `<p class="shortcut-note desktop-only">${shortcutWarning}</p>` : ''}
             <form method="dialog"><button class="primary">닫기</button></form>
@@ -404,18 +420,30 @@ export class HUD {
     el('gate-notice').hidden = !alert || (!!this.touch?.enabled && !!mini && alert === '중간보스 문 돌파')
     write('kills', String(g.kills))
     write('hpText', Math.ceil(p.hp) + ' / ' + Math.round(p.maxHp))
-    write('stText', Math.floor(p.stamina) + ' / ' + Math.round(p.maxStamina))
+    const guard=p.blade
+    el('battle').classList.toggle('blade-mode',!!guard)
+    const parry=guard && p.tick<guard.flashUntil
+    el('battle').classList.toggle('absorbed',!!parry)
+    write('resource-name',guard?p.bladeCharged?'충격 흡수':guard.empowered?'강화 스매시':'회수 가능':'스태미나')
+    write('stText', guard ? (parry ? Math.round(guard.blocked)+' 흡수' : p.bladeCharged?'피해 +42%':
+      p.tick<guard.recoveredUntil?'+'+Math.ceil(guard.recovered)+' 회복':Math.ceil(guard.reserve)+' HP')
+      : Math.floor(p.stamina) + ' / ' + Math.round(p.maxStamina))
     const bar = (id: string, n: number) => {
       const style = el(id).style
       const transform = 'scaleX(' + Math.min(1, Math.max(0, n)) + ')'
       if (style.transform !== transform) style.transform = transform
     }
     bar('hp', p.hp / p.maxHp)
-    bar('st', p.stamina / p.maxStamina)
+    bar('oath-reserve',guard?(p.hp+guard.reserve)/p.maxHp:0)
+    bar('st',guard?(p.bladeCharged?1:guard.reserve/(.22*p.maxHp)):p.stamina / p.maxStamina)
     const notch = el('notch').style
     const left = (100 * p.rollCost) / p.maxStamina + '%'
     if (notch.left !== left) notch.left = left
     this.stock.forEach(({ slot, key, count, drink, duration }, i) => {
+      if(i>1){
+        const name=guard?(i===2?'스매시 강화 물약':'행동 체력 소모 감소 물약'):(i===2?'즉시 스태미나 물약':'지속 스태미나 물약')
+        if(slot.getAttribute('aria-label')!==name)slot.setAttribute('aria-label',name)
+      }
       const amount = '×' + p.potions[i]
       if (count.textContent !== amount) count.textContent = amount
       const label = keyLabel(this.bindings()[`p${i + 1}` as Binding])
@@ -436,7 +464,7 @@ export class HUD {
     const awakened = p.awakened
     el('blood-pulse').hidden = p.tick >= p.bloodFlashUntil
     el('insight-flash').hidden = p.tick >= Math.max(p.insightFlashUntil,p.counterFlashUntil)
-    el('battle').classList.toggle('has-counter',p.counterReady)
+    el('battle').classList.toggle('has-counter',p.counterReady||!!parry||p.bladeCharged)
     el('awaken-veil').hidden = !awakened
     bar('blood-loss', p.tick < p.bloodFlashUntil ? p.bloodHpBefore / p.maxHp : 0)
     write(
@@ -470,7 +498,11 @@ export class HUD {
     el('edge').classList.toggle('lit', p.furyWindowOpen)
     write(
       'prompt',
-      p.counterReady ? (touch?'정밀 회피  ·  반격':'정밀 회피  ·  '+keyLabel(this.bindings().heavy)+' 반격') : p.carrying
+      guard && p.bladeLink ? (parry?(guard.perfect?'완전 흡수':'충격 흡수')+'  ·  ':'')+(touch?'스매시 2연타':keyLabel(this.bindings().heavy)+'  2연타')
+      : guard && p.state==='heavy2' && !p.furyWindowOpen ? (touch?'재돌진':keyLabel(this.bindings().roll)+'  어깨치기')
+      : guard && p.state==='heavy1' ? (guard.linked?'올려베기  →  내려찍기':touch?'스매시 한 번 더':keyLabel(this.bindings().heavy)+'  내려찍기')
+      : guard && !p.chain && p.tick<330 && p.state!=='drink'&&!p.carrying&&!p.furyWindowOpen ? (touch?'어깨치기 → 스매시':keyLabel(this.bindings().roll)+' 어깨치기  →  '+keyLabel(this.bindings().heavy)+' 스매시')
+      : p.counterReady ? (touch?'정밀 회피  ·  반격':'정밀 회피  ·  '+keyLabel(this.bindings().heavy)+' 반격') : p.carrying
         ? touch ? '' : keyLabel(this.bindings().light) +
             ' 던지기  /  ' +
             keyLabel(this.bindings().heavy) +
@@ -484,7 +516,7 @@ export class HUD {
               : g.objects.nearest()
                 ? touch ? '기물 들기 가능' : keyLabel(this.bindings().use) + '  ·  기물 들기'
                 : p.chain && !p.furyWindowOpen && !p.state.startsWith('heavy') && p.state!=='fury'
-                  ? (touch?'스매시':keyLabel(this.bindings().heavy))+' · '+['','찌르기','회전 베기','연속 베기','선풍'][p.chain]
+                  ? (touch?'스매시':keyLabel(this.bindings().heavy))+' · '+(guard?['','올려베기','내려찍기','회전 베기','회전 베기']:['','찌르기','회전 베기','연속 베기','선풍'])[p.chain]
                 : quiet
                   ? '음소거'
                   : '',

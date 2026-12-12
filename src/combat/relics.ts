@@ -39,9 +39,9 @@ export class RelicCombat {
       if (this.frenzyUntil <= g.tick) this.announce('frenzy')
       this.frenzyUntil = g.tick + 240
     }
-    if (critical && traits.rush && g.tick >= this.rushReady && p.stamina < p.maxStamina) {
+    if (critical && traits.rush && g.tick >= this.rushReady && (p.blade?p.blade.reserve>0:p.stamina < p.maxStamina)) {
       this.rushReady = g.tick + 120
-      p.stamina = Math.min(p.maxStamina, p.stamina + traits.rush)
+      p.restoreBreath(traits.rush)
       this.announce('rush')
     }
     if (critical && traits.lightning && g.tick >= this.lightningReady) {

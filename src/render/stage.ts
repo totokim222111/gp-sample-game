@@ -29,6 +29,7 @@ const columnShadowLayer = 2
 const outfitKey = 'ccta.outfit'
 function storedOutfit(): Outfit {
   try {
+    if (localStorage.getItem(outfitKey) === 'gem') return 'gem'
     if (localStorage.getItem(outfitKey) === 'light') return 'light'
   } catch { /* Storage can be disabled. */ }
   return 'jacket'
@@ -168,12 +169,17 @@ export class Stage {
     this.trackShadowCaster(skin.root)
   }
   async setOutfit(outfit: Outfit): Promise<void> {
-    if (outfit !== 'jacket' && outfit !== 'light') throw new RangeError('Unknown outfit '+outfit)
+    if (outfit !== 'jacket' && outfit !== 'light' && outfit !== 'gem') throw new RangeError('Unknown outfit '+outfit)
     if (this.heroOverride) return
     const request = ++this.outfitRequest
     await this.heroReady
-    if (request !== this.outfitRequest || this.mode === 'graybox' ||
-        (outfit === this.outfit && this.hero instanceof LancerSkin)) return
+    if (request !== this.outfitRequest) return
+    if (this.mode === 'graybox') {
+      this.selectedOutfit=outfit
+      try { localStorage.setItem(outfitKey, outfit) } catch {}
+      return
+    }
+    if (outfit === this.outfit && this.hero instanceof LancerSkin) return
     let skin: LancerSkin
     try {
       skin = await this.loadHero(outfit)

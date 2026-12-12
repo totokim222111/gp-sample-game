@@ -7,11 +7,13 @@ import { moves, continuous, isAttack } from '../data/moves'
 import { tuning } from '../data/tuning'
 import type { Pose, SpearSkin } from './model'
 import { addCriticalRim } from './critical-rim'
+import { GemMotion } from './gem-motion'
+import { bladeTiming, drive } from '../combat/greatsword'
 import { fetchAsset } from './asset-fetch'
 
 const loops = new Set(['idle','walk','dash','exhaust','carry','carryIdle'])
 const framesPerSecond = 60
-export type Outfit = 'jacket' | 'light'
+export type Outfit = 'jacket' | 'light' | 'gem'
 export type HeroOverride = 'classic' | 'lancer'
 type Channel = { bone: T.Bone; property: 'quaternion'|'position'|'scale'; sampler: T.Interpolant }
 type Clip = { ticks: number; channels: Channel[]; animated: Channel[] }
@@ -52,6 +54,7 @@ export class LancerSkin implements SpearSkin {
   private materials = new Set<T.MeshStandardMaterial>()
   // Hit flash lights the silhouette edge only; a flat emissive washed the dark armour into one colour in shade.
   private hurtRim = { value: 0 }
+  private gem?: GemMotion
   private face?: T.Mesh
   private blade?: T.MeshStandardMaterial
   private fire?: T.Points
@@ -75,7 +78,7 @@ export class LancerSkin implements SpearSkin {
   private lastPose?: Pose
 
   static async load(renderer:T.WebGLRenderer, outfit:Outfit, override?:HeroOverride) {
-    const asset = override ? 'hero-'+override : outfit === 'light' ? 'hero-light' : 'hero'
+    const asset = override ? 'hero-'+override : outfit === 'gem' ? 'hero-gem' : outfit === 'light' ? 'hero-light' : 'hero'
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     const ktx = !override ? new KTX2Loader()
       .setTranscoderPath(import.meta.env.BASE_URL+'assets/').detectSupport(renderer).setWorkerLimit(2) : undefined
@@ -111,6 +114,7 @@ export class LancerSkin implements SpearSkin {
         if(o.material.name==='Honed edges') this.blade=o.material
       }
     })
+    if (this.root.getObjectByName('Astral')) this.gem=new GemMotion(this.root)
     this.lowerMask=boneMask(rig?.lower,lowerBody)
     this.bloodMask=boneMask(rig?.blood,bloodBody)
     this.awakenMask=boneMask(rig?.awaken,awakenBody)
@@ -183,6 +187,10 @@ export class LancerSkin implements SpearSkin {
     this.root.rotation.copy(previous.root.rotation)
     this.root.scale.copy(previous.root.scale)
     this.root.visible=previous.root.visible
+    if (!!this.gem!==!!previous.gem) {
+      this.pose({action:'idle',age:0,stride:0,clock:0,fury:false})
+      return
+    }
     this.activeClip=previous.activeClip
     this.sampledTick=previous.sampledTick
     this.lastTick=previous.lastTick
@@ -217,7 +225,7 @@ export class LancerSkin implements SpearSkin {
   sampleTrail(tip:T.Vector3,base:T.Vector3,end:1|-1) {
     this.tips[end===1?0:1].getWorldPosition(tip)
     this.tips[end===1?1:0].getWorldPosition(base)
-    base.lerp(tip,1-.45/2.6)
+    base.lerp(tip,this.gem ? (end===1?.32:.994) : 1-.45/2.6)
   }
   private sample(name:string,time:number,mask?:BoneMask,weight=1) {
     const clip=this.clips.get(name)!
@@ -242,7 +250,7 @@ export class LancerSkin implements SpearSkin {
       else age=age/Math.max(1,fall)*this.clips.get(name)!.ticks
     } else if(p.settle) {name='recover';age=p.settle*this.clips.get(name)!.ticks}
     else if(isAttack(p.action)) {
-      const a=p.action, m=tuning.moves[a], original=this.authored[a]
+      const a=p.action, m=this.gem ? bladeTiming(a) : tuning.moves[a], original=this.authored[a]
       // age already includes attack speed. Retarget phase lengths only when tuning differs from the bake.
       if(a==='heavy2' && (p.sweep??1)>1) name='heavy2_'+p.sweep
       if(age<m.wind) age=age/Math.max(1,m.wind)*original.wind
@@ -256,7 +264,7 @@ export class LancerSkin implements SpearSkin {
     } else if(p.carrying && loops.has(name)) name=p.moving?'carry':'carryIdle'
     else if(p.action==='walk') name=p.exhausted?'exhaust':'dash' // moving always runs
     if(name==='roll' || name==='drink' || name==='lift' || name==='flinch') {
-      const length=name==='roll'?tuning.player.rollTicks:name==='drink'?tuning.props.drinkTicks:name==='lift'?tuning.props.liftTicks:tuning.player.flinch
+      const length=name==='roll'?(this.gem?drive.duration:tuning.player.rollTicks):name==='drink'?tuning.props.drinkTicks:name==='lift'?tuning.props.liftTicks:tuning.player.flinch
       age*=this.clips.get(name)!.ticks/Math.max(1,length)
     }
     if(loops.has(name)) {
@@ -309,6 +317,7 @@ export class LancerSkin implements SpearSkin {
       bone.rotateX(-this.drag*weight)
       bone.rotateZ(this.spring*.27)
     }
+    this.gem?.pose(p,clock,this.spring)
     this.lastPose=p
     this.present(p,clock)
   }
@@ -338,7 +347,10 @@ export class LancerSkin implements SpearSkin {
       m.emissiveIntensity=p.hitFlash?0:
         p.bloodAge!==undefined?.03+.08*Math.sin(p.bloodAge*.37)**2:.65
     }
-    if(this.blade && (p.fury || p.action==='fury') && !p.insight && !p.hitFlash)
+    if(this.gem && this.blade) {
+      this.blade.emissive.setRGB(.19,.72,1)
+      this.blade.emissiveIntensity=p.hitFlash?1.3:p.fury?3.4:isAttack(p.action)?2.2:.88+.22*Math.sin(clock*.123)
+    } else if(this.blade && (p.fury || p.action==='fury') && !p.insight && !p.hitFlash)
       this.blade.emissive.setHex(p.awakened?0x29141a:0xf0a342)
     if(this.fire) {
       this.fire.visible=!!p.awakened && !this.texturedFire

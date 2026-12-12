@@ -54,6 +54,7 @@ export const emptyEquipped = (): Equipped => ({
   accessory2: null,
 })
 export interface Build {
+  greatsword?: boolean
   skills?: readonly Skill[]
   stats: Stats
   equipped: Equipped

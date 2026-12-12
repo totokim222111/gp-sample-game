@@ -1,3 +1,4 @@
+import { BladeGuard, bladeTiming, drive } from './greatsword'
 import { startingPotions } from '../data/props'
 import { miniRules } from '../data/enemies'
 import { Buffer, type Button, type Input } from '../core/input'
@@ -61,6 +62,23 @@ export class Player {
   prevYaw = 0
   hp: number
   stamina: number
+  readonly blade?: BladeGuard
+  get absorbing() {
+    return !!this.blade && this.state==='roll' && this.age<=drive.activeEnd
+  }
+  get bladeLink() {
+    return !!this.blade && (this.state==='roll'||this.tick<=this.rollEndedAt+13)
+  }
+  get bladeCharged() {
+    return !!this.blade && this.tick<this.blade.chargedUntil
+  }
+  get bladePair() {
+    return !!this.blade && (this.state==='heavy1' && this.blade.linked || this.state==='heavy2')
+  }
+  restoreBreath(amount:number) {
+    if(this.blade) this.blade.refund(this,this.maxHp*amount/500)
+    else this.stamina=Math.min(this.maxStamina,this.stamina+amount)
+  }
   attributes: ReturnType<typeof attributes>
   state: Action = 'idle'
   private actionAge = 0
@@ -131,6 +149,7 @@ export class Player {
     readonly hooks: PlayerHooks = {},
     private readonly build: Build = { stats: emptyStats(), equipped: emptyEquipped() },
   ) {
+    if(build.greatsword)this.blade=new BladeGuard()
     this.unlockedSkills = Object.freeze([...(build.skills ?? [])])
     this.attributes = attributes(p, build)
     this.hp = this.maxHp
@@ -170,7 +189,7 @@ export class Player {
     return this.awakened ? rules.awakenCost : 1
   }
   private get baseRollCost() {
-    return p.rollCost * Math.max(0, 1 - this.bonus('roll'))
+    return (this.blade ? drive.cost : p.rollCost) * Math.max(0, 1 - this.bonus('roll'))
   }
   get rollCost() {
     return this.baseRollCost * this.staminaFactor
@@ -184,7 +203,7 @@ export class Player {
     )
   }
   timing(a: Attack) {
-    return tuning.moves[a]
+    return this.blade ? bladeTiming(a) : tuning.moves[a]
   }
   get currentAttackSpeed() {
     const gust = this.tick < this.galeUntil ? this.attributes.powers.gale ?? 0 : 0
@@ -226,15 +245,21 @@ export class Player {
       // Knocked down: follow-up hits of a boss string must not be guaranteed (DESIGN 3.8).
       this.state === 'down' ||
       (this.state === 'fury' && this.age < this.timing('fury').wind + this.timing('fury').active) ||
-      (this.state === 'roll' && this.age >= p.invStart && this.age <= p.invEnd)
+      (!this.blade && this.state === 'roll' && this.age >= p.invStart && this.age <= p.invEnd)
     )
   }
   get superArmor() {
+    if(this.blade && (this.state==='heavy1'||this.state==='heavy2'))
+      return this.blade.empowered || this.age>=this.timing(this.state).wind-4
     return (this.state === 'heavy4' && this.age >= this.timing('heavy4').wind) || this.state === 'spinFinish'
   }
   set(a: Action) {
     if (this.state.startsWith('light')) this.chainUntil = this.tick + p.chainIdle
     if (a.startsWith('light')) this.chainUntil = Infinity
+    if(this.blade && a!=='heavy1' && a!=='heavy2') {
+      this.blade.linked=false
+      this.blade.empowered=false
+    }
     this.state = a
     this.sweepStage = 1
     this.assuredSmash = false
@@ -249,6 +274,7 @@ export class Player {
   }
   private spend(n: number) {
     if (n <= 0) return
+    if (this.blade) return this.blade.spend(this,n)
     this.stamina = Math.max(0, this.stamina - n * this.staminaFactor)
     this.lastSpend = this.tick
     if (this.stamina <= 1e-8) {
@@ -257,6 +283,7 @@ export class Player {
     }
   }
   private canPay(n: number) {
+    if (this.blade) return this.hp>0
     return this.tick >= this.exhaustUntil && this.stamina + 1e-8 >= n * this.staminaFactor
   }
   private turn(v: Vec) {
@@ -292,7 +319,12 @@ export class Player {
       if (!continuousDamage) this.readEvade()
       return false
     }
-    if (!god) this.hp = Math.max(0, this.hp - value * (1 - this.attributes.reduction))
+    const guard=this.blade && this.absorbing && !continuousDamage
+    if (guard) {
+      this.blade!.guard(this,value,god)
+      if (this.has('insight')) this.insightUntil=this.tick+rules.insightWindow
+      if (this.hp>0) return true
+    } else if (!god) this.hp = Math.max(0, this.hp - value * (1 - this.attributes.reduction))
     if (!this.hp && !this.revived && this.attributes.powers.ward) {
       this.revived = true
       this.hp = this.maxHp * Math.min(1, this.attributes.powers.ward)
@@ -317,6 +349,7 @@ export class Player {
     return true
   }
   readEvade() {
+    if (this.blade) return
     if (
       this.readThisRoll ||
       this.state !== 'roll' ||
@@ -341,6 +374,14 @@ export class Player {
   private startAttack(a: Attack, v: Vec, look: number, step = 1, counter=false) {
     const heading = v.x || v.z ? Math.atan2(v.x, v.z) : look
     this.yaw = a === 'fury' ? (this.hooks.aimFury?.(look, v) ?? heading) : (this.hooks.aimStrike?.() ?? heading)
+    if(this.blade && (a==='heavy1'||a==='heavy2'||a==='spinFinish')) {
+      const second=a==='heavy2'&&this.state==='heavy1'
+      this.blade.linked=a==='heavy1' && this.bladeLink
+      if(!second) this.blade.empowered=this.bladeCharged
+      this.blade.chargedUntil=0
+      this.rollEndedAt=-Infinity
+      if(this.blade.empowered&&!second)this.hooks.sound?.('riposte')
+    }
     this.set(a)
     this.sweepStage = step
     if (isSmash(a)) {
@@ -350,7 +391,13 @@ export class Player {
       this.resume = a === 'spinFinish' ? 'heavy4' : a
       this.resumeSweep = step
       this.countering=counter
-      if(!counter) this.spend(step > 1 ? rules.sweepCost : tuning.moves[a].cost)
+      if(!counter) {
+        if(this.blade) {
+          const fast=this.blade.linked && this.has('rollSlash')
+          this.spend(this.timing(a).cost*(fast?.5:1)*Math.max(.3,1-this.bonus('drain')))
+          if(this.blade.linked) this.age=fast?6:4
+        } else this.spend(step>1 ? rules.sweepCost : this.timing(a).cost)
+      }
       if (a === 'dashSmash') this.chain = 0
     }
     if (a === 'fury') {
@@ -358,7 +405,7 @@ export class Player {
       this.chainUntil = this.tick + p.chainIdle
       this.chain = p.keepChain ? this.furyChain : 0
     }
-    this.hooks.sound?.(a === 'fury' ? 'furyWind' : 'swing')
+    this.hooks.sound?.(a === 'fury' ? 'furyWind' : this.blade&&isSmash(a) ? 'bladeWind' : 'swing')
   }
   private roll(v: Vec) {
     this.hooks.drop?.()
@@ -375,7 +422,8 @@ export class Player {
       this.hooks.relic?.('gale')
     }
     this.breakChain()
-    this.hooks.sound?.('roll')
+    if(this.blade)this.blade.guardUntil=0
+    this.hooks.sound?.(this.blade?'drive':'roll')
   }
   private interruptible() {
     if (this.state === 'idle' || this.state === 'walk' || this.state === 'dash') return true
@@ -412,20 +460,21 @@ export class Player {
     } else this.endHold()
   }
   private emit(a: Attack, origin = this.pos, pathReach?: number) {
-    const m = tuning.moves[a]
-    const variant = a === 'heavy2' ? rules.sweeps[this.sweepStage - 2] : undefined
+    const m = this.timing(a)
+    const variant = !this.blade && a === 'heavy2' ? rules.sweeps[this.sweepStage - 2] : undefined
     const area: Area = {
       shape: m.shape,
       angle: m.angle,
       width: m.width * this.rangeFactor,
       reach: pathReach ?? (variant?.reach ?? m.reach) * this.rangeFactor,
     }
-    if (a === 'heavy4') area.reach *= 1 + this.bonus('radius')
+    if (a === 'heavy4' || (this.blade && (a==='heavy2'||a==='spinFinish'))) area.reach *= 1 + this.bonus('radius')
     const swing: Swing = {
       id: ++this.serial,
       attack: a,
       guaranteedCrit: this.assuredSmash,
-      power: this.countering ? m.power * 1.45 : variant?.power,
+      power: this.blade ? m.power*(this.blade.empowered ? 1.42 : 1)*
+        (a==='heavy2' && this.has('sweepChain') ? 1.15:1) : this.countering ? m.power * 1.45 : variant?.power,
       hit: new Set(),
       connected: false,
       area,
@@ -450,11 +499,12 @@ export class Player {
     const a = s.attack
     if (!s.connected) {
       s.connected = true
-      if (a === 'fury') this.stamina = Math.min(this.maxStamina, this.stamina + this.bonus('breath'))
+      if(this.blade)this.blade.connect(this,a)
+      else if (a === 'fury') this.restoreBreath(this.bonus('breath'))
     }
     if (!crit || s.critical) return
     s.critical = true
-    if (isSmash(a)) {
+    if (isSmash(a) && !(this.blade && (a==='dashSmash'||a==='heavy1'))) {
       this.furyUntil = this.tick + p.furyWindow
       this.resume = a === 'spinFinish' ? 'heavy4' : a
       this.furyChain = this.chain
@@ -472,6 +522,15 @@ export class Player {
     this.buffer.press(edge.key, this.tick, p.buffer)
   }
   private controls(input: Input) {
+    if(this.blade) {
+      const blood=this.has('blood') && input.pressed.includes('heavy') && input.pressed.includes('light') && this.releaseBlood()
+      for (const key of input.pressed) {
+        if(blood&&(key==='light'||key==='heavy'))continue
+        if(key==='heavy'&&this.furyWindowOpen&&!this.bladeLink) this.queuedFury=true
+        else this.buffer.press(key,this.tick,key==='roll'?22:key==='heavy'?24:p.buffer)
+      }
+      return input.held
+    }
     let refillHold = false
     for (const key of input.pressed) {
       if (key !== 'light' && key !== 'heavy') {
@@ -506,7 +565,10 @@ export class Player {
     const cost = this.maxHp * rules.bloodCost
     if (this.tick < this.bloodUntil || this.hp <= cost) return false
     this.bloodHpBefore = this.hp
-    this.hp -= cost
+    if (this.blade) {
+      this.blade.spend(this,10)
+      this.blade.chargedUntil=this.tick+180
+    } else this.hp -= cost
     this.stamina = this.maxStamina
     this.exhaustUntil = 0
     this.lastSpend = this.tick
@@ -569,11 +631,12 @@ export class Player {
     if (this.tick > this.chainUntil) this.chain = 0
     this.prev = { ...this.pos }
     this.prevYaw = this.yaw
+    this.blade?.update(this)
     const held = this.controls(input)
     this.awaken()
     const moving = Boolean(input.move.x || input.move.z)
     // 2026-12-10: walking and running are one movement. Moving always runs and costs no stamina.
-    if (this.tick >= this.exhaustUntil && this.tick - this.lastSpend >= p.regenDelay)
+    if (!this.blade && this.tick >= this.exhaustUntil && this.tick - this.lastSpend >= p.regenDelay)
       this.stamina = Math.min(
         this.maxStamina,
         this.stamina +
@@ -612,6 +675,7 @@ export class Player {
       this.canPay(this.baseRollCost) &&
       this.buffer.take('roll', this.tick)
     ) {
+      if (this.blade && !moving) this.yaw=this.hooks.aimStrike?.()??look
       this.roll(input.move)
       ready = false
     }
@@ -630,7 +694,17 @@ export class Player {
       this.has('sweepChain') &&
       this.sweepStage < 3 &&
       this.age >= this.timing('heavy2').wind + this.timing('heavy2').active
-    if (this.counterReady && (this.state!=='roll' || this.age>=14) && this.buffer.take('heavy',this.tick)) {
+    const linkShoulder=this.bladeLink && (this.state!=='roll'||this.age>=drive.link)
+    const linkSecond=this.blade && this.state==='heavy1' && this.age>=Math.max(this.timing('heavy1').wind+2,this.timing('heavy1').link*(1-this.bonus('interval')))
+    if (linkShoulder && (this.buffer.take('heavy',this.tick)||held||this.buffer.take('light',this.tick))) {
+      this.buffer.take('light',this.tick)
+      this.startAttack('heavy1',input.move,look)
+    } else if(linkSecond && (this.blade!.linked||held||this.buffer.take('heavy',this.tick))) {
+      this.startAttack('heavy2',input.move,look)
+    } else if(this.blade && this.state==='heavy2' && this.has('spinFinish') &&
+        this.age>=this.timing('heavy2').link && this.buffer.take('heavy',this.tick)) {
+      this.startAttack('spinFinish',input.move,look)
+    } else if (!this.blade && this.counterReady && (this.state!=='roll' || this.age>=14) && this.buffer.take('heavy',this.tick)) {
       this.counterUntil=0
       this.rollSlashInput=false
       this.startAttack('heavy2',input.move,look,1,true)
@@ -643,13 +717,14 @@ export class Player {
     ) {
       this.rollSlashInput = false
       if (this.canPay(tuning.moves.heavy2.cost)) this.startAttack('heavy2', input.move, look)
-    } else if (sweepLink && this.buffer.take('heavy', this.tick)) {
+    } else if (!this.blade && sweepLink && this.buffer.take('heavy', this.tick)) {
       if (this.canPay(rules.sweepCost)) this.startAttack('heavy2', input.move, look, this.sweepStage + 1)
     } else if (ready) {
-      const resume = this.state === 'fury' && p.keepChain && held && this.tick <= this.chainUntil
+      const resume = !this.blade && this.state === 'fury' && p.keepChain && held && this.tick <= this.chainUntil
       // A smash started while running, outside a combo, is the running (dash) smash.
       const running = this.state === 'walk' && moving && this.chain === 0
-      const chosen = resume ? this.resume : running ? 'dashSmash' : heavyFor(this.chain)
+      const chosen = this.blade ? (this.chain>=3 ? 'spinFinish' : this.chain===2?'heavy2':'heavy1')
+        : resume ? this.resume : running ? 'dashSmash' : heavyFor(this.chain)
       if ((!inLight4Recovery || canRestart) && (this.buffer.take('light', this.tick) || this.queuedLight4)) {
         if (this.carrying) this.startAttack('toss', input.move, look)
         else {
@@ -663,7 +738,7 @@ export class Player {
           this.canPay(
             resume && chosen === 'heavy2' && this.resumeSweep > 1
               ? rules.sweepCost
-              : tuning.moves[chosen].cost,
+              : this.timing(chosen).cost,
           ))
       ) {
         this.startAttack(
@@ -730,6 +805,22 @@ export class Player {
           this.set('idle')
         }
       }
+    } else if (a==='roll' && this.blade) {
+      if(this.age<drive.activeEnd) {
+        const t=this.age/drive.activeEnd, width=Math.min(speed,drive.activeEnd-this.age)/drive.activeEnd
+        this.advance(drive.distance*(1+this.bonus('spinSpeed'))*width*(1.8-1.6*(t+width*.5)),false)
+        if (this.age>=drive.contact) {
+          if (!this.swing)this.emit('dashSmash')
+          else {
+            this.swing.origin={...this.pos}
+            this.hooks.strike?.(this.swing)
+          }
+        }
+      }
+      if(this.age+1>=drive.duration) {
+        this.rollEndedAt=this.tick
+        this.set('idle')
+      }
     } else if (a === 'roll') {
       // Carry the weight forward during the tuck, brake as the foot plants. Integrated length is unchanged.
       const fraction=(this.age+.5*speed)/p.rollTicks
@@ -784,6 +875,7 @@ export class Player {
     if (k === 0) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * d.instantHp)
     if (k === 1) this.healUntil = this.tick + d.healTicks + 1
     if (k === 2) {
+      if(this.blade)this.blade.chargedUntil=this.tick+300
       this.stamina = this.maxStamina
       this.exhaustUntil = 0
     }
