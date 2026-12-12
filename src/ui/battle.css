@@ -127,6 +127,9 @@ html:not(.touch-mode) #battle #bossbar.multiple {width:min(860px,calc(100vw - 37
  .touch-mode #battle .top {gap:5px;padding-left:4px}
  .touch-mode #battle .time svg {display:none}
 }
+#voice-sub {display:block;margin:0 auto 10px;width:max-content;max-width:46vw;padding:5px 18px;color:#fff4d9;background:linear-gradient(90deg,transparent,#0a0e17eb 11% 89%,transparent);font:600 clamp(14px,1.3vw,20px)/1.45 Citadel,sans-serif;word-break:keep-all}
+#voice-sub:empty{display:none}
+.touch-mode #voice-sub{position:relative;margin:0 0 3px;left:50%;transform:translateX(-50%);font-size:13px;padding:3px 14px;max-width:34vw}
 @media (prefers-reduced-motion:reduce) {
   #battle :is(.meter i,.potion-slot,.touch-actions button,#breakthrough,#trail-mark) {animation:none;transition:none}
 }

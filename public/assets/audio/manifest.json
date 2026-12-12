@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "2026-12-02",
-  "engine": "MiniMax H3 (local ComfyUI), provisional voices pending owner approval",
+  "engine": "MiniMax H3 (local ComfyUI)",
   "cues": {
     "boss-behemoth-charge": {
       "category": "boss",
@@ -2236,8 +2236,431 @@
       "loopStart": 0,
       "loopEnd": 26.666666666666668,
       "tempo": 144
+    },
+    "gem-select": {
+      "category": "hero",
+      "files": [
+        "voice/gem-select-1.mp3",
+        "voice/gem-select-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.095,
+        1.856
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -4.66,
+        -3.59
+      ],
+      "text": [
+        "난 젬이야!",
+        "이렇게 큰 검은 처음 보지?"
+      ],
+      "source": [
+        "agi-gem-steel-1212a-1",
+        "agi-gem-gear-1212d-1"
+      ]
+    },
+    "gem-entrance": {
+      "category": "hero",
+      "files": [
+        "voice/gem-entrance-1.mp3",
+        "voice/gem-entrance-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.285,
+        2.215
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.93,
+        -4.83
+      ],
+      "text": [
+        "드디어 내 차례다!",
+        "자, 어디 한번 휘둘러 볼까?"
+      ],
+      "source": [
+        "agi-gem-entrance-1212a-1",
+        "agi-gem-entrance-1212a-2"
+      ]
+    },
+    "gem-drive": {
+      "category": "hero",
+      "files": [
+        "voice/gem-drive-1.mp3",
+        "voice/gem-drive-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        0.865,
+        1.425
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -7.12,
+        -5.55
+      ],
+      "text": [
+        "비켜 봐!",
+        "내가 먼저 달려갈게!"
+      ],
+      "source": [
+        "agi-gem-drive-1212a-1",
+        "agi-gem-alert-1212d-3"
+      ]
+    },
+    "gem-light": {
+      "category": "hero",
+      "files": [
+        "voice/gem-light-1.mp3",
+        "voice/gem-light-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        0.785,
+        0.855
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.87,
+        -6.04
+      ],
+      "text": [
+        "옳지!",
+        "이 정도야?"
+      ],
+      "source": [
+        "agi-gem-light-1212a-4",
+        "agi-gem-light-1212a-5"
+      ]
+    },
+    "gem-guard": {
+      "category": "hero",
+      "files": [
+        "voice/gem-guard-1.mp3",
+        "voice/gem-guard-2.mp3",
+        "voice/gem-guard-3.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.565,
+        1.185,
+        1.035
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.72,
+        -5.28,
+        -4.4
+      ],
+      "text": [
+        "어라, 안 아픈데?",
+        "이건 돌려줄게!",
+        "안 아프지롱!"
+      ],
+      "source": [
+        "agi-gem-guard-1212a-2",
+        "agi-gem-guard-1212a-3",
+        "agi-gem-retort-1212d-3"
+      ]
+    },
+    "gem-counter": {
+      "category": "hero",
+      "files": [
+        "voice/gem-counter-1.mp3",
+        "voice/gem-counter-2.mp3",
+        "voice/gem-counter-3.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.205,
+        1.275,
+        1.035
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.25,
+        -4.93,
+        -5.64
+      ],
+      "text": [
+        "딱 걸렸어!",
+        "두 배로 갚아줄게!",
+        "내 차례지?"
+      ],
+      "source": [
+        "agi-gem-counter-1212b-1",
+        "agi-gem-counter-1212b-2",
+        "agi-gem-counter-1212b-3"
+      ]
+    },
+    "gem-strike": {
+      "category": "hero",
+      "files": [
+        "voice/gem-strike-1.mp3",
+        "voice/gem-strike-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        0.685,
+        0.605
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.46,
+        -6.36
+      ],
+      "text": [
+        "잘 봐!",
+        "받아!"
+      ],
+      "source": [
+        "agi-gem-burst-1212d-2",
+        "agi-gem-force-1212d-2"
+      ]
+    },
+    "gem-sunder": {
+      "category": "hero",
+      "files": [
+        "voice/gem-sunder-1.mp3",
+        "voice/gem-sunder-2.mp3",
+        "voice/gem-sunder-3.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        0.865,
+        1.125,
+        0.855
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -7.04,
+        -5.93,
+        -7.07
+      ],
+      "text": [
+        "내려간다!",
+        "이걸로 끝이야!",
+        "다 비켜!"
+      ],
+      "source": [
+        "agi-gem-sunder-1212a-1",
+        "agi-gem-sunder-1212a-2",
+        "agi-gem-sunder-1212a-3"
+      ]
+    },
+    "gem-recovery": {
+      "category": "hero",
+      "files": [
+        "voice/gem-recovery-1.mp3",
+        "voice/gem-recovery-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.155,
+        1.665
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.24,
+        -5.97
+      ],
+      "text": [
+        "아직 멀었지!",
+        "좋아, 살아났다!"
+      ],
+      "source": [
+        "agi-gem-recovery-1212a-2",
+        "agi-gem-retort-1212d-2"
+      ]
+    },
+    "gem-gunner": {
+      "category": "hero",
+      "files": [
+        "voice/gem-gunner-1.mp3",
+        "voice/gem-gunner-2.mp3",
+        "voice/gem-gunner-3.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.975,
+        1.405,
+        1.645
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -3.06,
+        -4.17,
+        -4.17
+      ],
+      "text": [
+        "일단 포격수부터 잡자.",
+        "저기 포격수 보이지?",
+        "포격수는 나한테 맡겨."
+      ],
+      "source": [
+        "agi-gem-north-1212e-1",
+        "agi-gem-north-1212e-2",
+        "agi-gem-distant-1212e-2"
+      ]
+    },
+    "gem-hurt": {
+      "category": "hero",
+      "files": [
+        "voice/gem-hurt-1.mp3",
+        "voice/gem-hurt-2.mp3",
+        "voice/gem-hurt-3.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        0.735,
+        0.985,
+        1.365
+      ],
+      "lufs": [
+        -18.4,
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -8.25,
+        -5.18,
+        -6.37
+      ],
+      "text": [
+        "아야!",
+        "잠깐만!",
+        "그렇게 나온다 이거지?"
+      ],
+      "source": [
+        "agi-gem-hurt-1212a-1",
+        "agi-gem-hurt-1212a-3",
+        "agi-gem-hurt-1212a-4"
+      ]
+    },
+    "gem-rise": {
+      "category": "hero",
+      "files": [
+        "voice/gem-rise-1.mp3",
+        "voice/gem-rise-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.495,
+        0.985
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -6.88,
+        -3.97
+      ],
+      "text": [
+        "이제부터 진짜야!",
+        "힘이 넘쳐!"
+      ],
+      "source": [
+        "agi-gem-rise-1212b-1",
+        "agi-gem-rise-1212b-2"
+      ]
+    },
+    "gem-victory": {
+      "category": "hero",
+      "files": [
+        "voice/gem-victory-1.mp3",
+        "voice/gem-victory-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        2.315,
+        1.255
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -5.53,
+        -6.4
+      ],
+      "text": [
+        "봤지? 이게 내 실력이야!",
+        "다음은 누가 올래?"
+      ],
+      "source": [
+        "agi-gem-victory-1212a-1",
+        "agi-gem-victory-1212a-2"
+      ]
+    },
+    "gem-fallen": {
+      "category": "hero",
+      "files": [
+        "voice/gem-fallen-1.mp3",
+        "voice/gem-fallen-2.mp3"
+      ],
+      "gain": 1,
+      "duration": [
+        1.985,
+        1.525
+      ],
+      "lufs": [
+        -18.4,
+        -18.4
+      ],
+      "truePeak": [
+        -4.15,
+        -4.65
+      ],
+      "text": [
+        "아깝다, 진짜!",
+        "다음엔 꼭 이길 거야."
+      ],
+      "source": [
+        "agi-gem-fallen-1212b-1",
+        "agi-gem-fallen-1212b-2"
+      ]
     }
   },
   "musicEngine": "ACID310 1.6",
-  "musicUpdated": "2026-12-12"
+  "musicUpdated": "2026-12-12",
+  "gemVoiceUpdated": "2026-12-12"
 }

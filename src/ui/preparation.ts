@@ -220,10 +220,10 @@ export class Preparation {
       inputs.rollSlash=keyLabel(this.bindings.roll)+' → '+right
       inputs.sweepChain=touchInputs.sweepChain='자동'
       inputs.spinFinish='스매시 2타 뒤 · '+right
-      inputs.blood=left+' + '+right+' · 동시 입력'
+      inputs.blood='스태미나가 0일 때 '+left+' + '+right
       touchInputs.rollSlash='어깨치기 → 스매시'
       touchInputs.insight='자동'
-      touchInputs.blood='해방 버튼'
+      touchInputs.blood='스태미나가 0일 때 해방 버튼'
       touchInputs.spinFinish='스매시 2타 뒤 · 스매시'
     }
     const locked = this.profile.level < skill.level
@@ -232,7 +232,7 @@ export class Preparation {
       ? '<span class="muted">잠김</span>'
       : `<button class="secondary" data-act="skill/${key}" aria-pressed="${enabled}" aria-label="${skill.name} 사용">${enabled ? '켜짐' : '꺼짐'}</button>`
     const i = skillKeys.indexOf(key)
-    return `<li class="skill-row" data-locked="${locked}"><i aria-hidden="true" class="tech-art" style="background-position:${i%3*50}% ${Math.floor(i/3)*50}%"></i><div><strong>${skill.name}</strong> <small>레벨 ${skill.level}</small><span class="skill-key desktop-only">${inputs[key]}</span><span class="skill-key touch-only">${touchInputs[key]}</span></div>${toggle}<p>${skill.description}</p></li>`
+    return `<li class="skill-row" data-locked="${locked}"><i aria-hidden="true" class="tech-art${gem?' blade-art':''}" style="background-position:${i%3*50}% ${Math.floor(i/3)*50}%"></i><div><strong>${skill.name}</strong> <small>레벨 ${skill.level}</small><span class="skill-key desktop-only">${inputs[key]}</span><span class="skill-key touch-only">${touchInputs[key]}</span></div>${toggle}<p>${skill.description}</p></li>`
   }
   private render() {
     const p = this.profile
@@ -254,10 +254,10 @@ export class Preparation {
       ['공격력', number(Math.round(a.attack))],
       ['공격속도', '+' + percent(a.attackSpeed / 100)],
       ['최대 체력', number(a.maxHp)],
-      gem?['체력 소모 배율',percent(Math.max(.52,100/a.maxStamina))]:['최대 스태미나', number(a.maxStamina)],
+      ['최대 스태미나', number(a.maxStamina)],
       ['크리 확률', percent(a.crit)],
       ['크리 피해', percent(a.critMultiplier)],
-      gem?['체력 회수 배율',percent(a.regen/25)]:['스태미나 재생', number(a.regen) + ' / 초'],
+      ['스태미나 재생', number(a.regen) + ' / 초'],
       ...(a.reduction ? [['받는 피해', '−' + percent(a.reduction)]] : []),
     ]
     const totals = optionKeys
@@ -295,7 +295,7 @@ export class Preparation {
         <section id="pane-growth" class="prepare-stats" ${this.panel==='growth'?'':'hidden'}>
           <div>
           <h3>${gem?'젬':'지피'} 스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>
-          <div class="allocation">${statKeys.map((key) => `<div><span>${statNames[key]}<small>${gem&&key==='endurance'?'행동 소모 감소 · 체력 회수 증가':benefits[key]}</small></span><button data-act="minus/${key}" aria-label="${statNames[key]} 점수 빼기" ${p.stats[key] ? '' : 'disabled'}>−</button><b>${number(p.stats[key])}</b><button data-act="add/${key}" aria-label="${statNames[key]} 점수 더하기" ${available ? '' : 'disabled'}>+</button></div>`).join('')}</div>
+          <div class="allocation">${statKeys.map((key) => `<div><span>${statNames[key]}<small>${benefits[key]}</small></span><button data-act="minus/${key}" aria-label="${statNames[key]} 점수 빼기" ${p.stats[key] ? '' : 'disabled'}>−</button><b>${number(p.stats[key])}</b><button data-act="add/${key}" aria-label="${statNames[key]} 점수 더하기" ${available ? '' : 'disabled'}>+</button></div>`).join('')}</div>
           <button class="secondary reset-stats" data-act="reset-stats" ${available === p.points ? 'disabled' : ''}>전부 되돌리기</button>
           </div><div><h3>전투력 <b>${number(power)}</b></h3>
           <dl class="attributes">${attrRows.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>

@@ -3,23 +3,23 @@ import { tuning } from '../data/tuning'
 import type { Player } from './player'
 
 /** The shoulder uses the dodge input and the dashSmash contact shape. The character stays upright. */
-export const drive = { duration: 24, contact: 3, activeEnd: 15, perfectEnd: 8, link: 11, distance: 4.15, cost: 2 }
+export const drive = { duration: 24, contact: 3, activeEnd: 15, perfectEnd: 8, link: 11, distance: 4.15, cost: 16 }
 const blade = (wind:number,active:number,recovery:number,link:number,power:number,reach:number,angle:number,
                distance:number,poise:number,cost=0):Move=>({
   wind,active,recovery,link,power,shape:angle===360?'circle':'sector',reach,angle,distance,poise,
   cost,width:0,interval:0,drain:0,
 })
 
-/** Costs for this moveset are percentages of maximum HP. Contact windows are in animation ticks. */
+/** Action costs are in stamina points. Contact windows are in animation ticks. */
 export const greatswordMoves: Partial<Record<Attack,Move>> = {
   light1: blade(9,6,15,13,.86,3.12,138,1.55,6),
   light2: blade(10,6,15,14,.95,3.24,155,1.42,8),
   light3: blade(12,6,17,15,1.15,3.45,197,1.72,10),
   light4: blade(14,7,20,18,1.64,3.68,242,1.86,16),
   dashSmash: blade(3,12,9,11,.83,1.68,132,0,26),
-  heavy1: blade(13,7,21,18,2.38,3.65,202,1.52,31,2.5),
-  heavy2: blade(16,7,24,21,3.46,4.18,278,1.82,52,1.5),
-  spinFinish: blade(16,9,26,23,4.95,4.46,360,1.95,65,3),
+  heavy1: blade(13,7,21,18,2.38,3.65,202,1.52,31,20),
+  heavy2: blade(16,7,24,21,3.46,4.18,278,1.82,52,12),
+  spinFinish: blade(16,9,26,23,4.95,4.46,360,1.95,65,24),
 }
 export function bladeTiming(action:Attack) {
   return greatswordMoves[action] ?? tuning.moves[action]
@@ -43,11 +43,24 @@ export class BladeGuard {
     if(p.tick>=this.reserveUntil)this.reserve=0
     else this.reserve=Math.min(this.reserve, Math.max(0,p.maxHp-p.hp))
   }
-  spend(p:Player,percent:number) {
-    const discount = Math.max(.52,100/Math.max(100,p.maxStamina)) * (p.tick<p.boostUntil?.55:1)
-    const cost = p.maxHp * .01 * percent * discount * p.staminaFactor
-    const paid = Math.max(0,Math.min(p.hp-1,cost))
+  paid = 0
+  paidUntil = 0
+
+  // One missing point costs 0.125% max HP. A partial bar is used in full
+  // before converting the shortfall. Never impose the lancer's exhaustion lock.
+  spend(p:Player,points:number) {
+    const cost=points*p.staminaFactor
+    const stamina=Math.min(cost,p.stamina)
+    p.stamina-=stamina
+    p.lastSpend=p.tick
+    if(cost-stamina>1e-8)this.commitHealth(p,p.maxHp*(cost-stamina)/800)
+  }
+  commitHealth(p:Player,cost:number) {
+    const paid=Math.max(0,Math.min(p.hp-1,cost))
+    if(!paid)return
     p.hp-=paid
+    this.paid=paid
+    this.paidUntil=p.tick+28
     this.bank(p,paid)
   }
   private bank(p:Player,n:number) {
@@ -82,7 +95,6 @@ export class BladeGuard {
   connect(p:Player,a:Attack) {
     if(a==='dashSmash')return
     const fraction=a==='heavy2'||a==='spinFinish'?.055*(1+p.bonus('reclaim')):a==='heavy1'?.028:.016
-    const regen=Math.max(1,p.attributes.regen/25)
-    this.refund(p,p.maxHp*fraction*regen*(this.empowered?1.6:1))
+    this.refund(p,p.maxHp*fraction*(this.empowered?1.6:1))
   }
 }

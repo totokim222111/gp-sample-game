@@ -4,7 +4,7 @@ import { ObjectiveHUD, objectiveMarkup } from './objective'
 import { relics, type Relic } from '../data/relics'
 import { itemLevel } from '../progression/equipment'
 import { potionSlots } from './potions'
-import type { Bus, Volumes } from '../audio/sound'
+import type { Bus, Sound } from '../audio/sound'
 import { saveRejected } from '../progression/save'
 import type { Game, Phase } from '../core/game'
 import type { Vec } from '../core/math'
@@ -67,13 +67,14 @@ const guide = (keys: Bindings) => {
       [label('roll')+' / '+label('rollAlt'),'어깨치기 · 첫 8틱 완전 흡수, 이후 피해 76% 흡수'],
       [label('roll')+' → '+label('heavy'),'스매시 2연타 · 내려찍은 뒤 다시 어깨치기'],
       [label('heavy'),'올려베기 · 한 번 더 눌러 내려찍기'],
-      ['체력 회수','행동에 쓴 체력을 4초 안에 적을 맞혀 회수'],
+      ['스태미나','어깨치기 16 · 올려베기 20 · 내려찍기 12'],
+      ['한계 돌파','모자란 만큼 체력으로 대체 · 4초 안에 적중시켜 회수'],
       ['충격 흡수','다음 스매시 피해 42% 증가'])
-    rows[rows.findIndex(([k])=>k===label('use'))+1][1]='회복 · 재생 · 스매시 강화 · 체력 소모 감소'
+    rows[rows.findIndex(([k])=>k===label('use'))+1][1]='회복 · 재생 · 스태미나 충전 · 스태미나 재생'
     touchRows.splice(3,4,['어깨치기','돌진하며 충격 흡수 · 다음 스매시 강화'],
       ['스매시','어깨치기 뒤 한 번 탭하면 2연타'],
       ['재돌진','내려찍은 직후 다시 어깨치기'],
-      ['체력 회수','행동에 쓴 체력을 4초 안에 적중시켜 회수'])
+      ['스태미나','부족하면 체력으로 연계 · 4초 안에 공격을 맞혀 회수'])
   }
   const list = (mode: string, items: string[][]) =>
     `<dl class="keys ${mode}">${items.map(([key, desc]) => `<div><dt>${key}</dt><dd>${desc}</dd></div>`).join('')}</dl>`
@@ -113,7 +114,7 @@ export class HUD {
   private stragglers: HTMLElement[] = []
   private warned = seen('shortcuts')
   /** Set by main once the mixer exists; the settings sheet shows volume sliders when present. */
-  sound?: { originalMusic:boolean; volumes: Volumes; setVolume(bus: Bus, value: number): void }
+  sound?: Pick<Sound,'originalMusic'|'volumes'|'setVolume'|'spoken'|'subtitles'>
   touch?: TouchControls
   constructor(
     private profile: () => Profile,
@@ -126,7 +127,7 @@ export class HUD {
     el('ui').innerHTML =
       `<div id="battle" hidden><div id="awaken-veil" hidden></div><div id="blood-pulse" hidden></div><div id="insight-flash" hidden></div><div id="elite-tags" aria-hidden="true"></div>${objectiveMarkup}<div id="flanks" hidden aria-hidden="true"></div><div id="stragglers" aria-hidden="true"></div><header class="top"><div class="time">${emblem}<b id="time"></b></div><div><small>처치</small><b id="kills"></b></div><div><small>점수</small><b id="score"></b></div><div id="chain-hud"><small>연속</small><b id="chain"></b></div><div class="gate"><b id="act"></b><small id="next-boss"></small><span id="gate-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><small id="gate-notice" role="status" hidden></small></header><div id="breakthrough" role="status" hidden><strong>돌파</strong><span id="clear-notice"></span></div><p id="relic-toast" role="status" hidden></p><p id="loot-toast" role="status"></p><p id="view-toast" role="status" hidden></p>
     <section class="vitals"><div class="stat"><span>체력</span><b id="hpText"></b></div><div class="meter"><i id="oath-reserve"></i><i id="blood-loss"></i><i id="hp"></i></div><div class="stat"><span id="resource-name">스태미나</span><b id="stText"></b></div><div class="meter st"><i id="st"></i><mark id="notch"></mark></div>
-    <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
+    <div class="potion-grid" id="potions">${potionSlots(this.bindings())}</div><div id="skill-hud"><span id="blood-cooldown"></span><span id="awaken-cooldown"></span></div></section><section class="combo"><p id="voice-sub"></p><span id="oath-feedback"></span><span id="prompt"></span><strong id="fury"></strong><div id="dots" aria-label="콤보 단계"></div><div id="fury-time" role="progressbar" aria-label="퓨리 입력 가능 시간" aria-valuemin="0" hidden><i id="fury-fill"></i></div></section>
     <section id="bossbar" aria-label="보스 상태" hidden></section><div id="bossIntro" hidden></div><div id="edge"></div></div>
     <div id="screen"></div><p id="shortcut-warning" role="status" hidden></p><p id="save-error" role="status" hidden>브라우저 저장 공간에 기록하지 못했습니다.</p><p id="save-rejected" role="status" hidden>이전 저장을 읽지 못해 새로 시작했습니다. 이전 기록은 지우지 않고 따로 보관했습니다.</p>`
     this.eliteTags = new EliteTags()
@@ -164,6 +165,8 @@ export class HUD {
       const graphics = this.visuals.graphics
       if(e.target instanceof HTMLSelectElement && e.target.id==='music-style' && this.sound)
         this.sound.originalMusic=e.target.value==='original'
+      if(e.target instanceof HTMLInputElement&&e.target.id==='voice-captions'&&this.sound)
+        this.sound.subtitles=e.target.checked
       if (e.target instanceof HTMLSelectElement && e.target.id === 'gfx-quality')
         graphics.set(e.target.value as typeof graphics.selected, graphics.auto)
       if (e.target instanceof HTMLInputElement && e.target.id === 'gfx-auto')
@@ -265,7 +268,9 @@ export class HUD {
         <div class="graphics-settings"><label>음악 <select id="music-style">
           <option value="campaign" ${this.sound.originalMusic?'':'selected'}>전장별 연주</option>
           <option value="original" ${this.sound.originalMusic?'selected':''}>기존 음악</option>
-        </select></label></div>
+        </select></label>
+          <label><input id="voice-captions" type="checkbox" ${this.sound.subtitles?'checked':''}> 캐릭터 대사 자막</label>
+        </div>
         <div class="effect-settings">${([['master', '전체'], ['music', '배경음악'], ['voice', '음성'], ['effects', '효과음']] as const)
         .map(([bus, label]) => {
           const value = Math.round(this.sound!.volumes[bus] * 100)
@@ -279,6 +284,15 @@ export class HUD {
       <p class="shortcut-note desktop-only">${stickyKeysNote}<br>전체 화면에서 나오려면 Esc를 길게 누르세요.</p></div><div class="settings-actions"><button class="secondary desktop-only" data-act="bind-reset">키 기본값 되돌리기</button>
       <button class="secondary" data-act="settings-back">돌아가기</button></div></main>`
     if (pending) el('bind-target').focus()
+  }
+  private lastCaption=''
+  updateCaption(){
+    const spoken=this.sound?.subtitles&&this.sound.spoken
+    const text=spoken&&performance.now()<spoken.until?spoken.text:''
+    if(text!==this.lastCaption){
+      el('voice-sub').textContent=text
+      this.lastCaption=text
+    }
   }
   setSaveStatus(ok: boolean) {
     this.saveOk = ok
@@ -430,10 +444,12 @@ export class HUD {
     el('battle').classList.toggle('blade-mode',!!guard)
     const parry=guard && p.tick<guard.flashUntil
     el('battle').classList.toggle('absorbed',!!parry)
-    write('resource-name',guard?p.bladeCharged?'충격 흡수':guard.empowered?'강화 스매시':'회수 가능':'스태미나')
-    write('stText', guard ? (parry ? Math.round(guard.blocked)+' 흡수' : p.bladeCharged?'피해 +42%':
-      p.tick<guard.recoveredUntil?'+'+Math.ceil(guard.recovered)+' 회복':Math.ceil(guard.reserve)+' HP')
-      : Math.floor(p.stamina) + ' / ' + Math.round(p.maxStamina))
+    write('stText',Math.floor(p.stamina)+' / '+Math.round(p.maxStamina))
+    el('battle').classList.toggle('overdraw',!!guard&&p.stamina<p.rollCost)
+    write('oath-feedback',!guard?'':parry?Math.round(guard.blocked)+' 흡수  ·  피해 +42%':
+      p.tick<guard.recoveredUntil&&guard.recoveredUntil>=guard.paidUntil-6?'체력 +'+Math.ceil(guard.recovered):
+      p.tick<guard.paidUntil?'체력 −'+Math.ceil(guard.paid):
+      p.bladeCharged?'스매시 +42%':p.stamina<=0?'체력으로 연계':'')
     const bar = (id: string, n: number) => {
       const style = el(id).style
       const transform = 'scaleX(' + Math.min(1, Math.max(0, n)) + ')'
@@ -441,15 +457,11 @@ export class HUD {
     }
     bar('hp', p.hp / p.maxHp)
     bar('oath-reserve',guard?(p.hp+guard.reserve)/p.maxHp:0)
-    bar('st',guard?(p.bladeCharged?1:guard.reserve/(.22*p.maxHp)):p.stamina / p.maxStamina)
+    bar('st',p.stamina / p.maxStamina)
     const notch = el('notch').style
     const left = (100 * p.rollCost) / p.maxStamina + '%'
     if (notch.left !== left) notch.left = left
     this.stock.forEach(({ slot, key, count, drink, duration }, i) => {
-      if(i>1){
-        const name=guard?(i===2?'스매시 강화 물약':'행동 체력 소모 감소 물약'):(i===2?'즉시 스태미나 물약':'지속 스태미나 물약')
-        if(slot.getAttribute('aria-label')!==name)slot.setAttribute('aria-label',name)
-      }
       const amount = '×' + p.potions[i]
       if (count.textContent !== amount) count.textContent = amount
       const label = keyLabel(this.bindings()[`p${i + 1}` as Binding])

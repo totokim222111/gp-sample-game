@@ -11,7 +11,7 @@ import { tuning } from '../data/tuning'
  */
 export type Bus = 'master' | 'effects' | 'voice' | 'music'
 export interface Volumes { master: number; effects: number; voice: number; music: number; muted: boolean }
-interface Cue extends MusicCue { category: string }
+interface Cue extends MusicCue { category: string; text?: string[]; duration?:number[] }
 interface Manifest { version: number; cues: Record<string, Cue> }
 
 const storeKey = 'courtyard.audio.v1'
@@ -32,6 +32,28 @@ export class Sound {
   private active = new Map<string, number>()
   private last = new Map<string, number>()
   private score?:ScorePlayer
+  private variant=new Map<string,number>()
+  private speaker=0
+  private spokenSerial=0
+  private speaking=new Map<AudioBufferSourceNode,GainNode>()
+  /** Captions follow the actual sample, or its duration when audio is muted. */
+  spoken?:{ id:string; text:string; serial:number; until:number }
+  private subs=false
+  get subtitles(){return this.subs}
+  set subtitles(value:boolean){
+    this.subs=value
+    try{localStorage.setItem('courtyard.subs',value?'yes':'no')}catch{}
+  }
+  changeSpeaker(){
+    this.speaker++
+    this.spoken=undefined
+    const t=this.ctx?.currentTime??0
+    for(const [node,volume] of this.speaking){
+      volume.gain.setTargetAtTime(0,t,.012)
+      node.stop(t+.06)
+    }
+    this.speaking.clear()
+  }
   private classic=false
   get originalMusic(){return this.classic}
   set originalMusic(value:boolean){
@@ -42,6 +64,7 @@ export class Sound {
 
   constructor(seed: number) {
     this.synth = new Synth(seed)
+    try{this.subs=localStorage.getItem('courtyard.subs')==='yes'}catch{}
     try{this.classic=localStorage.getItem('courtyard.music.v1')==='original'}catch{}
   }
   get muted() { return this.volumes.muted }
@@ -141,6 +164,16 @@ export class Sound {
     }
     return pending
   }
+  /** Menu selection and the first line of a battle may race the manifest request. */
+  async prepareVoice(...ids:string[]){
+    if(!this.ctx)return false
+    await this.wanted
+    if(!this.manifest)return false
+    const files=ids.flatMap(id=>this.manifest!.cues[id]?.files??[])
+    if(this.muted)return this.subs&&!!files.length
+    return (await Promise.all(files.map(file=>this.buffer(file)))).some(Boolean)
+  }
+
   /** Fetch and decode ahead of need so the first shout is not late. */
   preload(...ids: string[]) {
     if (!this.ctx || !this.manifest) return
@@ -153,14 +186,28 @@ export class Sound {
    */
   cue(id: string, { gap = 0.12, chance = 1, rate = 0.05, gain = 1 } = {}) {
     const ctx = this.ctx, cue = this.manifest?.cues[id]
-    if (!ctx || ctx.state !== 'running' || !cue?.files.length || this.volumes.muted) return false
+    if (!ctx || ctx.state!=='running' || !cue?.files.length) return false
+    const captionOnly=this.muted&&this.subs&&cue.category==='hero'
+    if(this.muted&&!captionOnly)return false
+    if(captionOnly&&this.spoken&&performance.now()<this.spoken.until)return false
     const now = ctx.currentTime
     if (now - (this.last.get(id) ?? -1e9) < gap || Math.random() > chance) return false
-    const group = cue.category, limit = polyphony[group] ?? 3
+    const group = cue.category, hero=group==='hero', speaker=this.speaker
+    const limit = id.startsWith('gem-') ? 1 : polyphony[group] ?? 3
     if ((this.active.get(group) ?? 0) >= limit) return false
     this.last.set(id, now)
+    const count=cue.files.length, prev=this.variant.get(id)
+    const choice=hero&&count>1&&prev!==undefined
+      ? (prev+1+Math.floor(Math.random()*(count-1)))%count
+      : Math.floor(Math.random()*count)
+    const show=(duration:number)=>{
+      this.variant.set(id,choice)
+      const text=cue.text?.[choice]??''
+      this.spoken={id,text,serial:++this.spokenSerial,until:performance.now()+Math.max(1000,duration*1000+300)}
+    }
+    if(captionOnly){show(cue.duration?.[choice]??1);return true}
     this.active.set(group, (this.active.get(group) ?? 0) + 1)
-    const file = cue.files[Math.floor(Math.random() * cue.files.length)]
+    const file=cue.files[choice]
     let released = false
     const release = () => {
       if (released) return
@@ -169,15 +216,19 @@ export class Sound {
     }
     void this.buffer(file).then((buffer) => {
       // A clip that arrives late is dropped: a shout half a second after the swing is worse than none.
-      if (!buffer || ctx.currentTime - now > 0.25) return release()
+      if (!buffer || ctx.currentTime - now > 0.25 || (hero&&speaker!==this.speaker)) return release()
       const source = ctx.createBufferSource(), level = ctx.createGain()
       source.buffer = buffer
       source.playbackRate.value = 1 + (Math.random() - 0.5) * 2 * rate
       level.gain.value = (cue.gain ?? 1) * gain
       source.connect(level)
       level.connect(cue.category === 'stinger' ? this.gains.music : this.gains.voice)
-      source.onended = () => { release(); source.disconnect(); level.disconnect() }
+      source.onended = () => { if(hero)this.speaking.delete(source); release(); source.disconnect(); level.disconnect() }
       source.start()
+      if(hero){
+        this.speaking.set(source,level)
+        show(buffer.duration)
+      }
     })
     return true
   }

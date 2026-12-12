@@ -19,11 +19,53 @@ export class AudioDirector {
   private known = new Map<number, { state: string; second: boolean }>()
   private pending: { at: number; run: () => void }[] = []
 
+  private selection=0
+  private nextLine=0
+  private recovered=0
+  private warning?:{id:number;expires:number}
+
   constructor(private sound: Sound) {}
+
+  selectHero(gem:boolean) {
+    const token=++this.selection
+    this.sound.changeSpeaker()
+    const id=gem?'gem-select':'hero-line'
+    const start=performance.now()
+    void this.sound.prepareVoice(id).then(ready=>{
+      if(!ready||token!==this.selection||performance.now()-start>2400)return
+      if(this.sound.cue(id,{rate:0,gap:2.8}))this.nextLine=performance.now()+2200
+    })
+  }
+
+  private gem(line:string,gap=4,chance=1,priority=false) {
+    const now=performance.now()
+    if(!priority&&(now<this.nextLine||this.warning))return false
+    if(!this.sound.cue('gem-'+line,{gap,chance,rate:0}))return false
+    this.nextLine=now+(priority?2300:1850)
+    return true
+  }
+  private gemAction(name:string,g:Game) {
+    switch(name){
+      case 'drive':this.gem('drive',6,.24);break
+      case 'parry':this.gem('counter',3.5);break
+      case 'guard':this.gem('guard',5,.67);break
+      case 'bladeWind':
+        if(g.player.state==='heavy1')this.gem('strike',6,.26)
+        break
+      case 'sunder':this.gem('sunder',4,.64);break
+      case 'swing':this.gem('light',5,.12);break
+      case 'hurt':if(g.player.hp>0)this.gem('hurt',7,.38);break
+      case 'awaken':case 'blood':this.gem('rise',6);break
+    }
+  }
 
   reset() {
     this.kills = this.alive = this.winding = 0
     this.dead = false
+    this.phase=''
+    this.selection++
+    this.recovered=0
+    this.warning=undefined
     this.known.clear()
     this.pending.length = 0
   }
@@ -35,8 +77,10 @@ export class AudioDirector {
   event(e: GameEvent, g: Game) {
     const s = this.sound, p = g.player
     if (e.kind === 'sound') {
+      if(p.blade)this.gemAction(e.name,g)
       switch (e.name) {
         case 'swing': {
+          if(p.blade)break
           const a = p.state as Attack
           if (a === 'heavy4') s.cue('hero-whirl', { gap: 1.4 })
           else if (isSmash(a)) s.cue('hero-smash', { gap: 0.35 })
@@ -44,13 +88,13 @@ export class AudioDirector {
           else s.cue('hero-light', { gap: 0.3, chance: 0.5 })
           break
         }
-        case 'furyWind': s.cue('hero-fury', { gap: 0.5, rate: 0.03 }); break
-        case 'roll': s.cue('hero-roll', { gap: 0.5, chance: 0.5 }); break
-        case 'hurt': s.cue(p.state === 'down' ? 'hero-down' : 'hero-hurt', { gap: 0.25 }); break
+        case 'furyWind': if(!p.blade)s.cue('hero-fury', { gap: 0.5, rate: 0.03 }); break
+        case 'roll': if(!p.blade)s.cue('hero-roll', { gap: 0.5, chance: 0.5 }); break
+        case 'hurt': if(!p.blade)s.cue(p.state === 'down' ? 'hero-down' : 'hero-hurt', { gap: 0.25 }); break
         case 'sunder': case 'parry': case 'perfect': s.duck(.19,.49); break
         case 'cleave': case 'bodyCheck': case 'riposte': s.duck(.13,.65); break
-        case 'awaken': s.cue('hero-awaken'); s.duck(2.2); break
-        case 'blood': s.cue('hero-blood'); break
+        case 'awaken': if(!p.blade)s.cue('hero-awaken'); s.duck(2.2); break
+        case 'blood': if(!p.blade)s.cue('hero-blood'); break
         case 'beastRoar': s.cue('boss-behemoth-roar', { gap: 1 }); s.duck(1.8, 0.5); break
         case 'hoof': s.cue('boss-behemoth-charge', { gap: 2.5 }); break
         case 'chargeStep': s.cue('raider-charge', { gap: 1.6, chance: 0.6 }); break
@@ -69,7 +113,11 @@ export class AudioDirector {
       if (boss) s.cue(boss.type === 'behemoth' ? 'boss-behemoth-hurt' : `boss-${boss.type}-stagger`)
       else if (mini) s.cue(`mini-${mini.kind}-hurt`)
     } else if (e.kind === 'bossDeath') {
-      this.later(1.1, () => s.cue('hero-victory'))
+      this.later(1.1, () => {
+        if(g.player.hp<=0||g.phase!=='play')return
+        if(p.blade)this.gem('victory',4,1,true)
+        else s.cue('hero-victory')
+      })
     } else if (e.kind === 'breakthrough') {
       s.cue('stinger-victory')
       s.duck(4, 0.25)
@@ -85,11 +133,29 @@ export class AudioDirector {
     this.music(g)
     if (g.phase !== this.phase) {
       if (g.phase === 'play' && this.phase !== 'paused') {
-        s.preload('hero-light', 'hero-smash', 'hero-whirl', 'hero-fury', 'hero-hurt', 'hero-down',
-          'raider-death', 'raider-attack', 'raider-hurt', 'raider-warcry')
-        this.later(1.2, () => s.cue('raider-warcry'))
+        const gem=!!g.player.blade
+        const token=this.selection
+        if(gem){
+          void s.prepareVoice('gem-entrance').then(ok=>{
+            if(ok&&this.selection===token&&g.phase==='play'&&g.tick<105)this.gem('entrance',4)
+          })
+          void s.prepareVoice('gem-gunner','gem-drive','gem-guard','gem-counter','gem-sunder',
+            'gem-light','gem-strike','gem-hurt','gem-recovery','gem-rise','gem-victory','gem-fallen')
+        } else {
+          void s.prepareVoice('hero-light','hero-smash','hero-whirl','hero-fury','hero-hurt','hero-down')
+        }
+        void s.prepareVoice('raider-death','raider-attack','raider-hurt','raider-warcry','mini-gunner-entrance')
+        this.later(gem?2.3:1.2, () => {if(g.phase==='play')s.cue('raider-warcry')})
       }
       this.phase = g.phase
+    }
+    if (g.player.hp <= 0 && !this.dead && (g.phase==='play'||g.phase==='result')) {
+      this.dead = true
+      this.warning=undefined
+      if(g.player.blade){
+        if(!this.gem('fallen',1,1,true))this.later(1.3,()=>this.gem('fallen',1,1,true))
+      }else s.cue('hero-death')
+      this.later(0.9, () => s.cue('stinger-defeat'))
     }
     if (g.phase !== 'play') return
 
@@ -108,7 +174,8 @@ export class AudioDirector {
       const seen = this.known.get(e.id)
       if (!seen) {
         s.duck(e.kind==='gunner'?1.68:1.12,.43)
-        s.cue(`mini-${e.kind}-entrance`)
+        if(g.player.blade&&e.kind==='gunner')this.warning={id:e.id,expires:now+2100}
+        else s.cue(`mini-${e.kind}-entrance`)
         s.preload(`mini-${e.kind}-attack`, `mini-${e.kind}-hurt`, `mini-${e.kind}-death`)
       } else if (e.state === 'wind' && seen.state !== 'wind') s.cue(`mini-${e.kind}-attack`, { gap: 1.8 })
       this.known.set(e.id, { state: e.state, second: false })
@@ -143,10 +210,24 @@ export class AudioDirector {
       s.cue(boss ? `boss-${boss}-death` : `mini-${fallen.kind}-death`)
     }
 
-    if (g.player.hp <= 0 && !this.dead) {
-      this.dead = true
-      s.cue('hero-death')
-      this.later(0.9, () => s.cue('stinger-defeat'))
+    const blade=g.player.blade
+    if(blade&&g.player.hp>0){
+      if(this.warning){
+        const {id,expires}=this.warning
+        const seen=()=>g.enemies.some(e=>e.id===id&&e.hp>0)
+        if(!seen())this.warning=undefined
+        else if(this.gem('gunner',1,1,true)){
+          this.warning=undefined
+          this.later(2.2,()=>{if(g.phase==='play'&&seen())s.cue('mini-gunner-entrance')})
+        } else if(now>=expires){
+          this.warning=undefined
+          s.cue('mini-gunner-entrance')
+        }
+      }
+      if(blade.recoveredUntil!==this.recovered){
+        this.recovered=blade.recoveredUntil
+        if(blade.recovered>g.player.maxHp*.04)this.gem('recovery',12,.4)
+      }
     }
   }
 

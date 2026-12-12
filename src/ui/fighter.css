@@ -1,9 +1,15 @@
 #oath-reserve{position:absolute;inset:0;background:#f8ba73;transform:scaleX(0)}
-#battle.blade-mode #st{background:linear-gradient(90deg,#2678c8,#a2edff)}
-#battle.blade-mode :is(#resource-name,#stText){color:#a4e6ff}
-#battle.blade-mode #notch{display:none}
+#battle.overdraw #st{background:linear-gradient(90deg,#f19947,#ffd995)}
+#battle.overdraw :is(#resource-name,#stText){color:#ffd294}
+#battle #oath-feedback:not(:empty){margin:0 auto 3px;font-size:14px;line-height:1.35;color:#aef6f9;background:#0f1924eb;padding:3px 8px;width:max-content;max-width:100%}
+#battle.overdraw:not(.absorbed) #oath-feedback{color:#ffce9f}
+.touch-mode #battle #oath-feedback:not(:empty){font-size:12px;padding:2px 6px}
 #battle.absorbed .vitals {border-color:#9ee8ff;background:linear-gradient(105deg,#154b66e8,#0b141ce6)}
-.touch-mode #battle [data-touch-action].blade-ready{color:#e2fcff;border-color:#8fecff;background:radial-gradient(circle at 50% 100%,#1e88baca,#0e273be8)}
+.tech-art.blade-art,
+#battle.blade-mode #touch-controls .touch-actions button:not([data-touch-action=use])::after{background-image:url('/assets/ui/gem-skills.webp')}
+#battle.blade-mode #touch-controls .touch-actions button.blade-ready{--edge:#8fecff;--face:radial-gradient(circle at 50% 100%,#1e88bafa,#0e273be8);color:#e2fcff}
+#battle.blade-mode #touch-controls .touch-actions button[data-touch-action=roll].blade-ready{--icon:100% 100%}
+#battle.blade-mode #touch-controls .touch-actions button[data-touch-action=heavy].blade-ready{--icon:50% 0}
 .touch-mode #battle [data-touch-action=roll][data-icon=drive] span{font-size:12px}
 #manual-keys {display:contents}
 #ui #screen.start .outfit-pick{width:max(78%,278px)}

@@ -1,0 +1,42 @@
+import { test, expect } from '@playwright/test'
+import type {} from '../../src/main'
+
+test('젬 선택부터 포격수 경고까지 전용 녹음과 자막을 재생하고 지피 목소리는 요청하지 않는다',async({page})=>{
+  test.setTimeout(65000)
+  const errors:string[]=[],downloads:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('response',r=>{
+    if(!r.url().includes('/audio/voice/'))return
+    if(!r.ok())errors.push(r.url())
+    downloads.push(r.url().split('/').pop()!)
+  })
+  await page.goto('/?gfx=graybox&review=1&seed=817&nolock=1')
+  await page.waitForFunction(()=>window.effectReview?.inspect().warm)
+  const click=(act:string)=>page.locator('[data-act="'+act+'"]').click()
+  const voice=()=>page.evaluate(()=>window.__game.getState().voice)
+  await click('outfit/gem')
+  await expect.poll(async()=>(await voice())?.id).toBe('gem-select')
+  await click('start')
+  await click('settings')
+  await page.locator('#voice-captions').check()
+  await click('settings-back')
+  await click('deploy')
+  await page.evaluate(()=>{window.__game.setGod(true);window.stepReview(4,{})})
+  await expect.poll(()=>downloads.filter(x=>x.startsWith('gem-gunner-')).length).toBeGreaterThan(0)
+  await page.evaluate(()=>{window.__game.spawn('gunner');window.stepReview(1,{})})
+  await expect.poll(async()=>(await voice())?.id).toBe('gem-gunner')
+  await expect(page.locator('#voice-sub')).toHaveText((await voice())!.text)
+  await expect(page.locator('#voice-sub')).toBeHidden({timeout:4500})
+  expect(downloads.some(s=>s.startsWith('hero-'))).toBe(false)
+  expect(downloads).toEqual(expect.arrayContaining(['gem-counter-1.mp3','gem-sunder-1.mp3','gem-guard-1.mp3']))
+  await page.reload()
+  await page.waitForFunction(()=>window.effectReview?.inspect().warm)
+  await click('start')
+  await click('settings')
+  await expect(page.locator('#voice-captions')).toBeChecked()
+  await click('settings-back')
+  await click('outfit/jacket')
+  await expect.poll(async()=>(await voice())?.id).toBe('hero-line')
+  expect(downloads).toContain('hero-line-1.mp3')
+  expect(errors).toEqual([])
+})

@@ -208,7 +208,11 @@ async function selectFighter(outfit: Outfit) {
     await stage.setOutfit(outfit)
     if(serial===switchSerial) {
       const selected=switchFighter(profile,fighterFor(stage.outfit))
-      if(selected!==profile){profile=selected;persist()}
+      if(selected!==profile){
+        profile=selected
+        persist()
+        audioDirector.selectHero(profile.fighter==='gem')
+      }
       markOutfit(stage.outfit)
       if(game.phase==='prepare')hud.refreshPreparation()
     }
@@ -429,6 +433,7 @@ const api = {
       kills: game.kills,
       fps,
       music: audio.nowPlaying,
+      voice: audio.spoken,
       graphics: { region:stage.regionId,regionReady:stage.regionReady,mode: stage.mode, army:crowd.army?'levy':'mannequin', minis:crowd.field?'field':'mannequin', armyDraws:crowd.army?.calls??0,
         armyVisible:crowd.army?.count??0, faction:crowd.army?.gear.ready??0, hero: stage.hero instanceof LancerSkin ? 'lancer' : 'mannequin',
         motion: stage.hero instanceof LancerSkin ? stage.hero.activeClip : p.state,
@@ -1022,6 +1027,7 @@ function frame(now: number) {
     lastPhase = game.phase
   }
   guardAudio(() => audioDirector.frame(game))
+  hud.updateCaption()
   if (timing) {
     timing.measure('hud', section!)
     timing.finishFrame()

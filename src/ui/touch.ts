@@ -312,7 +312,7 @@ export class TouchControls {
       this.buttons.roll.querySelector('svg')!.outerHTML=icons[drive]
       this.label('roll',p.blade?'어깨치기':actions.roll)
     }
-    this.buttons.roll.classList.toggle('fury-ready',!!p.blade && p.state==='heavy2')
+    this.buttons.roll.classList.toggle('blade-ready',!!p.blade && p.state==='heavy2')
     this.buttons.heavy.classList.toggle('blade-ready',p.bladeLink||p.bladeCharged)
     this.label('light', p.carrying ? '던지기' : actions.light)
     this.label('heavy', p.furyWindowOpen ? '퓨리' : p.bladeLink ? '2연타' : p.counterReady ? '반격' : p.carrying ? '내려치기' : actions.heavy)
@@ -333,7 +333,7 @@ export class TouchControls {
     }
     // Blood release refills stamina for 10% health: offer it when stamina is running out.
     const bloodReady = p.has('blood') && p.tick >= p.bloodUntil && p.hp > p.maxHp * skillRules.bloodCost
-    this.show('blood', bloodReady && (p.blade ? !p.bladeCharged&&!p.blade.empowered : tired || p.stamina < p.maxStamina * .45))
+    this.show('blood', bloodReady && (p.blade ? p.stamina<=1e-8 : tired || p.stamina < p.maxStamina * .45))
     this.show('awaken', p.has('awaken') && !p.awakened && p.awakenCooldownSec <= 0)
   }
 

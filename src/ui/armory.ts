@@ -1,5 +1,4 @@
 import { powerText, weaponName } from './blade-guide'
-import { usesBlade } from './outfit-pick'
 import { relics, relicValue } from '../data/relics'
 import { equipmentKinds, rarities } from '../data/upgrades'
 import { attributes, combatPower, itemLevel, slots, slotKeys, kindFor, type Equipment, type Item } from '../progression/equipment'
@@ -30,7 +29,7 @@ export function compareWithEquipped(p: Profile, item: Item) {
     const after = attributes(tuning.player,{ ...p, equipped:{...p.equipped,[slot]:item} })
     const diff = combatPower(after)-combatPower(base)
     const stats = [['공격력',after.attack-base.attack,''],['공속',after.attackSpeed-base.attackSpeed,'%p'],
-      ['체력',after.maxHp-base.maxHp,''],[usesBlade()?'지구력':'스태미나',after.maxStamina-base.maxStamina,''],
+      ['체력',after.maxHp-base.maxHp,''],['스태미나',after.maxStamina-base.maxStamina,''],
       ['치명타',(after.crit-base.crit)*100,'%p'],['피해 감소',(after.reduction-base.reduction)*100,'%p']] as const
     const changed = stats.filter(([,n])=>Math.abs(n)>=.05).map(([name,value,suffix])=>name+' '+delta(value,suffix))
     const lost = now?.relics?.filter(key=>!after.powers[key]).map(key=>relics[key].name) ?? []

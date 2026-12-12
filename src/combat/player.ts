@@ -76,8 +76,7 @@ export class Player {
     return !!this.blade && (this.state==='heavy1' && this.blade.linked || this.state==='heavy2')
   }
   restoreBreath(amount:number) {
-    if(this.blade) this.blade.refund(this,this.maxHp*amount/500)
-    else this.stamina=Math.min(this.maxStamina,this.stamina+amount)
+    this.stamina=Math.min(this.maxStamina,this.stamina+amount)
   }
   attributes: ReturnType<typeof attributes>
   state: Action = 'idle'
@@ -562,10 +561,10 @@ export class Player {
   }
   private releaseBlood() {
     const cost = this.maxHp * rules.bloodCost
-    if (this.tick < this.bloodUntil || this.hp <= cost) return false
+    if (this.tick < this.bloodUntil || this.hp <= cost || (this.blade&&this.stamina>1e-8)) return false
     this.bloodHpBefore = this.hp
     if (this.blade) {
-      this.blade.spend(this,10)
+      this.blade.commitHealth(this,cost)
       this.blade.chargedUntil=this.tick+180
     } else this.hp -= cost
     this.stamina = this.maxStamina
@@ -635,7 +634,7 @@ export class Player {
     this.awaken()
     const moving = Boolean(input.move.x || input.move.z)
     // 2026-12-10: walking and running are one movement. Moving always runs and costs no stamina.
-    if (!this.blade && this.tick >= this.exhaustUntil && this.tick - this.lastSpend >= p.regenDelay)
+    if (this.tick >= this.exhaustUntil && this.tick - this.lastSpend >= p.regenDelay)
       this.stamina = Math.min(
         this.maxStamina,
         this.stamina +
@@ -874,7 +873,6 @@ export class Player {
     if (k === 0) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * d.instantHp)
     if (k === 1) this.healUntil = this.tick + d.healTicks + 1
     if (k === 2) {
-      if(this.blade)this.blade.chargedUntil=this.tick+300
       this.stamina = this.maxStamina
       this.exhaustUntil = 0
     }
