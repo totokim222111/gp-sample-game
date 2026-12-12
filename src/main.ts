@@ -1,3 +1,5 @@
+import type { Match } from './combat/practice'
+import { showPractice } from './ui/practice'
 import { LancerSkin } from './render/lancer-skin'
 import { activeSkills, skillRules } from './data/skills'
 import { EnemyEffects } from './render/enemy-effects'
@@ -18,6 +20,7 @@ import './ui/guide.css'
 import './ui/battle.css'
 import './ui/fighter.css'
 import './ui/portrait.css'
+import './ui/practice.css'
 import { lookTarget } from './combat/objective'
 import { neutral, type Input } from './core/input'
 import { FixedLoop } from './core/loop'
@@ -161,6 +164,11 @@ const hud = new HUD(
       if(touch.enabled&&!touch.portrait)void touch.fullscreen()
     }
     if (id === 'prepare') api.restart()
+    if (id === 'practice') showPractice(destination.id, enterPractice)
+    if (id === 'repeat' && game.practice){
+      const {id,opponent,eased}=game.practice
+      enterPractice({id,opponent,eased})
+    }
     if (id === 'deploy') {
       touch.enterArena(destination.id,()=>{
         if (api.deploy() && !touch.enabled) void controls.enter()
@@ -303,15 +311,25 @@ function rangedVisible(p: Vec) {
 let poseClock = 0, idleStart = 0, walked = 0, lastDistance = 0, frozen = false
 let poseSpeed = 1
 let bloodStart = -Infinity, awakenStart = -Infinity, hurtUntil = -Infinity, deathStart = Infinity
-function deploy() {
+function enterPractice(match:Match){
+  touch.enterArena(match.id,()=>{
+    if(game.phase==='result')api.restart()
+    if(deploy(match)&&!touch.enabled)void controls.enter()
+  })
+}
+function deploy(match?:Match) {
   if (game.phase !== 'prepare' || touch.portrait || switching) return false
-  const selected = stages.find((s) => s.id === destination.id)
+  const selected = stages.find((s) => s.id === (match?.id??destination.id))
   if (
     !selected?.map ||
-    (!destination.debugUnlocked && !canDeploy(profile, selected.id, destination.ascension))
+    (!match && !destination.debugUnlocked && !canDeploy(profile, selected.id, destination.ascension))
   )
     return false
-  game = new Game(seed, {...snapshotBuild(profile),greatsword:stage.outfit==='gem'}, round++, selected, destination.ascension, profile)
+  const build={...snapshotBuild(profile),greatsword:stage.outfit==='gem'}
+  const next=new Game(seed,build,match?0:round,selected,match?0:destination.ascension,match?createProfile(profile.fighter):profile)
+  if(match&&!next.beginPractice(match))return false
+  if(!match)round++
+  game=next
   stage.enterRegion(selected.id)
   if(stage.mode==='fortress')void stage.regalia.select(selected.id)
   void crowd.army?.gear.select(selected.id)
@@ -350,6 +368,7 @@ function deploy() {
   lastPhase = ''
   slow = 0
   game.start()
+  if(match)focusTarget()
   showPhase()
   return true
 }
@@ -380,6 +399,7 @@ const api = {
       tick: game.tick,
       timeSec: game.tick / 60,
       phase: game.phase,
+      practice: game.practice?.opponent,
       cameraYaw: game.cameraYaw,
       cameraView: stage.view,
       lockId: game.focused?.id ?? null,
@@ -490,7 +510,7 @@ const api = {
     hud.refreshPreparation()
   },
   skipToBoss: () => game.skipToBoss(),
-  deploy,
+  deploy:()=>deploy(),
   spawn: (kind: EnemyKind, count = 1) => game.spawn(kind, Math.floor(count)),
   spawnBoss: (type?: BossId) => game.spawnBoss(type),
   skipBossPhase: () => game.skipBossPhase(),
@@ -778,6 +798,10 @@ function pose(alpha: number, title = false, trailSample = false) {
   })
 }
 function finishRun() {
+  if(game.practice){
+    controls.exit(touch.enabled)
+    return
+  }
   if (game.scoreRecord) return
   game.secureLoot()
   const claimed = new Set(game.clearReward?.rewards ?? [])

@@ -277,6 +277,7 @@ export class Preparation {
         </div>
         ${campMenu(this.panel, available, p.overflow.length)}
         <div class="prepare-actions">
+          <button class="secondary" data-act="practice">연습장</button>
           <button class="secondary" data-act="settings">설정</button>
           <button class="primary" data-act="deploy">출전 <span aria-hidden="true">→</span></button>
         </div>

@@ -1,3 +1,4 @@
+import { practiceResult } from './practice'
 import { EliteTags } from './elite-tags'
 import { Threats } from './threats'
 import { bossName } from '../data/realms'
@@ -158,7 +159,7 @@ export class HUD {
         el<HTMLDialogElement>('field-manual').showModal()
         return
       }
-      if (this.phase === 'prepare' && id !== 'deploy' && id !== 'settings' && !id.startsWith('outfit/'))
+      if (this.phase === 'prepare' && id !== 'deploy' && id !== 'practice' && id !== 'settings' && !id.startsWith('outfit/'))
         this.preparation?.action(id)
       else this.act(id)
     })
@@ -375,7 +376,9 @@ export class HUD {
           this.bindings(),
         )
       }
-      if (g.phase === 'result') {
+      if(g.phase==='result' && g.practice) {
+        screen.innerHTML=practiceResult(g,clock((g.practice.won??g.tick)/60))
+      } else if (g.phase === 'result') {
         const now = record(g)
         const profile = this.profile()
         const high = profile.records
@@ -418,7 +421,7 @@ export class HUD {
     write('score', number(g.score.total))
     write('chain', g.score.chain + ' ×' + g.score.chainFactor.toFixed(2))
     el('chain-hud').classList.toggle('expiring', !g.boss && g.score.chain > 0 && g.score.remaining <= 60)
-    write('act', g.cleared ? '연장전' : g.act + '막')
+    write('act', g.practice?'연습':g.cleared ? '연장전' : g.act + '막')
     const { phase, defeated, notice, mini } = g.progress
     const gate = Math.max(0, g.progress.remaining) + '마리 남음'
     const next = mini ? '전투 중' : gate
@@ -426,6 +429,10 @@ export class HUD {
     if (phase === 'final') progressText = '보스까지 ' + gate
     if (phase === 'cleanup') progressText = '남은 졸개 ' + g.normalEnemies.length + '마리'
     if (phase === 'boss') progressText = g.act === 3 ? '보스전 · 남은 졸개 ' + g.normalEnemies.length + '마리' : '보스전'
+    if (g.practice) {
+      progressText=g.practice.eased?'약화':'실전'
+    }
+    el('gate-track').hidden=!!g.practice
     write('next-boss', progressText)
     const track = el('gate-track').children
     for (let k=0;k<track.length;k++) {

@@ -1,3 +1,4 @@
+import { major,opponents,type Match,type Practice } from '../combat/practice'
 import { RegionCombat } from '../combat/region-combat'
 import { SpiritCombat } from '../combat/spirits'
 import { RelicCombat } from '../combat/relics'
@@ -209,7 +210,7 @@ export class Game {
       if (e.bossSummon || e.owner?.bossSummon) e.hp = 0
   }
   private advanceProgress() {
-    if (this.boss) return
+    if (this.boss || this.practice) return
     const progress = this.progress
     if (this.skipEncounter) {
       this.skipEncounter = false
@@ -367,11 +368,32 @@ export class Game {
   start() {
     if (this.phase === 'start') this.phase = 'play'
   }
+  practice?: Practice
+  beginPractice({id,opponent,eased}:Match) {
+    if(this.phase!=='start'||this.practice||this.ascension||this.stage.id!==id||!opponents.includes(opponent))return false
+    const boss=major(opponent)
+    // The optional rehearsal scales the opponent, leaving the equipped build,
+    // stamina costs, timings, attack shapes and parry windows intact.
+    if(eased){
+      this.rules.hp=boss ? .45 : .8
+      this.rules.damage=.5
+    }
+    if(boss)this.beginEncounter(opponent)
+    else {
+      const point=approachPoint(this.player.pos,0,1,this.standing)
+      if(!point||!this.spawn(opponent,1,true,undefined,Infinity,point))return false
+      this.progress.mini=this.enemies[0]
+    }
+    const target=this.boss??this.progress.mini
+    if(!target)return false
+    this.practice={id,opponent,eased,target}
+    return true
+  }
   rollLoot(minimum: Rarity = 0) {
     return generateEquipment(this.lootRandom, this.bossKills, minimum, this.rules.tier, this.ascension, this.player.blade?'gem':'gp')
   }
   dropLoot(pos: Vec, chance: number, minimum: Rarity = 0) {
-    if (chance < 1 && this.lootRandom.next() >= chance) return
+    if (this.practice || (chance < 1 && this.lootRandom.next() >= chance)) return
     this.groundLoot.push({
       id: this.nextId++,
       pos: { ...pos },
@@ -588,7 +610,7 @@ export class Game {
         bonus * reaction.factor * this.relics.multiplier(e) * e.incoming,
       )
       if (this.enemyCombat.blockTower(e, s, source, n)) continue
-      if(s.counter && !firstHit && !this.rewarded.has(s)){
+      if(!this.practice && s.counter && !firstHit && !this.rewarded.has(s)){
         this.rewarded.add(s)
         this.progress.reward(this.tick,'counter')
       }
@@ -709,6 +731,7 @@ export class Game {
     p.hp=Math.min(p.maxHp,p.hp+p.maxHp*fraction*Math.max(.25,1-this.ascension*.05))
   }
   private gainXp(base: number) {
+    if(this.practice)return
     this.xpFraction += base * this.rules.xp
     const whole = Math.floor(this.xpFraction + 1e-9)
     this.xpGained += whole
@@ -718,17 +741,22 @@ export class Game {
     if (this.dead.has(e)) return
     this.dead.add(e)
     e.hp = 0
+    if (this.practice?.target===e) {
+      this.practice.won=this.tick
+      this.player.immuneUntil=Infinity
+    }
     if(this.regions.owner===e)this.regions.interrupt()
     if (this.minis.onDeath(e)) return
     this.kills++
     if (s) this.relics.takedown()
-    if (e.countsForGate) this.progress.normalDeath(this.tick,s)
+    if (!this.practice&&e.countsForGate) this.progress.normalDeath(this.tick,s)
     const firstKeeper = this.progress.mini === e && this.progress.defeated === 0
-    if (this.progress.mini === e) {
+    if (this.progress.mini === e && !this.practice) {
       this.player.restoreBreath(this.player.maxStamina*.35)
       this.rally(.2)
     }
-    this.progress.miniDefeated(e, this.tick)
+    if(!this.practice)this.progress.miniDefeated(e, this.tick)
+    else if(this.progress.mini===e)this.progress.mini=undefined
     if (e.kind !== 'boss') {
       const def = e.definition!
       if (def.stats.score) this.score.kill(def.stats.score * (e.elite ? 5 : 1), s, this.cleared, def.role === 'mini' && wasGroggy)
@@ -754,7 +782,7 @@ export class Game {
       this.gainXp(tuning.growth.bossXp)
       this.dropLoot(offset(e.pos, 0, 0.45), 1, 1)
       this.dropLoot(offset(e.pos, Math.PI, 0.45), 1, 1)
-      if (!this.boss) {
+      if (!this.boss && !this.practice) {
         this.dismissBossAdds()
         this.rally(.35)
         if (!this.cleared && ++this.act === 4) {
@@ -801,7 +829,7 @@ export class Game {
         this.overtimeStrength = strength
       }
     }
-    if (this.progress.phase !== 'cleanup') {
+    if (!this.practice && this.progress.phase !== 'cleanup') {
       // Once the next gate is paid for, keep a small guard instead of feeding an endless mob.
       const waiting = this.progress.mini && (this.progress.defeated === 2 || this.progress.remaining <= 0)
       const population = this.bossSpawns ?? (waiting ? { rate: .22, cap: 16, duel: false } : false)
@@ -887,7 +915,8 @@ export class Game {
     }
     this.regions.step()
     this.releaseImpactShakes()
-    if (this.player.hp <= 0) this.phase = 'result'
+    if (this.player.hp<=0 || (this.practice?.won!==undefined && this.tick-this.practice.won>=48))
+      this.phase='result'
     else {
       this.advanceProgress()
       if (this.groundLoot.length) this.collectLoot()
