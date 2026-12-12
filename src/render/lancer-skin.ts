@@ -52,6 +52,7 @@ export class LancerSkin implements SpearSkin {
   private materials = new Set<T.MeshStandardMaterial>()
   // Hit flash lights the silhouette edge only; a flat emissive washed the dark armour into one colour in shade.
   private hurtRim = { value: 0 }
+  private face?: T.Mesh
   private blade?: T.MeshStandardMaterial
   private fire?: T.Points
   texturedFire = false
@@ -98,6 +99,7 @@ export class LancerSkin implements SpearSkin {
         if (/^(scarf|braid)\d$/.test(o.name)) this.fabric.push({bone:o,weight:o.name.endsWith('0')?.47:.14})
       }
       if (!(o instanceof T.Mesh)) return
+      if (o.morphTargetDictionary?.blink!==undefined) this.face=o
       o.castShadow=!ghost
       o.receiveShadow=!ghost
       o.frustumCulled=false
@@ -310,8 +312,25 @@ export class LancerSkin implements SpearSkin {
     this.lastPose=p
     this.present(p,clock)
   }
+  // The original facial deltas use the same clock as the skeleton, including hit stop.
+  private expression(head:T.Mesh,p:Pose,t:number) {
+    const channels=head.morphTargetDictionary!, weights=head.morphTargetInfluences!
+    const strike=isAttack(p.action)
+    const shock=p.action==='flinch'||p.action==='down'||p.hitFlash
+    const fatigue=p.exhausted||p.action==='recover'
+    const dead=p.deathAge??0
+    const period=t%572
+    const blink=Math.max(0,1-Math.min(Math.abs(period-141),Math.abs(period-349),Math.abs(period-365),Math.abs(period-510))/4)
+    const effort=strike?Math.min(1,p.age/5)*Math.max(0,1-(p.age-19)/12):0
+    weights[channels.blink]=Math.max(blink,Math.min(1,dead/16),shock?Math.max(0,1-p.age/18):0)
+    weights[channels.angry]=shock||dead?0:p.fury?.65:effort*.6
+    weights[channels.sorrow]=shock?.62:fatigue?.4:0
+    weights[channels.aa]=shock?.28:effort*(p.action.startsWith('heavy')?.42:.18)
+    weights[channels.ou]=this.activeClip==='drink'?.44:fatigue?.17+.1*Math.sin(t*.25):0
+  }
   private present(p:Pose,clock:number) {
     if(this.flask)this.flask.visible=this.activeClip==='drink'
+    if(this.face) this.expression(this.face,p,clock)
     this.hurtRim.value=p.hitFlash?2.6*tuning.feel.hitGlow:0
     for(const m of this.materials) {
       m.color.setHex(p.awakened?0xeaebec:0xffffff)

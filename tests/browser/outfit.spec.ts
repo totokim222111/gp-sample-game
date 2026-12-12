@@ -14,6 +14,8 @@ const heroMeshes = (page: Page) => page.evaluate(() => {
   for (const scene of window.outfitScenes) {
     const hero = scene.children.find(group =>
       group.getObjectByName('Chatjip')?.getObjectByName('Chatjip_outfit')?.castShadow)
+    const parts = hero?.getObjectByName('Chatjip')?.userData.visibleParts
+    if (Array.isArray(parts)) meshes.push(...parts)
     hero?.traverse(object => {
       if ((object as Mesh).isMesh) meshes.push(object.name)
     })
@@ -62,7 +64,7 @@ test('전투 중 의상 교체, 동작 유지, 새로고침 후 선택 복원', 
   }
   await expect.poll(readOutfit).toBe('light')
   const light = await heroMeshes(page)
-  expect(light).toEqual(expect.arrayContaining(['Skin_Body__exposed_Body__jacket', 'Double-ended_spear', 'Flask']))
+  expect(light).toEqual(expect.arrayContaining(['Body__exposed', 'Body__jacket', 'Chatjip_face', 'Double-ended_spear', 'Flask']))
   expect(light.some(name => /^(jacket|jacket_lining)$/i.test(name))).toBe(false)
 
   const before = await page.evaluate(() => {
