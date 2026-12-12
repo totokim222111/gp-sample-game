@@ -36,6 +36,7 @@ test('전장마다 실제 랜드마크와 부대를 교체하고 요새로 돌�
     expect(g.info.triangles).toBeGreaterThan(100000)
     expect(files).toContain('horizon'+id+'.webp')
     expect(files).toContain('vest'+id+'.glb')
+    await expect.poll(()=>files.has('ward'+id+'.glb')).toBe(true)
     if(id>1){
       expect(files).toContain('highmark'+id+'.glb')
       expect(files).toContain('floor'+id+'.webp')

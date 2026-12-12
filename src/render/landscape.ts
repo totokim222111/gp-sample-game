@@ -2,6 +2,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { fetchAsset } from './asset-fetch'
+import { disposeBranch } from './campaign-model'
 import { causeway } from './causeway'
 import { outerWard } from './masonry'
 import { spillways, groundFog } from './spillways'
@@ -58,24 +59,6 @@ async function monument(id:number,progress:(x:number)=>void) {
     m.envMapIntensity=.55
   })
   return root
-}
-
-function disposeBranch(root:T.Object3D){
-  const mats=new Set<T.Material>(),maps=new Set<T.Texture>(),buffers=new Set<T.BufferGeometry>()
-  root.removeFromParent()
-  root.traverse(o=>{
-    if(!(o instanceof T.Mesh))return
-    for(const material of Array.isArray(o.material)?o.material:[o.material])mats.add(material)
-    buffers.add(o.geometry)
-    if(o instanceof T.InstancedMesh)o.dispose()
-  })
-  for(const m of mats){
-    for(const v of Object.values(m))if(v instanceof T.Texture)maps.add(v)
-    m.dispose()
-  }
-  for(const t of maps){t.dispose();if(t.source.data instanceof ImageBitmap)t.source.data.close()}
-  for(const b of buffers)b.dispose()
-  root.clear()
 }
 
 export class Landscape {

@@ -23,6 +23,7 @@ const tint = new T.Color(), ivory = new T.Color(1,1,1)
  */
 export class FactionGear {
   readonly dye = new T.Color(dyes[0])
+  readonly rim = new T.Color(0x443122)
   private head:Float32Array
   private chest:Float32Array
   private pose=new T.Matrix4()
@@ -59,6 +60,7 @@ export class FactionGear {
     if(id===this.requested && this.pending) return this.pending
     this.requested=id
     this.dye.set(dyes[id-1] ?? dyes[0])
+    this.rim.setHex([0x443122,0x326d6a,0x7892ae,0xffa240][id-1]??0x443122)
     if(this.active?.id===id) return this.pending=Promise.resolve()
     if(this.active)this.release(this.active)
     this.active=undefined
@@ -93,11 +95,12 @@ export class FactionGear {
       mat.customProgramCacheKey=()=> 'faction/helm'
       mat.onBeforeCompile=shader=>{
         shader.uniforms.armyHero={value:this.hero}
-        shader.fragmentShader='uniform vec3 armyHero;\n'+shader.fragmentShader
+        shader.uniforms.rimLight={value:this.rim}
+        shader.fragmentShader='uniform vec3 armyHero,rimLight;\n'+shader.fragmentShader
           .replace('#include <map_fragment>',sightline+'\n#include <map_fragment>')
           .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
             float edge=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),3.);
-            totalEmissiveRadiance+=diffuseColor.rgb*(.085+.48*edge);`)
+            totalEmissiveRadiance+=diffuseColor.rgb*(.105+.48*edge)+rimLight*(.013+.56*edge);`)
       }
       mat.color.multiplyScalar((id===4?1.62:1.16)*(kind==='vest'?1.38:1))
       mat.envMapIntensity=1.45

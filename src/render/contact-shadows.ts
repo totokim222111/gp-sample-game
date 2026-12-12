@@ -46,14 +46,16 @@ export class ContactShadows {
   update(g:Game,t:number) {
     this.mesh.count=0
     const p=g.player
-    this.stamp(p.pos,.91,.65,p.prev,t)
+    this.stamp(p.pos,.99,.73,p.prev,t)
     for(const e of g.enemies) {
       if(e.hp<=0)continue
       const h=Math.max(0,e.height)
-      this.stamp(e.pos,Math.max(.64,e.radius*1.65),.58/(1+2.7*h),e.prev,t)
+      const alpha=1/(1+2.7*h)
+      this.stamp(e.pos,Math.max(.81,e.radius*1.81),.68*alpha,e.prev,t)
+      if(g.stage.id===3)this.stamp(e.pos,Math.max(.53,e.radius*1.15),.88*alpha,e.prev,t)
     }
     for(const b of g.bosses)for(const part of b.bodies())this.stamp(part.pos,part.radius*1.61,.66/(1+b.height+b.elevation))
-    for(const prop of g.objects.items)if(prop.alive)this.stamp(prop.pos,1.11,.78)
+    for(const prop of g.objects.items)if(prop.alive)this.stamp(prop.pos,1.25,.94)
     for(const c of g.columns)this.stamp(c.pos,c.hp>0?2.35:1.3,.88)
     uploadUsed(this.mesh.instanceMatrix,this.mesh.count)
   }

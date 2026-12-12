@@ -8,7 +8,7 @@ uniform float ridgeBlend;
 uniform vec4 ridgeUV;
 uniform vec3 skyTint;
 vec3 skyline(vec3 ray, vec3 fallback) {
-  float u=fract(atan(-ray.x,ray.z)*.159154943+ridgeUV.x);
+  float u=fract(atan(-ray.x,ray.z)*.159154943-.072*ray.x+ridgeUV.x);
   float v=(asin(clamp(ray.y,-1.,1.))+ridgeUV.y)*ridgeUV.z;
   vec2 q=vec2(u*.96,clamp(v,.002,.998));
   vec2 uvx=dFdx(q),uvy=dFdy(q);
@@ -26,10 +26,10 @@ vec3 skyline(vec3 ray, vec3 fallback) {
 `
 const style:Record<number,[number,number,number,number,number]>={
   // image angle, horizon height, inverse sky span, luminance, overhead cloud tint
-  1:[.55,.198,1.92,1.06,0xf3cdff],
+  1:[.363,.252,1.95,1.07,0xf3cdff],
   2:[.343,.101,2.13,.96,0x84ecff],
   3:[.362,.128,2.11,.93,0xbad9ff],
-  4:[.367,.218,1.97,1.18,0xcb5b6a],
+  4:[.359,.214,1.976,1.14,0xcb5b6a],
 }
 export class Skyline {
   private texture?:T.Texture

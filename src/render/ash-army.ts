@@ -47,11 +47,11 @@ mat4 skinJoint(float id) {
 }
 
 ${weaponFloor}`
-function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean,hero:T.Vector3,dye:T.Color) {
+function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta:ArmyManifest,hasNet:boolean,trellis:boolean,hero:T.Vector3,dye:T.Color,edgeLight:T.Color) {
   const mat=source.clone()
   mat.customProgramCacheKey=()=>trellis?'levy-trellis':hasNet?'levy-cutout':'levy-opaque'
   mat.onBeforeCompile=shader=>{
-    Object.assign(shader.uniforms,{armyDye:{value:dye},headIndex:{value:meta.bones.indexOf('head')},armyHero:{value:hero},armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
+    Object.assign(shader.uniforms,{edgeLight:{value:edgeLight},armyDye:{value:dye},headIndex:{value:meta.bones.indexOf('head')},armyHero:{value:hero},armyPalette:{value:texture},texel:{value:new T.Vector2(1/meta.width,1/meta.rows)},
       rightGrip:{value:new T.Vector3(...meta.grips[0])},leftGrip:{value:new T.Vector3(...meta.grips[1])},
       windGlow:{get value(){return tuning.feel.enemyWindGlow}},shieldJoint:{value:meta.bones.indexOf('tooll')},firstCollar:{value:meta.bones.indexOf('collarr')},
       secondCollar:{value:meta.bones.indexOf('collarl')},hitGlow:{get value(){return tuning.feel.hitGlow}},levySun:{value:sunDirection}})
@@ -72,7 +72,7 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
       .replace('#include <begin_vertex>',`vec3 rest=position;
         if(armyPose.z<0. && abs(armyJoints.x-headIndex)<.1)rest=mix(vec3(0.,1.56,.02),position,.48);
         vec3 transformed=(joint*vec4(rest,1.)).xyz;`)
-    shader.fragmentShader='uniform vec3 armyHero,levySun,armyDye; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
+    shader.fragmentShader='uniform vec3 armyHero,levySun,armyDye,edgeLight; uniform float hitGlow,windGlow; varying float levySignal,levyAO,levyHeight; varying vec4 levyTint; varying float levySeed; varying vec3 levyElite;\n'+shader.fragmentShader
       .replace('#include <map_fragment>',`${sightline}
         #include <map_fragment>
         ${trellis?'':`vec2 tile=floor(vec2(vMapUv.x,1.-vMapUv.y)*4.);
@@ -118,6 +118,7 @@ function shaderMaterial(source:T.MeshStandardMaterial,texture:T.DataTexture,meta
           totalEmissiveRadiance+=diffuseColor.rgb*graze*(vec3(1.25,.62,.30)*sunSide*sunSide+vec3(.65,.36,.16)*gate*gate)*.85;
           totalEmissiveRadiance+=diffuseColor.rgb*vec3(.17,.13,.095)*clamp(.45-worldN.y*.55,0.,1.)*levyAO;
         }`}
+        totalEmissiveRadiance+=edgeLight*(.008+.45*rim*rim)*(.31+.69*levyAO);
         totalEmissiveRadiance+=levyElite*(.022+.72*rim*rim);
         totalEmissiveRadiance+=max(0.,levyTint.x)*hitGlow*vec3(.98,.83,.69)*(.05+.9*rim)
           + max(0.,-levyTint.x)*vec3(1.24,.93,.59)*smoothstep(.54,1.,rim)
@@ -204,7 +205,7 @@ export class AshArmy {
         const cutout=kind==='net'
         const key=replacement?'trellis':cutout?'net':'classic'
         let material=materials.get(key)
-        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement,army.hero,army.gear.dye);materials.set(key,material)}
+        if(!material){material=shaderMaterial(src.material,palette,meta,cutout,!!replacement,army.hero,army.gear.dye,army.gear.rim);materials.set(key,material)}
         const geo=src.geometry.clone(),joint=geo.getAttribute('skinIndex'),weights=geo.getAttribute('skinWeight')
         const remap=src.skeleton.bones.map(b=>meta.bones.indexOf(b.name))
         if(remap.includes(-1)) throw Error('Unknown army joint')

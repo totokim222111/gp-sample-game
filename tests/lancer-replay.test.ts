@@ -25,8 +25,9 @@ it('시드 817의 12,660틱 전투와 처치 수 문 진행이 재현된다',()=
   // Front-loaded roll travel, timed counters and an earlier restart after a confirmed fourth hit.
   // The old prop slot 14 spawned inside a standing pillar. Resolving occupied slots changes the debris hits.
   // Boss introductions now interrupt nearby soldiers and protect the player while the camera is forced.
-  expect(game.kills).toBe(352)
+  // Move the breakable jar in slot 18 beside the initial line of sight. Its blast changes the fight.
+  expect(game.kills).toBe(350)
   expect(game.progress.defeated).toBe(3)
-  expect(hash.digest('hex')).toBe('78701d6cf6a5c0e85492d63f952eaf92fc8cdcba960058314835cd966607cd51')
+  expect(hash.digest('hex')).toBe('41ab17ced826e694dce45c24ea79e47ad6a0c5903abef853c99698e3509a23ec')
 })
 

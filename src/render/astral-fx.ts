@@ -64,24 +64,24 @@ export class AstralFX {
     for(let j=0;j<3;j++){
       const radius=j===0?.84:j===1?.63:.98
       const n=j===1?8:40
-      const width=j===0?.027:j===1?.12:.011
+      const width=j===0?.034:j===1?.053:.012
       const col=j===1?gold:cyan
       for(let i=0;i<n;i++){
         if(j===2&&i%5===0)continue
-        const g=(j===0?.94:j===1?.65:.56)*intensity
+        const g=(j===0?.91:j===1?.33:.51)*intensity
         for(let k=0;k<6;k++){
           const outside=k===0||k===2||k===3
           const s=i+Number(k===2||k===3||k===5)
           const theta=s*Math.PI*2/n+(j===2?p.age*.033:0)
-          const r=(outside?radius:radius-width)*(j===1&&s%2?.5:1)
+          const r=(outside?radius:radius-width)*(j===1&&s%2?.76:1)
           const normal=r*r*.3
           this.point(x+dx*Math.cos(theta)*r+dz*normal,1.12+Math.sin(theta)*r,
             z+dz*Math.cos(theta)*r-dx*normal,col,outside?g:0)
         }
       }
     }
-    for(let i=0;i<14;i++){
-      const a=i*2.63, r=.6+(i%3)*.12, px=x+dx*Math.cos(a)*r,py=1.12+Math.sin(a)*r,pz=z+dz*Math.cos(a)*r
+    for(let i=0;i<9;i++){
+      const a=i*2.63, r=.78+(i%3)*.12, px=x+dx*Math.cos(a)*r,py=1.12+Math.sin(a)*r,pz=z+dz*Math.cos(a)*r
       const end=1.2+(i*5%8)*.2
       this.point(px,py,pz,cyan,intensity)
       this.point(px+dx*.03,py+.025,pz+dz*.03,white,intensity)
@@ -110,13 +110,13 @@ export class AstralFX {
       }
     }
     const random=new Random(e.start+827)
-    for(let i=0;i<(slam?49:25);i++){
+    for(let i=0;i<(slam?49:vertical?9:25);i++){
       const theta=random.next()*Math.PI*2, vx=Math.sin(theta),vz=Math.cos(theta)
-      const radius=(slam?4.2:2.2)*(.32+random.next()*.82)*Math.pow(t,.72)
+      const radius=(slam?4.2:2.2)*(.32+random.next()*.82)*Math.pow(t,.72)+(vertical?.68:0)
       const height=(vertical?.6:slam?1.05:1.68)*(.21+random.next())*(1-t)*Math.sin(t*Math.PI)
       const px=x+vx*radius,py=y+height,pz=z+vz*radius,span=.12+random.next()*.34
       const c=i%3===0?cyan:gold
-      this.point(px,py,pz,c,2.5*power)
+      this.point(px,py,pz,c,(vertical?1.05:2.5)*power)
       this.point(px+vz*.035,py+.06,pz-vx*.035,white,power)
       this.point(px-vx*span,Math.max(.03,py-span*(1-t)*1.45),pz-vz*span,c,0)
       if(slam&&i%2===0){

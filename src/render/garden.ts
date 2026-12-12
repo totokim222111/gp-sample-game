@@ -59,7 +59,7 @@ class Grove {
     const rings=height>7?14:10
     for(let i=0;i<rings;i++){
       const layer=(i+.16*this.dice.next())/rings
-      const r=width*(1-layer*.84),a=phi+i*2.4
+      const r=width*(1-layer*.94),a=phi+i*2.4
       const branches=layer>.72?5:7
       const y=(.11+.88*layer)*height-.57
       for(let b=0;b<branches;b++){
@@ -69,7 +69,7 @@ class Grove {
           .26+layer*.31+this.dice.next()*.25,w*.16)
       }
     }
-    for(let i=0;i<5;i++)this.frond(2,x+sway,height*.79-.65,z,phi+1.26*i,width*.79*crownScale,width*.32,height*.232,.68,0)
+    for(let i=0;i<5;i++)this.frond(2,x+sway,height*.82-.65,z,phi+1.26*i,width*.48*crownScale,width*.2,height*.189,.68,0)
   }
   build(material:T.Material){
     const g=new T.BufferGeometry()

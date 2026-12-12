@@ -18,6 +18,7 @@ import { Weather } from './weather'
 import { Standards } from './standards'
 import { gateGuard } from './gate-guard'
 import { Garden } from './garden'
+import { Revetment } from './revetment'
 import { Landscape, atmospheres } from './landscape'
 import { Skyline } from './skyline'
 import { stagePillars } from '../world/layout'
@@ -68,6 +69,7 @@ export class Stage {
   private frontier = new T.Group()
   private region=1
   private garden?:Garden
+  private revetment?:Revetment
   private land?:Landscape
   private skies=new Skyline()
   private fortShadow?:{value:number}
@@ -239,6 +241,8 @@ export class Stage {
       this.gray.clear()
       this.garden=new Garden(this.scene)
       this.garden.select(1)
+      this.revetment=new Revetment(this.scene)
+      void this.revetment.select(1)
       this.weather=new Weather(this.scene)
       this.standards=new Standards(this.scene)
       this.standards.update(0,1,this.court.columns)
@@ -385,6 +389,7 @@ export class Stage {
     this.land?.dispose()
     this.land=undefined
     this.garden?.select(id)
+    void this.revetment?.select(id)
     this.swapLight(id)
     const sky=this.skies.select(id).catch(err=>console.warn('전장 원경을 불러오지 못했습니다.',err))
     this.travel=id!==1
@@ -673,6 +678,7 @@ export class Stage {
       this.camera.updateProjectionMatrix()
       this.camera.updateMatrixWorld()
     }
+    this.revetment?.step(dt,this.camera,this.quality==='low')
     this.miniLabels.layout(this.camera)
     this.renderer.info.reset()
     this.renderer.info.autoReset = false

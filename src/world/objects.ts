@@ -41,6 +41,7 @@ export class Objects {
     for (let i = 0; i < 20; i++) {
       const id=this.g.stage.id
       let angle=i*2.399+.54+(id-1)*1.24
+      if(id===1&&i===18)angle=-1.27
       const near=id===1?4:6
       const radius=near+(i%6)*(id===1?4.9:5.57)
       let pos=offset({x:0,z:0},angle,radius)
