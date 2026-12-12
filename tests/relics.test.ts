@@ -11,8 +11,8 @@ import { loadProfile, saveProfile, saveKey } from '../src/progression/save'
 import { tuning } from '../src/data/tuning'
 import { stages } from '../src/data/stages'
 
-function fixture() {
-  const g = new Game(258)
+function fixture(gem=false) {
+  const g = new Game(258,gem?{ ...createProfile('gem'),greatsword:true }:undefined)
   g.start()
   g.god = true
   const p = g.player
@@ -125,6 +125,36 @@ describe('고유 효과와 아이템 레벨',()=>{
     expect(g.events.filter(e=>e.kind==='relic').map(e=>e.key)).toEqual(['frenzy','nova'])
     g.tick=240
     expect(g.relics.multiplier(victims[0])).toBe(1)
+  })
+  it('젬은 내려찍기로만 붉은 혜성을 부르고 어깨로 흡수한 뒤의 두 타격에만 반동 보너스를 받는다',()=>{
+    const {g,wear,swing}=fixture(true)
+    wear('nova')
+    g.strike(swing('heavy1'))
+    expect(g.events.some(e=>e.kind==='relic')).toBe(false)
+    g.strike(swing('heavy2'))
+    g.strike(swing('heavy2'))
+    expect(g.events.filter(e=>e.kind==='relic').map(e=>e.key)).toEqual(['nova'])
+    const hit=(attack:Swing['attack'],boost:number,empowered=true)=>{
+      const {g,p,swing,victims}=fixture(true)
+      p.attributes.bonuses.reprisal=boost
+      p.blade!.empowered=empowered
+      const hp=victims[1].hp
+      g.strike(swing(attack))
+      return hp-victims[1].hp
+    }
+    for(const a of ['heavy1','heavy2'] as const){
+      expect(hit(a,.3)/hit(a,0)).toBeCloseTo(1.3,1)
+      expect(hit(a,.3,false)).toBe(hit(a,0))
+    }
+    expect(hit('light1',.3)).toBe(hit('light1',0))
+  })
+  it('소생은 대검 한 번에 여러 적을 맞혀도 한 번만 체력을 더 회수한다',()=>{
+    const {g,p,swing}=fixture(true)
+    p.attributes.bonuses.reclaim=.1
+    p.hp=400
+    p.blade!.reserve=180
+    g.strike(swing('heavy2'))
+    expect(p.hp).toBeCloseTo(460.5)
   })
   it('구르기 가속, 여섯 처치 회복 및 치명상 방지는 전투에 반영된다',()=>{
     const {g,p,wear,swing,victims}=fixture()

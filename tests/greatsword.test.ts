@@ -25,6 +25,24 @@ function trial(contact=false,all=false) {
   return {p,step,until,swings}
 }
 
+it('젬은 마지막 내려찍기와 회전 참격이 치명타여도 퓨리를 발동하지 않는다',()=>{
+  const {p,step,until}=trial(true,true)
+  step('roll')
+  step('heavy')
+  until(()=>p.state==='heavy2'&&!!p.swing?.connected)
+  p.connect(p.swing!,true)
+  expect(p.furyTicks).toBe(0)
+  step('heavy')
+  until(()=>p.state==='spinFinish'&&!!p.swing?.connected)
+  p.connect(p.swing!,true)
+  expect(p.furyWindowOpen).toBe(false)
+  step('heavy')
+  for(let i=0;i<45;i++){
+    expect(p.state).not.toBe('fury')
+    step()
+  }
+})
+
 it('어깨치기로 맞부딪치면 양옆으로 흔들리지 않고 전진하며 같은 적에게 한 번만 닿는다',()=>{
   const {p,step,until,swings}=trial()
   step('roll')

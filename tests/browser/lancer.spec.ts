@@ -151,7 +151,7 @@ test('그레이박스와 주인공 GLB 단독 손상 복구', async ({page})=>{
   expect(errors).toEqual([])
 })
 
-test('지피짱, 랜서, 클래식과 그레이박스의 모델 선택', async ({page})=>{
+test('지피, 랜서, 클래식과 그레이박스의 모델 선택', async ({page})=>{
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',message=>{if(message.type()==='error') errors.push(message.text())})

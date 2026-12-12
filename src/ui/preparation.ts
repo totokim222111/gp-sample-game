@@ -29,7 +29,7 @@ import {
 import {
   attributes,
   slotKeys,
-  slotKind,
+  kindFor,
   slots,
   emptyStats,
   type Equipment,
@@ -184,6 +184,8 @@ export class Preparation {
     if (profile !== this.profile) {
       this.selected = null
       this.message = ''
+      this.filter='all'
+      this.bulkArmed=this.disarm=false
       this.profile = profile
     }
     this.render()
@@ -281,7 +283,7 @@ export class Preparation {
       </header>
       <div class="commander">
         <div><strong>${stages[id-1].name}</strong><small>승천 ${ascension}</small></div>
-        ${outfitPicker(savedOutfit())}
+        ${outfitPicker(savedOutfit(),p)}
       </div>
       <section id="pane-campaign" class="destination" aria-label="출전지 고르기" ${this.panel==='campaign'?'':'hidden'}>
         ${expedition(p, this.destination, this.limit, power, recommended)}
@@ -292,7 +294,7 @@ export class Preparation {
       <div class="prepare-columns" ${this.panel==='campaign'||this.panel==='skills'||this.panel==='guide'?'hidden':''}>
         <section id="pane-growth" class="prepare-stats" ${this.panel==='growth'?'':'hidden'}>
           <div>
-          <h3>스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>
+          <h3>${gem?'젬':'지피'} 스탯 <small>남은 점수 <b>${number(available)}</b></small></h3>
           <div class="allocation">${statKeys.map((key) => `<div><span>${statNames[key]}<small>${gem&&key==='endurance'?'행동 소모 감소 · 체력 회수 증가':benefits[key]}</small></span><button data-act="minus/${key}" aria-label="${statNames[key]} 점수 빼기" ${p.stats[key] ? '' : 'disabled'}>−</button><b>${number(p.stats[key])}</b><button data-act="add/${key}" aria-label="${statNames[key]} 점수 더하기" ${available ? '' : 'disabled'}>+</button></div>`).join('')}</div>
           <button class="secondary reset-stats" data-act="reset-stats" ${available === p.points ? 'disabled' : ''}>전부 되돌리기</button>
           </div><div><h3>전투력 <b>${number(power)}</b></h3>
@@ -304,7 +306,7 @@ export class Preparation {
         </section>
         <div id="pane-armory" ${this.panel==='armory'?'':'hidden'}>
         <section class="prepare-gear">
-          <h3>장착 장비</h3>
+          <h3>${gem?'젬':'지피'} 장착 장비</h3>
           <div class="gear-slots">${slotKeys
             .map((slot) => {
               const item = p.equipped[slot]
@@ -312,7 +314,7 @@ export class Preparation {
             })
             .join('')}</div>
           <h3>보관함 <small>${p.inventory.length} / ${inventoryLimit}</small></h3>
-          <div class="gear-tools"><div class="gear-filters">${Object.entries({all:'전체', ...equipmentKinds}).map(([key,label])=>`<button class="secondary" data-act="filter/${key}" aria-pressed="${this.filter===key}">${weaponName(label)}</button>`).join('')}</div><button class="secondary" data-act="sort">${this.sorted?'등급순':'획득순'}</button></div>
+          <div class="gear-tools"><div class="gear-filters">${Object.entries({all:'전체', ...equipmentKinds}).filter(([key])=>key!==(gem?'spear':'greatsword')).map(([key,label])=>`<button class="secondary" data-act="filter/${key}" aria-pressed="${this.filter===key}">${weaponName(label)}</button>`).join('')}</div><button class="secondary" data-act="sort">${this.sorted?'등급순':'획득순'}</button></div>
           <div class="bag" aria-label="장비 보관함">${Array.from({ length: inventoryLimit }, (_, i) => (items[i] ? this.itemButton(items[i], true) : '<span aria-hidden="true"></span>')).join('')}</div>
           ${this.bulkButton()}
           ${p.overflow.length ? `<h3>수령 대기 <small>${p.overflow.length}개</small></h3><p class="muted">보관함에 자리가 나면 자동으로 들어갑니다.</p><div class="overflow-gear">${p.overflow.map((item) => this.itemButton(item, false)).join('')}</div>` : ''}
@@ -375,7 +377,7 @@ export class Preparation {
     const equipButtons = waiting
       ? ''
       : slotKeys
-          .filter((slot) => slotKind[slot] === item.kind)
+          .filter((slot) => kindFor(this.profile.fighter,slot) === item.kind)
           .map(
             (slot) => `<button class="secondary" data-act="equip/${slot}">${weaponName(slots[slot])} 장착</button>`,
           )

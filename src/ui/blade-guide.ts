@@ -14,12 +14,12 @@ export const bladeSkills:Record<Skill,{name:string;description:string}>={
 export const bladeOptions: Partial<Record<GearOption,[string,string]>>={
   radius:['거대한 파문','내려찍기·회전 반경'],drain:['가벼운 대검','스매시 체력 소모'],
   spinSpeed:['힘찬 발구름','어깨치기 거리'],interval:['빠른 연계','2연타 간격'],
-  breath:['숨 고르기','퓨리 체력 회수력'],stamina:['깊은 호흡','체력 소모 절감용 지구력'],
+  stamina:['깊은 호흡','체력 소모 절감용 지구력'],
   roll:['가벼운 몸','어깨치기 체력 소모'],
 }
 export const weaponName=(s:string)=>usesBlade()&&s==='창'?'대검':s
 export function powerText(key:Relic,value:number){
   if(usesBlade()&&key==='rush')return `치명타 시 최대 체력의 ${Math.round(value*2)/10}%까지 회수 · 2초마다`
   const detail=describeRelic(key,value)
-  return usesBlade()?detail.replace('구르기','어깨치기'):detail
+  return usesBlade()?detail.replace('구르기','어깨치기').replace('퓨리 명중','내려찍기 명중'):detail
 }

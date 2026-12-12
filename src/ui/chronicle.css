@@ -95,7 +95,8 @@ button:focus-visible {outline:2px solid #ffe5a2; outline-offset:-2px}
   width:100%;text-align:center;
 }
 .intro h1 strong{
-  font-weight:850;
+  font-family:var(--display);font-weight:850;letter-spacing:.068em;line-height:1.03;
+  font-size:1.13em;text-indent:.11em;font-kerning:normal;
   background:linear-gradient(175deg,#fffbea 23%,#f8e6be 64%,#c49654 90%);
   background-clip:text;color:transparent;display:block;padding:.05em .14em .1em .06em;
   filter:drop-shadow(0 3px 5px #040508a0)

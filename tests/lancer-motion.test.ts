@@ -79,7 +79,7 @@ it('압축 GLB의 양날 끝이 Blender에서 검수한 모든 판정 틱을 재
   }
 })
 
-it('지피짱의 두 창끝은 원본 공격 방향과 창 길이를 유지한다', async () => {
+it('지피의 두 창끝은 원본 공격 방향과 창 길이를 유지한다', async () => {
   const tracks: Record<string, ContactTrack> = JSON.parse(readFileSync('art/previews/g3b/blade-travel.json','utf8'))
   const {landmarks,play}=await openRig('public/assets/hero.glb')
   const front=new T.Vector3(), back=new T.Vector3(), original=new T.Vector3()
@@ -98,7 +98,7 @@ it('지피짱의 두 창끝은 원본 공격 방향과 창 길이를 유지한�
   }
 })
 
-it('지피짱 GLB의 모든 전투 클립은 튜닝과 같은 틱에 끝난다', async () => {
+it('지피 GLB의 모든 전투 클립은 튜닝과 같은 틱에 끝난다', async () => {
   // Read glTF accessor bounds directly, including the meshopt export path.
   const file = readFileSync('public/assets/hero.glb')
   const model = JSON.parse(file.toString('utf8',20,20+file.readUInt32LE(12))) as {

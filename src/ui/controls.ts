@@ -45,6 +45,8 @@ export class Controls {
     private onFocus: () => void = () => {},
   ) {
     window.addEventListener('keydown', (event) => {
+      // Leave Escape and keyboard navigation to an open native modal.
+      if ((event.target as HTMLElement | null)?.closest?.('dialog[open]')) return
       const editable = (event.target as HTMLElement | null)?.matches?.(
         'input,select,textarea,[contenteditable]',
       )

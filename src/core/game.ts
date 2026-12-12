@@ -346,7 +346,7 @@ export class Game {
     if (this.phase === 'start') this.phase = 'play'
   }
   rollLoot(minimum: Rarity = 0) {
-    return generateEquipment(this.lootRandom, this.bossKills, minimum, this.rules.tier, this.ascension)
+    return generateEquipment(this.lootRandom, this.bossKills, minimum, this.rules.tier, this.ascension, this.player.blade?'gem':'gp')
   }
   dropLoot(pos: Vec, chance: number, minimum: Rarity = 0) {
     if (chance < 1 && this.lootRandom.next() >= chance) return
@@ -525,7 +525,8 @@ export class Game {
       const crit = contacts.some((hit) => hit.crit)
       const criticalCue = crit && !s.critical
       const first = !s.connected
-      p.connect(s, crit)
+      // A blocked greatsword swing can spark on the shield, but earns no health.
+      if(!p.blade)p.connect(s, crit)
       if (first && p.blade && isSmash(s.attack))
         this.events.push({ kind:'sound', name:s.attack==='dashSmash'?'bodyCheck':s.attack==='heavy1'?'cleave':'sunder' })
       if (first) {
@@ -548,7 +549,8 @@ export class Game {
             // The figure-eight is the tool for a staggered target, not the default boss DPS.
             (s.attack === 'heavy3' ? 1 + tuning.player.eightGroggy : 1)
           : 1) *
-        (s.attack === 'fury' ? 1 + p.bonus('fury') : 1)
+        (s.attack === 'fury' ? 1 + p.bonus('fury') :
+          p.blade?.empowered && (s.attack==='heavy1'||s.attack==='heavy2') ? 1+p.bonus('reprisal') : 1)
       const source =
         s.attack === 'toss'
           ? offset(s.origin, s.yaw + Math.PI, 1)
@@ -564,6 +566,7 @@ export class Game {
         bonus * reaction.factor * this.relics.multiplier(e) * e.incoming,
       )
       if (this.enemyCombat.blockTower(e, s, source, n)) continue
+      if(p.blade)p.connect(s,crit)
       firstHit ??= e
       if (crit) critical ??= e
       connected++

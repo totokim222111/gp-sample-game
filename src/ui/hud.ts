@@ -68,14 +68,12 @@ const guide = (keys: Bindings) => {
       [label('roll')+' → '+label('heavy'),'스매시 2연타 · 내려찍은 뒤 다시 어깨치기'],
       [label('heavy'),'올려베기 · 한 번 더 눌러 내려찍기'],
       ['체력 회수','행동에 쓴 체력을 4초 안에 적을 맞혀 회수'],
-      ['충격 흡수','다음 스매시 피해 42% 증가'],
-      ['마무리 크리',label('heavy')+' 다시 눌러 퓨리'])
+      ['충격 흡수','다음 스매시 피해 42% 증가'])
     rows[rows.findIndex(([k])=>k===label('use'))+1][1]='회복 · 재생 · 스매시 강화 · 체력 소모 감소'
     touchRows.splice(3,4,['어깨치기','돌진하며 충격 흡수 · 다음 스매시 강화'],
       ['스매시','어깨치기 뒤 한 번 탭하면 2연타'],
       ['재돌진','내려찍은 직후 다시 어깨치기'],
-      ['체력 회수','행동에 쓴 체력을 4초 안에 적중시켜 회수'],
-      ['퓨리','마무리 치명타 뒤 스매시 버튼'])
+      ['체력 회수','행동에 쓴 체력을 4초 안에 적중시켜 회수'])
   }
   const list = (mode: string, items: string[][]) =>
     `<dl class="keys ${mode}">${items.map(([key, desc]) => `<div><dt>${key}</dt><dd>${desc}</dd></div>`).join('')}</dl>`
@@ -247,6 +245,7 @@ export class HUD {
   }
   settings(pending?: Binding) {
     const keys = this.bindings()
+    const labels=usesBlade()?{...actionLabels,heavy:'스매시 · 2연타',roll:'어깨치기',rollAlt:'어깨치기 보조'}:actionLabels
     el('screen').innerHTML = `<main class="sheet key-settings"><h2>설정</h2><div class="sheet-body">
       <div class="graphics-settings"><label>그래픽 품질 <select id="gfx-quality">${(['low','medium','high'] as const).map((q,i) =>
         `<option value="${q}" ${this.visuals.graphics.selected===q?'selected':''}>${['낮음','보통','높음'][i]}</option>`).join('')}</select></label>
@@ -275,8 +274,8 @@ export class HUD {
           <output id="volume-${bus}" for="vol-${bus}">${value}%</output></div>`
         })
         .join('')}</div>` : ''}
-      <div class="binding-grid desktop-only">${bindingKeys.map((key) => `<div><span>${actionLabels[key]}</span><button class="secondary" aria-label="${actionLabels[key]} 키 바꾸기" data-act="bind/${key}">${keyLabel(keys[key])}</button></div>`).join('')}</div>
-      ${pending ? `<div class="binding-capture desktop-only"><p>${actionLabels[pending]}에 지정할 키를 누르거나 아래 영역을 클릭하세요.</p><button id="bind-target" class="secondary">마우스 버튼 입력</button><button class="secondary" data-act="bind-cancel">취소</button></div>` : ''}
+      <div class="binding-grid desktop-only">${bindingKeys.map((key) => `<div><span>${labels[key]}</span><button class="secondary" aria-label="${labels[key]} 키 바꾸기" data-act="bind/${key}">${keyLabel(keys[key])}</button></div>`).join('')}</div>
+      ${pending ? `<div class="binding-capture desktop-only"><p>${labels[pending]}에 지정할 키를 누르거나 아래 영역을 클릭하세요.</p><button id="bind-target" class="secondary">마우스 버튼 입력</button><button class="secondary" data-act="bind-cancel">취소</button></div>` : ''}
       <p class="shortcut-note desktop-only">${stickyKeysNote}<br>전체 화면에서 나오려면 Esc를 길게 누르세요.</p></div><div class="settings-actions"><button class="secondary desktop-only" data-act="bind-reset">키 기본값 되돌리기</button>
       <button class="secondary" data-act="settings-back">돌아가기</button></div></main>`
     if (pending) el('bind-target').focus()
@@ -334,12 +333,12 @@ export class HUD {
       if (g.phase === 'start')
         screen.innerHTML = `<main class="intro">
           <div class="seal"><img src="/assets/ui/crest.svg" alt="" width="96" height="108"></div>
-          <h1><strong>창술사</strong> <span>키우기</span></h1>
+          <h1 aria-label="AGI키우기"><strong>AGI</strong><span>키우기</span></h1>
           <div class="start-actions">
             <button class="primary" data-act="start"><span class="start-label desktop-only">클릭해서 시작</span><span class="start-label touch-only">시작</span><span aria-hidden="true">→</span></button>
             <button class="secondary" data-act="guide" aria-haspopup="dialog">조작법</button>
           </div>
-          ${outfitPicker(savedOutfit())}
+          ${outfitPicker(savedOutfit(),this.profile())}
           <dialog id="field-manual" aria-labelledby="manual-title">
             <h2 id="manual-title">조작법</h2>
             <div id="manual-keys">${guide(this.bindings())}</div>

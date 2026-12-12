@@ -2,9 +2,8 @@ import { collectPowers, relicKeys, relics, rollRelics, type Relic } from '../dat
 import type { Skill } from '../data/skills'
 import { clamp, type Random } from '../core/math'
 import {
-  equipmentKinds,
   growth,
-  optionKeys,
+  fighterOptions, optionKeys,
   options,
   rarities,
   type EquipmentKind,
@@ -59,7 +58,11 @@ export interface Build {
   stats: Stats
   equipped: Equipped
 }
-const kinds = Object.keys(equipmentKinds) as EquipmentKind[]
+// 'spear' is the historical weapon socket key. The actual item kind and
+// allowed weapon depend on the fighter. Keep three equip categories per draw.
+export const weaponFor=(fighter:'gp'|'gem')=>fighter==='gem'?'greatsword':'spear'
+export const kindFor=(fighter:'gp'|'gem',slot:Slot)=>slot==='spear'?weaponFor(fighter):slotKind[slot]
+export const isWeapon=(kind:EquipmentKind)=>kind==='spear'||kind==='greatsword'
 export const attackSpeedCap = 150
 export function attackSpeedRange(rarity: Rarity, ascension: number) {
   const scale = (10 + ascension) / 10
@@ -80,27 +83,46 @@ export function rollRarity(random: Random, minimum: Rarity = 0, ascension = 0): 
   return 3
 }
 
+/** Convert pre-roster options by relative roll, preserving tier and rarity.
+ * Character gear never crosses between the two inventories during play. */
+export function adaptEquipment(item:Equipment,fighter:'gp'|'gem'):Equipment {
+  const kind=isWeapon(item.kind)?weaponFor(fighter):item.kind
+  const opts=item.options.map(o=>{
+    if(fighter==='gem'){
+      if(o.key==='fury')return {key:'reprisal' as const,value:o.value}
+      if(o.key==='breath')return {key:'reclaim' as const,value:o.value/100}
+    }else{
+      if(o.key==='reprisal')return {key:'fury' as const,value:o.value}
+      if(o.key==='reclaim')return {key:'breath' as const,value:o.value*100}
+    }
+    return o
+  })
+  return {...item,kind,options:opts}
+}
+
 export function generateEquipment(
   random: Random,
   bossKills: number,
   minimum: Rarity = 0,
   tier = 0,
   ascension = 0,
+  fighter:'gp'|'gem'='gp',
 ): Equipment {
   const rarity = rollRarity(random, minimum, ascension)
-  const kind = kinds[Math.floor(random.next() * kinds.length)]
+  const type = Math.floor(random.next()*3)
+  const kind=type===0?weaponFor(fighter):type===1?'armor':'accessory'
   // Grade and bosses bias rolls within the documented bounds.
   const roll = (min: number, max: number, precision = 1000, scale = 1 + 0.12 * tier) => {
     const quality = clamp(random.next() * 0.6 + rarity * 0.115 + bossKills * 0.035, 0, 1)
     return (Math.round((min + (max - min) * quality) * precision) / precision) * scale
   }
-  const pool = optionKeys.filter((key) => rarity >= 2 || key !== 'attackSpeed')
+  const pool = fighterOptions(fighter==='gem').filter((key) => rarity >= 2 || key !== 'attackSpeed')
   const gear: Equipment = {
     kind,
     tier,
     ascension,
     rarity,
-    attack: kind === 'spear' ? roll(0.05, 0.2) : 0,
+    attack: isWeapon(kind) ? roll(0.05, 0.2) : 0,
     hp: kind === 'armor' ? roll(0.05, 0.15) : 0,
     reduction: kind === 'armor' ? roll(0.04, 0.15) : 0,
     options: Array.from({ length: rarities[rarity].options + Number(kind === 'accessory') }, () => {

@@ -233,7 +233,7 @@ export class Player {
     return this.furyTicks > 0
   }
   get furyTicks() {
-    return Math.max(0, this.furyUntil - this.tick)
+    return this.blade?0:Math.max(0, this.furyUntil - this.tick)
   }
   get furyRushing() {
     const m = this.timing('fury')
@@ -504,7 +504,7 @@ export class Player {
     }
     if (!crit || s.critical) return
     s.critical = true
-    if (isSmash(a) && !(this.blade && (a==='dashSmash'||a==='heavy1'))) {
+    if (!this.blade && isSmash(a)) {
       this.furyUntil = this.tick + p.furyWindow
       this.resume = a === 'spinFinish' ? 'heavy4' : a
       this.furyChain = this.chain
@@ -526,8 +526,7 @@ export class Player {
       const blood=this.has('blood') && input.pressed.includes('heavy') && input.pressed.includes('light') && this.releaseBlood()
       for (const key of input.pressed) {
         if(blood&&(key==='light'||key==='heavy'))continue
-        if(key==='heavy'&&this.furyWindowOpen&&!this.bladeLink) this.queuedFury=true
-        else this.buffer.press(key,this.tick,key==='roll'?22:key==='heavy'?24:p.buffer)
+        this.buffer.press(key,this.tick,key==='roll'?22:key==='heavy'?24:p.buffer)
       }
       return input.held
     }
@@ -657,7 +656,7 @@ export class Player {
       this.stepStrike(current, this.attackRate * speed)
       if (this.stop > 0) return
     }
-    if (this.queuedFury) {
+    if (!this.blade && this.queuedFury) {
       this.queuedFury = false
       this.buffer.take('heavy', this.tick)
       this.startAttack('fury', input.move, look)

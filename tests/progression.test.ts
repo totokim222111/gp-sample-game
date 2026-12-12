@@ -149,7 +149,7 @@ it('전리품 40칸 상한, 초과 보상 보존, 버전 저장과 불러오기'
     equip(
       p,
       p.inventory[0].id,
-      ({ spear: 'spear', armor: 'armor', accessory: 'accessory1' } as const)[p.inventory[0].kind],
+      ({ spear: 'spear', greatsword:'spear', armor: 'armor', accessory: 'accessory1' } as const)[p.inventory[0].kind],
     ),
   ).toBe(true)
   expect(p.inventory).toHaveLength(40)

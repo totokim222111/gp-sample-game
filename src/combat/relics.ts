@@ -53,7 +53,8 @@ export class RelicCombat {
         this.damage(victims, traits.lightning, s)
       }
     }
-    if (traits.nova && s.attack === 'fury' && g.tick >= this.novaReady) {
+    const novaHit=p.blade?s.attack==='heavy2':s.attack==='fury'
+    if (traits.nova && novaHit && g.tick >= this.novaReady) {
       this.novaReady = g.tick + 180
       this.announce('nova', first.pos, 6)
       this.damage(this.targets(first.pos, 6), traits.nova, s)

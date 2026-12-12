@@ -2,11 +2,12 @@ import { powerText, weaponName } from './blade-guide'
 import { usesBlade } from './outfit-pick'
 import { relics, relicValue } from '../data/relics'
 import { equipmentKinds, rarities } from '../data/upgrades'
-import { attributes, combatPower, itemLevel, slots, slotKeys, slotKind, type Equipment, type Item } from '../progression/equipment'
+import { attributes, combatPower, itemLevel, slots, slotKeys, kindFor, type Equipment, type Item } from '../progression/equipment'
 import type { Profile } from '../progression/profile'
 import { tuning } from '../data/tuning'
 
 export function gearIcon(item: Equipment) {
+  if(item.kind==='greatsword')return `<i class="gear-icon astral-icon" aria-hidden="true" style="background-position:${(item.rarity%2)*100}% ${item.rarity<2?0:100}%"></i>`
   const row = { spear: 0, armor: 1, accessory: 2 }[item.kind]
   return `<i class="gear-icon" aria-hidden="true" style="background-position:${item.rarity * 100 / 3}% ${row * 100 / 3}%"></i>`
 }
@@ -24,7 +25,7 @@ const delta = (n: number, suffix: string) => {
 }
 export function compareWithEquipped(p: Profile, item: Item) {
   const base = attributes(tuning.player,p)
-  return slotKeys.filter(slot=>slotKind[slot]===item.kind).map(slot=>{
+  return slotKeys.filter(slot=>kindFor(p.fighter,slot)===item.kind).map(slot=>{
     const now = p.equipped[slot]
     const after = attributes(tuning.player,{ ...p, equipped:{...p.equipped,[slot]:item} })
     const diff = combatPower(after)-combatPower(base)

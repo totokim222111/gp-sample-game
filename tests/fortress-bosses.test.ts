@@ -600,7 +600,7 @@ it.each([0, 10])('무적 자동 조작이 승천 %i 요새 세 보스를 직접 
   const rng = new Random(77)
   while (!p.equipped.spear || !p.equipped.armor || !p.equipped.accessory1) {
     const item = generateEquipment(rng, 3, 1, Math.max(0, asc - 1))
-    const slot = item.kind === 'accessory' ? 'accessory1' : item.kind
+    const slot = item.kind === 'accessory' ? 'accessory1' : item.kind==='armor'?'armor':'spear'
     p.equipped[slot] ??= { ...item, id: p.nextId++ }
   }
   const g = new Game(44, snapshotBuild(p), 0, fortress, asc, p)

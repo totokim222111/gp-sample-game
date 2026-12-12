@@ -7,7 +7,7 @@ import {
   emptyStats,
   itemLevel,
   slotKeys,
-  slotKind,
+  kindFor, adaptEquipment,
   type Build,
   type Equipment,
   type Item,
@@ -18,43 +18,57 @@ import { best, type RunRecord } from './run'
 
 export const inventoryLimit = 40
 export const threshold = (level: number) => growth.xpBase + growth.xpStep * level
-export interface Profile extends Build {
-  version: 2
-  openedStages: number[]
-  highestClear: Record<number, number>
-  scores: Record<string, number>
-  highScore: number
-  firstRewards: string[]
-  disabledSkills: Skill[]
-  level: number
-  xp: number
-  points: number
-  nextId: number
-  inventory: Item[]
-  overflow: Item[]
-  records: RunRecord
+export type Fighter='gp'|'gem'
+export const fighterName={gp:'지피',gem:'젬'}
+export const fighterFor=(outfit:string):Fighter=>outfit==='gem'?'gem':'gp'
+
+/** Each fighter owns their training and their whole bag, including unclaimed
+ * gear. Only the selected record participates in drops and settlement. */
+export interface Training {
+  fighter:Fighter
+  level:number
+  xp:number
+  points:number
+  stats:Build['stats']
+  equipped:Build['equipped']
+  disabledSkills:Skill[]
+  inventory:Item[]
+  overflow:Item[]
+  nextId:number
+  firstRewards:string[]
 }
-export function createProfile(): Profile {
+export interface Profile extends Training {
+  version:2
+  standby:Training
+  openedStages:number[]
+  highestClear:Record<number,number>
+  scores:Record<string,number>
+  highScore:number
+  records:RunRecord
+}
+export function createTraining(fighter:Fighter):Training {
+  return {fighter,level:1,xp:0,points:0,stats:emptyStats(),equipped:emptyEquipped(),
+    disabledSkills:[],inventory:[],overflow:[],nextId:1,firstRewards:[]}
+}
+export function createProfile(fighter:Fighter='gp'):Profile {
   return {
-    version: 2,
-    disabledSkills: [],
-    openedStages: [1],
-    highestClear: {},
-    scores: {},
-    highScore: 0,
-    firstRewards: [],
-    level: 1,
-    xp: 0,
-    points: 0,
-    nextId: 1,
-    stats: emptyStats(),
-    equipped: emptyEquipped(),
-    inventory: [],
-    overflow: [],
-    records: { time: 0, kills: 0, bosses: 0, hit: 0, spin: 0 },
+    version:2,
+    ...createTraining(fighter),
+    standby:createTraining(fighter==='gp'?'gem':'gp'),
+    openedStages:[1],
+    highestClear:{},
+    scores:{},
+    highScore:0,
+    records:{time:0,kills:0,bosses:0,hit:0,spin:0},
   }
 }
-export const freePoints = (profile: Profile) =>
+export function switchFighter(p:Profile,id:Fighter):Profile {
+  if(p.fighter===id)return p
+  const {version,openedStages,highestClear,scores,highScore,records,standby,...active}=p
+  return {version,openedStages,highestClear,scores,highScore,records,...standby,standby:active}
+}
+export const trainingOf=(p:Profile,id:Fighter):Training=>p.fighter===id?p:p.standby
+export const freePoints = (profile: Pick<Training,'stats'|'points'>) =>
   profile.points - statKeys.reduce((sum, key) => sum + profile.stats[key], 0)
 export function addXp(profile: Profile, amount: number) {
   if (!Number.isFinite(amount) || amount <= 0) return
@@ -79,7 +93,7 @@ export function allocate(profile: Profile, key: Stat, amount: 1 | -1) {
   return true
 }
 export function storeEquipment(profile: Profile, gear: Equipment) {
-  const item: Item = { ...gear, id: profile.nextId++ }
+  const item: Item = { ...adaptEquipment(gear,profile.fighter), id: profile.nextId++ }
   item.relics = rollRelics(item)
   const destination = profile.inventory.length < inventoryLimit ? profile.inventory : profile.overflow
   destination.push(item)
@@ -95,7 +109,7 @@ function fillSlot(profile: Profile) {
     profile.inventory.push(profile.overflow.shift()!)
 }
 export function equip(profile: Profile, id: number, slot: Slot) {
-  const index = profile.inventory.findIndex((item) => item.id === id && item.kind === slotKind[slot])
+  const index = profile.inventory.findIndex((item) => item.id === id && item.kind === kindFor(profile.fighter,slot))
   if (index < 0) return false
   const [item] = profile.inventory.splice(index, 1)
   const old = profile.equipped[slot]
@@ -133,7 +147,7 @@ export function outclassed(profile: Profile): Item[] {
   const bar = new Map<EquipmentKind, { level: number; rarity: number }>()
   const open = new Set<EquipmentKind>()
   for (const slot of slotKeys) {
-    const kind = slotKind[slot], worn = profile.equipped[slot]
+    const kind = kindFor(profile.fighter,slot), worn = profile.equipped[slot]
     if (!worn) { open.add(kind); continue }
     const now = bar.get(kind)
     bar.set(kind, {
@@ -155,6 +169,7 @@ export function dismantleOutclassed(profile: Profile) {
 }
 export function snapshotBuild(profile: Profile): Build {
   return {
+    ...(profile.fighter==='gem'?{greatsword:true}:{}),
     stats: { ...profile.stats },
     equipped: { ...profile.equipped },
     skills: activeSkills(profile.level, profile.disabledSkills),

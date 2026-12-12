@@ -48,7 +48,7 @@ import { attributes, generateEquipment } from './progression/equipment'
 import {
   addXp,
   createProfile,
-  freePoints,
+  freePoints, fighterFor, switchFighter,
   settle,
   snapshotBuild,
   storeEquipment,
@@ -90,7 +90,7 @@ const frameProfile =
     ? new FrameProfile(stage.renderer.getContext() as WebGL2RenderingContext)
     : undefined
 let game = new Game(seed),
-  profile = loadProfile(localStorage),
+  profile = loadProfile(localStorage,fighterFor(stage.outfit)),
   round = 0,
   debris: Debris | undefined,
   autoplay = options.get('autoplay') === '1',
@@ -207,6 +207,8 @@ async function selectFighter(outfit: Outfit) {
   try {
     await stage.setOutfit(outfit)
     if(serial===switchSerial) {
+      const selected=switchFighter(profile,fighterFor(stage.outfit))
+      if(selected!==profile){profile=selected;persist()}
       markOutfit(stage.outfit)
       if(game.phase==='prepare')hud.refreshPreparation()
     }
@@ -434,6 +436,7 @@ const api = {
         triangles: stage.renderer.info.render.triangles, warnings: enemyEffects.warningCount },
       effects: { blurActive: stage.blur.active },
       meta: {
+        fighter:profile.fighter,
         level: profile.level,
         xp: profile.xp,
         statPoints: freePoints(profile),
@@ -513,7 +516,7 @@ const api = {
     const random = new Random(seed ^ profile.nextId ^ 0x442845a1)
     for (let i = 0; i < count; i++) {
       if (inRun) game.loot.push(game.rollLoot())
-      else storeEquipment(profile, generateEquipment(random, 0, 0, (destination.id - 1) * 4 + destination.ascension, destination.ascension))
+      else storeEquipment(profile, generateEquipment(random, 0, 0, (destination.id - 1) * 4 + destination.ascension, destination.ascension,profile.fighter))
     }
     if (!inRun) {
       persist()
@@ -521,7 +524,7 @@ const api = {
     }
   },
   resetSave: () => {
-    profile = createProfile()
+    profile = createProfile(fighterFor(stage.outfit))
     Object.assign(destination, { id: fortress.id, ascension: 0, debugUnlocked: false })
     persist()
     if (game.phase === 'prepare') hud.refreshPreparation()

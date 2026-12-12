@@ -81,8 +81,7 @@ export class BladeGuard {
   }
   connect(p:Player,a:Attack) {
     if(a==='dashSmash')return
-    const fraction=a==='heavy2'||a==='spinFinish'?.055:a==='heavy1'?.028:
-      a==='fury'?.06+p.bonus('breath')*.0015:.016
+    const fraction=a==='heavy2'||a==='spinFinish'?.055*(1+p.bonus('reclaim')):a==='heavy1'?.028:.016
     const regen=Math.max(1,p.attributes.regen/25)
     this.refund(p,p.maxHp*fraction*regen*(this.empowered?1.6:1))
   }

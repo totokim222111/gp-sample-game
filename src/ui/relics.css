@@ -26,6 +26,10 @@
   width: 40px;
   vertical-align: middle;
 }
+.gear-icon.astral-icon {
+  background-image: url('/assets/ui/greatswords.webp');
+  background-size: 200% 200%;
+}
 .gear-item {
   display: grid;
   place-items: center;

@@ -6,7 +6,7 @@ declare global {
   interface Window { bladeScenes: Scene[] }
 }
 
-test('젬짱 선택과 저장, 어깨치기, 흡수 뒤 2연타와 재돌진, 두 손과 대검의 일치',async({page})=>{
+test('젬 선택과 저장, 어깨치기, 흡수 뒤 2연타와 재돌진, 두 손과 대검의 일치',async({page})=>{
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
@@ -85,7 +85,7 @@ test('젬짱 선택과 저장, 어깨치기, 흡수 뒤 2연타와 재돌진, �
   expect(errors).toEqual([])
 })
 
-test('터치만으로 젬짱으로 교체해 2연타를 연결한다',async({browser,baseURL})=>{
+test('터치만으로 젬으로 교체해 2연타를 연결한다',async({browser,baseURL})=>{
   const ctx=await browser.newContext({baseURL,viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:2})
   try {
     const page=await ctx.newPage()

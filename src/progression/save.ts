@@ -1,8 +1,8 @@
 import { rollRelics } from '../data/relics'
 import { skillKeys } from '../data/skills'
 import { equipmentKinds, options, rarities, statKeys } from '../data/upgrades'
-import { attackSpeedRange, slotKeys, slotKind, type Item, type Slot } from './equipment'
-import { createProfile, freePoints, inventoryLimit, type Profile } from './profile'
+import { attackSpeedRange, slotKeys, adaptEquipment, kindFor, type Item, type Slot } from './equipment'
+import { createProfile, createTraining, switchFighter, freePoints, inventoryLimit, type Profile, type Training, type Fighter } from './profile'
 import { best } from './run'
 
 export const saveKey = 'courtyard.profile'
@@ -74,96 +74,79 @@ function repairItems(data: unknown) {
   if (p.equipped && typeof p.equipped === 'object')
     for (const k of slotKeys) if (p.equipped[k] != null) p.equipped[k] = repairItem(p.equipped[k])
 }
-function decode(data: unknown): Profile | null {
-  repairItems(data)
-  if (!data || typeof data !== 'object') return null
-  const version = (data as { version?: number }).version
-  if (version !== 1 && version !== 2) return null
-  const p = data as Profile
-  if (
-    !whole(p.level, 1) ||
-    !whole(p.xp) ||
-    !whole(p.points) ||
-    !whole(p.nextId, 1) ||
-    !p.stats ||
-    !statKeys.every((k) => whole(p.stats[k])) ||
-    freePoints(p) < 0 ||
-    !Array.isArray(p.inventory) ||
-    p.inventory.length > inventoryLimit ||
-    !Array.isArray(p.overflow) ||
-    !p.equipped ||
-    !slotKeys.every(
-      (k) => p.equipped[k] === null || (validItem(p.equipped[k]) && p.equipped[k]!.kind === slotKind[k]),
-    )
-  )
-    return null
-  const items = [...p.inventory, ...p.overflow, ...slotKeys.flatMap((k: Slot) => p.equipped[k] ?? [])]
-  if (
-    !items.every(validItem) ||
-    items.some((i) => i.id >= p.nextId) ||
-    new Set(items.map((i) => i.id)).size !== items.length
-  )
-    return null
-  const fresh = createProfile()
-  const progress = version === 1 ? fresh : p
-  const validKey = (key: string) => /^[1-4]\/(?:[0-9]|1[0-9]|20)$/.test(key)
-  if (
-    !Array.isArray(progress.openedStages) ||
-    !progress.openedStages.includes(1) ||
-    !progress.openedStages.every((id) => whole(id, 1) && id <= 4) ||
-    !progress.highestClear ||
-    !Object.entries(progress.highestClear).every(
-      ([id, n]) => /^[1-4]$/.test(id) && whole(n) && n <= 20,
-    ) ||
-    !progress.scores ||
-    !Object.entries(progress.scores).every(([key, n]) => validKey(key) && whole(n)) ||
-    !whole(progress.highScore) ||
-    !Array.isArray(progress.firstRewards) ||
-    !progress.firstRewards.every((key) => typeof key === 'string' && validKey(key))
-  )
-    return null
-  for (const item of items) {
-    item.tier ??= 0
-    item.ascension ??= 0
+const validKey=(key:string)=>/^[1-4]\/(?:[0-9]|1[0-9]|20)$/.test(key)
+function readTraining(data:unknown, fighter:Fighter):Training|null{
+  if(!data||typeof data!=='object')return null
+  const p=data as Training
+  repairItems(p)
+  if(!whole(p.level,1)||!whole(p.xp)||!whole(p.points)||!whole(p.nextId,1)||
+    !p.stats||!statKeys.every(k=>whole(p.stats[k]))||freePoints(p)<0||
+    !Array.isArray(p.inventory)||p.inventory.length>inventoryLimit||
+    !Array.isArray(p.overflow)||!p.equipped||
+    !Array.isArray(p.firstRewards)||!p.firstRewards.every(key=>typeof key==='string'&&validKey(key)))return null
+  const equipped={spear:p.equipped.spear,armor:p.equipped.armor,accessory1:p.equipped.accessory1,accessory2:p.equipped.accessory2}
+  const items=[...p.inventory,...p.overflow,...slotKeys.flatMap((k:Slot)=>equipped[k]??[])]
+  if(!items.every(validItem)||items.some(i=>i.id>=p.nextId)||new Set(items.map(i=>i.id)).size!==items.length)return null
+  for(const item of items){
+    // Legacy players shared a weapon slot and both characters stored 'spear'.
+    Object.assign(item,adaptEquipment(item,fighter))
   }
-  return {
-    ...p,
-    version: 2,
-    disabledSkills: skillKeys.filter(
-      (key) => Array.isArray(p.disabledSkills) && p.disabledSkills.includes(key),
-    ),
-    openedStages: progress.openedStages,
-    highestClear: progress.highestClear,
-    scores: progress.scores,
-    highScore: progress.highScore,
-    firstRewards: progress.firstRewards,
-    equipped: {
-      spear: p.equipped.spear,
-      armor: p.equipped.armor,
-      accessory1: p.equipped.accessory1,
-      accessory2: p.equipped.accessory2,
-    },
-    records: best(createProfile().records, p.records ?? {}),
-  }
+  if(!slotKeys.every(k=>equipped[k]===null || equipped[k]?.kind===kindFor(fighter,k)))return null
+  return {fighter,level:p.level,xp:p.xp,points:p.points,stats:p.stats,nextId:p.nextId,
+    disabledSkills:skillKeys.filter(k=>Array.isArray(p.disabledSkills)&&p.disabledSkills.includes(k)),
+    inventory:p.inventory,overflow:p.overflow,equipped,firstRewards:p.firstRewards}
 }
-export const rejectedKey = saveKey + '.rejected'
-/** Set when the stored profile could not be read; the original text is kept under `rejectedKey`. */
-export let saveRejected = false
-export function loadProfile(storage: SaveStorage) {
-  const fresh = createProfile()
-  saveRejected = false
-  let saved: string | null = null
-  try {
-    saved = storage.getItem(saveKey)
-    if (saved !== null) {
-      const raw = JSON.parse(saved)
-      const decoded = decode(raw)
-      if (decoded && raw.version === 1) saveProfile(storage, decoded)
-      if (decoded) return decoded
-      throw Error('unreadable profile')
+
+export const rejectedKey=saveKey+'.rejected'
+export const sharedBackupKey=saveKey+'.shared'
+export let saveRejected=false
+
+/** Keep one atomic save with the active hero at the original root. Character
+ * selection is restored independently of which outfit finished downloading. */
+export function loadProfile(storage:SaveStorage,selected?:Fighter):Profile{
+  const fresh=createProfile(selected)
+  saveRejected=false
+  let saved:string|null=null
+  try{
+    saved=storage.getItem(saveKey)
+    if(saved!==null){
+      const raw=JSON.parse(saved) as Profile
+      const version=(raw as {version:number}).version
+      if(version!==1&&version!==2)throw Error('Unknown save version')
+      const legacy=version===1||(!raw.fighter&&!raw.standby)
+      if(!legacy&&raw.fighter!=='gp'&&raw.fighter!=='gem')throw Error('Unknown fighter')
+      const id=legacy?(selected??'gp'):raw.fighter
+      const other=id==='gem'?'gp':'gem'
+      const account=version===1?fresh:raw
+      if(!Array.isArray(account.openedStages)||!account.openedStages.includes(1)||
+          !account.openedStages.every(n=>whole(n,1)&&n<=4)||
+          !account.highestClear||!Object.entries(account.highestClear).every(([stage,n])=>/^[1-4]$/.test(stage)&&whole(n)&&n<=20)||
+          !account.scores||!Object.entries(account.scores).every(([key,n])=>validKey(key)&&whole(n))||
+          !whole(account.highScore))throw Error('Unreadable campaign')
+      if(version===1)raw.firstRewards=[]
+      const active=readTraining(raw,id)
+      const standby=legacy?createTraining(other):raw.standby?.fighter===other?readTraining(raw.standby,other):null
+      if(!active&&!standby||legacy&&!active)throw Error('Unreadable save')
+      if(!active||!standby){
+        // Salvage the intact fighter and preserve a copy of the broken record.
+        saveRejected=true
+        try{storage.setItem(rejectedKey,saved)}catch{}
+      }
+      const profile:Profile={
+        version:2,...(active??createTraining(id)),standby:standby??createTraining(other),
+        openedStages:account.openedStages,highestClear:account.highestClear,
+        scores:account.scores,highScore:account.highScore,records:best(fresh.records,raw.records??{})
+      }
+      if(legacy){
+        try{
+          if(!storage.getItem(sharedBackupKey))storage.setItem(sharedBackupKey,saved)
+        }catch{ /* Keep the in-memory migration even when storage is full. */ }
+        saveProfile(storage,profile)
+      }
+      return selected?switchFighter(profile,selected):profile
     }
-    const old = JSON.parse(storage.getItem('courtyard.records') ?? 'null')
-    if (old) fresh.records = best(fresh.records, old)
+    const old=JSON.parse(storage.getItem('courtyard.records')??'null')
+    if(old)fresh.records=best(fresh.records,old)
   } catch {
     // Never let the next save silently overwrite progress we failed to read: park the original first.
     if (saved !== null) {

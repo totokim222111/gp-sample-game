@@ -115,8 +115,26 @@ export class ObjectSkin {
       group.add(mesh)
     }
   }
+  private bladePickup(){
+    const group=new T.Group()
+    const mesh=this.stage.hero.root.getObjectByName('Astral_edge')
+    // The character owns this geometry. Dropped miniatures share it without
+    // allocating another texture or disposing the actor's material on pickup.
+    const model=mesh instanceof T.Mesh?mesh.clone():this.token.clone()
+    model.scale.setScalar(mesh instanceof T.Mesh ? .35 : 1)
+    model.rotation.set(0,0,.58)
+    model.position.set(0,.52,0)
+    model.visible=true
+    model.castShadow=false
+    const pivot=new T.Group()
+    pivot.add(model)
+    group.add(pivot)
+    group.userData.shared=true
+    return group
+  }
+  private token=block(.148,.78,.056,0xffd999)
   private pickup(name: string, color: string) {
-    const group = this.stage.destruction!.model(name)
+    const group = name==='loot-greatsword'?this.bladePickup():this.stage.destruction!.model(name)
     let material = this.beaconMaterials.get(color)
     if (!material) {
       material = new T.ShaderMaterial({
@@ -222,12 +240,12 @@ export class ObjectSkin {
         const group = new T.Group()
         const color = 0xd5cfb7
         const gear =
-          drop.item.kind === 'spear'
+          drop.item.kind==='greatsword'?block(.145,.72,.057,0xe1c59c):drop.item.kind === 'spear'
             ? block(0.08, 0.64, 0.08, color)
             : drop.item.kind === 'armor'
               ? block(0.43, 0.35, 0.15, color)
               : solid(new T.TorusGeometry(0.15, 0.045, 5, 10), color)
-        if (drop.item.kind === 'spear') gear.rotation.z = 0.55
+        if (drop.item.kind === 'spear'||drop.item.kind==='greatsword') gear.rotation.z = 0.55
         group.add(gear)
         return group
       })
