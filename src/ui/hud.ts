@@ -11,8 +11,9 @@ import { saveRejected } from '../progression/save'
 import type { Game, Phase } from '../core/game'
 import type { Vec } from '../core/math'
 import { tuning } from '../data/tuning'
+import { dropLevel } from '../data/stages'
 import { record, type RunRecord } from '../progression/run'
-import { inventoryLimit, type Profile } from '../progression/profile'
+import { campaignStart, inventoryLimit, type Profile } from '../progression/profile'
 import type { Equipment } from '../progression/equipment'
 import { type Destination, gearEffects, itemName, number, Preparation, rarityText } from './preparation'
 import {
@@ -314,8 +315,7 @@ export class HUD {
     if (this.phase === 'prepare') this.preparation?.setProfile(this.profile())
   }
   showBreakthrough(g: Game) {
-    const n = g.clearReward?.newAscension
-    el('clear-notice').textContent = n != null ? '승천 ' + n + ' 해금' : '연장전'
+    el('clear-notice').textContent = '승천 ' + g.ascension + ' 진입 · 장비 Lv.' + (g.rules.tier + 1)
     el('breakthrough').hidden = false
   }
   endBreakthrough() {
@@ -350,7 +350,7 @@ export class HUD {
       this.updateSaveStatus()
       const screen = el('screen')
       screen.className = g.phase
-      el('battle').hidden = g.phase === 'start' || g.phase === 'prepare' || g.phase === 'settings'
+      el('battle').hidden = g.phase !== 'play' && g.phase !== 'paused'
       screen.hidden = g.phase === 'play'
       if (g.phase === 'start')
         screen.innerHTML = `<main class="intro">
@@ -388,6 +388,12 @@ export class HUD {
         const now = record(g)
         const profile = this.profile()
         const high = profile.records
+        const resume = campaignStart(profile)
+        const campaignClear = !g.ascension && g.cleared
+        const resultTitle = campaignClear ? g.stage.id + '막 돌파' : '전투 결과'
+        const outcome = g.ascension > 0 ? '다음 출전 · 승천 ' + resume.ascension + ' · 장비 Lv.' + dropLevel(resume.id, resume.ascension)
+          : g.clearReward?.newStage ? g.clearReward.newStage + ' 해금'
+          : g.clearReward?.newAscension ? '승천 ' + g.clearReward.newAscension + ' 해금 · 장비 Lv.' + dropLevel(resume.id, resume.ascension) : ''
         const names = {
           time: '생존 시간',
           kills: '처치',
@@ -398,15 +404,15 @@ export class HUD {
         const fmt = (k: keyof RunRecord, n: number) =>
           k === 'time' ? clock(n) : k === 'spin' ? n.toFixed(1) + '초' : n.toLocaleString('ko-KR')
         const rewards = g.loot
-          .map((item) => `<details><summary>${rarityText(item)}</summary>${gearEffects(item)}</details>`)
+          .map((item) => `<details><summary>${rarityText(item, 'Lv.' + itemLevel(item) + ' ' + itemName(item))}</summary>${gearEffects(item)}</details>`)
           .join('')
-        screen.innerHTML = `<main class="sheet result-sheet"><h2>전투 결과</h2><div class="sheet-body">
-          <div class="result-columns"><section class="result-score"><small>${g.stage.name} · 승천 ${g.ascension}</small>
+        screen.innerHTML = `<main class="sheet result-sheet"><h2>${resultTitle}</h2><div class="sheet-body">
+          <div class="result-columns"><section class="result-score"><small>${g.stage.name} · 승천 ${g.startAscension}${g.startAscension < g.ascension ? ' → '+g.ascension : ''}</small>
           <h3>점수 <b>${number(g.score.total)}</b></h3>
           <p>${[g.scoreRecord?.stageBest && '단계 기록 갱신', g.scoreRecord?.overallBest && '전체 기록 갱신'].filter(Boolean).join(' · ')}</p>
           <dl class="attributes"><div><dt>처치 점수</dt><dd>${number(Math.round(g.score.kills))}</dd></div><div><dt>기술 보너스</dt><dd>${number(Math.round(g.score.technique))}</dd></div><div><dt>돌파 점수</dt><dd>${number(Math.round(g.score.clear))}</dd></div></dl>
-          <p>승천 ×${g.rules.ascensionScore.toFixed(2)} · 스테이지 ×${g.rules.stageScore}${g.cleared ? ' · 연장전 획득분 ×1.5' : ''}</p>
-          <p>${[g.clearReward?.newAscension != null && '승천 ' + g.clearReward.newAscension + ' 해금', g.clearReward?.newStage && g.clearReward.newStage + (g.clearReward.newStageReady ? ' 해금' : ' 해금 (준비 중)')].filter(Boolean).join(' · ')}</p>
+          <p>${g.ascension > g.startAscension ? '최종 ' : ''}승천 ×${g.rules.ascensionScore.toFixed(2)} · 전장 ×${g.rules.stageScore}</p>
+          ${outcome ? '<p><strong>'+outcome+'</strong></p>' : ''}
           <p>단계 최고 ${number(profile.scores[g.stage.id + '/' + g.ascension] ?? 0)} · 전체 최고 ${number(profile.highScore)}</p>
           </section><table><thead><tr><th></th><th>이번 기록</th><th>최고 기록</th></tr></thead><tbody>${(Object.keys(now) as (keyof RunRecord)[]).map((k) => `<tr><th scope="row">${names[k]}</th><td>${fmt(k, now[k])}</td><td>${fmt(k, high[k])}</td></tr>`).join('')}</tbody></table></div>
           <dl class="run-rewards"><div><dt>얻은 경험치</dt><dd>+${number(g.xpGained)}</dd></div><div><dt>얻은 장비</dt><dd>${number(g.loot.length)}개</dd></div></dl>
@@ -427,7 +433,7 @@ export class HUD {
     write('score', number(g.score.total))
     write('chain', g.score.chain + ' ×' + g.score.chainFactor.toFixed(2))
     el('chain-hud').classList.toggle('expiring', !g.boss && g.score.chain > 0 && g.score.remaining <= 60)
-    write('act', g.practice?'연습':g.cleared ? '연장전' : g.act + '막')
+    write('act', g.practice ? '연습' : (g.ascension ? '승천 ' + g.ascension : g.stage.id + '막') + ' · ' + g.act + '/3')
     const { phase, defeated, notice, mini } = g.progress
     const gate = Math.max(0, g.progress.remaining) + '마리 남음'
     const next = mini ? '전투 중' : gate

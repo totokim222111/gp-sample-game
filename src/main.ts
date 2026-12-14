@@ -3,9 +3,8 @@ import { showPractice } from './ui/practice'
 import { LancerSkin } from './render/lancer-skin'
 import { activeSkills, skillRules } from './data/skills'
 import { EnemyEffects } from './render/enemy-effects'
-import { fortress, stages, maxAscension } from './data/stages'
+import { fortress, stages, dropLevel } from './data/stages'
 import { ContactShadows } from './render/contact-shadows'
-import { canDeploy, recordScore } from './progression/profile'
 import type { Destination } from './ui/preparation'
 import * as T from 'three'
 import './ui/style.css'
@@ -53,12 +52,11 @@ import {
   addXp,
   createProfile,
   freePoints, fighterFor, switchFighter,
-  settle,
+  campaignStart, canDeploy,
   snapshotBuild,
   storeEquipment,
 } from './progression/profile'
 import { loadProfile, saveProfile } from './progression/save'
-import { record } from './progression/run'
 import { type Binding } from './ui/bindings'
 import { VisualSettings } from './ui/visual-settings'
 import type { DestructionEffects } from './render/destruction-fx'
@@ -78,7 +76,6 @@ const stage = new Stage(canvas, visuals.graphics),
   objects = new ObjectSkin(stage)
 stage.view = loadView(touchDevice)
 const bossSkins = (['breaker','stalker','behemoth'] as const).map(type=>new BossSkin(stage,type))
-const destination: Destination = { id: 1, ascension: 0, debugUnlocked: false }
 const enemyEffects = new EnemyEffects(stage.scene)
 const relicFX = new RelicFX(stage.scene)
 const astralFX = new AstralFX(stage.scene)
@@ -102,6 +99,7 @@ let game = new Game(seed),
   god = false,
   slow = 0,
   fps = 0
+const destination: Destination = { ...campaignStart(profile), debugUnlocked: false }
 let destruction: DestructionEffects | undefined
 let combatFx: CombatFx | undefined
 const combatAtlas = options.get('gfx') === 'graybox' ? undefined : CombatFx.load().catch(() => undefined)
@@ -491,9 +489,7 @@ const api = {
   selectStage: (id: number, ascension: number) => {
     if (
       !['start', 'prepare', 'result'].includes(game.phase) ||
-      !Number.isInteger(ascension) ||
-      ascension < 0 ||
-      ascension > maxAscension
+      !Number.isSafeInteger(ascension) || ascension < 0
     )
       return false
     if (
@@ -546,7 +542,7 @@ const api = {
     const random = new Random(seed ^ profile.nextId ^ 0x442845a1)
     for (let i = 0; i < count; i++) {
       if (inRun) game.loot.push(game.rollLoot())
-      else storeEquipment(profile, generateEquipment(random, 0, 0, (destination.id - 1) * 4 + destination.ascension, destination.ascension,profile.fighter))
+      else storeEquipment(profile, generateEquipment(random, 0, 0, dropLevel(destination.id, destination.ascension) - 1, destination.ascension,profile.fighter))
     }
     if (!inRun) {
       persist()
@@ -747,7 +743,7 @@ if (options.get('debug') === '1')
         if (playing) api.deploy()
       },
       skipAct: () => game.skipAct(),
-      scoreFactor: () => game.score.scaled(game.score.chainFactor, game.cleared),
+      scoreFactor: () => game.score.scaled(game.score.chainFactor),
     },
     (v) => {
       effects.debug = v
@@ -803,15 +799,8 @@ function finishRun() {
     return
   }
   if (game.scoreRecord) return
-  game.secureLoot()
-  const claimed = new Set(game.clearReward?.rewards ?? [])
-  settle(
-    profile,
-    game.xpGained,
-    game.loot.filter((item) => !claimed.has(item)),
-    record(game),
-  )
-  game.scoreRecord = recordScore(profile, game.stage.id, game.ascension, game.score.total)
+  game.finish()
+  if (game.cleared || game.ascension > 0) Object.assign(destination, campaignStart(profile))
   persist()
   controls.exit(touch.enabled)
 }
@@ -922,9 +911,10 @@ function tick(reviewInput?:Input) {
         debris?.burst(event,body?.id,body?.yaw,visuals.graphics.effective)
     }
     if (event.kind === 'bossDeath') slow = Math.max(slow, tuning.feel.slowSeconds)
-    if (event.kind === 'breakthrough') {
-      slow = 5
+    if (event.kind === 'breakthrough' && game.ascension > 0) {
+      slow = 1.5
       hud.showBreakthrough(game)
+      Object.assign(destination, campaignStart(profile))
       persist()
     }
     if (event.kind === 'loot') hud.showLoot(event.item)

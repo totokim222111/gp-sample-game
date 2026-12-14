@@ -1,4 +1,5 @@
-import { stages, stageKey, changes, modifiers, maxAscension } from '../data/stages'
+import { stages, stageKey, changes, modifiers, dropLevel } from '../data/stages'
+import { rarityBoost } from '../progression/equipment'
 import type { Profile } from '../progression/profile'
 import type { Destination } from './preparation'
 
@@ -27,8 +28,9 @@ function portrait(p:Profile, dest:Destination, stage:typeof stages[number]) {
   const locked = !open || !stage.map
   const i = stage.id-1
   const best = p.highestClear[stage.id] ?? -1
+  const progress = best > 0 ? '승천 '+best+' 돌파' : best === 0 ? '돌파 완료' : '미돌파'
   const state = !open ? short[i-1] + ' 돌파 시 개방' : !stage.map ? '준비 중' :
-    best>=0 ? '승천 '+best+' 돌파' : '미돌파'
+    dest.ascension ? progress : '장비 Lv.'+dropLevel(stage.id,0)+' · '+progress
   return `<button class="chapter" data-act="stage/${stage.id}" aria-label="${stage.id}. ${stage.name} · ${state}"
     aria-pressed="${dest.id===stage.id}" ${locked?'disabled':''}>
     <span class="chapter-art" style="background-position:${i%2 * 100}% ${Math.floor(i/2)*100}%"></span>
@@ -36,6 +38,16 @@ function portrait(p:Profile, dest:Destination, stage:typeof stages[number]) {
     <span class="chapter-info"><strong>${stage.name}</strong><small>${locked?lock:''}${state}</small></span>
   </button>`
 }
+// Keep the menu bounded even for a long-running save. The steppers always
+// move one level and both ends of the unlocked range remain selectable.
+function ascentOptions(n: number, limit: number) {
+  const first = Math.max(0, Math.min(n - 25, limit - 50))
+  const choices = new Set([0, 1, limit, n])
+  for (let i = 0; i <= Math.min(50, limit); i++) choices.add(first + i)
+  return [...choices].sort((a, b) => a - b).map(k =>
+    `<option value="${k}" ${n===k?'selected':''} ${k>limit?'disabled':''}>${k}${k>limit?' · 잠김':''}</option>`).join('')
+}
+
 export function expedition(p:Profile, dest:Destination, limit:number, power:number, recommended:number) {
   const {id, ascension:n} = dest
   const key = stageKey(id,n)
@@ -43,13 +55,16 @@ export function expedition(p:Profile, dest:Destination, limit:number, power:numb
   const conditions = changes.filter(([at])=>at<=n).map(([,label])=>label)
   const risk = power < recommended*.85 ? '위험' : power >= recommended*1.5 ? '쉬움' : '적정'
   const first = !p.firstRewards.includes(key)
+  const goal = n > 0 ? '보스 3회 격파마다 자동 승천'
+    : id < 4 ? (p.openedStages.includes(id+1) ? '돌파 즉시 정산' : (id+1)+'막 개방') + (limit ? '' : ' · 4막 돌파 시 승천 해금')
+    : limit ? '돌파 즉시 정산' : '승천 1 해금 · 장비 Lv.11부터'
   return `<div class="stage-list">${stages.map(stage=>portrait(p,dest,stage)).join('')}</div>
     <div class="contract">
       <div class="stage-stats">
         <div class="ascent">
           <label for="ascension">승천</label>
           <button aria-label="승천 내리기" data-act="ascension/${n-1}" ${n===0?'disabled':''}>−</button>
-          <select id="ascension" aria-label="승천 단계">${Array.from({length:maxAscension+1},(_,k)=>`<option value="${k}" ${n===k?'selected':''} ${k>limit?'disabled':''}>${k}${k>limit?' · 잠김':''}</option>`).join('')}</select>
+          <select id="ascension" aria-label="승천 단계">${ascentOptions(n, limit)}</select>
           <button aria-label="승천 올리기" data-act="ascension/${n+1}" ${n>=limit?'disabled':''}>+</button>
         </div>
         <span>전투력 <b>${fmt(power)}</b></span>
@@ -58,8 +73,8 @@ export function expedition(p:Profile, dest:Destination, limit:number, power:numb
       </div>
       <div class="contract-info">
         <div>
-          <h3>세 막의 보스 모두 처치</h3>
-          <p>${n===0 && id<4 && !p.openedStages.includes(id+1)? stages[id].name+' 개방 · ':''}${n>=limit && n<maxAscension?'승천 '+(n+1)+' 해금':'돌파 후 연장전'}</p>
+          <h3>${n ? '승천 '+n+' → '+(n+1) : id+'막 · 보스 3회 격파 후 종료'}</h3>
+          <p>${goal}</p>
         </div>
         <div class="prize">
           ${p.fighter==='gem'
@@ -69,7 +84,7 @@ export function expedition(p:Profile, dest:Destination, limit:number, power:numb
         </div>
         <div>
           <h3>경험치 ×${rules.xp.toFixed(2)}</h3>
-          <p>점수 ×${(rules.stageScore*rules.ascensionScore).toFixed(2)}${n?' · 희귀 이상 +'+n*2+'%p':''}</p>
+          <p>점수 ×${(rules.stageScore*rules.ascensionScore).toFixed(2)}${n?' · 희귀 이상 +'+rarityBoost(n)+'%p':''}</p>
         </div>
       </div>
       <p class="contract-rule">${conditions.length?conditions.join(' · '):'기본 공세'} · 적 체력 ×${rules.hp.toFixed(2)} · 피해 ×${rules.damage.toFixed(2)}</p>

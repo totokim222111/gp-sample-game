@@ -30,7 +30,7 @@ export class MiniCombat {
       const stats = enemies.hound.stats
       const dogs = Array.from({ length: houndmaster.packSize }, (_, i) => {
         const point = offset(e.pos, e.yaw + (i - 1) * 0.95, 1.8)
-        const dog = new Enemy(this.g.nextId++, 'hound', point, stats.hp * this.g.rules.hp * this.g.overtimeStrength, stats.radius)
+        const dog = new Enemy(this.g.nextId++, 'hound', point, stats.hp * this.g.rules.hp, stats.radius)
         dog.owner = e
         dog.yaw = e.yaw
         slide(dog.pos, dog.radius, this.g.standing)
@@ -246,7 +246,7 @@ export class MiniCombat {
     g.events.push({ kind: 'sound', name: 'houndLeap' }, { kind: 'blast', pos: { ...e.pos }, radius: 0.65 })
     const area = { ...bite.area, reach: length }
     if (overlaps(e.pos, yaw, area, p.pos, 0.32) &&
-        p.hurt((commanded ? hound.commandedDamage : bite.damage) * g.rules.damage * g.overtimeStrength,
+        p.hurt((commanded ? hound.commandedDamage : bite.damage) * g.rules.damage,
           commanded ? 'medium' : bite.grade, g.god))
       p.moveSlowUntil = p.tick + hound.slowTicks
   }

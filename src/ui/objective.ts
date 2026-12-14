@@ -98,7 +98,7 @@ export class ObjectiveHUD {
         this.panel.setAttribute('aria-label',e.spirit===1?'금빛 풍뎅이 추적':'중간보스 조준 전환')
       } else if (this.target && !g.boss && this.target.hp <= 0) {
         if(this.target.spirit===1)this.announce(g.spirits.caught?'풍뎅이 포획  ·  영웅 이상 장비':'풍뎅이가 달아났다',g.tick+90)
-        else if(!g.practice)this.announce(this.name.textContent + (g.cleared?' 격파  ·  기력 회복':' 격파  ·  체력과 기력 회복'),g.tick+110)
+        else if(!g.practice)this.announce(this.name.textContent + ' 격파  ·  체력과 기력 회복',g.tick+110)
       }
       this.target = e
     }

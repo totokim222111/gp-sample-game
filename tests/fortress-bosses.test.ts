@@ -570,26 +570,28 @@ it('보스별 체력 절반·경직·처치 점수·경험치·희귀 장비 둘
   }
 })
 
-it('보스 3종 순서 추첨과 연장전 무작위 재등장·누적 강화', () => {
+it('승천마다 세 보스를 한 번씩 다시 추첨하고 현재 승천 배율을 쓴다', () => {
   const orders = new Set<string>()
   for (let seed = 0; seed < 40; seed++) orders.add(new Game(seed).roster.bosses.join())
   expect(orders.size).toBe(6)
-  const g = new Game(63)
+  const g = new Game(63, undefined, 0, fortress, 1)
   g.start()
-  const reappeared = new Set()
+  const rounds = new Set<string>()
   for (let i = 0; i < 21; i++) {
     g.skipToBoss()
     g.step(neutral())
     const b = g.boss!
-    if (i < 3) expect(b.type).toBe(g.roster.bosses[i])
-    else {
-      reappeared.add(b.type)
-      expect(b.maxHp).toBeCloseTo(b.stats.hp * (1 + (i - 2) * 0.3))
-      expect(b.damageFactor).toBeCloseTo(1 + (i - 2) * 0.3)
+    expect(g.ascension).toBe(Math.floor(i/3) + 1)
+    expect(b.type).toBe(g.roster.bosses[i%3])
+    expect(b.maxHp).toBeCloseTo(b.stats.hp * (1 + .18 * g.ascension))
+    expect(b.damageFactor).toBeCloseTo(1 + .1 * g.ascension)
+    if (i%3 === 0) {
+      expect(new Set(g.roster.bosses).size).toBe(3)
+      rounds.add(g.roster.bosses.join())
     }
     g.kill(b)
   }
-  expect(reappeared.size).toBe(3)
+  expect(rounds.size).toBeGreaterThan(1)
 })
 
 it.each([0, 10])('무적 자동 조작이 승천 %i 요새 세 보스를 직접 처치해 돌파한다', asc => {
@@ -611,9 +613,9 @@ it.each([0, 10])('무적 자동 조작이 승천 %i 요새 세 보스를 직접 
     g.skipToBoss()
     g.step(bot(g))
     fought.push(g.boss!.type)
-    for (let n = 0; g.act === act && n < 96000; n++) g.step(bot(g))
-    expect(g.act, '막 ' + act + ' 보스 ' + g.boss?.type + ' 체력 ' + g.boss?.hp).toBe(act + 1)
+    for (let n = 0; g.phase === 'play' && g.act === act && n < 96000; n++) g.step(bot(g))
+    expect(g.act, '막 ' + act + ' 보스 ' + g.boss?.type + ' 체력 ' + g.boss?.hp).toBe(act < 3 ? act + 1 : asc ? 1 : 3)
   }
   expect(new Set(fought).size).toBe(3)
-  expect([g.cleared, g.bossKills, g.phase]).toEqual([true, 3, 'play'])
+  expect([g.cleared, g.bossKills, g.phase, g.ascension]).toEqual([true, 3, asc ? 'play' : 'result', asc ? asc + 1 : 0])
 }, 120000)

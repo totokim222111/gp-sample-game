@@ -57,12 +57,12 @@ it('등록된 후보만 추첨하고 첫 막에 졸개와 원거리가 들어간
   expect(formation({ ...fortress, normals: [] }, new Random(3)).acts[0].normals).toEqual([])
 })
 it('승천과 스테이지의 배율·경계', () => {
-  expect(modifiers(2, 0)).toMatchObject({ hp: 1.72, damage: 1.4, stageScore: 2, xp: 1.6, tier: 4 })
+  expect(modifiers(2, 0)).toMatchObject({ hp: 1.72, damage: 1.4, stageScore: 2, xp: 1.6, tier: 2 })
   const rules = modifiers(3, 20)
   expect(rules.hp).toBeCloseTo(1.72 ** 2 * 4.6)
   expect(rules.damage).toBeCloseTo(1.4 ** 2 * 3)
   expect(rules.xp).toBeCloseTo(1.6 ** 2 * 4)
-  expect(rules).toMatchObject({ stageScore: 4, ascensionScore: 6, tier: 28, speed: 1.15 })
+  expect(rules).toMatchObject({ stageScore: 4, ascensionScore: 6, tier: 29, speed: 1.15 })
   for (let n = 0; n <= 20; n++) {
     expect(modifiers(1, n)).toMatchObject({
       waveIntervalReduction: n >= 1 ? 10 : 0,
@@ -124,7 +124,7 @@ it('보스 등장 연출은 경직을 해제하고 시점을 돌려줄 때까지
   step(g,2)
   expect(g.player.hurt(100,'strong')).toBe(true)
 })
-it('네 전장은 각자 열 개의 배치 지점과 여섯 공세를 쓰고, 세 막 돌파와 승천이 차례로 열린다',()=>{
+it('네 전장은 각자 열 개의 배치 지점과 여섯 공세를 쓰고, 각 막은 보스전 셋으로 끝나고 4막에서만 승천이 열린다',()=>{
   const p=createProfile(),layouts=new Set<string>()
   expect(stages.map(s=>s.map)).toEqual(['courtyard','sluice','pass','caldera'])
   const assaults=new Set<string>()
@@ -161,8 +161,13 @@ it('네 전장은 각자 열 개의 배치 지점과 여섯 공세를 쓰고, �
     expect(fought.size).toBe(3)
     expect(g.cleared).toBe(true)
     expect(g.clearReward?.newStage).toBe(stages[stage.id]?.name)
-    expect(g.clearReward?.rewards.every(r=>itemLevel(r)===1+(stage.id-1)*4)).toBe(true)
-    expect(canDeploy(p,stage.id,1)).toBe(true)
+    expect(g.phase).toBe('result')
+    expect(g.skipToBoss()).toBe(false)
+    expect(g.groundLoot).toHaveLength(0)
+    expect(g.loot.length).toBeGreaterThanOrEqual(10)
+    expect(g.loot.every(item=>itemLevel(item)===[1,3,6,10][stage.id-1])).toBe(true)
+    expect(g.clearReward?.newAscension).toBe(stage.id===4 ? 1 : null)
+    for(const id of p.openedStages) expect(canDeploy(p,id,1)).toBe(stage.id===4)
     expect(p.openedStages).toEqual(stages.slice(0,stage.id+1).map(s=>s.id))
   }
   expect(layouts.size).toBe(4)
@@ -345,7 +350,7 @@ it('폭발·기물 처치와 크기·체력이 다른 일반몹을 세고 중간
   for (const e of summons) g.kill(e)
   expect(g.progress.remaining).toBe(newGate)
 })
-it('승천 15의 두 보스를 모두 죽여야 돌파하고 연장전마다 문이 새로 열린다', () => {
+it('승천 15의 두 보스를 모두 죽여야 돌파하고 승천 16의 첫 구간부터 문이 새로 열린다', () => {
   const g = new Game(19, undefined, 0, fortress, 15)
   g.director.step = () => {}
   g.god = true
@@ -376,27 +381,30 @@ it('승천 15의 두 보스를 모두 죽여야 돌파하고 연장전마다 문
       g.tick += 125
       g.kill(b, swing())
     }
-    expect(g.act).toBe(i + 2)
+    expect(g.act).toBe((i+1)%3 + 1)
   }
-  g.tick = g.clearedAt! + 2 * 3600 - 1
+  expect(g.ascension).toBe(16)
+  expect(g.rules).toEqual(modifiers(1,16))
+  expect(g.clearedAt).toBe(g.tick)
+  expect(g.bossKills).toBe(4)
+  expect(g.phase).toBe('play')
   step(g)
-  expect(g.overtimeStrength).toBeCloseTo(1.1)
   expect(g.boss).toBeNull()
   for (let i = 1; i <= 2; i++) {
-    expect(g.progress.remaining).toBeGreaterThanOrEqual(50)
-    expect(g.progress.remaining).toBeLessThanOrEqual(100)
+    expect(g.progress.remaining).toBeGreaterThanOrEqual(40)
+    expect(g.progress.remaining).toBeLessThanOrEqual(80)
     finishMiniGates(g)
     ordinaryDeaths(g, 50)
     step(g)
     expect(g.roster.bosses).toContain(g.boss!.type)
-    expect(g.boss!.maxHp).toBeCloseTo(g.boss!.stats.hp * g.rules.hp * (1 + i * 0.3))
-    expect(g.boss!.damageFactor).toBeCloseTo(g.rules.damage * (1 + i * 0.3))
+    expect(g.boss!.maxHp).toBeCloseTo(g.boss!.stats.hp * g.rules.hp)
+    expect(g.boss!.damageFactor).toBeCloseTo(g.rules.damage)
     g.kill(g.boss!, swing())
   }
 })
 it('연속 처치가 증가하고 피격 시 절반, 보스전 동안 유지, 4초 경과 시 초기화', () => {
   const s = new Score(modifiers(1, 0))
-  for (let i = 0; i < 301; i++) s.kill(10, swing(), false, false)
+  for (let i = 0; i < 301; i++) s.kill(10, swing(), false)
   expect(s.chainFactor).toBe(4)
   s.hurt('weak', false)
   expect(s.chain).toBe(301)
@@ -416,25 +424,25 @@ it('여섯 기술 보너스와 각 득점 시기의 배율을 소수점 그대�
   const multi = swing('fury')
   let kills = 0
   for (let i = 1; i <= 11; i++) {
-    s.kill(10, multi, false, false)
+    s.kill(10, multi, false)
     kills += 10 * (1 + i / 100) * 1.5 * 2
   }
   let bonus = kills * 0.5 + 200 * 1.5 * 2
   expect(s.technique).toBeCloseTo(bonus)
-  s.kill(500, swing('toss'), true, true)
-  const prop = 500 * 1.12 * 1.5 * 2 * 1.5
+  s.kill(500, swing('toss'), true)
+  const prop = 500 * 1.12 * 1.5 * 2
   kills += prop
-  bonus += prop + 300 * 1.5 * 2 * 1.5
-  s.kill(5000, swing(), true, false, { clean: true, fast: true })
-  kills += 5000 * 1.13 * 1.5 * 2 * 1.5
-  bonus += (3000 + 2000) * 1.5 * 2 * 1.5
+  bonus += prop + 300 * 1.5 * 2
+  s.kill(5000, swing(), false, { clean: true, fast: true })
+  kills += 5000 * 1.13 * 1.5 * 2
+  bonus += (3000 + 2000) * 1.5 * 2
   s.breakthrough(600 * 60)
   expect(s.kills).toBeCloseTo(kills)
   expect(s.technique).toBeCloseTo(bonus)
   expect(s.clear).toBe(16000 * 1.5 * 2)
   expect(s.total).toBe(Math.round(kills + bonus + s.clear))
   s.breakthrough(1200 * 60)
-  expect(s.clear).toBe(30000)
+  expect(s.clear).toBe((16000 + 10000) * 1.5 * 2)
 })
 it('스테이지·승천별 보상과 점수 기록은 독립이며 첫 영웅 보상은 한 번', () => {
   const p = createProfile()
@@ -445,7 +453,7 @@ it('스테이지·승천별 보상과 점수 기록은 독립이며 첫 영웅 �
   expect(first.rewards).toHaveLength(4)
   expect(first.rewards.every((item) => item.rarity >= 1)).toBe(true)
   expect(first.rewards[3].rarity).toBeGreaterThanOrEqual(2)
-  expect(first.newAscension).toBe(1)
+  expect(first.newAscension).toBeNull()
   expect(first.newStage).toBe(stages[1].name)
   expect(p.openedStages).toEqual([1, 2])
   expect(first.newStageReady).toBe(true)
@@ -455,8 +463,13 @@ it('스테이지·승천별 보상과 점수 기록은 독립이며 첫 영웅 �
   expect(claimClear(p, 1, 0, roll)).toMatchObject({ newAscension: null, newStage: undefined })
   expect(p.inventory).toHaveLength(7)
   expect(claimClear(p, 1, 1, roll).rewards).toHaveLength(4)
+  expect(unlockedAscension(p, 1)).toBe(0)
+  claimClear(p, 2, 0, roll)
+  claimClear(p, 3, 0, roll)
+  claimClear(p, 4, 0, roll)
   claimClear(p, 1, 20, roll)
-  expect(unlockedAscension(p, 1)).toBe(20)
+  expect(unlockedAscension(p, 1)).toBe(21)
+  expect(unlockedAscension(p, 4)).toBe(21)
   expect(recordScore(p, 1, 0, 700)).toEqual({ stageBest: true, overallBest: true })
   expect(recordScore(p, 1, 1, 500)).toEqual({ stageBest: true, overallBest: false })
   expect(recordScore(p, 1, 0, 100)).toEqual({ stageBest: false, overallBest: false })

@@ -10,7 +10,7 @@ test('시점 고정은 이동하는 중보와 방향을 맞추고 재입력과 �
     const g=window.propReview.world()
     const e=g.enemies.find(e=>e.kind==='gunner')!
     e.prev=e.pos={x:4,z:9}
-    g.progress.miniSpawned(e,false,g.tick)
+    g.progress.miniSpawned(e,g.tick)
     window.stepReview(3,{})
   })
   const mark=page.locator('#focus-ring')

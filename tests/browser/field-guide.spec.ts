@@ -18,11 +18,12 @@ test('정예와 고유 효과 도감은 선택한 전장의 드롭 레벨과 조
   await expect(guide.locator('li')).toHaveCount(6)
   await guide.getByRole('button',{name:'장비 효과'}).click()
   await expect(guide.locator('li')).toHaveCount(12)
-  await expect(guide).toContainText('Lv.8')
-  await expect(guide).toContainText('공격속도 +10%')
+  await expect(guide).toContainText('Lv.17')
+  await expect(guide).toContainText('공격속도 +12.5%')
   await page.getByRole('button',{name:'출전',exact:true}).click()
   await expect(page.locator('#gate-track')).toBeVisible()
   await page.evaluate(() => {
+    window.stepReview(1,{})
     const g=window.propReview.world()
     const e=g.enemies.find(e=>!e.elite && e.kind==='grunt')!
     e.pos=e.prev={x:0,z:4}

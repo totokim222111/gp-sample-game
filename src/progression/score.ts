@@ -21,19 +21,18 @@ export class Score {
   hurt(grade: Grade, boss: boolean) {
     if (!boss && grade !== 'weak') this.chain = Math.floor(this.chain / 2)
   }
-  scaled(points: number, overtime: boolean) {
-    return points * this.rules.ascensionScore * this.rules.stageScore * (overtime ? 1.5 : 1)
+  scaled(points: number) {
+    return points * this.rules.ascensionScore * this.rules.stageScore
   }
   kill(
     base: number,
     swing: Swing | undefined,
-    overtime: boolean,
     groggyMini: boolean,
     boss?: { clean: boolean; fast: boolean },
   ) {
     this.chain++
     this.remaining = 240
-    const points = this.scaled(base * this.chainFactor, overtime)
+    const points = this.scaled(base * this.chainFactor)
     this.kills += points
     if (swing?.attack === 'fury') this.technique += points * 0.5
     if (swing?.attack === 'slam' || swing?.attack === 'toss') this.technique += points
@@ -44,9 +43,9 @@ export class Score {
       (groggyMini ? 300 : 0) +
       (boss?.clean ? 3000 : 0) +
       (boss?.fast ? 2000 : 0)
-    this.technique += this.scaled(fixed, overtime)
+    this.technique += this.scaled(fixed)
   }
   breakthrough(tick: number) {
-    this.clear = this.scaled(10000 + Math.max(0, 900 - Math.ceil(tick / 60)) * 20, false)
+    this.clear += this.scaled(10000 + Math.max(0, 900 - Math.ceil(tick / 60)) * 20)
   }
 }

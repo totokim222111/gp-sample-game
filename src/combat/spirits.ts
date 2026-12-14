@@ -19,7 +19,7 @@ export class SpiritCombat {
     e.spirit=id
     const {stats}=spirits[id].def
     e.radius=stats.radius
-    e.hp=e.maxHp=stats.hp*this.g.rules.hp*this.g.overtimeStrength
+    e.hp=e.maxHp=stats.hp*this.g.rules.hp
   }
 
   enlist(e:Enemy, front:number){
@@ -31,7 +31,7 @@ export class SpiritCombat {
 
   prize(){
     const g=this.g
-    if(g.stage.id!==1 || g.cleared || this.treasure?.hp)return
+    if(g.stage.id!==1 || this.treasure?.hp)return
     const walls=g.standing
     for(const gap of [6.6,5,3.5])for(const side of [-.27,.27,0,.55,-.55,1.2,-1.2,2,-2,Math.PI]){
       const pos=offset(g.player.pos,g.cameraYaw+side,gap)
@@ -121,7 +121,7 @@ export class SpiritCombat {
     const radius=attack.area.reach
     g.events.push({kind:'spirit',id,pos:{...e.pos},radius},{kind:'sound',name:id===3?'chargeStep':'explode'})
     if(overlaps(e.pos,0,attack.area,p.pos,.32)){
-      const hit=p.hurt(attack.damage*g.rules.damage*g.overtimeStrength,attack.grade,g.god)
+      const hit=p.hurt(attack.damage*g.rules.damage,attack.grade,g.god)
       if(hit && id===3 && !p.absorbing)p.moveSlowUntil=Math.max(p.moveSlowUntil,p.tick+81)
     }
     if(id===4){

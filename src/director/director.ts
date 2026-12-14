@@ -51,9 +51,8 @@ export class Director {
     private random: Random,
     private roster: ReturnType<typeof formation>,
     private rules: ReturnType<typeof modifiers>,
-    private ascension: number,
   ) {
-    this.credit = population(0, ascension)
+    this.credit = population(0, this.rules.ascension)
   }
   private miniCandidates(act: number) {
     const candidates = this.roster.acts[act - 1].minis
@@ -86,9 +85,9 @@ export class Director {
     if (boss && !boss.rate) return
     const d = tuning.director
     const sec = tick / 60
-    const limit = population(sec, this.ascension)
+    const limit = population(sec, this.rules.ascension)
     const roster = this.roster.acts[act - 1]
-    const rangedCap = rangedLimit(act, this.ascension)
+    const rangedCap = rangedLimit(act, this.rules.ascension)
     const replacement = rangedReplacement(roster.normals)
     const period = Math.max(1, Math.round((d.wavePeriod - this.rules.waveIntervalReduction) * 60))
     const duration = Math.max(1, d.waveLength * 60)
@@ -151,7 +150,7 @@ export class Director {
       }
     }
     this.credit = Math.min(
-      boss ? 1 : Math.max(1, population(0, this.ascension)),
+      boss ? 1 : Math.max(1, population(0, this.rules.ascension)),
       this.credit + (d.spawnRate / 60) * (boss ? boss.rate : 1),
     )
     while (this.credit + 1e-8 >= 1 && total < cap) {

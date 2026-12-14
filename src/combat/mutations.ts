@@ -67,7 +67,7 @@ export class MutationCombat {
       const pos=offset(e.pos,e.yaw+(i?1:-1)*Math.PI/2,.69)
       slide(pos,stats.radius*.67,g.standing)
       // Fragments use the basic troop instead of copying mini attacks, summons or mutations.
-      const child=new Enemy(g.nextId++,'grunt',pos,stats.hp*g.rules.hp*g.overtimeStrength*.5,stats.radius*.67)
+      const child=new Enemy(g.nextId++,'grunt',pos,stats.hp*g.rules.hp*.5,stats.radius*.67)
       child.yaw=e.yaw
       child.cool=24
       child.fragment=true

@@ -143,7 +143,7 @@ export class RegionCombat {
     const touch=(a:Vec,r:number)=>overlaps(pos,yaw,area,a,r)
     if(g.tick-this.impactAt>17 && touch(p.pos,.32)){
       this.impactAt=g.tick
-      const hit=p.hurt((boss?99:56)*(boss?owner.damageFactor:g.rules.damage*g.overtimeStrength),boss?'medium':'weak',g.god)
+      const hit=p.hurt((boss?99:56)*(boss?owner.damageFactor:g.rules.damage),boss?'medium':'weak',g.god)
       if(hit && !p.absorbing){
         if(realm===2){p.pos=offset(p.pos,yaw,boss?1.95:1.45);slide(p.pos,.34,g.standing)}
         if(realm===3)p.moveSlowUntil=Math.max(p.moveSlowUntil,p.tick+83)
@@ -151,7 +151,7 @@ export class RegionCombat {
     }
     for(const actor of g.enemies){
       if(actor.hp<=0||!actor.countsForGate||!touch(actor.pos,actor.radius))continue
-      g.enemyCombat.friendlyDamage(actor,(boss?183:117)*g.rules.hp*g.overtimeStrength)
+      g.enemyCombat.friendlyDamage(actor,(boss?183:117)*g.rules.hp)
     }
     this.after.push({...m,born:g.tick})
   }

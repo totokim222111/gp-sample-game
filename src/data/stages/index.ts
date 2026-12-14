@@ -144,7 +144,11 @@ export function formation(stage: StageDefinition, random: Random) {
     }),
   }
 }
-export const maxAscension = 20
+// Item tiers are zero-based. Ascension starts one level above the royal capital.
+const campaignLevels = [1, 3, 6, 10] as const
+export function dropLevel(id: number, ascension: number) {
+  return ascension > 0 ? campaignLevels[3] + ascension : campaignLevels[id - 1]
+}
 export const stageKey = (id: number, ascension: number) => id + '/' + ascension
 export function modifiers(id: number, n: number) {
   const stage = stages.find((s) => s.id === id)!
@@ -155,7 +159,8 @@ export function modifiers(id: number, n: number) {
     stageScore: base.score,
     ascensionScore: 1 + 0.25 * n,
     xp: base.xp * (1 + 0.15 * n),
-    tier: (id - 1) * 4 + n,
+    tier: dropLevel(id, n) - 1,
+    ascension: n,
     waveIntervalReduction: n >= 1 ? 10 : 0,
     extraAttackers: n >= 2 ? 2 : 0,
     potion: n >= 8 ? 0.7 : 1,
@@ -174,6 +179,6 @@ export const changes: [number, string][] = [
   [8, '물약 드롭 −30%'],
   [10, '보스 추가 패턴 · 중간보스 1체 동반'],
   [12, '정예 15% · 최대 2개 변이'],
-  [15, '3막 보스 2체 동시'],
+  [15, '세 번째 보스전 2체 동시'],
   [20, '적 이동 속도 +15%'],
 ]

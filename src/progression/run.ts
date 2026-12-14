@@ -16,7 +16,7 @@ export class RunProgress {
   notice?: { text: string; until: number }
 
   constructor(private random: Random, private ascension: number) {
-    this.reset(false)
+    this.reset(ascension)
   }
 
   get gateProgress() {
@@ -27,17 +27,18 @@ export class RunProgress {
     return this.target - this.advanced
   }
 
-  private gate(overtime: boolean) {
-    const min = this.ascension >= 3 && !overtime ? 40 : 50
+  private gate() {
+    const min = this.ascension >= 3 ? 40 : 50
     return min + Math.floor(this.random.next() * (min + 1))
   }
 
-  reset(overtime: boolean) {
+  reset(ascension: number) {
+    this.ascension = ascension
     this.phase = 'minis'
     this.momentum=undefined
     this.takedowns=new WeakMap()
     this.gateStart = this.advanced
-    this.target = this.advanced + this.gate(overtime)
+    this.target = this.advanced + this.gate()
     this.defeated = 0
     this.mini = undefined
     this.nextMiniAt = 0
@@ -72,11 +73,11 @@ export class RunProgress {
     }
   }
 
-  miniSpawned(enemy: Enemy, overtime: boolean, tick: number) {
+  miniSpawned(enemy: Enemy, tick: number) {
     this.mini = enemy
     if (this.defeated >= 2) return
     this.gateStart = this.target
-    this.target += this.gate(overtime)
+    this.target += this.gate()
     if (this.remaining <= 0) this.announce(tick)
   }
 

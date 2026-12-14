@@ -202,7 +202,11 @@ html:not(.touch-mode) #battle.has-boss .combo{bottom:104px}
 .touch-mode #battle #objective .duel-portrait{width:39px}
 .touch-mode #battle.has-boss .top .run-totals,.touch-mode #battle.has-boss .top #next-boss,
 .touch-mode #battle.has-boss .top #gate-track{display:none}
-.touch-mode #battle.has-boss .top{width:164px;justify-content:space-between;padding-inline:12px 15px}
+.touch-mode #battle.has-boss .top{
+  width:164px;justify-content:space-between;padding-inline:8px;gap:4px;flex-wrap:nowrap
+}
+.touch-mode #battle.has-boss .time svg{display:none}
+.touch-mode #battle.has-boss .gate{padding-inline-start:0;white-space:nowrap}
 .touch-mode #battle.has-boss .gate::before{display:none}
 .touch-mode #battle :is(#bossbar,#bossbar.multiple){
   left:calc(var(--gutter-left) + 175px);top:var(--gutter-top);

@@ -1,6 +1,6 @@
 import { rollRelics } from '../data/relics'
 import { activeSkills, skills, type Skill } from '../data/skills'
-import { maxAscension, stageKey, stages } from '../data/stages'
+import { stageKey, stages } from '../data/stages'
 import { growth, rarities, statKeys, type Stat } from '../data/upgrades'
 import {
   emptyEquipped,
@@ -179,14 +179,24 @@ export function slotOf(profile: Profile, id: number) {
   return slotKeys.find((slot) => profile.equipped[slot]?.id === id)
 }
 
+/** Stage 4 gates the shared climb. Older saves may have local clears on
+ * earlier maps. Keep them, but never bypass the campaign gate with them. */
+export function campaignStart(p: Profile) {
+  if (p.highestClear[4] === undefined || !p.openedStages.includes(4))
+    return { id: Math.max(...p.openedStages), ascension: 0 }
+  let id = 4
+  for (const stage of p.openedStages)
+    if ((p.highestClear[stage] ?? -1) > p.highestClear[id]) id = stage
+  return { id, ascension: p.highestClear[id] + 1 }
+}
 export function unlockedAscension(p: Profile, id: number) {
-  return Math.min(maxAscension, (p.highestClear[id] ?? -1) + 1)
+  return p.openedStages.includes(id) ? campaignStart(p).ascension : 0
 }
 export function canDeploy(p: Profile, id: number, n: number) {
   return (
     p.openedStages.includes(id) &&
     !!stages.find((s) => s.id === id)?.map &&
-    Number.isInteger(n) &&
+    Number.isSafeInteger(n) &&
     n >= 0 &&
     n <= unlockedAscension(p, id)
   )
@@ -207,12 +217,12 @@ export function claimClear(p: Profile, stage: number, n: number, roll: (minimum:
   const ascension = unlockedAscension(p, stage)
   return { rewards, newAscension: ascension > previous ? ascension : null, newStage: opened?.name, newStageReady: !!opened?.map }
 }
-export function recordScore(p: Profile, id: number, n: number, total: number) {
+export function recordScore(p: Profile, id: number, n: number, total: number, runTotal = total) {
   const key = stageKey(id, n)
   const stageBest = total > (p.scores[key] ?? 0)
-  const overallBest = total > p.highScore
+  const overallBest = runTotal > p.highScore
   p.scores[key] = Math.max(total, p.scores[key] ?? 0)
-  p.highScore = Math.max(p.highScore, total)
+  p.highScore = Math.max(p.highScore, runTotal)
   return { stageBest, overallBest }
 }
 

@@ -154,7 +154,7 @@ it('실전 시계로 세 막 보스와 중간보스가 모두 시전 기회를 �
       g.columns=[]
       g.spawn(kind as EnemyKind,1,true,undefined,99,{x:0,z:10})
       const e=g.enemies[0]
-      g.progress.miniSpawned(e,false,0)
+      g.progress.miniSpawned(e,0)
       for(let i=0;i<860&&!g.regions.owner;i++)g.step(neutral())
       expect(g.regions.owner?.kind,id+' '+kind).toBe(kind)
     }

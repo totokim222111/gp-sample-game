@@ -73,7 +73,7 @@ it('중간보스 격파 보급은 전투불능인 캐릭터를 되살리거나 �
     const g=new Game(121)
     g.spawn('armored')
     const e=g.enemies[0]
-    g.progress.miniSpawned(e,false,1)
+    g.progress.miniSpawned(e,1)
     g.player.hp=hp
     g.kill(e)
     expect(g.player.hp).toBe(hp===0?0:Math.min(1000,hp+200))

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type {} from '../../src/main'
 
-test('출전지 선택, 세 막 돌파, 연장전 귀환과 승천 해금 저장', async ({ page }, info) => {
+test('1막은 보스 3회 격파로 즉시 종료하고 2막만 해금한다', async ({ page }, info) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
@@ -36,7 +36,7 @@ test('출전지 선택, 세 막 돌파, 연장전 귀환과 승천 해금 저장
     window.stepReview(n, {})
   }, ticks)
   for (let act = 1; act <= 3; act++) {
-    await expect(page.locator('#act')).toHaveText(act + '막')
+    await expect(page.locator('#act')).toHaveText('1막 · ' + act + '/3')
     for (let i = 0; i < 3; i++) {
       const remaining = await page.evaluate(() => window.__game.getState().progress.remaining)
       expect(remaining).toBeGreaterThan(0)
@@ -96,28 +96,23 @@ test('출전지 선택, 세 막 돌파, 연장전 귀환과 승천 해금 저장
       b.stop = 50
       window.stepReview(40, { pressed: ['light'] })
     })
-    expect(await page.evaluate(() => window.__game.getState().act)).toBe(act + 1)
+    expect(await page.evaluate(() => window.__game.getState().act)).toBe(Math.min(3,act+1))
   }
-  await expect(page.locator('#breakthrough')).toBeVisible()
-  await expect(page.locator('#clear-notice')).toContainText('승천 1')
-  await expect(page.locator('#act')).toHaveText('연장전')
-  await expect(progress).toHaveText(/중간보스 0\/3 · \d+마리 남음/)
+  await expect(page.locator('#breakthrough')).toBeHidden()
+  await expect(page.getByRole('heading', { name: '1막 돌파' })).toBeVisible()
   const clearTick = await page.evaluate(() => window.__game.getState().clearedAt)
   expect(clearTick).toBeGreaterThan(0)
   console.log(`1막부터 돌파까지 ${clearTick}틱`)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('courtyard.profile')!))
   expect(saved.highestClear[1]).toBe(0)
   expect(saved.firstRewards).toEqual(['1/0'])
-  expect(saved.inventory).toHaveLength(4)
-  await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: '귀환', exact: true }).click()
-  await expect(page.getByRole('heading', { name: '전투 결과' })).toBeVisible()
+  expect(saved.inventory.length).toBeGreaterThanOrEqual(10)
+  expect(saved.inventory.every((item:{tier:number})=>item.tier===0)).toBe(true)
   for (const label of [
     '처치 점수',
     '기술 보너스',
     '돌파 점수',
     '단계 기록 갱신',
-    '승천 1 해금',
     '가라앉은 수로 해금',
   ])
     await expect(page.locator('.result-score')).toContainText(label)
@@ -126,15 +121,15 @@ test('출전지 선택, 세 막 돌파, 연장전 귀환과 승천 해금 저장
   expect(final.score).toBeGreaterThan(25000)
   expect(final.meta.inventoryCount + final.meta.overflowCount).toBe(final.run.lootCount)
   await page.getByRole('button', { name: '준비 화면으로' }).click()
-  await expect(ascension.locator('[value="1"]')).toBeEnabled()
+  await expect(ascension.locator('[value="1"]')).toBeDisabled()
+  await expect(page.locator('[data-act="stage/2"]')).toHaveAttribute('aria-pressed','true')
   await expect(page.getByRole('button', { name: /가라앉은 수로/ })).toBeEnabled()
   await expect(page.getByRole('button', { name: /얼어붙은 고갯길/ })).toBeDisabled()
   page.once('dialog', (dialog) => dialog.accept())
   await page.reload()
   await page.getByRole('button', { name: '클릭해서 시작' }).click()
-  await ascension.selectOption('1')
-  await expect(page.locator('.destination')).toContainText('파상 공세 50초마다')
-  await page.getByRole('button', { name: '출전' }).click()
-  expect(await page.evaluate(() => window.__game.getState().ascension)).toBe(1)
+  await expect(ascension).toHaveValue('0')
+  await expect(page.locator('.prize')).toContainText('장비 Lv.3')
+  expect(await page.evaluate(()=>window.__game.selectStage(1,1))).toBe(false)
   expect(errors).toEqual([])
 })

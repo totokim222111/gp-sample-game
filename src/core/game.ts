@@ -17,9 +17,9 @@ import type { GameEvent } from './events'
 import type { Input } from './input'
 import { enemies, enemyKinds, miniRules, spawnSize, type EnemyKind } from '../data/enemies'
 import { bossTypes, formation, fortress, modifiers, type StageDefinition } from '../data/stages'
-import { claimClear, createProfile, snapshotBuild, type Profile } from '../progression/profile'
+import { claimClear, createProfile, recordScore, settle, snapshotBuild, type Profile } from '../progression/profile'
 import { Score } from '../progression/score'
-import { RunProgress } from '../progression/run'
+import { record, RunProgress } from '../progression/run'
 import { Shot, contactDistance } from '../entities/projectiles'
 import { makeColumns, recoverySpawn, slide, walkable } from '../world/obstacles'
 import { Objects } from '../world/objects'
@@ -57,8 +57,12 @@ export class Game {
   }
   clearReward?: ReturnType<typeof claimClear>
   scoreRecord?: { stageBest: boolean; overallBest: boolean }
-  overtimeBosses = 0
-  overtimeStrength = 1
+  private bankedXp = 0
+  private bankedLoot = 0
+  private bankedScore = 0
+  private bests = { stageBest: false, overallBest: false }
+  private rosterRandom: Random
+  get ascension() { return this.rules.ascension }
   private xpFraction = 0
   god = false
   /** The optional lock is input, independent from the render pose. */
@@ -89,9 +93,9 @@ export class Game {
     return this.enemies.filter((e) => e.hp > 0 && e.countsForGate)
   }
   spawnBoss(type?: BossId) {
-    if (type !== undefined && !Object.hasOwn(bossTypes, type)) return false
+    if (this.phase === 'result' || (type !== undefined && !Object.hasOwn(bossTypes, type))) return false
     if (!this.boss) this.beginEncounter(type)
-    else if (type && !this.bosses.some((b) => b.type === type)) this.createBoss(type, this.bosses.length, this.cleared ? 1 + 0.3 * this.overtimeBosses : 1)
+    else if (type && !this.bosses.some((b) => b.type === type)) this.createBoss(type, this.bosses.length)
     else return false
     return !!this.boss
   }
@@ -103,11 +107,11 @@ export class Game {
       b.enterSecond(this)
     }
   }
-  private createBoss(type: BossId, slot: number, strength: number) {
+  private createBoss(type: BossId, slot: number) {
     const pos = offset(this.player.pos, this.cameraYaw + slot * 0.85, 11)
     constrain(pos, 42)
     const Actor = bossTypes[type]
-    const boss = new Actor(this.nextId++, pos, this.rules.hp * strength, this.rules.damage * strength, this.tick)
+    const boss = new Actor(this.nextId++, pos, this.rules.hp, this.rules.damage, this.tick)
     boss.prevYaw = boss.yaw = facing(pos, this.player.pos)
     this.bosses.push(boss)
   }
@@ -117,7 +121,7 @@ export class Game {
     return true
   }
   skipAct() {
-    if (this.phase !== 'play' || this.cleared || this.act >= 3) return
+    if (this.phase !== 'play' || this.act >= 3) return
     this.bosses.length = 0
     this.dismissGateMini()
     this.dismissBossAdds()
@@ -125,7 +129,7 @@ export class Game {
     this.resetProgress()
   }
   private resetProgress() {
-    this.progress.reset(this.cleared)
+    this.progress.reset(this.ascension)
     this.skipEncounter = false
     this.pendingBoss = undefined
     this.bossSpawns = undefined
@@ -140,7 +144,7 @@ export class Game {
   }
   private chooseBoss() {
     const pool = this.roster.bosses
-    const index = this.cleared ? Math.floor(this.random.next() * pool.length) : (this.act - 1) % pool.length
+    const index = (this.act - 1) % pool.length
     return pool[index]
   }
   private beginEncounter(requested?: BossId) {
@@ -148,7 +152,6 @@ export class Game {
     const first = requested ?? this.pendingBoss ?? this.chooseBoss()
     if (!first) return
     const rules = encounterRules(first)
-    const strength = this.cleared ? 1 + 0.3 * ++this.overtimeBosses : 1
     this.dismissGateMini()
     this.skipEncounter = false
     this.pendingBoss = undefined
@@ -162,10 +165,10 @@ export class Game {
       this.player.set('idle')
     }
     if (this.bossSpawns) this.dismissCrowd(this.bossSpawns.cap)
-    this.createBoss(first, 0, strength)
+    this.createBoss(first, 0)
     if (this.act === 3 && this.ascension >= (rules.twinFinalFrom ?? Infinity)) {
       const other = pool[(pool.indexOf(first) + 1) % pool.length]
-      if (other && other !== first) this.createBoss(other, 1, strength)
+      if (other && other !== first) this.createBoss(other, 1)
     }
     if (this.ascension >= (rules.escortFrom ?? Infinity)) this.addEscort()
   }
@@ -210,7 +213,7 @@ export class Game {
       if (e.bossSummon || e.owner?.bossSummon) e.hp = 0
   }
   private advanceProgress() {
-    if (this.boss || this.practice) return
+    if (this.phase !== 'play' || this.boss || this.practice) return
     const progress = this.progress
     if (this.skipEncounter) {
       this.skipEncounter = false
@@ -224,7 +227,7 @@ export class Game {
       const point = approachPoint(this.player.pos, this.cameraYaw, this.nextId % 2 ? 1 : -1, this.standing)
       if (kind && this.spawn(kind, 1, true, undefined, Infinity, point)) {
         this.director.recordMini(kind)
-        progress.miniSpawned(this.enemies[index], this.cleared, this.tick)
+        progress.miniSpawned(this.enemies[index], this.tick)
       }
       return
     }
@@ -291,16 +294,16 @@ export class Game {
     build?: Build,
     round = 0,
     readonly stage: StageDefinition = fortress,
-    readonly ascension = 0,
+    readonly startAscension = 0,
     private profile: Profile = createProfile(),
   ) {
     this.columns = makeColumns(stage.id)
-    this.rules = modifiers(stage.id, ascension)
+    this.rules = modifiers(stage.id, startAscension)
     this.mutations = new MutationCombat(this,seed ^ Math.imul(round,0x51fab67))
-    const rosterRandom = new Random(seed ^ Math.imul(round + 1, 0x85ebca6b))
-    this.roster = formation(stage, rosterRandom)
-    this.director = new Director(rosterRandom, this.roster, this.rules, ascension)
-    this.progress = new RunProgress(new Random(seed ^ Math.imul(round + 1, 0x9e3779b1)), ascension)
+    this.rosterRandom = new Random(seed ^ Math.imul(round + 1, 0x85ebca6b))
+    this.roster = formation(stage, this.rosterRandom)
+    this.director = new Director(this.rosterRandom, this.roster, this.rules)
+    this.progress = new RunProgress(new Random(seed ^ Math.imul(round + 1, 0x9e3779b1)), startAscension)
     this.score = new Score(this.rules)
     this.random = new Random(seed)
     this.lootRandom = new Random(seed ^ 0x4e71790d ^ Math.imul(round, 0x9e3779b1))
@@ -480,7 +483,7 @@ export class Game {
           this.nextId++,
           kind,
           point,
-          stats.hp * this.rules.hp * this.overtimeStrength,
+          stats.hp * this.rules.hp,
           stats.radius,
         )
         this.mutations.roll(e)
@@ -727,7 +730,7 @@ export class Game {
   }
   private rally(fraction: number) {
     const p=this.player
-    if(p.hp<=0||this.cleared)return
+    if(p.hp<=0)return
     p.hp=Math.min(p.maxHp,p.hp+p.maxHp*fraction*Math.max(.25,1-this.ascension*.05))
   }
   private gainXp(base: number) {
@@ -759,7 +762,7 @@ export class Game {
     else if(this.progress.mini===e)this.progress.mini=undefined
     if (e.kind !== 'boss') {
       const def = e.definition!
-      if (def.stats.score) this.score.kill(def.stats.score * (e.elite ? 5 : 1), s, this.cleared, def.role === 'mini' && wasGroggy)
+      if (def.stats.score) this.score.kill(def.stats.score * (e.elite ? 5 : 1), s, def.role === 'mini' && wasGroggy)
       this.gainXp(def.stats.xp)
       if (e.spirit===1) {
         this.spirits.caught=true
@@ -769,7 +772,7 @@ export class Game {
       if (e.elite) this.mutations.split(e)
       if (def.role === 'mini') this.objects.maybeDrop(e.pos)
     } else if (e instanceof Boss && this.bosses.includes(e)) {
-      this.score.kill(5000, s, this.cleared, false, {
+      this.score.kill(5000, s, false, {
         clean: !e.hitTaken,
         fast: this.tick - e.spawnedAt <= 90 * 60,
       })
@@ -785,17 +788,12 @@ export class Game {
       if (!this.boss && !this.practice) {
         this.dismissBossAdds()
         this.rally(.35)
-        if (!this.cleared && ++this.act === 4) {
-          this.clearedAt = this.tick
-          this.score.breakthrough(this.tick)
-          this.clearReward = claimClear(this.profile, this.stage.id, this.ascension, (grade) =>
-            this.rollLoot(grade),
-          )
-          this.loot.push(...this.clearReward.rewards)
-          this.events.push({ kind: 'breakthrough' })
+        if (this.act === 3) this.breakthrough()
+        else {
+          this.act++
+          this.resetProgress()
+          this.spirits.prize()
         }
-        this.resetProgress()
-        this.spirits.prize()
       }
     }
     if (e.spirit) {
@@ -806,6 +804,47 @@ export class Game {
       const yaw = s ? facing(s.origin, e.pos) : e.yaw
       this.fallen.push({ enemy: e, wait: Math.max(1, e.stop), yaw })
     }
+  }
+  // Bank only the new segment. Keep the full run's loot and XP for the
+  // results screen, including the clear prizes already stored by claimClear.
+  private bankProgress() {
+    this.secureLoot()
+    settle(this.profile, this.xpGained - this.bankedXp, this.loot.slice(this.bankedLoot), record(this))
+    this.bankedXp = this.xpGained
+    this.bankedLoot = this.loot.length
+    const total = this.score.total
+    if (total > this.bankedScore) {
+      const best = recordScore(this.profile, this.stage.id, this.ascension, total - this.bankedScore, total)
+      this.bests.stageBest ||= best.stageBest
+      this.bests.overallBest ||= best.overallBest
+      this.bankedScore = total
+    }
+  }
+  finish() {
+    if (this.practice || this.scoreRecord || this.phase !== 'result') return
+    this.bankProgress()
+    this.scoreRecord = this.bests
+  }
+  private breakthrough() {
+    const n = this.ascension
+    this.score.breakthrough(this.tick - (this.clearedAt ?? 0))
+    this.clearedAt = this.tick
+    this.bankProgress()
+    this.clearReward = claimClear(this.profile, this.stage.id, n, grade => this.rollLoot(grade))
+    this.loot.push(...this.clearReward.rewards)
+    this.bankedLoot = this.loot.length
+    this.events.push({ kind: 'breakthrough' })
+    if (n === 0) {
+      this.phase = 'result'
+      return
+    }
+
+    // Director and score share these objects. Keep this fight's hero, combo,
+    // clock and accumulated rewards while dealing a new three-boss roster.
+    Object.assign(this.rules, modifiers(this.stage.id, n + 1))
+    Object.assign(this.roster, formation(this.stage, this.rosterRandom))
+    this.act = 1
+    this.resetProgress()
   }
   step(input: Input) {
     if (this.phase !== 'play') return
@@ -818,17 +857,6 @@ export class Game {
     // does not grant a free invulnerability window against the first real attack.
     if(this.bosses.some(b=>b.intro>0))this.player.immuneUntil=Math.max(this.player.immuneUntil,this.player.tick+2)
     this.score.step(!!this.boss)
-    if (this.clearedAt !== null) {
-      const strength = 1 + 0.05 * Math.floor((this.tick - this.clearedAt) / 3600)
-      if (strength !== this.overtimeStrength) {
-        for (const e of this.enemies) {
-          if (e.kind === 'mortar') continue
-          e.hp *= strength / this.overtimeStrength
-          e.maxHp *= strength / this.overtimeStrength
-        }
-        this.overtimeStrength = strength
-      }
-    }
     if (!this.practice && this.progress.phase !== 'cleanup') {
       // Once the next gate is paid for, keep a small guard instead of feeding an endless mob.
       const waiting = this.progress.mini && (this.progress.defeated === 2 || this.progress.remaining <= 0)
@@ -1104,7 +1132,7 @@ export class Game {
   }
   enemyHit(e: Enemy) {
     const attack = e.attack!
-    const damage = attack.damage * this.rules.damage * this.overtimeStrength
+    const damage = attack.damage * this.rules.damage
     if (attack.charge) return
     if (attack.ignite) {
       this.enemyCombat.ignite(e, attack.ignite)

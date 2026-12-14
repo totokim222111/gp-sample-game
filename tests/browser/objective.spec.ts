@@ -16,7 +16,7 @@ for (const mobile of [false, true]) test((mobile ? '터치' : 'Q') + '로 뒤에
       const g = window.propReview.world()
       const actor = g.enemies.find(e=>e.kind==='gunner')!
       actor.prev = actor.pos = { x:-8, z:-15 }
-      g.progress.miniSpawned(actor, false, g.tick)
+      g.progress.miniSpawned(actor, g.tick)
       window.stepReview(5,{})
     })
     const panel=page.locator('#objective')

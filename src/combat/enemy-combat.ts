@@ -232,7 +232,7 @@ export class EnemyCombat {
     if (!this.zones.length && !this.fuses.length) return
     const fires = this.zones.filter((z) => z.type === 'fire')
     for (const fire of fires) {
-      const scale = g.rules.damage * g.overtimeStrength
+      const scale = g.rules.damage
       if (inside(fire.pos, g.player.pos, fire.radius))
         g.player.hurt((fire.damage * scale) / 60, 'weak', g.god, true)
       for (const actor of g.grid.near(fire.pos, fire.radius + 1)) {
@@ -278,7 +278,7 @@ export class EnemyCombat {
       { kind: 'sound', name: 'explode' },
     )
     if (inside(pos, g.player.pos, blast.radius))
-      g.player.hurt(blast.damage * g.rules.damage * g.overtimeStrength, 'strong', g.god)
+      g.player.hurt(blast.damage * g.rules.damage, 'strong', g.god)
     if (!blast.friendly) return
     for (const actor of g.grid.near(pos, blast.radius + 1)) {
       if (actor.hp > 0 && inside(pos, actor.pos, blast.radius)) {
@@ -320,7 +320,7 @@ export class EnemyCombat {
     const to = offset(e.pos, e.yaw, length)
     const width = attack.area.width / 2
     if (!e.dealt && Number.isFinite(contactDistance(e.pos, to, g.player.pos, width + 0.32)))
-      e.dealt = g.player.hurt(attack.damage * g.rules.damage * g.overtimeStrength, attack.grade, g.god)
+      e.dealt = g.player.hurt(attack.damage * g.rules.damage, attack.grade, g.god)
     for (const other of g.grid.near(e.pos, distance + 2)) {
       if (
         other === e ||

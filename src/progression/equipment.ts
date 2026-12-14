@@ -65,14 +65,17 @@ export const kindFor=(fighter:'gp'|'gem',slot:Slot)=>slot==='spear'?weaponFor(fi
 export const isWeapon=(kind:EquipmentKind)=>kind==='spear'||kind==='greatsword'
 export const attackSpeedCap = 150
 export function attackSpeedRange(rarity: Rarity, ascension: number) {
-  const scale = (10 + ascension) / 10
+  // Match the roll's four decimals so reloading a max roll never clips it.
+  const scaled = (v: number) => Math.round(v * (10 + ascension) * 1000) / 10000
   return rarity === 3
-    ? [0.05 * scale, 0.10 * scale] as const
-    : [options.attackSpeed.min * scale, options.attackSpeed.max * scale] as const
+    ? [scaled(0.05), scaled(0.10)] as const
+    : [scaled(options.attackSpeed.min), scaled(options.attackSpeed.max)] as const
 }
 
+export const rarityBoost = (ascension: number) => Math.min(rarities[0].weight, 2 * ascension)
+
 export function rollRarity(random: Random, minimum: Rarity = 0, ascension = 0): Rarity {
-  const common = rarities[0].weight - 2 * ascension
+  const common = rarities[0].weight - rarityBoost(ascension)
   const weights = rarities.map((r, i) => (i === 0 ? common : (r.weight * (100 - common)) / 30))
   const pool = weights.slice(minimum)
   let pick = random.next() * pool.reduce((sum, rarity) => sum + rarity, 0)

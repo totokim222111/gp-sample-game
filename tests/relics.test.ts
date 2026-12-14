@@ -37,8 +37,10 @@ describe('고유 효과와 아이템 레벨',()=>{
     }
     expect(counts.size).toBe(4)
     for (const [i,stage] of stages.entries()) {
-      const g = new Game(1,undefined,0,stage,20)
-      expect(itemLevel(g.rollLoot())).toBe(1+i*4+20)
+      for (const [n, level] of [[0,[1,3,6,10][i]], [1,11], [2,12], [20,30], [42,52]]) {
+        const item = new Game(1,undefined,0,stage,n).rollLoot()
+        expect([itemLevel(item), item.ascension]).toEqual([level, n])
+      }
     }
     expect(relicValue('tempo',32)).toBeGreaterThan(relicValue('tempo',0))
   })
@@ -82,7 +84,7 @@ describe('고유 효과와 아이템 레벨',()=>{
   it('각 막 첫 중간보스 보장 드롭을 정산할 때 중복 지급하지 않는다',()=>{
     const {g}=fixture()
     const mini=new Enemy(25,'gunner',vec(9,1))
-    g.progress.miniSpawned(mini,false,1)
+    g.progress.miniSpawned(mini,1)
     g.kill(mini)
     expect(g.groundLoot[0].item.rarity).toBeGreaterThanOrEqual(1)
     g.secureLoot()

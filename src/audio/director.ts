@@ -243,7 +243,7 @@ export class AudioDirector {
     }
     const mini=g.enemies.some(e=>e.hp>0&&e.definition?.role==='mini')
     const boss=g.bosses.length>0
-    const duel=boss&&g.act===3&&!g.cleared
+    const duel=boss&&g.act===3
     const stage=['keep','sluice','rime','crown'][g.stage.id-1]??'keep'
     const cue='score-'+(duel?'heart':boss?'iron':stage)
     if(!s.originalMusic&&s.has(cue)){

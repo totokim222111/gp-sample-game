@@ -18,9 +18,8 @@ function validItem(item: unknown): item is Item {
   return (
     whole(i.id, 1) &&
     whole(i.tier ?? 0) &&
-    (i.tier ?? 0) <= 32 &&
     whole(i.ascension ?? 0) &&
-    (i.ascension ?? 0) <= 20 &&
+    (i.tier ?? 0) <= Math.max(32, 9 + (i.ascension ?? 0)) &&
     Object.hasOwn(equipmentKinds, i.kind) &&
     whole(i.rarity) &&
     i.rarity < rarities.length &&
@@ -51,13 +50,14 @@ function repairItem(item: unknown): Item | null {
   const i = item as Item
   if (!whole(i.id, 1) || !Object.hasOwn(equipmentKinds, i.kind) || !whole(i.rarity) || i.rarity >= rarities.length ||
       !Array.isArray(i.options)) return null
-  const tier = whole(i.tier ?? 0) ? Math.min(32, i.tier ?? 0) : 0
-  const ascension = whole(i.ascension ?? 0) ? Math.min(20, i.ascension ?? 0) : 0
+  const ascension = whole(i.ascension ?? 0) ? i.ascension ?? 0 : 0
+  // Before the campaign rebalance the highest legal tier was 32.
+  const tier = whole(i.tier ?? 0) ? Math.min(Math.max(32, 9 + ascension), i.tier ?? 0) : 0
   const base = (n: unknown) => Number.isFinite(n) ? Math.min(Math.max(n as number, 0), 1 + 0.12 * tier) : 0
   const kept = i.options.filter((o) => o && Object.hasOwn(options, o.key) && Number.isFinite(o.value) &&
     (o.key !== 'attackSpeed' || i.rarity >= 2)).slice(0, 5)
   return {
-    ...i, tier, ascension, relics: rollRelics(i), ...(i.locked === true ? { locked: true } : {}), attack: base(i.attack), hp: base(i.hp), reduction: base(i.reduction),
+    ...i, tier, ascension, relics: rollRelics({ ...i, tier }), ...(i.locked === true ? { locked: true } : {}), attack: base(i.attack), hp: base(i.hp), reduction: base(i.reduction),
     options: kept.map((o) => {
       const [min, max] = o.key === 'attackSpeed'
         ? attackSpeedRange(i.rarity, ascension) : [0, options[o.key].max * (1 + 0.12 * tier)]
@@ -74,7 +74,8 @@ function repairItems(data: unknown) {
   if (p.equipped && typeof p.equipped === 'object')
     for (const k of slotKeys) if (p.equipped[k] != null) p.equipped[k] = repairItem(p.equipped[k])
 }
-const validKey=(key:string)=>/^[1-4]\/(?:[0-9]|1[0-9]|20)$/.test(key)
+const validKey = (key: string) =>
+  /^[1-4]\/(0|[1-9]\d*)$/.test(key) && whole(Number(key.slice(2)))
 function readTraining(data:unknown, fighter:Fighter):Training|null{
   if(!data||typeof data!=='object')return null
   const p=data as Training
@@ -120,7 +121,7 @@ export function loadProfile(storage:SaveStorage,selected?:Fighter):Profile{
       const account=version===1?fresh:raw
       if(!Array.isArray(account.openedStages)||!account.openedStages.includes(1)||
           !account.openedStages.every(n=>whole(n,1)&&n<=4)||
-          !account.highestClear||!Object.entries(account.highestClear).every(([stage,n])=>/^[1-4]$/.test(stage)&&whole(n)&&n<=20)||
+          !account.highestClear||!Object.entries(account.highestClear).every(([stage,n])=>/^[1-4]$/.test(stage)&&whole(n))||
           !account.scores||!Object.entries(account.scores).every(([key,n])=>validKey(key)&&whole(n))||
           !whole(account.highScore))throw Error('Unreadable campaign')
       if(version===1)raw.firstRewards=[]

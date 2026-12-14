@@ -4,7 +4,7 @@ import { relicKeys, relics } from '../data/relics'
 import { skillKeys, skills, type Skill } from '../data/skills'
 import { keyLabel, type Bindings } from './bindings'
 import { potionSlots } from './potions'
-import { modifiers, stages, maxAscension } from '../data/stages'
+import { modifiers, stages } from '../data/stages'
 import { fieldGuide, validPage, type Page } from './field-guide'
 import { campMenu, expedition, panels, type Panel } from './expedition'
 import { unlockedAscension } from '../progression/profile'
@@ -116,7 +116,6 @@ export class Preparation {
       const id = Number(arg)
       if (id !== this.destination.id && (this.destination.debugUnlocked || this.profile.openedStages.includes(id)) && stages.find((s) => s.id === id)?.map) {
         this.destination.id = id
-        this.destination.ascension = 0
       }
     } else if (verb === 'ascension') {
       const n = Number(arg)
@@ -192,7 +191,7 @@ export class Preparation {
   }
   private get limit() {
     return this.destination.debugUnlocked
-      ? maxAscension
+      ? Math.max(20, this.destination.ascension, unlockedAscension(this.profile, this.destination.id))
       : unlockedAscension(this.profile, this.destination.id)
   }
   private skillRow(key: Skill) {

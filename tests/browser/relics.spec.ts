@@ -13,7 +13,7 @@ test('영웅 장비 비교, 잠금, 장착, 저장 복구와 해제 후 두 번 
   })
   await page.locator('[data-act="panel/armory"]').click()
   const first = page.locator('.bag [data-grade="2"]').first()
-  await expect(first).toContainText('Lv.10')
+  await expect(first).toContainText('Lv.19')
   const action = await first.getAttribute('data-act')
   const selected = page.locator(`[data-act="${action}"]`)
   const click = (key: string) => page.locator(`[data-act="${key}"]`).first().click()

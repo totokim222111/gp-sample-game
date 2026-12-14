@@ -188,9 +188,9 @@ const titles: Record<string, string> = {
   rangedPeriod: '투척병 증가 주기',
   rangedCap: '투척병 상한',
   attackers: '동시 공격 수',
-  act1Cap: '1막 동시 상한',
-  act2Cap: '2막 동시 상한',
-  act3Cap: '3막·연장전 동시 상한',
+  act1Cap: '1구간 동시 상한',
+  act2Cap: '2구간 동시 상한',
+  act3Cap: '3구간 동시 상한',
   ascensionCapStep: '상한이 늘어나는 승천 간격',
   ascensionCapBonus: '승천 상한 최대 증가',
   archerWaveCount: '궁수 진형 투척병 수',
@@ -476,7 +476,7 @@ export function debugPanel(
   }
   gui.add(controls, 'ascension', 0, 20, 1).name('승천 변경 · 재출전').onFinishChange(api.changeAscension)
   gui.add(controls, 'skip').name('보스 시점으로')
-  gui.add(controls, 'act').name('다음 막으로')
+  gui.add(controls, 'act').name('다음 구간으로')
   gui.add(controls, 'multiplier').name('처치 점수 배율').listen().disable()
   gui.add(controls, 'shapes').name('판정 모양').onChange(shapes)
   gui.add(controls, 'god').name('무적').onChange(api.setGod)
